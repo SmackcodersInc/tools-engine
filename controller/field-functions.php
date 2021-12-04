@@ -425,6 +425,7 @@ class UltimateFields
 
 	function getFields( $parent ) { 
 //		$fields[]= isset($fields) ? $fields: '';
+		$fields = [];
 	
 		if( !is_array($parent) ) { 
 			$parent = self::$groupInst->getFieldGroup( $parent );

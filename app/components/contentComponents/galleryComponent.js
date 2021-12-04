@@ -278,9 +278,13 @@ export default class GalleryComponent extends Component {
                                                 "galleryName" : this.context.displayComponents[this.props.galleryIndex].galleryName,
                                                 "galleryInstructions": this.context.displayComponents[this.props.galleryIndex].galleryInstructions,
                                                 "galleryDefaultValue" : this.context.displayComponents[this.props.galleryIndex].galleryDefaultValue,
+                                                "galleryRequired" : this.context.displayComponents[this.props.galleryIndex].galleryRequired,
                                                 "galleryReturnFormat": this.context.displayComponents[this.props.galleryIndex].galleryReturnFormat,
                                                 "galleryPreviewSize" : this.context.displayComponents[this.props.galleryIndex].galleryPreviewSize,
-                                                "galleryFileType" : this.context.displayComponents[this.props.galleryIndex].galleryFileType
+                                                "galleryFileType" : this.context.displayComponents[this.props.galleryIndex].galleryFileType,
+                                                "radiobuttonGalleryArray": this.context.displayComponents[this.props.galleryIndex].radiobuttonGalleryArray,
+                                                "radiobuttonGalleryUrl" : this.context.displayComponents[this.props.galleryIndex].radiobuttonGalleryUrl,
+                                                "radiobuttonGalleryId" : this.context.displayComponents[this.props.galleryIndex].radiobuttonGalleryId
                                             }); 
                                             this.context.displayComponents[this.props.galleryIndex].cloneIndex++ ;
                                                 this.context.setDisplayComponents(this.context.displayComponents); 

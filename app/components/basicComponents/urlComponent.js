@@ -184,14 +184,42 @@ export default class UrlComponent extends Component {
                                             }
                                 } 
                     ></i> */}
-                    <i className="fa fa-clone px-2" 
-                        style={{cursor: "pointer"}}
+                    {(this.context.displayComponents[this.props.urlIndex].flagclone === false)  ?
+                    <i className="fa fa-clone float-right px-2"
+                        style={{cursor: "pointer"}} 
                         onClick={(event) => {
-                                            this.context.displayComponents.splice(this.props.urlIndex, 0, {"field_name": "url"}); 
-                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                                var setlabelname = false;
+                                                var alterlabel;
+                                                var labelurl = this.context.displayComponents[this.props.urlIndex].urlLabel;
+                                                if(this.context.displayComponents[this.props.urlIndex].urltLabel !== undefined){
+                                                    if(this.context.displayComponents[this.props.urlIndex].urlLabel.indexOf('copy') != -1){
+                                                        setlabelname = true;
+                                                        alterlabel = labelurl.replace(labelurl.slice(labelurl.indexOf('copy'),labelurl.length),'');
+                                                    }
+                                                    else{
+                                                        setlabelname = false;
+                                                    }
+                                                }
+                                                this.context.displayComponents.splice(this.props.urlIndex + 1, 0, {"field_name": "url",
+                                                "field_index" : `url${this.props.urlIndex+1}-${this.makeid(5)}`,
+                                                "cloneIndex" : this.context.displayComponents[this.props.urlIndex].cloneIndex + 1 ,
+                                                "flagclone" : true,
+                                                "urlLabel" : setlabelname ? 
+                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.urlIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.urlIndex].urlLabel+'copy'+ this.context.displayComponents[this.props.urlIndex].cloneIndex,
+                                                "urlName" : this.context.displayComponents[this.props.urlIndex].urlName,
+                                                "urlInstructions": this.context.displayComponents[this.props.urlIndex].urlInstructions,
+                                                "urlRequired" : this.context.displayComponents[this.props.urlIndex].urlRequired,
+                                                "urlDefaultValue" : this.context.displayComponents[this.props.urlIndex].urlDefaultValue,
+                                                "urlPlaceholderText" : this.context.displayComponents[this.props.urlIndex].urlPlaceholderText
+                                            }); 
+                                            this.context.displayComponents[this.props.urlIndex].cloneIndex++ ;
+                                                this.context.setDisplayComponents(this.context.displayComponents); 
                                             }
                                 }
                     ></i>
+                    :
+                        ""}
                     <i class="fa fa-arrows px-2" 
                         style={{cursor:"pointer"}}
                         aria-hidden="true"

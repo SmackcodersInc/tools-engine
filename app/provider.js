@@ -63,7 +63,7 @@ export default class AppProviderFields extends Component {
               options: [                
                 { label: "Current User", value: "Current User" },
                 { label: "Current User Role", value: "Current User Role" },
-                { label: "User Form,", value: "User Form" },
+                { label: "User Form", value: "User Form" },
                 { label: "User Role", value: "User Role" }
               
               ]

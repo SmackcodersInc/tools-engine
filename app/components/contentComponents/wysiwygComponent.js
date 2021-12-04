@@ -232,6 +232,7 @@ export default class WysiwygComponent extends Component {
                                                 : this.context.displayComponents[this.props.wysiwygIndex].wysiwygLabel+'copy'+ this.context.displayComponents[this.props.wysiwygIndex].cloneIndex,
                                                 "wysiwygName" : this.context.displayComponents[this.props.wysiwygIndex].wysiwygName,
                                                 "wysiwygInstructions": this.context.displayComponents[this.props.wysiwygIndex].wysiwygInstructions,
+                                                "wysiwygRequired": this.context.displayComponents[this.props.wysiwygIndex].wysiwygRequired,
                                                 "wysiwygDefaultValue" : this.context.displayComponents[this.props.wysiwygIndex].wysiwygDefaultValue,
                                                 "wysiwygShowMediaUploadButtons" : this.context.displayComponents[this.props.wysiwygIndex].wysiwygShowMediaUploadButtons
                                             }); 

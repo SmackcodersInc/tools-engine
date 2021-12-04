@@ -69,6 +69,16 @@ export default class CloneComponent extends Component {
             }
         }
     }
+
+    makeid(length) {
+        var result           = '';
+        var characters       = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        var charactersLength = characters.length;
+        for ( var i = 0; i < length; i++ ) {
+           result += characters.charAt(Math.floor(Math.random() * charactersLength));
+        }
+        return result;
+    }
     render() {
         {var set_multiselect =true}
         
@@ -118,14 +128,42 @@ export default class CloneComponent extends Component {
                                         }
                                 }
                     ></i>
-                    <i className="fa fa-clone px-2" 
-                        style={{cursor: "pointer"}}
+                    {(this.context.displayComponents[this.props.cloneFieldIndex].flagclone === false)  ?
+                    <i className="fa fa-clone float-right px-2"
+                        style={{cursor: "pointer"}} 
                         onClick={(event) => {
-                                            this.context.displayComponents.splice(this.props.cloneFieldIndex, 0, {"field_name": "clone"}); 
-                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                        }
+                                                var setlabelname = false;
+                                                var alterlabel;
+                                                var labelclone = this.context.displayComponents[this.props.cloneFieldIndex].cloneLabel;
+                                                if(this.context.displayComponents[this.props.cloneFieldIndex].clonetLabel !== undefined){
+                                                    if(this.context.displayComponents[this.props.cloneFieldIndex].cloneLabel.indexOf('copy') != -1){
+                                                        setlabelname = true;
+                                                        alterlabel = labelclone.replace(labelclone.slice(labelclone.indexOf('copy'),labelclone.length),'');
+                                                    }
+                                                    else{
+                                                        setlabelname = false;
+                                                    }
+                                                }
+                                                this.context.displayComponents.splice(this.props.cloneFieldIndex + 1, 0, {"field_name": "clone",
+                                                "field_index" : `clone${this.props.cloneFieldIndex+1}-${this.makeid(5)}`,
+                                                "cloneIndex" : this.context.displayComponents[this.props.cloneFieldIndex].cloneIndex + 1 ,
+                                                "flagclone" : true,
+                                                "cloneLabel" : setlabelname ? 
+                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.cloneFieldIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.cloneFieldIndex].cloneLabel+'copy'+ this.context.displayComponents[this.props.cloneFieldIndex].cloneIndex,
+                                                "cloneName" : this.context.displayComponents[this.props.cloneFieldIndex].cloneName,
+                                                "cloneInstructions": this.context.displayComponents[this.props.cloneFieldIndex].cloneInstructions,
+                                                "cloneRequired" : this.context.displayComponents[this.props.cloneFieldIndex].cloneRequired,
+                                                "cloneDisplay" : this.context.displayComponents[this.props.cloneFieldIndex].cloneDisplay,
+                                                "cloneFields" : this.context.displayComponents[this.props.cloneFieldIndex].cloneFields
+                                            }); 
+                                            this.context.displayComponents[this.props.cloneFieldIndex].cloneIndex++ ;
+                                                this.context.setDisplayComponents(this.context.displayComponents); 
+                                            }
                                 }
                     ></i>
+                    :
+                        ""}
                     <i class="fa fa-arrows px-2" 
                         style={{cursor:"pointer"}}
                         aria-hidden="true"

@@ -221,14 +221,43 @@ export default class OembedComponent extends Component {
                                             }
                                 } 
                     ></i> */}
-                    <i className="fa fa-clone px-2" 
-                        style={{cursor: "pointer"}}
+                    {(this.context.displayComponents[this.props.oEmbedIndex].flagclone === false)  ?
+                    <i className="fa fa-clone float-right px-2"
+                        style={{cursor: "pointer"}} 
                         onClick={(event) => {
-                                            this.context.displayComponents.splice(this.props.oEmbedIndex, 0, {"field_name": "oEmbed"}); 
-                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                        }
+                                                var setlabelname = false;
+                                                var alterlabel;
+                                                var labeloembed = this.context.displayComponents[this.props.oEmbedIndex].oEmbedLabel;
+                                                if(this.context.displayComponents[this.props.oEmbedIndex].oEmbedtLabel !== undefined){
+                                                    if(this.context.displayComponents[this.props.oEmbedIndex].oEmbedLabel.indexOf('copy') != -1){
+                                                        setlabelname = true;
+                                                        alterlabel = labeloembed.replace(labeloembed.slice(labeloembed.indexOf('copy'),labeloembed.length),'');
+                                                    }
+                                                    else{
+                                                        setlabelname = false;
+                                                    }
+                                                }
+                                                this.context.displayComponents.splice(this.props.oEmbedIndex + 1, 0, {"field_name": "oEmbed",
+                                                "field_index" : `oEmbed${this.props.oEmbedIndex+1}-${this.makeid(5)}`,
+                                                "cloneIndex" : this.context.displayComponents[this.props.oEmbedIndex].cloneIndex + 1 ,
+                                                "flagclone" : true,
+                                                "oEmbedLabel" : setlabelname ? 
+                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.oEmbedIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.oEmbedIndex].oEmbedLabel+'copy'+ this.context.displayComponents[this.props.oEmbedIndex].cloneIndex,
+                                                "oEmbedName" : this.context.displayComponents[this.props.oEmbedIndex].oEmbedName,
+                                                "oembedInstructions": this.context.displayComponents[this.props.oEmbedIndex].oembedInstructions,
+                                                "oEmbedRequired" : this.context.displayComponents[this.props.oEmbedIndex].oEmbedRequired,
+                                                "embedSize" : this.context.displayComponents[this.props.oEmbedIndex].embedSize,
+                                                "embedWidth" : this.context.displayComponents[this.props.oEmbedIndex].embedWidth,
+                                                "embedHeight" : this.context.displayComponents[this.props.oEmbedIndex].embedHeight
+                                            }); 
+                                            this.context.displayComponents[this.props.oEmbedIndex].cloneIndex++ ;
+                                                this.context.setDisplayComponents(this.context.displayComponents); 
+                                            }
                                 }
                     ></i>
+                    :
+                        ""}
                     <i class="fa fa-arrows px-2" 
                         style={{cursor:"pointer"}}
                         aria-hidden="true"

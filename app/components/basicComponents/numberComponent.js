@@ -209,6 +209,7 @@ export default class NumberComponent extends Component {
                                                 : this.context.displayComponents[this.props.numberIndex].numberLabel+'copy'+ this.context.displayComponents[this.props.numberIndex].cloneIndex,
                                                 "numberName" : this.context.displayComponents[this.props.numberIndex].numberName,
                                                 "numberInstructions": this.context.displayComponents[this.props.numberIndex].numberInstructions,
+                                                "numberRequired": this.context.displayComponents[this.props.numberIndex].numberRequired,
                                                 "numberDefaultValue" : this.context.displayComponents[this.props.numberIndex].numberDefaultValue,
                                                 "numberPlaceholderText" : this.context.displayComponents[this.props.numberIndex].numberPlaceholderText,
                                                 "numberPrepend" : this.context.displayComponents[this.props.numberIndex].numberPrepend,

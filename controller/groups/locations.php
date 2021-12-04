@@ -301,7 +301,7 @@ class LocationRule
 		$currentUser = $wp_roles->get_names();
 		$array=array("All"=>'all');
 		$currentUsers=array_merge($array,$currentUser);
-		$currentUserRole = self::$instance->labelNameFormat($currentUsers);		
+		$currentUserRole = self::$instance->labelNameFormat($currentUsers);	
 		echo wp_json_encode($currentUserRole);
 		wp_die();
 	}
@@ -413,7 +413,7 @@ class LocationRule
 	public function labelNameFormat($staticValue){
 		if (is_array($staticValue) || is_object($staticValue)){
 			foreach($staticValue as $sKey=>$sValue){
-				$labelName[] = array('label' => $sKey,
+				$labelName[] = array('label' => ucfirst($sKey),
 					'value' => $sValue			
 				);
 			}

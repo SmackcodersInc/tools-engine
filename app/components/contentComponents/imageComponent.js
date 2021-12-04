@@ -174,6 +174,15 @@ export default class ImageComponent extends Component {
                 ]
                 this.context.setDisplayComponents(this.context.displayComponents);
             }
+            if (this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["imageLibrary"] == undefined  && this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["libraryall"] == undefined){
+                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["libraryAll"] = true;
+                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["libararyUploadtoPost"] = false;
+                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["imageLibrary"] = [
+                    { "all": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["libraryAll"] },
+                    { "uploadedToPost": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["libararyUploadtoPost"] }
+                ]
+                this.context.setDisplayComponents(this.context.displayComponents);
+            }
         }
         else if(this.context.displayComponents[this.props.repeaterFieldIndex] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].length > 0) {
             console.log("Inside Image Component Did Mount")
@@ -185,6 +194,15 @@ export default class ImageComponent extends Component {
                     { "imageArray": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterImageIndex]["radiobuttonImageArray"] },
                     { "imageUrl": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterImageIndex]["radiobuttonImageUrl"] },
                     { "imageId": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterImageIndex]["radiobuttonImageId"] }
+                ]
+                this.context.setDisplayComponents(this.context.displayComponents);
+            }
+            if (this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterImageIndex]["imageLibrary"] == undefined  && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterImageIndex]["libraryall"] == undefined){
+                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterImageIndex]["libraryAll"] = true;
+                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterImageIndex]["libararyUploadtoPost"] = false;
+                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterImageIndex]["imageLibrary"] = [
+                    { "all": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterImageIndex]["libraryAll"] },
+                    { "uploadedToPost": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterImageIndex]["libararyUploadtoPost"] }
                 ]
                 this.context.setDisplayComponents(this.context.displayComponents);
             }
@@ -296,7 +314,10 @@ export default class ImageComponent extends Component {
                                                 "radiobuttonImageId" : this.context.displayComponents[this.props.imageIndex].radiobuttonImageId,
                                                 "imagePreviewSize" : this.context.displayComponents[this.props.imageIndex].imagePreviewSize,
                                                 "imageLibrary": this.context.displayComponents[this.props.imageIndex].imageLibrary,
-                                                "imageFileType": this.context.displayComponents[this.props.imageIndex].imageFileType
+                                                "imageFileType": this.context.displayComponents[this.props.imageIndex].imageFileType,
+                                                "radiobuttonImageArray": this.context.displayComponents[this.props.imageIndex].radiobuttonImageArray,
+                                                "radiobuttonImageUrl": this.context.displayComponents[this.props.imageIndex].radiobuttonImageUrl,
+                                                "radiobuttonImageId": this.context.displayComponents[this.props.imageIndex].radiobuttonImageId
                                                 
                                             }); 
                                             this.context.displayComponents[this.props.imageIndex].cloneIndex++ ;
@@ -1127,6 +1148,66 @@ export default class ImageComponent extends Component {
                                 </div>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Library</b></label><br></br>
+                                <input 
+                                    type="radio" 
+                                    className="mt-1 ml-2"
+                                    id="libraryall" 
+                                    value="libraryall" 
+                                    checked={
+                                        (this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["libraryAll"] == undefined)
+                                        ? ((this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["imageLibrary"] != undefined)
+                                        ? this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["libraryAll"] = 
+                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["imageLibrary"][0]['all']
+                                        : true)
+                                        : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["libraryAll"]
+                                    } 
+                                    onClick={(event)=>{ 
+                                                        if(event.target.checked) { 
+                                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["libraryAll"] = event.target.checked; 
+                                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["libararyUploadtoPost"] = false;
+                                                                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["imageLibrary"] = [
+                                                                    { "all": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["libraryAll"] },
+                                                                    { "uploadedToPost": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["libararyUploadtoPost"] }
+                                                                ]
+                                                            this.context.setDisplayComponents(this.context.displayComponents); 
+                                                        } 
+                                                        console.log("Display Components", this.context.displayComponents);  
+                                                    }
+                                            }
+                                />
+                                <label for="libraryall">All</label>
+
+                                <input 
+                                    type="radio" 
+                                    className="mt-1 ml-2"
+                                    id="libraryall" 
+                                    value="libraryall"
+                                    checked={
+                                        (this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["libararyUploadtoPost"] == undefined)
+                                        ? ((this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["imageLibrary"] != undefined)
+                                        ? this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["libararyUploadtoPost"] = 
+                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["imageLibrary"][1]['uploadedToPost']
+                                        : true)
+                                        : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["libararyUploadtoPost"]
+                                    } 
+                                    onClick={(event)=>{ 
+                                                        if(event.target.checked) { 
+                                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["libararyUploadtoPost"] = event.target.checked; 
+                                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["libraryAll"] = false;
+                                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["imageLibrary"] = [
+                                                                { "all": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["libraryAll"] },
+                                                                { "uploadedToPost": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["libararyUploadtoPost"] }
+                                                            ]
+                                                            this.context.setDisplayComponents(this.context.displayComponents); 
+                                                        }
+                                                        console.log("Display Components", this.context.displayComponents);  
+                                                    }
+                                            }
+                                />
+                                <label for="libraryall">Uploaded to post</label>
+                            </div>
+                            <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto" for="imagefiletype"><b>Allowed file types</b></label>
                                 <div className="col-md-8 nopadding">
                                     <Select 
@@ -1387,6 +1468,66 @@ export default class ImageComponent extends Component {
                                                             console.log("Display Components", this.context.displayComponents); }}>
                                     </Select>
                                 </div>
+                            </div>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Library</b></label><br></br>
+                                <input 
+                                    type="radio" 
+                                    className="mt-1 ml-2"
+                                    id="libraryall" 
+                                    value="libraryall" 
+                                    checked={
+                                        (this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterImageIndex]["libraryAll"] == undefined)
+                                        ? ((this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterImageIndex]["imageLibrary"] != undefined)
+                                        ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterImageIndex]["libraryAll"] = 
+                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterImageIndex]["imageLibrary"][0]['all']
+                                        : true)
+                                        : this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterImageIndex]["libraryAll"]
+                                    } 
+                                    onClick={(event)=>{ 
+                                                        if(event.target.checked) { 
+                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterImageIndex]["libraryAll"] = event.target.checked; 
+                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterImageIndex]["libararyUploadtoPost"] = false;
+                                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterImageIndex]["imageLibrary"] = [
+                                                                    { "all": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterImageIndex]["libraryAll"] },
+                                                                    { "uploadedToPost": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterImageIndex]["libararyUploadtoPost"] }
+                                                                ]
+                                                            this.context.setDisplayComponents(this.context.displayComponents); 
+                                                        } 
+                                                        console.log("Display Components", this.context.displayComponents);  
+                                                    }
+                                            }
+                                />
+                                <label for="libraryall">All</label>
+
+                                <input 
+                                    type="radio" 
+                                    className="mt-1 ml-2"
+                                    id="libraryall" 
+                                    value="libraryall"
+                                    checked={
+                                        (this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterImageIndex]["libararyUploadtoPost"] == undefined)
+                                        ? ((this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterImageIndex]["imageLibrary"] != undefined)
+                                        ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterImageIndex]["libararyUploadtoPost"] = 
+                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterImageIndex]["imageLibrary"][1]['uploadedToPost']
+                                        : true)
+                                        : this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterImageIndex]["libararyUploadtoPost"]
+                                    } 
+                                    onClick={(event)=>{ 
+                                                        if(event.target.checked) { 
+                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterImageIndex]["libararyUploadtoPost"] = event.target.checked; 
+                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterImageIndex]["libraryAll"] = false;
+                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterImageIndex]["imageLibrary"] = [
+                                                                { "all": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterImageIndex]["libraryAll"] },
+                                                                { "uploadedToPost": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterImageIndex]["libararyUploadtoPost"] }
+                                                            ]
+                                                            this.context.setDisplayComponents(this.context.displayComponents); 
+                                                        }
+                                                        console.log("Display Components", this.context.displayComponents);  
+                                                    }
+                                            }
+                                />
+                                <label for="libraryall">Uploaded to post</label>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto" for="imagefiletype"><b>Allowed file types</b></label>

@@ -185,14 +185,46 @@ export default class RangeComponent extends Component {
                                             }
                                 } 
                     ></i> */}
-                    <i className="fa fa-clone px-2" 
-                        style={{cursor: "pointer"}}
+                    {(this.context.displayComponents[this.props.rangeIndex].flagclone === false)  ?
+                    <i className="fa fa-clone float-right px-2"
+                        style={{cursor: "pointer"}} 
                         onClick={(event) => {
-                                                this.context.displayComponents.splice(this.props.rangeIndex, 0, {"field_name": "range"}); 
-                                                this.context.setDisplayComponents(this.context.displayComponents);
+                                                var setlabelname = false;
+                                                var alterlabel;
+                                                var labeltext = this.context.displayComponents[this.props.rangeIndex].rangeLabel;
+                                                if(this.context.displayComponents[this.props.rangeIndex].rangetLabel !== undefined){
+                                                    if(this.context.displayComponents[this.props.rangeIndex].rangeLabel.indexOf('copy') != -1){
+                                                        setlabelname = true;
+                                                        alterlabel = labeltext.replace(labeltext.slice(labeltext.indexOf('copy'),labeltext.length),'');
+                                                    }
+                                                    else{
+                                                        setlabelname = false;
+                                                    }
+                                                }
+                                                this.context.displayComponents.splice(this.props.rangeIndex + 1, 0, {"field_name": "range",
+                                                "field_index" : `range${this.props.rangeIndex+1}-${this.makeid(5)}`,
+                                                "cloneIndex" : this.context.displayComponents[this.props.rangeIndex].cloneIndex + 1 ,
+                                                "flagclone" : true,
+                                                "rangeLabel" : setlabelname ? 
+                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.rangeIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.rangeIndex].rangeLabel+'copy'+ this.context.displayComponents[this.props.rangeIndex].cloneIndex,
+                                                "rangeName" : this.context.displayComponents[this.props.rangeIndex].rangeName,
+                                                "rangeInstructions": this.context.displayComponents[this.props.rangeIndex].rangeInstructions,
+                                                "rangeRequired" : this.context.displayComponents[this.props.rangeIndex].rangeRequired,
+                                                "rangeDefaultValue" : this.context.displayComponents[this.props.rangeIndex].rangeDefaultValue,
+                                                "rangeMinimumValue" : this.context.displayComponents[this.props.rangeIndex].rangeMinimumValue,
+                                                "rangeMaximumValue" : this.context.displayComponents[this.props.rangeIndex].rangeMaximumValue,
+                                                "rangeStepSize": this.context.displayComponents[this.props.rangeIndex].rangeStepSize,
+                                                "rangePrepend" : this.context.displayComponents[this.props.rangeIndex].rangePrepend,
+                                                "rangeAppend": this.context.displayComponents[this.props.rangeIndex].rangeAppend
+                                            }); 
+                                            this.context.displayComponents[this.props.rangeIndex].cloneIndex++ ;
+                                                this.context.setDisplayComponents(this.context.displayComponents); 
                                             }
                                 }
                     ></i>
+                    :
+                        ""}
                     <i class="fa fa-arrows px-2" 
                         style={{cursor:"pointer"}}
                         aria-hidden="true"

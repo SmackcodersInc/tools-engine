@@ -290,7 +290,9 @@ export default class CheckboxComponent extends Component {
                                                 "checkboxHorizontal": this.context.displayComponents[this.props.checkboxIndex].checkboxHorizontal,
                                                 "checkboxVertical": this.context.displayComponents[this.props.checkboxIndex].checkboxVertical,
                                                 "checkboxToggle": this.context.displayComponents[this.props.checkboxIndex].checkboxToggle,
-                                                "checkboxReturnFormat": this.context.displayComponents[this.props.checkboxIndex].checkboxReturnFormat
+                                                "checkboxReturnFormat": this.context.displayComponents[this.props.checkboxIndex].checkboxReturnFormat,
+                                                "checkboxVertical": this.context.displayComponents[this.props.checkboxIndex].checkboxVertical,
+                                                "checkboxHorizontal": this.context.displayComponents[this.props.checkboxIndex].checkboxHorizontal
 
                                             }); 
                                             this.context.displayComponents[this.props.checkboxIndex].cloneIndex++ ;

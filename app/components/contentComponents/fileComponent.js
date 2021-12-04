@@ -283,7 +283,10 @@ export default class FileComponent extends Component {
                                                 "fileLibrary" : this.context.displayComponents[this.props.fileIndex].fileLibrary,
                                                 "fileMinimumSize" : this.context.displayComponents[this.props.fileIndex].fileMinimumSize,
                                                 "fileMaximumSize": this.context.displayComponents[this.props.fileIndex].fileMaximumSize,
-                                                "fileFileType": this.context.displayComponents[this.props.fileIndex].fileFileType
+                                                "fileFileType": this.context.displayComponents[this.props.fileIndex].fileFileType,
+                                                "radiobuttonFileArray" : this.context.displayComponents[this.props.fileIndex].radiobuttonFileArray,
+                                                "radiobuttonFileUrl": this.context.displayComponents[this.props.fileIndex].radiobuttonFileUrl,
+                                                "radiobuttonFileId": this.context.displayComponents[this.props.fileIndex].radiobuttonFileId
                                             }); 
                                             this.context.displayComponents[this.props.fileIndex].cloneIndex++ ;
                                                 this.context.setDisplayComponents(this.context.displayComponents); 

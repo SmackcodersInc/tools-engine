@@ -198,14 +198,40 @@ export default class MessageComponent extends Component {
                                         }
                                 } 
                     ></i> */}
-                    <i className="fa fa-clone px-2"
+                    {(this.context.displayComponents[this.props.messageIndex].flagclone === false)  ?
+                    <i className="fa fa-clone float-right px-2"
                         style={{cursor: "pointer"}} 
                         onClick={(event) => {
-                                            this.context.displayComponents.splice(this.props.messageIndex, 0, {"field_name": "message"}); 
-                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                        }
+                                                var setlabelname = false;
+                                                var alterlabel;
+                                                var labelmessage = this.context.displayComponents[this.props.messageIndex].messageLabel;
+                                                if(this.context.displayComponents[this.props.messageIndex].messagetLabel !== undefined){
+                                                    if(this.context.displayComponents[this.props.messageIndex].messageLabel.indexOf('copy') != -1){
+                                                        setlabelname = true;
+                                                        alterlabel = labelmessage.replace(labelmessage.slice(labelmessage.indexOf('copy'),labelmessage.length),'');
+                                                    }
+                                                    else{
+                                                        setlabelname = false;
+                                                    }
+                                                }
+                                                this.context.displayComponents.splice(this.props.messageIndex + 1, 0, {"field_name": "message",
+                                                "field_index" : `message${this.props.messageIndex+1}-${this.makeid(5)}`,
+                                                "cloneIndex" : this.context.displayComponents[this.props.messageIndex].cloneIndex + 1 ,
+                                                "flagclone" : true,
+                                                "messageLabel" : setlabelname ? 
+                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.messageIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.messageIndex].messageLabel+'copy'+ this.context.displayComponents[this.props.messageIndex].cloneIndex,
+                                                "messageArea" : this.context.displayComponents[this.props.messageIndex].messageArea,
+                                                "messageNewLines": this.context.displayComponents[this.props.messageIndex].messageNewLines,
+                                                "messageAreaEscapeHtml" : this.context.displayComponents[this.props.messageIndex].messageAreaEscapeHtml
+                                            }); 
+                                            this.context.displayComponents[this.props.messageIndex].cloneIndex++ ;
+                                                this.context.setDisplayComponents(this.context.displayComponents); 
+                                            }
                                 }
                     ></i>
+                    :
+                        ""}
                     <i class="fa fa-arrows px-2" 
                         style={{cursor:"pointer"}}
                         aria-hidden="true"

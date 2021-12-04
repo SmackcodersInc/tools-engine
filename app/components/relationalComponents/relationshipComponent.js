@@ -282,14 +282,48 @@ export default class RelationshipComponent extends Component {
                                                 }
                                     } 
                         ></i> */}
-                        <i className="fa fa-clone px-2" 
-                            style={{cursor: "pointer"}}
-                            onClick={(event) => {
-                                                    this.context.displayComponents.splice(this.props.relationshipIndex, 0, {"field_name": "relationship"}); 
-                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                        {(this.context.displayComponents[this.props.relationshipIndex].flagclone === false)  ?
+                    <i className="fa fa-clone float-right px-2"
+                        style={{cursor: "pointer"}} 
+                        onClick={(event) => {
+                                                var setlabelname = false;
+                                                var alterlabel;
+                                                var labelrelationship = this.context.displayComponents[this.props.relationshipIndex].relationshipLabel;
+                                                if(this.context.displayComponents[this.props.relationshipIndex].relationshiptLabel !== undefined){
+                                                    if(this.context.displayComponents[this.props.relationshipIndex].relationshipLabel.indexOf('copy') != -1){
+                                                        setlabelname = true;
+                                                        alterlabel = labelrelationship.replace(labelrelationship.slice(labelrelationship.indexOf('copy'),labelrelationship.length),'');
+                                                    }
+                                                    else{
+                                                        setlabelname = false;
+                                                    }
                                                 }
-                                    }
-                        ></i>
+                                                this.context.displayComponents.splice(this.props.relationshipIndex + 1, 0, {"field_name": "relationship",
+                                                "field_index" : `relationship${this.props.relationshipIndex+1}-${this.makeid(5)}`,
+                                                "cloneIndex" : this.context.displayComponents[this.props.relationshipIndex].cloneIndex + 1 ,
+                                                "flagclone" : true,
+                                                "relationshipLabel" : setlabelname ? 
+                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.relationshipIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.relationshipIndex].relationshipLabel+'copy'+ this.context.displayComponents[this.props.relationshipIndex].cloneIndex,
+                                                "relationshipName" : this.context.displayComponents[this.props.relationshipIndex].relationshipName,
+                                                "relationshipInstructions": this.context.displayComponents[this.props.relationshipIndex].relationshipInstructions,
+                                                "relationshipRequired" : this.context.displayComponents[this.props.relationshipIndex].relationshipRequired,
+                                                "relationshipFilterByPostType" : this.context.displayComponents[this.props.relationshipIndex].relationshipFilterByPostType,
+                                                "relationshipFilterByTaxonomy" : this.context.displayComponents[this.props.relationshipIndex].relationshipFilterByTaxonomy,
+                                                "relationshipMinimumPosts" : this.context.displayComponents[this.props.relationshipIndex].relationshipMinimumPosts,
+                                                "relationshipMaximumPosts": this.context.displayComponents[this.props.relationshipIndex].relationshipMaximumPosts,
+                                                "relationshipReturnFormat": this.context.displayComponents[this.props.relationshipIndex].relationshipReturnFormat,
+                                                "relationshipPostObject": this.context.displayComponents[this.props.relationshipIndex].relationshipPostObject,
+                                                "relationshipPostId": this.context.displayComponents[this.props.relationshipIndex].relationshipPostId
+
+                                            }); 
+                                            this.context.displayComponents[this.props.relationshipIndex].cloneIndex++ ;
+                                                this.context.setDisplayComponents(this.context.displayComponents); 
+                                            }
+                                }
+                    ></i>
+                    :
+                        ""}
                         <i class="fa fa-arrows px-2" 
                             style={{cursor:"pointer"}}
                             aria-hidden="true"
