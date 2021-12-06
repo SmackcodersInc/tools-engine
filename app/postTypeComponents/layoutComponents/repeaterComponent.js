@@ -278,7 +278,7 @@ export default class RepeaterComponent extends Component {
                                 {this.state.repeatFieldFields.map((rowLabel, rowindex) => {
                                     return(
                                         (rowindex == 0 || this.state.repeatFieldsLength == rowindex + 1 ) ? 
-                                            <th className="border" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "10px"}}></th> 
+                                            <th className="border repeated_Component_icons" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "10px"}}></th> 
                                         :
                                         <th className="border text-center" style={{fontWeight: "bold", paddingTop:"7px", paddingBottom: "7px"}} for="text">{rowLabel.data_params.field_label}</th> 
                                     )
@@ -294,10 +294,10 @@ export default class RepeaterComponent extends Component {
                                                 {this.state.repeatFieldFields.map((rowLabel, rowindex) => {
                                                     return(
                                                         (rowindex == 0) ? 
-                                                        <td key={rowindex} className="border" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "10px", textAlign: "center", verticalAlign: "middle"}}><span>{rowIndex + 1}</span></td> 
+                                                        <td key={rowindex} className="border repeated_Component_icons" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "10px", textAlign: "center", verticalAlign: "middle"}}><span>{rowIndex + 1}</span></td> 
                                                         :
                                                         (this.state.repeatFieldsLength == rowindex + 1) ?
-                                                            <td key={rowindex} className="border" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "10px", textAlign: "center", verticalAlign: "middle"}}><i className="fa fa-minus-circle" aria-hidden="true" onClick={(event) => {this.minusFunction(rowIndex)}}></i></td> 
+                                                            <td key={rowindex} className="border repeated_Component_icons" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "10px", textAlign: "center", verticalAlign: "middle"}}><i className="fa fa-minus-circle" aria-hidden="true" onClick={(event) => {this.minusFunction(rowIndex)}}></i></td> 
                                                         :
                                                         <td key={rowindex} className="border" style={{paddingTop:"7px", paddingBottom: "7px"}} for="text">{this.repeaterFunction(rowLabel, rowindex, rowIndex)}</td>  
                                                     )
@@ -340,7 +340,7 @@ export default class RepeaterComponent extends Component {
                                 {this.state.repeatFieldFields.map((rowLabel, rowindex) => {
                                     return(
                                         (rowindex == 0 || this.state.repeatFieldsLength == rowindex + 1 ) ? 
-                                            <th className="border" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "10px"}}></th> 
+                                            <th className="border repeated_Component_icons" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "10px"}}></th> 
                                         :
                                         <th className="border text-center" style={{fontWeight: "bold", paddingTop:"7px", paddingBottom: "7px"}} for="text">{rowLabel.data_params.field_label}</th> 
                                     )
@@ -356,10 +356,10 @@ export default class RepeaterComponent extends Component {
                                                 {this.state.repeatFieldFields.map((rowLabel, rowindex) => {
                                                     return(
                                                         (rowindex == 0) ? 
-                                                        <td key={rowindex} className="border" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "10px", textAlign: "center", verticalAlign: "middle"}}><span>{rowIndex + 1}</span></td> 
+                                                        <td key={rowindex} className="border repeated_Component_icons" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "10px", textAlign: "center", verticalAlign: "middle"}}><span>{rowIndex + 1}</span></td> 
                                                         :
                                                         (this.state.repeatFieldsLength == rowindex + 1) ?
-                                                            <td key={rowindex} className="border" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "10px", textAlign: "center", verticalAlign: "middle"}}><i className="fa fa-minus-circle" aria-hidden="true" onClick={(event) => {this.minusFunction(rowIndex)}}></i></td> 
+                                                            <td key={rowindex} className="border repeated_Component_icons" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "10px", textAlign: "center", verticalAlign: "middle"}}><i className="fa fa-minus-circle" aria-hidden="true" onClick={(event) => {this.minusFunction(rowIndex)}}></i></td> 
                                                         :
                                                         <td key={rowindex} className="border" style={{paddingTop:"7px", paddingBottom: "7px"}} for="text">{this.repeaterFunction(rowLabel, rowindex, rowIndex)}</td>  
                                                     )
@@ -372,7 +372,7 @@ export default class RepeaterComponent extends Component {
                     </table>
                 </div>
                     
-                <div className="float-right ram">    
+                <div className="float-right">    
                     <button 
                         type="button" 
                         style={{backgroundColor: "#00a699",color: "white"}}
@@ -403,7 +403,7 @@ export default class RepeaterComponent extends Component {
                                 {this.state.repeatFieldFields.map((rowLabel, rowindex) => {
                                     return(
                                         (rowindex == 0 || this.state.repeatFieldsLength == rowindex + 1 ) ? 
-                                            <th className="border" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "10px"}}></th> 
+                                            <th className="border repeated_Component_icons" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "10px"}}></th> 
                                         :
                                         <th className="border text-center" style={{fontWeight: "bold", paddingTop:"7px", paddingBottom: "7px"}} for="text">{rowLabel.data_params.field_label}</th> 
                                     )
@@ -419,10 +419,10 @@ export default class RepeaterComponent extends Component {
                                                 {this.state.repeatFieldFields.map((rowLabel, rowindex) => {
                                                     return(
                                                         (rowindex == 0) ? 
-                                                        <td key={rowindex} className="border" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "10px", textAlign: "center", verticalAlign: "middle"}}><span>{rowIndex + 1}</span></td> 
+                                                        <td key={rowindex} className="border repeated_Component_icons" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "10px", textAlign: "center", verticalAlign: "middle"}}><span>{rowIndex + 1}</span></td> 
                                                         :
                                                         (this.state.repeatFieldsLength == rowindex + 1) ?
-                                                            <td key={rowindex} className="border" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "10px", textAlign: "center", verticalAlign: "middle"}}><i className="fa fa-minus-circle" aria-hidden="true" onClick={(event) => {this.minusFunction(rowIndex)}}></i></td> 
+                                                            <td key={rowindex} className="border repeated_Component_icons" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "10px", textAlign: "center", verticalAlign: "middle"}}><i className="fa fa-minus-circle" aria-hidden="true" onClick={(event) => {this.minusFunction(rowIndex)}}></i></td> 
                                                         :
                                                         <td key={rowindex} className="border" style={{paddingTop:"7px", paddingBottom: "7px"}} for="text">{this.repeaterFunction(rowLabel, rowindex, rowIndex)}</td>  
                                                     )
@@ -468,7 +468,7 @@ export default class RepeaterComponent extends Component {
                                 {this.state.repeatFieldFields.map((rowLabel, rowindex) => {
                                     return(
                                         (rowindex == 0 || this.state.repeatFieldsLength == rowindex + 1 ) ? 
-                                            <th className="border" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "10px"}}></th> 
+                                            <th className="border repeated_Component_icons" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "10px"}}></th> 
                                         :
                                         <th className="border text-center" style={{fontWeight: "bold", paddingTop:"7px", paddingBottom: "7px"}} for="text">{rowLabel.data_params.field_label}</th> 
                                     )
@@ -484,10 +484,10 @@ export default class RepeaterComponent extends Component {
                                                 {this.state.repeatFieldFields.map((rowLabel, rowindex) => {
                                                     return(
                                                         (rowindex == 0) ? 
-                                                        <td key={rowindex} className="border" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "10px", textAlign: "center", verticalAlign: "middle"}}><span>{rowIndex + 1}</span></td> 
+                                                        <td key={rowindex} className="border repeated_Component_icons" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "10px", textAlign: "center", verticalAlign: "middle"}}><span>{rowIndex + 1}</span></td> 
                                                         :
                                                         (this.state.repeatFieldsLength == rowindex + 1) ?
-                                                            <td key={rowindex} className="border" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "10px", textAlign: "center", verticalAlign: "middle"}}><i className="fa fa-minus-circle" aria-hidden="true" onClick={(event) => {this.minusFunction(rowIndex)}}></i></td> 
+                                                            <td key={rowindex} className="border repeated_Component_icons" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "10px", textAlign: "center", verticalAlign: "middle"}}><i className="fa fa-minus-circle" aria-hidden="true" onClick={(event) => {this.minusFunction(rowIndex)}}></i></td> 
                                                         :
                                                         <td key={rowindex} className="border" style={{paddingTop:"7px", paddingBottom: "7px"}} for="text">{this.repeaterFunction(rowLabel, rowindex, rowIndex)}</td>  
                                                     )

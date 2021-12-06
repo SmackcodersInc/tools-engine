@@ -170,7 +170,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         draggable
                         pauseOnHover
                     />  
-                            
+                     <NumberComponent/>       
                     <AppProvider>
                         <NumberComponent 
                         numberFieldParams={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
@@ -251,19 +251,20 @@ document.addEventListener('DOMContentLoaded', function() {
                         draggable
                         pauseOnHover
                     />  
-                            
+                          
                     <AppProvider>
                         <UrlComponent 
                         urlFieldParams={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
                         />
                     </AppProvider>
-                            
+                       
                 </div>,
-    
+                
                 document.getElementById(divTagNames[i].id) 
             )     
+            
         }
-
+        
         if(divTagNames[i].id.includes("tools-engine-password")) {
             ReactDOM.render(
                 <div className='password-container'>
@@ -381,7 +382,7 @@ document.addEventListener('DOMContentLoaded', function() {
             ReactDOM.render(
                 <div className='taxonomy-container'>
                     <ToastContainer
-                        position='top-right'
+                        // position='top-right'
                         autoClose={4000}
                         hideProgressBar
                         newestOnTop
@@ -519,7 +520,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         checkboxFieldParams={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
                         />
                     </AppProvider>
-                            
+                    <TaxonomyComponent />
                 </div>,
     
                 document.getElementById(divTagNames[i].id) 
@@ -717,7 +718,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         if(divTagNames[i].id.includes("tools-engine-wysiwyg")) {
             ReactDOM.render(
-                <div className='wysiwyg-container ram'>
+                <div className='wysiwyg-container'>
                     <ToastContainer
                         position='top-right'
                         autoClose={4000}

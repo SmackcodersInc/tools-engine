@@ -3372,7 +3372,7 @@ export default class SettingsIndex extends Component {
                 </div>    
             : 
             (this.state.showActiveInactiveButton) ?            
-            <div style={{width:'160px',marginLeft:'70px'}}>
+            <div className="setting_index_page">
                 <Select
                     options={this.context.activeOptions}
                     value={this.context.activeField}

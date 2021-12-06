@@ -430,7 +430,7 @@ export default class ButtonGroupComponent extends Component {
                                     />                           
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto ram"><b>Allow Null?</b></label> 
+                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Allow Null?</b></label> 
                                     <div className="col-md-8 mx-auto my-auto">
                                         <label className="switch">
                                             <input 

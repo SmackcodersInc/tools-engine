@@ -2066,7 +2066,7 @@ export default class ModalComponent extends Component {
             <div className='form-group'>
                 <button 
                     type="button" 
-                    className="btn btn-light btn-sm border float-right text-center " 
+                    className="btn btn-light btn-sm border float-right text-center" 
                     onClick={(event)=>{ this.getGroupCustomFields(this.state.groupId); } }
                 >
                     Add Field

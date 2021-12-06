@@ -32,7 +32,7 @@ export default class UserComponent extends Component {
           </div> 
           :
           (this.state.userFieldData.field_pagetype === "user") ?
-          <table className="form-table ram sam">
+          <table className="form-table ">
                 <tr>
                   <th style={{fontWeight: "bold"}} for="user">{this.state.userFieldData.field_label}</th>
                   {(this.state.userFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.userFieldData.field_instructions}</p> : ""}
@@ -68,7 +68,7 @@ export default class UserComponent extends Component {
           </div> 
           :
           (this.state.userFieldData.field_pagetype === "taxonomy-edit") ?
-          <table className="form-table ram">
+          <table className="form-table">
             <tr>
               <th style={{fontWeight: "bold"}} for="user">{this.state.userFieldData.field_label}</th>
               {(this.state.userFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.userFieldData.field_instructions}</p> : ""}

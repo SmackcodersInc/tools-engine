@@ -258,7 +258,7 @@ export default class CloneComponent extends Component {
                                 </div>
                                 
                                 <div className = "form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto ram" for="clonefields"><b>Fields</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="clonefields"><b>Fields</b></label>
                                 <input type="hidden" id="select-hidden" name="clonefields"   value={this.context.displayComponents[this.props.cloneFieldIndex]["cloneFields"]}></input>   
                                     <Select
                                     isMulti = {set_multiselect}

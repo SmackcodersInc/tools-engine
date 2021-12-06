@@ -393,7 +393,7 @@ export default class WysiwygComponent extends Component {
                                 </Select>
                             </div> */}
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto ram chand" for="wysiwygshowmediauploadbuttons"><b>Show Media Upload Buttons?</b></label><br></br>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="wysiwygshowmediauploadbuttons"><b>Show Media Upload Buttons?</b></label><br></br>
                                 <div className="col-md-8 mx-auto my-auto chahju">
                                     <label className="switch" for="wysiwygshowmediauploadbuttons">
                                         <input 
@@ -745,7 +745,7 @@ export default class WysiwygComponent extends Component {
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto" for="wysiwygshowmediauploadbuttons"><b>Show Media Upload Buttons?</b></label><br></br>
-                                <div className="col-md-8 mx-auto my-auto ram smack">
+                                <div className="col-md-8 mx-auto my-auto">
                                     <label className="switch" for="wysiwygshowmediauploadbuttons">
                                         <input 
                                             type="checkbox" 
