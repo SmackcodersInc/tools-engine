@@ -35,7 +35,7 @@ export default class BasicView extends Component {
                         </li>
                     </ul>
                 </div>
-                <div className="col-md-8 d-flex flex-wrap scroll-assign-to nopadding ram">
+                <div className="col-md-8 d-flex flex-wrap scroll-assign-to nopadding">
                     {(this.context.showPostTypes && this.context.postTypesFields.length > 0) ? 
                         this.context.postTypesFields.map((postTypes, indexPostTypes) => {
                             return(

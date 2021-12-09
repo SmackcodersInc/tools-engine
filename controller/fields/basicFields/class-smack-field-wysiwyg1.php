@@ -66,7 +66,7 @@ class SmackFieldSiwyg1
 		?>
 			<?php if($page_type == "post"){?>
 				<div class="mb-3">
-					<label for="wysiwyg"><b><?php echo $smack_field_label ?></b></label>
+					<label for="wysiwyg"><?php echo $smack_field_label ?></label>
 					<?php wp_editor( $smack_field_value, $smack_field_name , $settings); ?>
 				</div>
 				<?php } 
@@ -76,7 +76,7 @@ class SmackFieldSiwyg1
 				<table class="form-table">
 					<tr>
 						<th>
-							<label for="wysiwyg"><b><?php echo $smack_field_label ?></b></label>
+							<label for="wysiwyg"><?php echo $smack_field_label ?></label>
 						</th>
 						<td>
 							<?php wp_editor( $smack_field_value, $smack_field_name , $settings); ?>
@@ -88,7 +88,7 @@ class SmackFieldSiwyg1
 			
 			<?php if($page_type == "taxonomy"){?>
 				<div class="mb-3">
-					<label for="wysiwyg"><b><?php echo $smack_field_label ?></b></label>
+					<label for="wysiwyg"><?php echo $smack_field_label ?></label>
 					<?php wp_editor( $smack_field_value, $smack_field_name , $settings); ?>
 				</div>
 				<?php } 

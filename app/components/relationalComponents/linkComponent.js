@@ -210,8 +210,8 @@ export default class LinkComponent extends Component {
                             }
                         }
                     }>
-                        {/* <label className="nopadding" for="link"><svg className="float-left ml-3 mr-3" xmlns="http://www.w3.org/2000/svg" width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg> <b>Link</b></label><br></br> */}
-                        <label className="nopadding" for="link"><svg className="float-left ml-3 mr-3" xmlns="http://www.w3.org/2000/svg" width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg> <b>Link : {(this.context.displayComponents[this.props.linkIndex]["linkLabel"] !== undefined) ? this.context.displayComponents[this.props.linkIndex]["linkLabel"] : "" }</b></label><br></br>
+                        {/* <label className="nopadding" for="link"><svg className="float-left ml-3 mr-3" xmlns="http://www.w3.org/2000/svg" width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg> Link</label><br></br> */}
+                        <b><label className="nopadding" for="link"><svg className="float-left ml-3 mr-3" xmlns="http://www.w3.org/2000/svg" width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg> Link : {(this.context.displayComponents[this.props.linkIndex]["linkLabel"] !== undefined) ? this.context.displayComponents[this.props.linkIndex]["linkLabel"] : "" }</label></b><br></br>
                     </div>
                     <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                         {(!this.state.showSmartView) ?
@@ -316,7 +316,7 @@ export default class LinkComponent extends Component {
                     <div className="container bg-light justify-content-md-center mt-2 pt-3">
                         <div className="text-center">
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="linklabel"><b>Field Label</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="linklabel">Field Label</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                     type="text" 
@@ -332,7 +332,7 @@ export default class LinkComponent extends Component {
                                 /><br></br>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="linkname"><b>Field Name</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="linkname">Field Name</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                     type="text" 
@@ -355,7 +355,7 @@ export default class LinkComponent extends Component {
                                 /><br></br>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label for="linkrequired" className="col-md-4 text-left ml-3 my-auto"><b>Mandatory</b></label>
+                                <label for="linkrequired" className="col-md-4 text-left ml-3 my-auto">Mandatory</label>
                                 <input 
                                     className="mt-1 ml-2"
                                     type="checkbox" 
@@ -372,9 +372,9 @@ export default class LinkComponent extends Component {
                             </div>
                             <span>  
                             {(!this.state.showAdvancedView) ?
-                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}><i className="fa fa-caret-down fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : (this.state.showAdvancedView) ?
-                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}><i className="fa fa-caret-up fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : ""}
                             </span>
                         </div>
@@ -385,7 +385,7 @@ export default class LinkComponent extends Component {
                         <div className="row justify-content-md-center">
                             <div className="col-md-12 text-center">
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label for="linkinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
+                                    <label for="linkinstructions" className="col-md-4 text-left ml-3 my-auto">Instructions</label>
                                     <textarea 
                                         className="form-control col-md-8" 
                                         id="linkinstructions" 
@@ -400,7 +400,7 @@ export default class LinkComponent extends Component {
                                     /><br></br>
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Return Value</b></label><br></br>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Return Value</label><br></br>
                                     <>
                                         <input 
                                             type="radio" 
@@ -450,7 +450,7 @@ export default class LinkComponent extends Component {
                                     </>
                                 </div>
                                 {/* <div className="form-group col-md-12 d-flex pl-0">
-                                        <label className="col-md-4 text-left ml-3 my-auto"><b>Conditional Logic</b></label>
+                                        <label className="col-md-4 text-left ml-3 my-auto">Conditional Logic</label>
                                         <div className="col-md-8 mx-auto my-auto">
                                             <label className="switch">
                                                 <input 
@@ -473,7 +473,7 @@ export default class LinkComponent extends Component {
                                         </div>
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Wrapper Attributes</b></label><br></br>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Wrapper Attributes</label><br></br>
                                         <div className="col-md-8 d-flex">
                                             <div className="ml-2">
                                                 <label className="border mb-0">width</label>
@@ -575,8 +575,8 @@ export default class LinkComponent extends Component {
                             }
                         }
                     }>
-                        {/* <label className="nopadding" for="link"><svg className="float-left ml-3 mr-3" xmlns="http://www.w3.org/2000/svg" width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg> <b>Link</b></label><br></br> */}
-                        <label className="nopadding" for="link"><svg className="float-left ml-3 mr-3" xmlns="http://www.w3.org/2000/svg" width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg> <b>Link : {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupLinkIndex]["linkLabel"] !== undefined) ? this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupLinkIndex]["linkLabel"] : "" }</b></label><br></br>
+                        {/* <label className="nopadding" for="link"><svg className="float-left ml-3 mr-3" xmlns="http://www.w3.org/2000/svg" width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg> Link</label><br></br> */}
+                        <label className="nopadding" for="link"><svg className="float-left ml-3 mr-3" xmlns="http://www.w3.org/2000/svg" width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg> Link : {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupLinkIndex]["linkLabel"] !== undefined) ? this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupLinkIndex]["linkLabel"] : "" }</label><br></br>
                     </div>
                     <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                         {(!this.state.showSmartView) ?
@@ -655,7 +655,7 @@ export default class LinkComponent extends Component {
                     <div className="container bg-light justify-content-md-center mt-2 pt-3">
                         <div className="text-center">
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="linklabel"><b>Field Label</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="linklabel">Field Label</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                     type="text" 
@@ -671,7 +671,7 @@ export default class LinkComponent extends Component {
                                 /><br></br>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="linkname"><b>Field Name</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="linkname">Field Name</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                     type="text" 
@@ -694,7 +694,7 @@ export default class LinkComponent extends Component {
                                 /><br></br>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label for="linkrequired" className="col-md-4 text-left ml-3 my-auto"><b>Mandatory</b></label>
+                                <label for="linkrequired" className="col-md-4 text-left ml-3 my-auto">Mandatory</label>
                                 <input 
                                     className="mt-1 ml-2"
                                     type="checkbox" 
@@ -711,9 +711,9 @@ export default class LinkComponent extends Component {
                             </div>
                             <span>  
                             {(!this.state.showAdvancedView) ?
-                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}><i className="fa fa-caret-down fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : (this.state.showAdvancedView) ?
-                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}><i className="fa fa-caret-up fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : ""}
                             </span>
                         </div>
@@ -724,7 +724,7 @@ export default class LinkComponent extends Component {
                         <div className="row justify-content-md-center">
                             <div className="col-md-12 text-center">
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label for="linkinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
+                                    <label for="linkinstructions" className="col-md-4 text-left ml-3 my-auto">Instructions</label>
                                     <textarea 
                                         className="form-control col-md-8" 
                                         id="linkinstructions" 
@@ -739,7 +739,7 @@ export default class LinkComponent extends Component {
                                     /><br></br>
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Return Value</b></label><br></br>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Return Value</label><br></br>
                                     <>
                                         <input 
                                             type="radio" 
@@ -808,8 +808,8 @@ export default class LinkComponent extends Component {
                             }
                         }
                     }>
-                        {/* <label className="nopadding" for="link"><svg className="float-left ml-3 mr-3" xmlns="http://www.w3.org/2000/svg" width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg> <b>Link</b></label><br></br> */}
-                        <label className="nopadding" for="link"><svg className="float-left ml-3 mr-3" xmlns="http://www.w3.org/2000/svg" width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg> <b>Link : {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterLinkIndex]["linkLabel"] !== undefined) ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterLinkIndex]["linkLabel"] : "" }</b></label><br></br>
+                        {/* <label className="nopadding" for="link"><svg className="float-left ml-3 mr-3" xmlns="http://www.w3.org/2000/svg" width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg> Link</label><br></br> */}
+                        <label className="nopadding" for="link"><svg className="float-left ml-3 mr-3" xmlns="http://www.w3.org/2000/svg" width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg> Link : {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterLinkIndex]["linkLabel"] !== undefined) ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterLinkIndex]["linkLabel"] : "" }</label><br></br>
                     </div>
                     <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                         {(!this.state.showSmartView) ?
@@ -859,7 +859,7 @@ export default class LinkComponent extends Component {
                     <div className="container bg-light justify-content-md-center mt-2 pt-3">
                         <div className="text-center">
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="linklabel"><b>Field Label</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="linklabel">Field Label</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                     type="text" 
@@ -875,7 +875,7 @@ export default class LinkComponent extends Component {
                                 /><br></br>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="linkname"><b>Field Name</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="linkname">Field Name</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                     type="text" 
@@ -898,7 +898,7 @@ export default class LinkComponent extends Component {
                                 /><br></br>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label for="linkrequired" className="col-md-4 text-left ml-3 my-auto"><b>Mandatory</b></label>
+                                <label for="linkrequired" className="col-md-4 text-left ml-3 my-auto">Mandatory</label>
                                 <input 
                                     className="mt-1 ml-2"
                                     type="checkbox" 
@@ -915,9 +915,9 @@ export default class LinkComponent extends Component {
                             </div>
                             <span>  
                             {(!this.state.showAdvancedView) ?
-                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}><i className="fa fa-caret-down fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : (this.state.showAdvancedView) ?
-                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}><i className="fa fa-caret-up fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : ""}
                             </span>
                         </div>
@@ -928,7 +928,7 @@ export default class LinkComponent extends Component {
                         <div className="row justify-content-md-center">
                             <div className="col-md-12 text-center">
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label for="linkinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
+                                    <label for="linkinstructions" className="col-md-4 text-left ml-3 my-auto">Instructions</label>
                                     <textarea 
                                         className="form-control col-md-8" 
                                         id="linkinstructions" 
@@ -943,7 +943,7 @@ export default class LinkComponent extends Component {
                                     /><br></br>
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Return Value</b></label><br></br>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Return Value</label><br></br>
                                     <>
                                         <input 
                                             type="radio" 

@@ -128,8 +128,8 @@ export default class TaxonomyComponent extends Component {
                         }
                     }
                 }>
-                    {/* <label className="nopadding" for="taxonomy"><i className="fa fa-share-alt float-left ml-3 mr-3" aria-hidden="true"></i><b>Taxonomy </b></label><br></br> */}
-                    <label className="nopadding" for="taxonomy"><i className="fa fa-share-alt float-left ml-3 mr-3" aria-hidden="true"></i><b>Taxonomy : {(this.context.displayGroupComponents[this.props.taxonomyIndex]["taxonomyLabel"] !== undefined) ? this.context.displayGroupComponents[this.props.taxonomyIndex]["taxonomyLabel"] : "" } </b></label><br></br>
+                    {/* <label className="nopadding" for="taxonomy"><i className="fa fa-share-alt float-left ml-3 mr-3" aria-hidden="true"></i>Taxonomy </label><br></br> */}
+                    <label className="nopadding" for="taxonomy"><i className="fa fa-share-alt float-left ml-3 mr-3" aria-hidden="true"></i>Taxonomy : {(this.context.displayGroupComponents[this.props.taxonomyIndex]["taxonomyLabel"] !== undefined) ? this.context.displayGroupComponents[this.props.taxonomyIndex]["taxonomyLabel"] : "" } </label><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?
@@ -199,7 +199,7 @@ export default class TaxonomyComponent extends Component {
                 <div className="container bg-light justify-content-md-center mt-2 pt-3">
                     <div className="text-center">
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="taxonomylabel"><b>Field Label</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="taxonomylabel">Field Label</label>
                             <input 
                                 className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                 type="text" 
@@ -215,7 +215,7 @@ export default class TaxonomyComponent extends Component {
                             /><br></br>  
                         </div>
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="taxonomyname"><b>Field Name</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="taxonomyname">Field Name</label>
                             <input 
                                 className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                 type="text" 
@@ -238,7 +238,7 @@ export default class TaxonomyComponent extends Component {
                             /><br></br>
                         </div>
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label for="taxonomyrequired" className="col-md-4 text-left ml-3 my-auto"><b>Mandatory</b></label>
+                            <label for="taxonomyrequired" className="col-md-4 text-left ml-3 my-auto">Mandatory</label>
                             <input 
                                 className="ml-1 mt-1" 
                                 type="checkbox" 
@@ -255,9 +255,9 @@ export default class TaxonomyComponent extends Component {
                         </div>
                         <span>  
                             {(!this.state.showAdvancedView) ?
-                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}><i className="fa fa-caret-down fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : (this.state.showAdvancedView) ?
-                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}><i className="fa fa-caret-up fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : ""}
                             </span>
                     </div>
@@ -268,7 +268,7 @@ export default class TaxonomyComponent extends Component {
                     <div className="row justify-content-md-center">
                         <div className="col-md-12">
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label for="taxonomyinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
+                                <label for="taxonomyinstructions" className="col-md-4 text-left ml-3 my-auto">Instructions</label>
                                 <textarea 
                                     className="form-control col-md-8" 
                                     id="taxonomyinstructions" 
@@ -283,7 +283,7 @@ export default class TaxonomyComponent extends Component {
                                 /><br></br>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Taxonomy</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Taxonomy</label>
                                 <div className="col-md-8 nopadding">
                                     <Select 
                                     className="text-align-left select"
@@ -300,7 +300,7 @@ export default class TaxonomyComponent extends Component {
                                 </div>
                             </div>
                             {/* <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Appearance</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Appearance</label>
                                 <Select 
                                     className="col-md-8"
                                     value={this.context.displayGroupComponents[this.props.taxonomyIndex]["taxonomyAppearance"]} 
@@ -314,7 +314,7 @@ export default class TaxonomyComponent extends Component {
                                 ></Select>   
                             </div> */}
                             {/* <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Create Terms</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Create Terms</label>
                                 <div className="col-md-8 mx-auto my-auto">
                                     <label className="switch">
                                         <input 
@@ -337,7 +337,7 @@ export default class TaxonomyComponent extends Component {
                                 </div> 
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Save Terms</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Save Terms</label>
                                 <div className="col-md-8 mx-auto my-auto">
                                     <label className="switch">
                                         <input 
@@ -359,7 +359,7 @@ export default class TaxonomyComponent extends Component {
                                 </div>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Load Terms</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Load Terms</label>
                                 <div className="col-md-8 mx-auto my-auto">
                                     <label className="switch">
                                         <input 
@@ -381,7 +381,7 @@ export default class TaxonomyComponent extends Component {
                                 </div>
                             </div> */}
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Return Value</b></label><br></br>
+                                <label className="col-md-4 text-left ml-3 my-auto">Return Value</label><br></br>
                                 <input 
                                     type="radio" 
                                     className="mr-2 my-auto" 
@@ -427,7 +427,7 @@ export default class TaxonomyComponent extends Component {
                                 <label className="my-auto" for="taxonomytermid">Term ID</label>
                             </div>
                             {/* <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Conditional Logic</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Conditional Logic</label>
                                 <div className="col-md-8 mx-auto my-auto">
                                     <label className="switch">
                                         <input 
@@ -449,7 +449,7 @@ export default class TaxonomyComponent extends Component {
                                 </div>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Wrapper Attributes</b></label><br></br>
+                                <label className="col-md-4 text-left ml-3 my-auto">Wrapper Attributes</label><br></br>
                                 <div className="col-md-8 d-flex">
                                     <div className="ml-2">
                                         <label className="border mb-0">width</label>

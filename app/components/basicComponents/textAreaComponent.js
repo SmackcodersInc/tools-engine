@@ -152,7 +152,7 @@ export default class TextAreaComponent extends Component {
                         }
                     }
                 >
-                <label className="nopadding" for="textarea"><i className="fa fa-bars float-left ml-3 mr-3" aria-hidden="true"></i><b>Text Area : {(this.context.displayComponents[this.props.textAreaIndex]["textAreaLabel"] !== undefined) ? this.context.displayComponents[this.props.textAreaIndex]["textAreaLabel"] : ""}</b></label><br></br>
+                <b><label className="nopadding" for="textarea"><i className="fa fa-bars float-left ml-3 mr-3" aria-hidden="true"></i>Text Area : {(this.context.displayComponents[this.props.textAreaIndex]["textAreaLabel"] !== undefined) ? this.context.displayComponents[this.props.textAreaIndex]["textAreaLabel"] : ""}</label></b><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?
@@ -256,7 +256,7 @@ export default class TextAreaComponent extends Component {
                     <div className="container justify-content-md-center mt-2 pt-3 bg-light">
                         <div className="text-center">
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="textareafieldlabel"><b>Field Label</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="textareafieldlabel">Field Label</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
@@ -272,7 +272,7 @@ export default class TextAreaComponent extends Component {
                                 /><br></br>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="textareafieldname"><b>Field Name</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="textareafieldname">Field Name</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
@@ -294,7 +294,7 @@ export default class TextAreaComponent extends Component {
                                 /><br></br>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="textarearequired"><b>Mandatory</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="textarearequired">Mandatory</label>
                                 <input 
                                     className="mt-1 ml-2"
                                     type="checkbox" 
@@ -310,9 +310,9 @@ export default class TextAreaComponent extends Component {
                             </div>
                             <span>  
                             {(!this.state.showAdvancedView) ?
-                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}><i className="fa fa-caret-down fa-lg my-1 pb-3"></i> &nbsp;Advanced </span>
                             : (this.state.showAdvancedView) ?
-                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}><i className="fa fa-caret-up fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : ""}
                             </span>
                         </div>
@@ -323,7 +323,7 @@ export default class TextAreaComponent extends Component {
                         <div className="row justify-content-md-center">    
                             <div className="col-md-12 text-center"> 
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label for="textareainstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
+                                    <label for="textareainstructions" className="col-md-4 text-left ml-3 my-auto">Instructions</label>
                                     <textarea 
                                         className="form-control float-left col-md-8"
                                         id="textareainstructions" 
@@ -338,7 +338,7 @@ export default class TextAreaComponent extends Component {
                                     <br></br>
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Default Value</b></label>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Default Value</label>
                                     <input 
                                         className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                         type="textarea" 
@@ -352,7 +352,7 @@ export default class TextAreaComponent extends Component {
                                     /><br></br>
                                 </div> 
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Placeholder Text</b></label>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Placeholder Text</label>
                                     <input 
                                         className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                         type="text" 
@@ -366,7 +366,7 @@ export default class TextAreaComponent extends Component {
                                     />                                   
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Character Limit</b></label>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Character Limit</label>
                                     <input 
                                         className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                         type="number" 
@@ -380,7 +380,7 @@ export default class TextAreaComponent extends Component {
                                     />
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Rows</b></label>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Rows</label>
                                     <input 
                                         className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                         placeholder="8" 
@@ -396,7 +396,7 @@ export default class TextAreaComponent extends Component {
                                     />
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>New Lines</b></label>
+                                    <label className="col-md-4 text-left ml-3 my-auto">New Lines</label>
                                     <Select 
                                         options={this.optionsNewLine} 
                                         className="col-md-8"
@@ -410,7 +410,7 @@ export default class TextAreaComponent extends Component {
                                     </Select>
                                 </div> 
                                 {/* <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto" for="textareaconditional"><b>Conditional Logic</b></label><br></br>
+                                    <label className="col-md-4 text-left ml-3 my-auto" for="textareaconditional">Conditional Logic</label><br></br>
                                     <div className="col-md-8 mx-auto my-auto">
                                         <label className="switch" for="textareaconditionallogic">
                                         <input 
@@ -435,7 +435,7 @@ export default class TextAreaComponent extends Component {
                                     </div>
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Wrapper Attributes</b></label><br></br>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Wrapper Attributes</label><br></br>
                                     <div className="col-md-8 d-flex">
                                         <div className="ml-2">
                                             <label className="border mb-0">width</label>
@@ -524,7 +524,7 @@ export default class TextAreaComponent extends Component {
                     }
                 }
             >
-            <label className="nopadding" for="textarea"><i className="fa fa-bars float-left ml-3 mr-3" aria-hidden="true"></i><b>Text Area : {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex]["textAreaLabel"] !== undefined) ? this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex]["textAreaLabel"] : ""}</b></label><br></br>
+            <label className="nopadding" for="textarea"><i className="fa fa-bars float-left ml-3 mr-3" aria-hidden="true"></i>Text Area : {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex]["textAreaLabel"] !== undefined) ? this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex]["textAreaLabel"] : ""}</label><br></br>
             </div>
             <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                 {(!this.state.showSmartView) ?
@@ -604,7 +604,7 @@ export default class TextAreaComponent extends Component {
                     <div className="container justify-content-md-center mt-2 pt-3 bg-light">
                         <div className="text-center">
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="textareafieldlabel"><b>Field Label</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="textareafieldlabel">Field Label</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
@@ -621,7 +621,7 @@ export default class TextAreaComponent extends Component {
                                 /><br></br>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="textareafieldname"><b>Field Name</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="textareafieldname">Field Name</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
@@ -645,7 +645,7 @@ export default class TextAreaComponent extends Component {
                                 /><br></br>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="textarearequired"><b>Mandatory</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="textarearequired">Mandatory</label>
                                 <input 
                                     className="mt-1 ml-2"
                                     type="checkbox" 
@@ -662,9 +662,9 @@ export default class TextAreaComponent extends Component {
                             </div>
                             <span>  
                             {(!this.state.showAdvancedView) ?
-                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}><i className="fa fa-caret-down fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : (this.state.showAdvancedView) ?
-                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}><i className="fa fa-caret-up fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : ""}
                             </span>
                         </div>
@@ -675,7 +675,7 @@ export default class TextAreaComponent extends Component {
                         <div className="row justify-content-md-center">    
                             <div className="col-md-12 text-center"> 
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label for="textareainstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
+                                    <label for="textareainstructions" className="col-md-4 text-left ml-3 my-auto">Instructions</label>
                                     <textarea 
                                         className="form-control float-left col-md-8"
                                         id="textareainstructions" 
@@ -691,7 +691,7 @@ export default class TextAreaComponent extends Component {
                                     <br></br>
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Default Value</b></label>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Default Value</label>
                                     <input 
                                         className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                         type="textarea" 
@@ -706,7 +706,7 @@ export default class TextAreaComponent extends Component {
                                     /><br></br>
                                 </div> 
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Placeholder Text</b></label>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Placeholder Text</label>
                                     <input 
                                         className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                         type="text" 
@@ -721,7 +721,7 @@ export default class TextAreaComponent extends Component {
                                     />                                   
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Character Limit</b></label>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Character Limit</label>
                                     <input 
                                         className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                         type="number" 
@@ -736,7 +736,7 @@ export default class TextAreaComponent extends Component {
                                     />
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Rows</b></label>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Rows</label>
                                     <input 
                                         className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                         placeholder="8" 
@@ -753,7 +753,7 @@ export default class TextAreaComponent extends Component {
                                     />
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>New Lines</b></label>
+                                    <label className="col-md-4 text-left ml-3 my-auto">New Lines</label>
                                     <Select 
                                         options={this.optionsNewLine} 
                                         className="col-md-8"
@@ -788,7 +788,7 @@ export default class TextAreaComponent extends Component {
                     }
                 }
             >
-            <label className="nopadding" for="textarea"><i className="fa fa-bars float-left ml-3 mr-3" aria-hidden="true"></i><b>Text Area : {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTextAreaIndex]["textAreaLabel"] !== undefined) ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTextAreaIndex]["textAreaLabel"] : ""}</b></label><br></br>
+            <label className="nopadding" for="textarea"><i className="fa fa-bars float-left ml-3 mr-3" aria-hidden="true"></i>Text Area : {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTextAreaIndex]["textAreaLabel"] !== undefined) ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTextAreaIndex]["textAreaLabel"] : ""}</label><br></br>
             </div>
             <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                 {(!this.state.showSmartView) ?
@@ -838,7 +838,7 @@ export default class TextAreaComponent extends Component {
                     <div className="container justify-content-md-center mt-2 pt-3 bg-light">
                         <div className="text-center">
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="textareafieldlabel"><b>Field Label</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="textareafieldlabel">Field Label</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
@@ -855,7 +855,7 @@ export default class TextAreaComponent extends Component {
                                 /><br></br>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="textareafieldname"><b>Field Name</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="textareafieldname">Field Name</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
@@ -879,7 +879,7 @@ export default class TextAreaComponent extends Component {
                                 /><br></br>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="textarearequired"><b>Mandatory</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="textarearequired">Mandatory</label>
                                 <input 
                                     className="mt-1 ml-2"
                                     type="checkbox" 
@@ -896,9 +896,9 @@ export default class TextAreaComponent extends Component {
                             </div>
                             <span>  
                             {(!this.state.showAdvancedView) ?
-                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}><i className="fa fa-caret-down fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : (this.state.showAdvancedView) ?
-                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}><i className="fa fa-caret-up fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : ""}
                             </span>
                         </div>
@@ -909,7 +909,7 @@ export default class TextAreaComponent extends Component {
                         <div className="row justify-content-md-center">    
                             <div className="col-md-12 text-center"> 
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label for="textareainstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
+                                    <label for="textareainstructions" className="col-md-4 text-left ml-3 my-auto">Instructions</label>
                                     <textarea 
                                         className="form-control float-left col-md-8"
                                         id="textareainstructions" 
@@ -925,7 +925,7 @@ export default class TextAreaComponent extends Component {
                                     <br></br>
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Default Value</b></label>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Default Value</label>
                                     <input 
                                         className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                         type="textarea" 
@@ -940,7 +940,7 @@ export default class TextAreaComponent extends Component {
                                     /><br></br>
                                 </div> 
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Placeholder Text</b></label>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Placeholder Text</label>
                                     <input 
                                         className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                         type="text" 
@@ -955,7 +955,7 @@ export default class TextAreaComponent extends Component {
                                     />                                   
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Character Limit</b></label>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Character Limit</label>
                                     <input 
                                         className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                         type="number" 
@@ -970,7 +970,7 @@ export default class TextAreaComponent extends Component {
                                     />
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Rows</b></label>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Rows</label>
                                     <input 
                                         className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                         placeholder="8" 
@@ -987,7 +987,7 @@ export default class TextAreaComponent extends Component {
                                     />
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto "><b>New Lines</b></label>
+                                    <label className="col-md-4 text-left ml-3 my-auto ">New Lines</label>
                                     <Select 
                                         options={this.optionsNewLine} 
                                         className="col-md-8 "

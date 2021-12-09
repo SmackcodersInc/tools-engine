@@ -174,7 +174,7 @@ class SmackFieldImage1
 		
 		<?php if($page_type == "post"){?>
 			<div class="mb-3">
-				<label><b><?php echo $smack_field_label ?></b></label><br>
+				<label><?php echo $smack_field_label ?></label><br>
 				<?php
 					if(!empty($get_image_url)){
 						echo '<img type="image" id="'.$upload_image_id.'" name="ad_image" src= "'.$get_image_url.'" width="'.$image_width.'" height="'.$image_height.'"/>';
@@ -192,7 +192,7 @@ class SmackFieldImage1
 			<table class="form-table">
 				<tr>
 					<th>
-						<label><b><?php echo $smack_field_label ?></b></label>
+						<label><?php echo $smack_field_label ?></label>
 					</th>
 					<td>
 					<?php
@@ -212,7 +212,7 @@ class SmackFieldImage1
 
 		<?php if($page_type == "taxonomy"){?>
 			<div class="mb-3">
-				<label><b><?php echo $smack_field_label ?></b></label>
+				<label><?php echo $smack_field_label ?></label>
 				<?php
 					if(!empty($get_image_url)){
 						echo '<img type="image" id="'.$upload_image_id.'" name="ad_image" src= "'.$get_image_url.'" width="'.$image_width.'" height="'.$image_height.'"/>';

@@ -3130,7 +3130,7 @@ export default class Index extends Component {
                         <div className="col-md-6 mt-2">
                             <div className ="row flex-column">
                                 <div className="d-flex">
-                                    <div className="col-md-4 nopadding">
+                                    <div className="col-md-3 nopadding">
                                         <ul className="nav nav-pills flex-column mt-2">
                                             <li class="nav-item mr-2">
                                                 <a className={`nav-link ${(this.state.showBasicFields) ? "active" : "" }`} href="#" onClick={(event) => { this.setState({showBasicFields: true, showAdvancedFields: false, showOptionsFields: false, showRelationshipFields: false, showLayoutFields: false }); this.setState({ selected: getItems(["Text", "TextArea", "Wysiwyg", "Number"]), selected1:  getItems(["Email", "Image", "Gallery"]) }); }}>Basic</a>
@@ -3171,7 +3171,7 @@ export default class Index extends Component {
                                                                         snapshot.isDragging,
                                                                         provided.draggableProps.style
                                                                     )}>
-                                                                    {(item.content === "Text") ? <svg className="float-left mr-2 ml-3" xmlns="http://www.w3.org/2000/svg" width="15" height="18" viewBox="0 0 26 26" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg> : ""}
+                                                                    {(item.content === "Text") ? <svg className="float-left mr-2 ml-3 raam" xmlns="http://www.w3.org/2000/svg" width="15" height="18" viewBox="0 0 26 26" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg> : ""}
                                                                     {(item.content === "TextArea") ? <i className="fa fa-bars float-left mr-2 ml-3 p-1" aria-hidden="true"></i> :""}
                                                                     {(item.content === "Number") ? <i className="fa fa-tencent-weibo float-left mr-2 ml-3 p-1" aria-hidden="true"></i> :""}
                                                                     {/* {(item.content === "Range") ? <i className="fa fa-tasks float-left mr-3 py-1" aria-hidden="true"></i> :""}

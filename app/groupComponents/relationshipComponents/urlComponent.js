@@ -62,7 +62,7 @@ export default class UrlComponent extends Component {
                         }
                     }
                 >
-                    <label className="nopadding" for="url"><i className="fa fa-globe float-left ml-3 mr-3" aria-hidden="true"></i><b>Url: {(this.context.displayGroupComponents[this.props.urlIndex]["urlLabel"] !== undefined) ? this.context.displayGroupComponents[this.props.urlIndex]["urlLabel"] : ""}</b></label><br></br>
+                    <label className="nopadding" for="url"><i className="fa fa-globe float-left ml-3 mr-3" aria-hidden="true"></i>Url: {(this.context.displayGroupComponents[this.props.urlIndex]["urlLabel"] !== undefined) ? this.context.displayGroupComponents[this.props.urlIndex]["urlLabel"] : ""}</label><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?
@@ -131,7 +131,7 @@ export default class UrlComponent extends Component {
                 <div className="container justify-content-md-center bg-light mt-2 pt-3">
                     <div className="text-center">
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="urllabel"><b>Field Label</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="urllabel">Field Label</label>
                             <input 
                                 className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                 type="text" 
@@ -148,7 +148,7 @@ export default class UrlComponent extends Component {
                             /><br></br>
                         </div>
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="urlname"><b>Field Name</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="urlname">Field Name</label>
                             <input 
                                 className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                 type="text" 
@@ -172,7 +172,7 @@ export default class UrlComponent extends Component {
                             /><br></br>
                         </div>
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="urlrequired"><b>Mandatory</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="urlrequired">Mandatory</label>
                             <input 
                                 className="mt-1 ml-2"
                                 type="checkbox" 
@@ -189,9 +189,9 @@ export default class UrlComponent extends Component {
                         </div>
                         <span>  
                             {(!this.state.showAdvancedView) ?
-                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}><i className="fa fa-caret-down fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : (this.state.showAdvancedView) ?
-                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}><i className="fa fa-caret-up fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : ""}
                             </span>
                     </div>
@@ -202,7 +202,7 @@ export default class UrlComponent extends Component {
                     <div className="row justify-content-md-center">
                         <div className="col-md-12 text-center">
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="urlinstructions"><b>Instructions</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="urlinstructions">Instructions</label>
                                 <textarea 
                                     className="form-control float-left col-md-8"
                                     id="urlinstructions" 
@@ -217,7 +217,7 @@ export default class UrlComponent extends Component {
                                 /><br></br>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Default Value</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Default Value</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                     type="text" 
@@ -232,7 +232,7 @@ export default class UrlComponent extends Component {
                                 />
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Placeholder Text</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Placeholder Text</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                     type="text" 
@@ -247,7 +247,7 @@ export default class UrlComponent extends Component {
                                 />
                             </div>
                             {/* <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="urlconditional"><b>Conditional Logic</b></label><br></br>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="urlconditional">Conditional Logic</label><br></br>
                                 <div className="col-md-8 mx-auto my-auto">
                                     <label className="switch" for="urlconditionallogic">
                                         <input 
@@ -272,7 +272,7 @@ export default class UrlComponent extends Component {
                                 </div>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Wrapper Attributes</b></label><br></br>
+                                <label className="col-md-4 text-left ml-3 my-auto">Wrapper Attributes</label><br></br>
                                 <div className="col-md-8 d-flex">
                                     <div className="ml-2">
                                         <label className="border mb-0">width</label>

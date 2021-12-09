@@ -198,7 +198,7 @@ class SmackFieldFile1
 		
 		<?php if($page_type == "post"){?>
 			<div class="mb-3">
-				<label for="upload_file"><b><?php echo $smack_field_label ?></b></label><br>
+				<label for="upload_file"><?php echo $smack_field_label ?></label><br>
 				<input id="<?php echo $add_file_id ?>" class="button" type="button" value="Add File" />
 			</div>
 		<?php } ?>
@@ -207,7 +207,7 @@ class SmackFieldFile1
 			<table class="form-table ram">
 				<tr>
 					<th>
-						<label for="upload_file"><b><?php echo $smack_field_label ?></b></label>
+						<label for="upload_file"><?php echo $smack_field_label ?></label>
 					</th>
 					<td>
 						<input id="<?php echo $add_file_id ?>" class="button" type="button" value="Add File" />
@@ -218,7 +218,7 @@ class SmackFieldFile1
 		
 		<?php if($page_type == "taxonomy"){?>
 			<div class="mb-3">
-				<label for="upload_file"><b><?php echo $smack_field_label ?></b></label>
+				<label for="upload_file"><?php echo $smack_field_label ?></label>
 				<input id="<?php echo $add_file_id ?>" class="button" type="button" value="Add File" />
 			</div>
 		<?php } ?>

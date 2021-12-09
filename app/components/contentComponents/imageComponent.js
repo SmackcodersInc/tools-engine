@@ -235,7 +235,7 @@ export default class ImageComponent extends Component {
                             }
                         }
                     }>
-                        <label className="nopadding" for="image"><i className="fa fa-picture-o float-left ml-3 mr-3" aria-hidden="true"></i> <b>Image: {(this.context.displayComponents[this.props.imageIndex]["imageLabel"] !== undefined) ? this.context.displayComponents[this.props.imageIndex]["imageLabel"] : ""}</b></label><br></br>
+                        <b><label className="nopadding" for="image"><i className="fa fa-picture-o float-left ml-3 mr-3" aria-hidden="true"></i> Image: {(this.context.displayComponents[this.props.imageIndex]["imageLabel"] !== undefined) ? this.context.displayComponents[this.props.imageIndex]["imageLabel"] : ""}</label></b><br></br>
                     </div>
                     <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                         {(!this.state.showSmartView) ?
@@ -345,7 +345,7 @@ export default class ImageComponent extends Component {
                 <div className="container bg-light justify-content-md-center mt-2 pt-3">
                     <div className="text-center">
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="imagelabel"><b>Field Label</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="imagelabel">Field Label</label>
                             <input 
                                 className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                 type="text" 
@@ -362,7 +362,7 @@ export default class ImageComponent extends Component {
                             /><br></br>
                         </div>
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="imagename"><b>Field Name</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="imagename">Field Name</label>
                             <input 
                                 className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                 type="text" 
@@ -386,7 +386,7 @@ export default class ImageComponent extends Component {
                             /><br></br>
                         </div>
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="imagerequired"><b>Mandatory</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="imagerequired">Mandatory</label>
                             <input 
                                 type="checkbox" 
                                 className="mt-1 ml-2"
@@ -403,9 +403,9 @@ export default class ImageComponent extends Component {
                         </div>
                         <span>  
                             {(!this.state.showAdvancedView) ?
-                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}><i className="fa fa-caret-down fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : (this.state.showAdvancedView) ?
-                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}><i className="fa fa-caret-up fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : ""}
                             </span>
                     </div>
@@ -416,7 +416,7 @@ export default class ImageComponent extends Component {
                     <div className="row justify-content-md-center">
                         <div className ="col-md-12">
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label for="imageinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
+                                <label for="imageinstructions" className="col-md-4 text-left ml-3 my-auto">Instructions</label>
                                 <textarea 
                                     className="form-control col-md-8" 
                                     id="imageinstructions" 
@@ -431,7 +431,7 @@ export default class ImageComponent extends Component {
                                 /><br></br>
                             </div> 
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Return Format</b></label><br></br>
+                                <label className="col-md-4 text-left ml-3 my-auto">Return Format</label><br></br>
                                 
                                     <input 
                                         type="radio" 
@@ -504,7 +504,7 @@ export default class ImageComponent extends Component {
                                 <label for="imageidarrayreturnvalue" className="mx-auto my-auto">Image id</label>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Preview Size</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Preview Size</label>
                                 <div className="col-md-8 nopadding">
                                     <Select 
                                         className="text-align-left select"
@@ -519,7 +519,7 @@ export default class ImageComponent extends Component {
                                 </div>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Library</b></label><br></br>
+                                <label className="col-md-4 text-left ml-3 my-auto">Library</label><br></br>
                                 <input 
                                     type="radio" 
                                     className="mt-0 ml-2"
@@ -580,7 +580,7 @@ export default class ImageComponent extends Component {
                             </div>
                             
                           {/*  <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Minimum</b></label><br></br>
+                                <label className="col-md-4 text-left ml-3 my-auto">Minimum</label><br></br>
                                 <div className="col-md-8 d-flex">
                                     <div className="ml-2">
                                         <label className="border mb-0">width</label>
@@ -655,7 +655,7 @@ export default class ImageComponent extends Component {
                             </div>
 
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Maximum</b></label><br></br>
+                                <label className="col-md-4 text-left ml-3 my-auto">Maximum</label><br></br>
                                 <div className="col-md-8 d-flex">
                                     <div className="ml-2">
                                         <label className="border mb-0">width</label>
@@ -730,7 +730,7 @@ export default class ImageComponent extends Component {
                             </div> */}
         
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="imagefiletype"><b>Allowed file types</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="imagefiletype">Allowed file types</label>
                                 {/* <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
@@ -761,7 +761,7 @@ export default class ImageComponent extends Component {
                                 <br></br>
                             </div>
                             {/* <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="imageconditional"><b>Conditional Logic</b></label><br></br>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="imageconditional">Conditional Logic</label><br></br>
                                 <div className="col-md-8 mx-auto my-auto">
                                     <label className="switch" for="imageconditionallogic">
                                     <input 
@@ -786,7 +786,7 @@ export default class ImageComponent extends Component {
                                 </div>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Wrapper Attributes</b></label><br></br>
+                                <label className="col-md-4 text-left ml-3 my-auto">Wrapper Attributes</label><br></br>
                                 <div className="col-md-8 d-flex">
                                     <div className="ml-2">
                                         <label className="border mb-0">width</label>
@@ -891,7 +891,7 @@ export default class ImageComponent extends Component {
                             }
                         }
                     }>
-                        <label className="nopadding" for="image"><i className="fa fa-picture-o float-left ml-3 mr-3" aria-hidden="true"></i> <b>Image: {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["imageLabel"] !== undefined) ? this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["imageLabel"] : ""}</b></label><br></br>
+                        <label className="nopadding" for="image"><i className="fa fa-picture-o float-left ml-3 mr-3" aria-hidden="true"></i> Image: {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["imageLabel"] !== undefined) ? this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]["imageLabel"] : ""}</label><br></br>
                     </div>
                     <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                         {(!this.state.showSmartView) ?
@@ -972,7 +972,7 @@ export default class ImageComponent extends Component {
                 <div className="container bg-light justify-content-md-center mt-2 pt-3">
                     <div className="text-center">
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="imagelabel"><b>Field Label</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="imagelabel">Field Label</label>
                             <input 
                                 className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                 type="text" 
@@ -989,7 +989,7 @@ export default class ImageComponent extends Component {
                             /><br></br>
                         </div>
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="imagename"><b>Field Name</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="imagename">Field Name</label>
                             <input 
                                 className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                 type="text" 
@@ -1013,7 +1013,7 @@ export default class ImageComponent extends Component {
                             /><br></br>
                         </div>
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="imagerequired"><b>Mandatory</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="imagerequired">Mandatory</label>
                             <input 
                                 type="checkbox" 
                                 className="mt-1 ml-2"
@@ -1030,9 +1030,9 @@ export default class ImageComponent extends Component {
                         </div>
                         <span>  
                             {(!this.state.showAdvancedView) ?
-                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}><i className="fa fa-caret-down fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : (this.state.showAdvancedView) ?
-                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}><i className="fa fa-caret-up fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : ""}
                             </span>
                     </div>
@@ -1043,7 +1043,7 @@ export default class ImageComponent extends Component {
                     <div className="row justify-content-md-center">
                         <div className ="col-md-12">
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label for="imageinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
+                                <label for="imageinstructions" className="col-md-4 text-left ml-3 my-auto">Instructions</label>
                                 <textarea 
                                     className="form-control col-md-8" 
                                     id="imageinstructions" 
@@ -1058,7 +1058,7 @@ export default class ImageComponent extends Component {
                                 /><br></br>
                             </div> 
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Return Format</b></label><br></br>
+                                <label className="col-md-4 text-left ml-3 my-auto">Return Format</label><br></br>
                                 
                                     <input 
                                         type="radio" 
@@ -1134,7 +1134,7 @@ export default class ImageComponent extends Component {
                                 <label for="imageidarrayreturnvalue" className="mx-auto my-auto">Image id</label>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Preview Size</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Preview Size</label>
                                 <div className="col-md-8 nopadding">
                                     <Select 
                                         className="text-align-left select"
@@ -1148,7 +1148,7 @@ export default class ImageComponent extends Component {
                                 </div>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Library</b></label><br></br>
+                                <label className="col-md-4 text-left ml-3 my-auto">Library</label><br></br>
                                 <input 
                                     type="radio" 
                                     className="mt-1 ml-2"
@@ -1208,7 +1208,7 @@ export default class ImageComponent extends Component {
                                 <label for="libraryall">Uploaded to post</label>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="imagefiletype"><b>Allowed file types</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="imagefiletype">Allowed file types</label>
                                 <div className="col-md-8 nopadding">
                                     <Select 
                                         className="text-align-left select"
@@ -1244,7 +1244,7 @@ export default class ImageComponent extends Component {
                             }
                         }
                     }>
-                        <label className="nopadding" for="image"><i className="fa fa-picture-o float-left ml-3 mr-3" aria-hidden="true"></i> <b>Image: {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterImageIndex]["imageLabel"] !== undefined) ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterImageIndex]["imageLabel"] : ""}</b></label><br></br>
+                        <label className="nopadding" for="image"><i className="fa fa-picture-o float-left ml-3 mr-3" aria-hidden="true"></i> Image: {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterImageIndex]["imageLabel"] !== undefined) ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterImageIndex]["imageLabel"] : ""}</label><br></br>
                     </div>
                     <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                         {(!this.state.showSmartView) ?
@@ -1294,7 +1294,7 @@ export default class ImageComponent extends Component {
                 <div className="container bg-light justify-content-md-center mt-2 pt-3">
                     <div className="text-center">
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="imagelabel"><b>Field Label</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="imagelabel">Field Label</label>
                             <input 
                                 className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                 type="text" 
@@ -1311,7 +1311,7 @@ export default class ImageComponent extends Component {
                             /><br></br>
                         </div>
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="imagename"><b>Field Name</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="imagename">Field Name</label>
                             <input 
                                 className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                 type="text" 
@@ -1335,7 +1335,7 @@ export default class ImageComponent extends Component {
                             /><br></br>
                         </div>
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="imagerequired"><b>Mandatory</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="imagerequired">Mandatory</label>
                             <input 
                                 type="checkbox" 
                                 className="mt-1 ml-2"
@@ -1352,9 +1352,9 @@ export default class ImageComponent extends Component {
                         </div>
                         <span>  
                             {(!this.state.showAdvancedView) ?
-                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}><i className="fa fa-caret-down fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : (this.state.showAdvancedView) ?
-                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}><i className="fa fa-caret-up fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : ""}
                             </span>
                     </div>
@@ -1365,7 +1365,7 @@ export default class ImageComponent extends Component {
                     <div className="row justify-content-md-center">
                         <div className ="col-md-12">
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label for="imageinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
+                                <label for="imageinstructions" className="col-md-4 text-left ml-3 my-auto">Instructions</label>
                                 <textarea 
                                     className="form-control col-md-8" 
                                     id="imageinstructions" 
@@ -1380,7 +1380,7 @@ export default class ImageComponent extends Component {
                                 /><br></br>
                             </div> 
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Return Format</b></label><br></br>
+                                <label className="col-md-4 text-left ml-3 my-auto">Return Format</label><br></br>
                                 
                                     <input 
                                         type="radio" 
@@ -1456,7 +1456,7 @@ export default class ImageComponent extends Component {
                                 <label for="imageidarrayreturnvalue" className="mx-auto my-auto">Image id</label>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Preview Size</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Preview Size</label>
                                 <div className="col-md-8 nopadding">
                                     <Select 
                                         className="text-align-left select"
@@ -1470,7 +1470,7 @@ export default class ImageComponent extends Component {
                                 </div>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Library</b></label><br></br>
+                                <label className="col-md-4 text-left ml-3 my-auto">Library</label><br></br>
                                 <input 
                                     type="radio" 
                                     className="mt-1 ml-2"
@@ -1530,7 +1530,7 @@ export default class ImageComponent extends Component {
                                 <label for="libraryall">Uploaded to post</label>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="imagefiletype"><b>Allowed file types</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="imagefiletype">Allowed file types</label>
                                 <div className="col-md-8 nopadding">
                                     <Select 
                                         className="text-align-left select"

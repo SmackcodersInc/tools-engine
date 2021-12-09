@@ -10,8 +10,10 @@ Author: Jebakumar Gomer Rajadurai
 
 .Advance_expand{
   padding: 5px;
-  border-bottom: 1px solid #00a699;
-  border-radius: 7px;
+  /* border-bottom: 1px solid #00a699; */
+  /* border-radius: 7px; */
+  float: left;
+  font-weight: bold;
 }
 .col-md-4.nopadding.left_align_minus{
   margin-left: -23px!important;
@@ -19,7 +21,7 @@ Author: Jebakumar Gomer Rajadurai
 .header_title_style{
   background-color: #00a699;
   color: white;
-  padding: 10px;
+  padding: 7px;
   border-bottom: 2px solid #797373;
 }
 .col-md-4.nopadding.left_align{
@@ -39,7 +41,7 @@ Author: Jebakumar Gomer Rajadurai
   height: 40px;
 }
 .css-26l3qy-menu{
-  z-index: 0!important;
+  z-index: 1!important;
 }
 #wpcontent, #wpfooter{
   background-color: #f0f0f1;
@@ -113,6 +115,8 @@ color: white;
     background-color: #ccc;
     -webkit-transition: .4s;
     transition: .4s;
+    font-size: 13px;
+    border-radius: 10px;
 }
 
 .slider:before {
@@ -125,6 +129,7 @@ color: white;
     background-color: white;
     -webkit-transition: .4s;
     transition: .4s;
+    border-radius:10px ;
   }
   
   input:checked + .slider {
@@ -479,6 +484,122 @@ input[type="text"]:focus{
 .btn-vertical{
   flex-direction: column;
 }
+.setting_index_page{
+  width: 160px;
+  margin-left: 70px;
+}
+input[type=date], input[type=datetime-local], input[type=datetime], input[type=email], input[type=month], input[type=number], input[type=password], input[type=search], input[type=tel], input[type=text], input[type=time], input[type=url], input[type=week]{
+  width: 100%;
+}
+div#tools-engine-wysiwyg-If8bk {
+  /* margin-left: -14px; */
+  width: 100%;
+}
+div#tools-engine-textarea-iRL6d > .textarea-container > #textarea > #textarea,#tools-engine-textarea-YWZSF > .textarea-container > #textarea > #textarea ,#tools-engine-textarea-2ZHBA > .textarea-container > #textarea > #textarea{
+  width: 100%;
+}
+#tools-engine-wysiwyg-rviiq,#tools-engine-wysiwyg-31VUY,#tools-engine-wysiwyg-uNMnc {
+  /* margin-left: -14px; */
+}
+.wp-editor-wrap{
+  z-index: 1;
+}
+.ReactModal__Overlay.ReactModal__Overlay--after-open{
+  z-index: 2;
+}
+.css-1wa3eu0-placeholder{
+  width: 108%;
+}
+.h2, h2 {
+  font-size: 1.1rem;
+}
+#tools-engine-truefalse-xNm3f > .truefalse-container > #checkbox > div > #checkbox , #tools-engine-truefalse-5Msuq > .truefalse-container > #checkbox > div > #checkbox{
+  margin-left: 0px!important;
+}
+.repeated_Component_icons{
+  padding-left: 4px!important;
+}
+.container.categories_taxonomy{
+  margin-left: -14px;
+}
+.model_box_heading{
+  margin-left: 15px;
+}
+
+/* categories */
+/* #tools-engine-taxonomy-gGq4o {
+  position: absolute;
+  margin-top: 73pc;
+  width: 35%;
+}
+.basic-multi-select.css-2b097c-container{
+  width: 35%;
+}
+#tools-engine-postobject-I45Ai {
+  margin-top: 150px;
+  margin-bottom:-4pc;
+}
+#tools-engine-user-w3rW4 {
+  margin-left: 11pc;
+}
+.url-container > .tools-engine.mb-3 > #url{
+    width: 35%;
+}
+#col-right {
+  float: right;
+  width: 56%;
+  margin-top: -1599.4px;
+  position: absolute;
+  left: 43%;
+}
+#wpfooter{
+  position: relative;
+}
+#tools-engine-number-vP0rt {
+  margin-top: 4pc;
+}
+#tools-engine-email-uT08M{
+  position: absolute;
+  margin-top: 79.5pc;
+}
+#tools-engine-url-ZmSyo {
+    margin-left: 11.5pc;
+}
+p.submit{
+  margin-left: 11pc;
+} */
+/* .wp-admin.wp-core-ui.js.edit-tags-php.auto-fold.admin-bar.post-type-post.taxonomy-category.branch-5-8.version-5-8-2.admin-color-fresh.locale-en-us.customize-support.svg{
+  background: #f0f0f1;
+  height: 120%;
+  min-height: 100%;
+  max-height: 100%;
+}
+#col-container {
+  position: absolute;
+}
+#wpfooter{
+  position: fixed;
+}
+#wpbody{
+  height: auto;
+  min-height: 100%;  
+  max-height: 100%;
+  
+}
+#col-right{
+  position: relative;
+}
+#col-left{
+  position: relative;
+}
+#wpbody-content{
+  height: 100%;
+  
+}
+.form-wrap {
+  position: relative;
+} */
+
 /* small screen lap responsive query */
 @media(max-width:1294px){
   .col-md-4.nopadding.left_align{
@@ -487,4 +608,24 @@ input[type="text"]:focus{
   .col-md-4.nopadding.left_align_minus{
     margin-left: 0px!important;
   }
+  .setting_index_page{
+    margin-left: 0px;
+  }
+  #postbox-container-2{
+    width: 137%!important;
+  }
+}
+/* .col-md-6.mt-2.pr-0{
+  display: none;
+}
+.css-26l3qy-menu{
+
+} */
+.ram{
+  padding: 9px;
+  background: red;
+  margin-left: -7px !important;
+  width: auto;
+  height: 100%;
+  margin-top: -7px;
 }

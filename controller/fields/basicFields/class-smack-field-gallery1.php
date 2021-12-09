@@ -310,7 +310,7 @@ class SmackFieldGallery1
 		<?php if($page_type == "post"){
 			?>
 			<div class="mb-3">
-				<label><b><?php echo $smack_field_label ?></b></label><br>
+				<label><?php echo $smack_field_label ?></label><br>
 				<div class="galleryAppend" id="<?php echo $upload_gallery_id ?>"></div>
 				<input id="<?php echo $add_gallery_id ?>" class="button" type="button" value="Add Gallery" />
 			</div>
@@ -320,7 +320,7 @@ class SmackFieldGallery1
 			<table class="form-table">
 				<tr>
 					<th>
-						<label><b><?php echo $smack_field_label ?></b></label>
+						<label><?php echo $smack_field_label ?></label>
 					</th>
 					<td>	
 					<div class="galleryAppend" id="<?php echo $upload_gallery_id ?>"></div>
@@ -332,7 +332,7 @@ class SmackFieldGallery1
 
 		<?php if($page_type == "taxonomy"){?>
 			<div class="mb-3">
-				<label><b><?php echo $smack_field_label ?></b></label>
+				<label><?php echo $smack_field_label ?></label>
 				<div class="galleryAppend" id="<?php echo $upload_gallery_id ?>"></div>
 				<input id="<?php echo $add_gallery_id ?>" class="button" type="button" value="Add Gallery" />
 			</div>

@@ -215,7 +215,7 @@ export default class RadioButtonComponent extends Component {
                             }
                         }
                     }>
-                        <label className="nopadding" for="radiobutton"> <i className="fa fa-dot-circle-o float-left ml-3 mr-3" aria-hidden="true"></i> <b>Radio Button: {(this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonLabel"] !== undefined) ? this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonLabel"] : ""}</b></label><br></br>
+                        <b><label className="nopadding" for="radiobutton"> <i className="fa fa-dot-circle-o float-left ml-3 mr-3" aria-hidden="true"></i> Radio Button: {(this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonLabel"] !== undefined) ? this.context.displayComponents[this.props.radioButtonIndex]["radiobuttonLabel"] : ""}</label></b><br></br>
                     </div>
                     <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                         {(!this.state.showSmartView) ?
@@ -320,7 +320,7 @@ export default class RadioButtonComponent extends Component {
                     <div className="container bg-light justify-content-md-center mt-3 pt-3">
                         <div className="text-center">
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="radiobuttonlabel"><b>Field Label</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="radiobuttonlabel">Field Label</label>
                                 <input 
                                         className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                         type="text" 
@@ -338,7 +338,7 @@ export default class RadioButtonComponent extends Component {
                                 <br></br>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="radiobuttonname"><b>Field Name</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="radiobuttonname">Field Name</label>
                                 <input 
                                         className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                         type="text" 
@@ -363,7 +363,7 @@ export default class RadioButtonComponent extends Component {
                                 <br></br>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="radiobuttonrequired"><b>Mandatory</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="radiobuttonrequired">Mandatory</label>
                                 <input 
                                         className="mt-1 ml-2"
                                         type="checkbox" 
@@ -381,9 +381,9 @@ export default class RadioButtonComponent extends Component {
                             </div>
                             <span>  
                             {(!this.state.showAdvancedView) ?
-                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}><i className="fa fa-caret-down fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : (this.state.showAdvancedView) ?
-                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}><i className="fa fa-caret-up fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : ""}
                             </span>
                         </div>
@@ -394,7 +394,7 @@ export default class RadioButtonComponent extends Component {
                         <div className="row justify-content-md-center">
                             <div className="col-md-12 text-center">
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label for="radiobuttoninstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
+                                    <label for="radiobuttoninstructions" className="col-md-4 text-left ml-3 my-auto">Instructions</label>
                                     <textarea className="form-control col-md-8" 
                                                 id="radiobuttoninstructions" 
                                                 name="radiobuttoninstructions" 
@@ -409,7 +409,7 @@ export default class RadioButtonComponent extends Component {
                                     <br></br>
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Choices</b></label>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Choices</label>
                                     <textarea 
                                                 className="form-control col-md-8"
                                                 id="radiobuttonchoices" 
@@ -424,7 +424,7 @@ export default class RadioButtonComponent extends Component {
                                     />
                                 </div>
                                  <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Allow Null?</b></label>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Allow Null?</label>
                                     <div className="col-md-8 mx-auto my-auto">
                                         <label className="switch">
                                             <input 
@@ -446,7 +446,7 @@ export default class RadioButtonComponent extends Component {
                                     </div>
                                 </div> 
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Create Dynamic Options</b></label>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Create Dynamic Options</label>
                                     <div className="col-md-8 mx-auto my-auto">
                                         <label className="switch">
                                             <input type="checkbox"
@@ -467,7 +467,7 @@ export default class RadioButtonComponent extends Component {
                                     </div>
                                 </div> 
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Default Value</b></label>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Default Value</label>
                                     <input 
                                             className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                             type="text" 
@@ -482,7 +482,7 @@ export default class RadioButtonComponent extends Component {
                                     />
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Layout</b></label><br></br>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Layout</label><br></br>
                                         <input 
                                             type="radio" 
                                             id="verticalradiobutton" 
@@ -530,7 +530,7 @@ export default class RadioButtonComponent extends Component {
                                         <label className="my-auto" for="horizontalradiobutton">Horizontal</label>
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Return Value</b></label><br></br>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Return Value</label><br></br>
                                     <input 
                                             type="radio" 
                                             id="valuereturnvalue"  
@@ -617,7 +617,7 @@ export default class RadioButtonComponent extends Component {
                                     <label for="botharrayreturnvalue">Both (Array)</label>
                                 </div> 
                                 {/* <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Conditional Logic</b></label>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Conditional Logic</label>
                                     <div className="col-md-8 mx-auto my-auto">
                                         <label className="switch">
                                             <input type="checkbox"
@@ -638,7 +638,7 @@ export default class RadioButtonComponent extends Component {
                                     </div>
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Wrapper Attributes</b></label><br></br>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Wrapper Attributes</label><br></br>
                                     <div className="col-md-8 d-flex">
                                         <div className="ml-2">
                                             <label className="border mb-0">width</label>
@@ -738,7 +738,7 @@ export default class RadioButtonComponent extends Component {
                         }
                     }
                 }>
-                    <label className="nopadding" for="radiobutton"> <i className="fa fa-dot-circle-o float-left ml-3 mr-3" aria-hidden="true"></i> <b>Radio Button: {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonLabel"] !== undefined) ? this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonLabel"] : ""}</b></label><br></br>
+                    <label className="nopadding" for="radiobutton"> <i className="fa fa-dot-circle-o float-left ml-3 mr-3" aria-hidden="true"></i> Radio Button: {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonLabel"] !== undefined) ? this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]["radiobuttonLabel"] : ""}</label><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?
@@ -822,7 +822,7 @@ export default class RadioButtonComponent extends Component {
                 <div className="container bg-light justify-content-md-center mt-3 pt-3">
                     <div className="text-center">
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="radiobuttonlabel"><b>Field Label</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="radiobuttonlabel">Field Label</label>
                             <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
@@ -840,7 +840,7 @@ export default class RadioButtonComponent extends Component {
                             <br></br>
                         </div>
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="radiobuttonname"><b>Field Name</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="radiobuttonname">Field Name</label>
                             <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
@@ -865,7 +865,7 @@ export default class RadioButtonComponent extends Component {
                             <br></br>
                         </div>
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="radiobuttonrequired"><b>Mandatory</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="radiobuttonrequired">Mandatory</label>
                             <input 
                                     className="mt-1 ml-2"
                                     type="checkbox" 
@@ -883,9 +883,9 @@ export default class RadioButtonComponent extends Component {
                         </div>
                         <span>  
                             {(!this.state.showAdvancedView) ?
-                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}><i className="fa fa-caret-down fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : (this.state.showAdvancedView) ?
-                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}><i className="fa fa-caret-up fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : ""}
                             </span>
                     </div>
@@ -896,7 +896,7 @@ export default class RadioButtonComponent extends Component {
                     <div className="row justify-content-md-center">
                         <div className="col-md-12 text-center">
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label for="radiobuttoninstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
+                                <label for="radiobuttoninstructions" className="col-md-4 text-left ml-3 my-auto">Instructions</label>
                                 <textarea className="form-control col-md-8" 
                                             id="radiobuttoninstructions" 
                                             name="radiobuttoninstructions" 
@@ -912,7 +912,7 @@ export default class RadioButtonComponent extends Component {
                                 <br></br>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Choices</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Choices</label>
                                 <textarea 
                                             className="form-control col-md-8"
                                             id="radiobuttonchoices" 
@@ -928,7 +928,7 @@ export default class RadioButtonComponent extends Component {
                                 />
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Allow Null?</b></label>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Allow Null?</label>
                                     <div className="col-md-8 mx-auto my-auto">
                                         <label className="switch">
                                             <input 
@@ -950,7 +950,7 @@ export default class RadioButtonComponent extends Component {
                                     </div>
                                 </div> 
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Create Dynamic Options</b></label>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Create Dynamic Options</label>
                                     <div className="col-md-8 mx-auto my-auto">
                                         <label className="switch">
                                             <input type="checkbox"
@@ -971,7 +971,7 @@ export default class RadioButtonComponent extends Component {
                                     </div>
                                 </div> 
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Default Value</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Default Value</label>
                                 <input 
                                         className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                         type="text" 
@@ -986,7 +986,7 @@ export default class RadioButtonComponent extends Component {
                                 />
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Layout</b></label><br></br>
+                                <label className="col-md-4 text-left ml-3 my-auto">Layout</label><br></br>
                                     <input 
                                         type="radio" 
                                         id="verticalradiobutton" 
@@ -1034,7 +1034,7 @@ export default class RadioButtonComponent extends Component {
                                     <label className="my-auto" for="horizontalradiobutton">Horizontal</label>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Return Value</b></label><br></br>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Return Value</label><br></br>
                                     <input 
                                             type="radio" 
                                             id="valuereturnvalue"  
@@ -1144,7 +1144,7 @@ export default class RadioButtonComponent extends Component {
                         }
                     }
                 }>
-                    <label className="nopadding" for="radiobutton"> <i className="fa fa-dot-circle-o float-left ml-3 mr-3" aria-hidden="true"></i> <b>Radio Button: {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonLabel"] !== undefined) ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonLabel"] : ""}</b></label><br></br>
+                    <label className="nopadding" for="radiobutton"> <i className="fa fa-dot-circle-o float-left ml-3 mr-3" aria-hidden="true"></i> Radio Button: {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonLabel"] !== undefined) ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["radiobuttonLabel"] : ""}</label><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?
@@ -1194,7 +1194,7 @@ export default class RadioButtonComponent extends Component {
                 <div className="container bg-light justify-content-md-center mt-3 pt-3">
                     <div className="text-center">
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="radiobuttonlabel"><b>Field Label</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="radiobuttonlabel">Field Label</label>
                             <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
@@ -1212,7 +1212,7 @@ export default class RadioButtonComponent extends Component {
                             <br></br>
                         </div>
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="radiobuttonname"><b>Field Name</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="radiobuttonname">Field Name</label>
                             <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
@@ -1237,7 +1237,7 @@ export default class RadioButtonComponent extends Component {
                             <br></br>
                         </div>
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="radiobuttonrequired"><b>Mandatory</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="radiobuttonrequired">Mandatory</label>
                             <input 
                                     className="mt-1 ml-2"
                                     type="checkbox" 
@@ -1255,9 +1255,9 @@ export default class RadioButtonComponent extends Component {
                         </div>
                         <span>  
                             {(!this.state.showAdvancedView) ?
-                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}><i className="fa fa-caret-down fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : (this.state.showAdvancedView) ?
-                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}><i className="fa fa-caret-up fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : ""}
                             </span>
                     </div>
@@ -1268,7 +1268,7 @@ export default class RadioButtonComponent extends Component {
                     <div className="row justify-content-md-center">
                         <div className="col-md-12 text-center">
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label for="radiobuttoninstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
+                                <label for="radiobuttoninstructions" className="col-md-4 text-left ml-3 my-auto">Instructions</label>
                                 <textarea className="form-control col-md-8" 
                                             id="radiobuttoninstructions" 
                                             name="radiobuttoninstructions" 
@@ -1284,7 +1284,7 @@ export default class RadioButtonComponent extends Component {
                                 <br></br>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Choices</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Choices</label>
                                 <textarea 
                                             className="form-control col-md-8"
                                             id="radiobuttonchoices" 
@@ -1300,7 +1300,7 @@ export default class RadioButtonComponent extends Component {
                                 />
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Allow Null?</b></label>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Allow Null?</label>
                                     <div className="col-md-8 mx-auto my-auto">
                                         <label className="switch">
                                             <input 
@@ -1322,7 +1322,7 @@ export default class RadioButtonComponent extends Component {
                                     </div>
                                 </div> 
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Create Dynamic Options</b></label>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Create Dynamic Options</label>
                                     <div className="col-md-8 mx-auto my-auto">
                                         <label className="switch">
                                             <input type="checkbox"
@@ -1343,7 +1343,7 @@ export default class RadioButtonComponent extends Component {
                                     </div>
                                 </div> 
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Default Value</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Default Value</label>
                                 <input 
                                         className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                         type="text" 
@@ -1358,7 +1358,7 @@ export default class RadioButtonComponent extends Component {
                                 />
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Layout</b></label><br></br>
+                                <label className="col-md-4 text-left ml-3 my-auto">Layout</label><br></br>
                                     <input 
                                         type="radio" 
                                         id="verticalradiobutton" 
@@ -1407,7 +1407,7 @@ export default class RadioButtonComponent extends Component {
                             </div>
 
                             <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Return Value</b></label><br></br>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Return Value</label><br></br>
                                     <input 
                                             type="radio" 
                                             id="valuereturnvalue"  

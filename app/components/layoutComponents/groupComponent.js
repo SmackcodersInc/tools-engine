@@ -676,7 +676,7 @@ export default class GroupComponent extends Component {
                         }
                     }
                 }>
-                    <label className="nopadding" for="group"><i className="fa fa-users float-left ml-3 mr-3" aria-hidden="true"></i> <b>Group: {(this.context.displayComponents[this.props.groupFieldIndex]["groupLabel"] !== undefined) ? this.context.displayComponents[this.props.groupFieldIndex]["groupLabel"] : ""}</b></label><br></br>
+                    <label className="nopadding" for="group"><i className="fa fa-users float-left ml-3 mr-3" aria-hidden="true"></i> Group: {(this.context.displayComponents[this.props.groupFieldIndex]["groupLabel"] !== undefined) ? this.context.displayComponents[this.props.groupFieldIndex]["groupLabel"] : ""}</label><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?
@@ -808,9 +808,9 @@ export default class GroupComponent extends Component {
                         </div>
                         <span>  
                             {(!this.state.showAdvancedView) ?
-                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}><i className="fa fa-caret-down fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : (this.state.showAdvancedView) ?
-                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}><i className="fa fa-caret-up fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : ""}
                             </span>
                     </div>
@@ -821,7 +821,7 @@ export default class GroupComponent extends Component {
                     <div className="row justify-content-md-center">
                         <div className="col-md-12 text-center">
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label for="groupinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
+                                <label for="groupinstructions" className="col-md-4 text-left ml-3 my-auto">Instructions</label>
                                 <textarea 
                                     className="form-control text-center" 
                                     id="groupinstructions" 
@@ -838,7 +838,7 @@ export default class GroupComponent extends Component {
                         </div> 
                         <div className="form-group col-md-12  pl-0">
                             <div className="form-group col-md-12 d-flex pl-3 ">
-                                <label for="groupsubgroup" className="col-md-4 text-left ml-3 my-auto"><b>Sub Group</b></label>
+                                <label for="groupsubgroup" className="col-md-4 text-left ml-3 my-auto">Sub Group</label>
                                 <div className="col-md-8 nopadding">
                                     <Select
                                         className="text-align-left select"
@@ -1031,7 +1031,7 @@ export default class GroupComponent extends Component {
     }
 }
                             {/* <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Layout</b></label><br></br>
+                                <label className="col-md-4 text-left ml-3 my-auto">Layout</label><br></br>
                                 
                                     <input 
                                         type="radio" 
@@ -1094,7 +1094,7 @@ export default class GroupComponent extends Component {
                                 
                             
                             {/* <div className="form-group col-md-12 d-flex pl-0">
-                                <label for="groupsubfields"><b>Sub Fields</b></label><br></br>
+                                <label for="groupsubfields">Sub Fields</label><br></br>
                                 <button 
                                     onClick={(event) => {
                                                         this.setState({showSubField: true})
@@ -1105,7 +1105,7 @@ export default class GroupComponent extends Component {
                                 {(this.state.showSubField) ? <Index /> : ""}
                             </div> */}
                             {/* <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="groupconditional"><b>Conditional Logic</b></label><br></br>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="groupconditional">Conditional Logic</label><br></br>
                                 <div className="col-md-8 mx-auto my-auto">
                                     <label className="switch" for="groupconditionallogic">
                                     <input 
@@ -1130,7 +1130,7 @@ export default class GroupComponent extends Component {
                                 </div>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0"> 
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Wrapper Attributes</b></label><br></br>
+                                <label className="col-md-4 text-left ml-3 my-auto">Wrapper Attributes</label><br></br>
                                 <div className="col-md-8 d-flex">
                                     <div className="ml-2">
                                         <label className="border mb-0">width</label>

@@ -85,7 +85,7 @@ export default class WysiwygComponent extends Component {
                 </div> 
                 : 
                 (this.state.wysiwygFieldData.field_pagetype === "taxonomy") ?
-                <div className="container"> 
+                <div className="container  categories_taxonomy"> 
                     <div className="tools-engine mb-3" id="textarea">
                             <label className="mb-4" style={{fontWeight: "bold"}} for="textarea">{this.state.wysiwygFieldData.field_label}</label><br></br>                
                             {/* {(this.state.textareaFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.textareaFieldData.field_instructions}</p> : ""} */}

@@ -57,8 +57,9 @@ export default class UrlComponent extends Component {
             </table>
             :
             (this.state.urlFieldData.field_pagetype === "taxonomy") ?
+            <>
+            <label style={{fontWeight: "bold"}} for="url">{this.state.urlFieldData.field_label}</label>               
             <div className="tools-engine mb-3" id="url">
-                <label style={{fontWeight: "bold"}} for="url">{this.state.urlFieldData.field_label}</label>               
                 {(this.state.urlFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.urlFieldData.field_instructions}</p> : ""}
                 <input 
                     size="35"
@@ -70,6 +71,7 @@ export default class UrlComponent extends Component {
                     onChange={(event)=>{this.state.urlFieldData.field_value = event.target.value; this.setState({urlFieldData: this.state.urlFieldData}); }} 
                 />                
             </div>
+            </>
             :
             (this.state.urlFieldData.field_pagetype === "taxonomy-edit") ?
             <table className="form-table">

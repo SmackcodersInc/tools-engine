@@ -77,7 +77,7 @@ export default class SelectComponent extends Component {
                             }
                         }
                     }>
-                    <label className="nopadding" for="select"><i className="fa fa-check float-left ml-3 mr-3" aria-hidden="true"></i> <b>Select: {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterSelectIndex]["selectLabel"] !== undefined) ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterSelectIndex]["selectLabel"] : ""}</b></label><br></br>
+                    <label className="nopadding" for="select"><i className="fa fa-check float-left ml-3 mr-3" aria-hidden="true"></i> Select: {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterSelectIndex]["selectLabel"] !== undefined) ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterSelectIndex]["selectLabel"] : ""}</label><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?
@@ -129,7 +129,7 @@ export default class SelectComponent extends Component {
                     <div className="container bg-light justify-content-md-center mt-2 pt-3">
                         <div className="text-center">
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="selectlabel"><b>Field Label</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="selectlabel">Field Label</label>
                                 <input 
                                         className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                         type="text" 
@@ -147,7 +147,7 @@ export default class SelectComponent extends Component {
                                 <br></br>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="selectname"><b>Field Name</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="selectname">Field Name</label>
                                 <input 
                                         className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                         type="text" 
@@ -172,7 +172,7 @@ export default class SelectComponent extends Component {
                                 <br></br>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="selectrequired"><b>Mandatory</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="selectrequired">Mandatory</label>
                                 <input 
                                         className="mt-1 ml-2" 
                                         type="checkbox" 
@@ -190,9 +190,9 @@ export default class SelectComponent extends Component {
                             </div>
                             <span>  
                             {(!this.state.showAdvancedView) ?
-                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}><i className="fa fa-caret-down fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : (this.state.showAdvancedView) ?
-                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}><i className="fa fa-caret-up fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : ""}
                             </span>
                         </div>
@@ -203,7 +203,7 @@ export default class SelectComponent extends Component {
                         <div className="row justify-content-md-center">
                             <div className="col-md-12 text-center">
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label for="selectinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
+                                    <label for="selectinstructions" className="col-md-4 text-left ml-3 my-auto">Instructions</label>
                                     <textarea 
                                                 className="form-control col-md-8" 
                                                 id="selectInstructions" 
@@ -221,7 +221,7 @@ export default class SelectComponent extends Component {
                                     <br></br>
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Choices</b></label>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Choices</label>
                                     <textarea 
                                                 className="form-control col-md-8"
                                                 id="selectTextarea2" 
@@ -237,7 +237,7 @@ export default class SelectComponent extends Component {
                                     />
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Default Value</b></label>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Default Value</label>
                                     <textarea 
                                                 className="form-control col-md-8"
                                                 id="selectTextarea3" 
