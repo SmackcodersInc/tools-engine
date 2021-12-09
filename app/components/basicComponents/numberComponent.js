@@ -137,7 +137,7 @@ export default class NumberComponent extends Component {
                         }
                     }
                 >                
-                    <label className="nopadding" for="number"><i className="fa fa-tencent-weibo float-left ml-3 mr-3" aria-hidden="true"></i> <b>Number: {(this.context.displayComponents[this.props.numberIndex]["numberLabel"] !== undefined) ? this.context.displayComponents[this.props.numberIndex]["numberLabel"] : ""}</b></label><br></br>
+                    <b><label className="nopadding" for="number"><i className="fa fa-tencent-weibo float-left ml-3 mr-3" aria-hidden="true"></i> Number: {(this.context.displayComponents[this.props.numberIndex]["numberLabel"] !== undefined) ? this.context.displayComponents[this.props.numberIndex]["numberLabel"] : ""}</label></b><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?
@@ -244,7 +244,7 @@ export default class NumberComponent extends Component {
                 <div className="container bg-light mt-2 pt-3 justify-content-md-center">
                     <div className="text-center ">
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="numberfieldlabel"><b>Field Label</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="numberfieldlabel">Field Label</label>
                             <input 
                                 className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                 type="text" 
@@ -260,7 +260,7 @@ export default class NumberComponent extends Component {
                             /><br></br>
                         </div>
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="numberfieldname"><b>Field Name</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="numberfieldname">Field Name</label>
                             <input 
                                 className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                 type="text" 
@@ -282,7 +282,7 @@ export default class NumberComponent extends Component {
                             /><br></br>
                         </div>
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="numberrequired"><b>Mandatory</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="numberrequired">Mandatory</label>
                             <input 
                                 type="checkbox" 
                                 className="mt-1 ml-2"
@@ -298,9 +298,9 @@ export default class NumberComponent extends Component {
                         </div>
                         <span>  
                             {(!this.state.showAdvancedView) ?
-                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}><i className="fa fa-caret-down fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : (this.state.showAdvancedView) ?
-                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}><i className="fa fa-caret-up fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : ""}
                             </span>
                     </div>
@@ -311,7 +311,7 @@ export default class NumberComponent extends Component {
                     <div className="row justify-content-md-center">
                         <div className="col-md-12 text-center">
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label for="numberinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
+                                <label for="numberinstructions" className="col-md-4 text-left ml-3 my-auto">Instructions</label>
                                 <textarea 
                                     className="form-control float-left col-md-8"
                                     id="numberinstructions" 
@@ -326,7 +326,7 @@ export default class NumberComponent extends Component {
                                 <br></br>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="numberdefaultvalue"><b>Default Value</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="numberdefaultvalue">Default Value</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
@@ -340,7 +340,7 @@ export default class NumberComponent extends Component {
                                 />
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Placeholder Text</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Placeholder Text</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
@@ -354,7 +354,7 @@ export default class NumberComponent extends Component {
                                 />
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Prepend</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Prepend</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
@@ -368,7 +368,7 @@ export default class NumberComponent extends Component {
                                 ></input>
                             </div>  
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Append</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Append</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
@@ -382,7 +382,7 @@ export default class NumberComponent extends Component {
                                 ></input>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Minimum Value</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Minimum Value</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="number" 
@@ -396,7 +396,7 @@ export default class NumberComponent extends Component {
                                 />
                             </div>
                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Maximum Value</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Maximum Value</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="number" 
@@ -410,7 +410,7 @@ export default class NumberComponent extends Component {
                                 />
                             </div>
                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Step Size</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Step Size</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="number" 
@@ -424,7 +424,7 @@ export default class NumberComponent extends Component {
                                 />
                             </div>
                          {/*   <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="numberconditional"><b>Conditional Logic</b></label><br></br>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="numberconditional">Conditional Logic</label><br></br>
                                 <div className="col-md-8 mx-auto my-auto">
                                     <label className="switch" for="numberconditionallogic">
                                     <input type="checkbox" 
@@ -448,7 +448,7 @@ export default class NumberComponent extends Component {
                                 </div>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">  
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Wrapper Attributes</b></label><br></br>
+                                <label className="col-md-4 text-left ml-3 my-auto">Wrapper Attributes</label><br></br>
                                 <div className="col-md-8 d-flex">
                                     <div className="ml-2">
                                         <label className="border mb-0">width</label>
@@ -533,7 +533,7 @@ export default class NumberComponent extends Component {
                     }
                 }
             >                
-                <label className="nopadding" for="number"><i className="fa fa-tencent-weibo float-left ml-3 mr-3" aria-hidden="true"></i> <b>Number: {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupNumberIndex]["numberLabel"] !== undefined) ? this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupNumberIndex]["numberLabel"] : ""}</b></label><br></br>
+                <label className="nopadding" for="number"><i className="fa fa-tencent-weibo float-left ml-3 mr-3" aria-hidden="true"></i> Number: {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupNumberIndex]["numberLabel"] !== undefined) ? this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupNumberIndex]["numberLabel"] : ""}</label><br></br>
             </div>
             <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                 {(!this.state.showSmartView) ?
@@ -615,7 +615,7 @@ export default class NumberComponent extends Component {
                 <div className="container bg-light mt-2 pt-3 justify-content-md-center">
                     <div className="text-center ">
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="numberfieldlabel"><b>Field Label</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="numberfieldlabel">Field Label</label>
                             <input 
                                 className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                 type="text" 
@@ -631,7 +631,7 @@ export default class NumberComponent extends Component {
                             /><br></br>
                         </div>
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="numberfieldname"><b>Field Name</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="numberfieldname">Field Name</label>
                             <input 
                                 className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                 type="text" 
@@ -653,7 +653,7 @@ export default class NumberComponent extends Component {
                             /><br></br>
                         </div>
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="numberrequired"><b>Mandatory</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="numberrequired">Mandatory</label>
                             <input 
                                 type="checkbox" 
                                 className="mt-1 ml-2"
@@ -669,9 +669,9 @@ export default class NumberComponent extends Component {
                         </div>
                         <span>  
                             {(!this.state.showAdvancedView) ?
-                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}><i className="fa fa-caret-down fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : (this.state.showAdvancedView) ?
-                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}><i className="fa fa-caret-up fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : ""}
                             </span>
                     </div>
@@ -682,7 +682,7 @@ export default class NumberComponent extends Component {
                     <div className="row justify-content-md-center">
                         <div className="col-md-12 text-center">
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label for="numberinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
+                                <label for="numberinstructions" className="col-md-4 text-left ml-3 my-auto">Instructions</label>
                                 <textarea 
                                     className="form-control float-left col-md-8"
                                     id="numberinstructions" 
@@ -697,7 +697,7 @@ export default class NumberComponent extends Component {
                                 <br></br>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="numberdefaultvalue"><b>Default Value</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="numberdefaultvalue">Default Value</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
@@ -711,7 +711,7 @@ export default class NumberComponent extends Component {
                                 />
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Placeholder Text</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Placeholder Text</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
@@ -725,7 +725,7 @@ export default class NumberComponent extends Component {
                                 />
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Prepend</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Prepend</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
@@ -739,7 +739,7 @@ export default class NumberComponent extends Component {
                                 ></input>
                             </div>  
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Append</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Append</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
@@ -753,7 +753,7 @@ export default class NumberComponent extends Component {
                                 />
                             </div>  
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Minimum Value</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Minimum Value</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="number" 
@@ -767,7 +767,7 @@ export default class NumberComponent extends Component {
                                 />
                             </div>
                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Maximum Value</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Maximum Value</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="number" 
@@ -781,7 +781,7 @@ export default class NumberComponent extends Component {
                                 />
                             </div>
                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Step Size</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Step Size</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="number" 
@@ -815,7 +815,7 @@ export default class NumberComponent extends Component {
                     }
                 }
             >                
-                <label className="nopadding" for="number"><i className="fa fa-tencent-weibo float-left ml-3 mr-3" aria-hidden="true"></i> <b>Number: {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterNumberIndex]["numberLabel"] !== undefined) ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterNumberIndex]["numberLabel"] : ""}</b></label><br></br>
+                <label className="nopadding" for="number"><i className="fa fa-tencent-weibo float-left ml-3 mr-3" aria-hidden="true"></i> Number: {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterNumberIndex]["numberLabel"] !== undefined) ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterNumberIndex]["numberLabel"] : ""}</label><br></br>
             </div>
             <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                 {(!this.state.showSmartView) ?
@@ -865,7 +865,7 @@ export default class NumberComponent extends Component {
                 <div className="container bg-light mt-2 pt-3 justify-content-md-center">
                     <div className="text-center ">
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="numberfieldlabel"><b>Field Label</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="numberfieldlabel">Field Label</label>
                             <input 
                                 className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                 type="text" 
@@ -881,7 +881,7 @@ export default class NumberComponent extends Component {
                             /><br></br>
                         </div>
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="numberfieldname"><b>Field Name</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="numberfieldname">Field Name</label>
                             <input 
                                 className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                 type="text" 
@@ -903,7 +903,7 @@ export default class NumberComponent extends Component {
                             /><br></br>
                         </div>
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="numberrequired"><b>Mandatory</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="numberrequired">Mandatory</label>
                             <input 
                                 type="checkbox" 
                                 className="mt-1 ml-2"
@@ -919,9 +919,9 @@ export default class NumberComponent extends Component {
                         </div>
                         <span>  
                             {(!this.state.showAdvancedView) ?
-                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}><i className="fa fa-caret-down fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : (this.state.showAdvancedView) ?
-                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}><i className="fa fa-caret-up fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : ""}
                             </span>
                     </div>
@@ -932,7 +932,7 @@ export default class NumberComponent extends Component {
                     <div className="row justify-content-md-center">
                         <div className="col-md-12 text-center">
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label for="numberinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
+                                <label for="numberinstructions" className="col-md-4 text-left ml-3 my-auto">Instructions</label>
                                 <textarea 
                                     className="form-control float-left col-md-8"
                                     id="numberinstructions" 
@@ -947,7 +947,7 @@ export default class NumberComponent extends Component {
                                 <br></br>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="numberdefaultvalue"><b>Default Value</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="numberdefaultvalue">Default Value</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
@@ -961,7 +961,7 @@ export default class NumberComponent extends Component {
                                 />
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Placeholder Text</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Placeholder Text</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
@@ -975,7 +975,7 @@ export default class NumberComponent extends Component {
                                 />
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Prepend</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Prepend</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
@@ -989,7 +989,7 @@ export default class NumberComponent extends Component {
                                 ></input>
                             </div>  
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Append</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Append</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
@@ -1003,7 +1003,7 @@ export default class NumberComponent extends Component {
                                 />
                             </div>  
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Minimum Value</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Minimum Value</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="number" 
@@ -1017,7 +1017,7 @@ export default class NumberComponent extends Component {
                                 />
                             </div>
                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Maximum Value</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Maximum Value</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="number" 
@@ -1031,7 +1031,7 @@ export default class NumberComponent extends Component {
                                 />
                             </div>
                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Step Size</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Step Size</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="number" 

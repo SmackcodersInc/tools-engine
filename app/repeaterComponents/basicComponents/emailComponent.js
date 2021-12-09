@@ -65,7 +65,7 @@ export default class EmailComponent extends Component {
                         }
                     }
                 >        
-                    <label className="nopadding" for="email"><i className="fa fa-envelope float-left ml-3 mr-3" aria-hidden="true"></i><b>Email: {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterEmailIndex]["emailLabel"] !== undefined) ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterEmailIndex]["emailLabel"] : ""}</b></label><br></br>
+                    <label className="nopadding" for="email"><i className="fa fa-envelope float-left ml-3 mr-3" aria-hidden="true"></i>Email: {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterEmailIndex]["emailLabel"] !== undefined) ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterEmailIndex]["emailLabel"] : ""}</label><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?
@@ -115,7 +115,7 @@ export default class EmailComponent extends Component {
                 <div className="container bg-light justify-content-md-center mt-2 pt-3">
                     <div className="text-center">
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="emaillabel"><b>Field Label</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="emaillabel">Field Label</label>
                             <input 
                                 className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                 type="text" 
@@ -132,7 +132,7 @@ export default class EmailComponent extends Component {
                             /><br></br>
                         </div>
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="emailname"><b>Field Name</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="emailname">Field Name</label>
                             <input 
                                 className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                 type="text" 
@@ -156,7 +156,7 @@ export default class EmailComponent extends Component {
                             /><br></br>
                         </div>
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="emailrequired"><b>Mandatory</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="emailrequired">Mandatory</label>
                             <input 
                                 type="checkbox" 
                                 className="mt-1 ml-2"
@@ -173,9 +173,9 @@ export default class EmailComponent extends Component {
                         </div> 
                         <span>  
                             {(!this.state.showAdvancedView) ?
-                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}><i className="fa fa-caret-down fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : (this.state.showAdvancedView) ?
-                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}><i className="fa fa-caret-up fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : ""}
                             </span>
                     </div>
@@ -186,7 +186,7 @@ export default class EmailComponent extends Component {
                     <div className="row justify-content-md-center">
                         <div className="col-md-12 text-center ">
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label for="emailinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
+                                <label for="emailinstructions" className="col-md-4 text-left ml-3 my-auto">Instructions</label>
                                 <textarea 
                                     className="form-control float-left col-md-8"
                                     id="emailinstructions" 
@@ -201,7 +201,7 @@ export default class EmailComponent extends Component {
                                 /><br></br>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Default Value</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Default Value</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
@@ -216,7 +216,7 @@ export default class EmailComponent extends Component {
                                 />
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Placeholder Text</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Placeholder Text</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
@@ -231,7 +231,7 @@ export default class EmailComponent extends Component {
                                 />
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Prepend</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Prepend</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
@@ -246,7 +246,7 @@ export default class EmailComponent extends Component {
                                 />
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Append</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Append</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 

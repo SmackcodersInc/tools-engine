@@ -63,7 +63,7 @@ export default class RepeaterComponent extends Component {
                         }
                     }
                 >        
-                    <label className="nopadding" for="repeaterfield"> <i className="fa fa-repeat float-left mr-3 ml-3" aria-hidden="true"></i><b>Repeater : {(this.context.displayGroupComponents[this.props.repeaterFieldIndex]["repeaterLabel"] !== undefined) ? this.context.displayGroupComponents[this.props.repeaterFieldIndex]["repeaterLabel"] : "" }</b></label><br></br>
+                    <label className="nopadding" for="repeaterfield"> <i className="fa fa-repeat float-left mr-3 ml-3" aria-hidden="true"></i>Repeater : {(this.context.displayGroupComponents[this.props.repeaterFieldIndex]["repeaterLabel"] !== undefined) ? this.context.displayGroupComponents[this.props.repeaterFieldIndex]["repeaterLabel"] : "" }</label><br></br>
                 </div>
                 
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
@@ -114,7 +114,7 @@ export default class RepeaterComponent extends Component {
                 <div className="container justify-content-md-center mt-2 pt-3 bg-light">
                     <div className="text-center">
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="repeaterfieldlabel"><b>Field Label</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="repeaterfieldlabel">Field Label</label>
                             <input 
                                 type="text" 
                                 className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
@@ -132,7 +132,7 @@ export default class RepeaterComponent extends Component {
                             <br></br>
                         </div>
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="repeaterfieldname"><b>Field Name</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="repeaterfieldname">Field Name</label>
                             <input 
                                 type="text" 
                                 className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
@@ -156,7 +156,7 @@ export default class RepeaterComponent extends Component {
                             <br></br>
                         </div>
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label for="repeaterrequired" className="col-md-4 repeater-left ml-3 my-auto"><b>Mandatory</b></label>
+                            <label for="repeaterrequired" className="col-md-4 repeater-left ml-3 my-auto">Mandatory</label>
                             <input 
                                 type="checkbox" 
                                 className="mt-1 ml-2"
@@ -173,9 +173,9 @@ export default class RepeaterComponent extends Component {
                         </div>
                         <span>  
                             {(!this.state.showAdvancedView) ?
-                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}><i className="fa fa-caret-down fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : (this.state.showAdvancedView) ?
-                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}><i className="fa fa-caret-up fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : ""}
                             </span>
                     </div> 
@@ -186,7 +186,7 @@ export default class RepeaterComponent extends Component {
                     <div className="row justify-content-md-center">
                         <div className="col-md-12 text-center">
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label for="repeaterinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
+                                <label for="repeaterinstructions" className="col-md-4 text-left ml-3 my-auto">Instructions</label>
                                 <textarea 
                                     className="form-control float-left col-md-8"
                                     id="repeaterinstructions" 

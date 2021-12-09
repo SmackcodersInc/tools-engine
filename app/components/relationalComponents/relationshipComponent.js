@@ -234,7 +234,7 @@ export default class RelationshipComponent extends Component {
                             }
                         }
                     }>
-                        {/* <label className="nopadding" for="relationship"> <i className="fa fa-handshake-o float-left ml-3 mr-3" aria-hidden="true"></i><b>Relationship</b></label><br></br> */}
+                        {/* <label className="nopadding" for="relationship"> <i className="fa fa-handshake-o float-left ml-3 mr-3" aria-hidden="true"></i>Relationship</label><br></br> */}
                         <label className="nopadding" for="relationship"> <i className="fa fa-handshake-o float-left ml-3 mr-3" aria-hidden="true"></i><b>Relationship : {(this.context.displayComponents[this.props.relationshipIndex]["relationshipLabel"] !== undefined) ? this.context.displayComponents[this.props.relationshipIndex]["relationshipLabel"] : "" }</b></label><br></br>
                     </div>
                     <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
@@ -343,7 +343,7 @@ export default class RelationshipComponent extends Component {
                     <div className="container bg-light justify-content-md-center mt-2 pt-3">
                         <div className="text-center ">
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="relationshiplabel"><b>Field Label</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="relationshiplabel">Field Label</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                     type="text" 
@@ -359,7 +359,7 @@ export default class RelationshipComponent extends Component {
                                 /><br></br>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="relationshipname"><b>Field Name</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="relationshipname">Field Name</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                     type="text" 
@@ -382,7 +382,7 @@ export default class RelationshipComponent extends Component {
                                 /><br></br>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label for="relationshiprequired" className="col-md-4 text-left ml-3 my-auto"><b>Mandatory</b></label>
+                                <label for="relationshiprequired" className="col-md-4 text-left ml-3 my-auto">Mandatory</label>
                                 <input 
                                     className="ml-1 mt-2" 
                                     type="checkbox" 
@@ -399,9 +399,9 @@ export default class RelationshipComponent extends Component {
                             </div>
                             <span>  
                             {(!this.state.showAdvancedView) ?
-                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}><i className="fa fa-caret-down fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : (this.state.showAdvancedView) ?
-                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}><i className="fa fa-caret-up fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : ""}
                             </span> 
                         </div>
@@ -412,7 +412,7 @@ export default class RelationshipComponent extends Component {
                         <div className="row justify-content-md-center">
                             <div className="col-md-12">
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label for="relationshipinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
+                                    <label for="relationshipinstructions" className="col-md-4 text-left ml-3 my-auto">Instructions</label>
                                     <textarea 
                                         className="form-control col-md-8" 
                                         id="relationshipinstructions" 
@@ -427,7 +427,7 @@ export default class RelationshipComponent extends Component {
                                     /><br></br>
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Filter by Post Type</b></label>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Filter by Post Type</label>
                                     <div className="col-md-8 nopadding">
                                         <Select 
                                             className="text-align-left select"
@@ -447,7 +447,7 @@ export default class RelationshipComponent extends Component {
                                     </div>
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Filter by Taxonomy</b></label>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Filter by Taxonomy</label>
                                     <div className="col-md-8 nopadding">
                                         <Select 
                                         className="text-align-left select"
@@ -467,7 +467,7 @@ export default class RelationshipComponent extends Component {
                                     </div>  
                                 </div>
                                 {/* <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Filters</b></label><br></br>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Filters</label><br></br>
                                         <input 
                                             type="checkbox" 
                                             className="ml-1 mt-1" 
@@ -542,7 +542,7 @@ export default class RelationshipComponent extends Component {
                                         <label for="taxonomy"> Taxonomy</label><br></br>
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Elements</b></label><br></br>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Elements</label><br></br>
                                     <input 
                                         type="checkbox" 
                                         className="ml-1 mt-1" 
@@ -564,7 +564,7 @@ export default class RelationshipComponent extends Component {
                                     <label for="search">Featured Image</label><br></br>
                                 </div> */}
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Minimum posts</b></label>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Minimum posts</label>
                                     <input 
                                         className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                         type="number" 
@@ -580,7 +580,7 @@ export default class RelationshipComponent extends Component {
                                     </input>
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Maximum posts</b></label>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Maximum posts</label>
                                     <input 
                                         className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                         type="number" 
@@ -596,7 +596,7 @@ export default class RelationshipComponent extends Component {
                                     </input>
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Return Format</b></label><br></br>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Return Format</label><br></br>
                                     <input 
                                         type="radio" 
                                         className="mr-2 my-auto"  
@@ -642,7 +642,7 @@ export default class RelationshipComponent extends Component {
                                     <label className="my-auto" for="relationsshippostid">Post ID</label>
                                 </div>
                                 {/* <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Conditional Logic</b></label>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Conditional Logic</label>
                                     <div className="col-md-8 mx-auto my-auto">
                                         <label className="switch">
                                             <input 
@@ -664,7 +664,7 @@ export default class RelationshipComponent extends Component {
                                     </div>
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Wrapper Attributes</b></label><br></br>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Wrapper Attributes</label><br></br>
                                     <div className="col-md-8 d-flex">
                                         <div className="ml-2">
                                             <label className="border mb-0">width</label>
@@ -769,7 +769,7 @@ export default class RelationshipComponent extends Component {
                             }
                         }
                     }>
-                        {/* <label className="nopadding" for="relationship"> <i className="fa fa-handshake-o float-left ml-3 mr-3" aria-hidden="true"></i><b>Relationship</b></label><br></br> */}
+                        {/* <label className="nopadding" for="relationship"> <i className="fa fa-handshake-o float-left ml-3 mr-3" aria-hidden="true"></i>Relationship</label><br></br> */}
                         <label className="nopadding" for="relationship"> <i className="fa fa-handshake-o float-left ml-3 mr-3" aria-hidden="true"></i><b>Relationship : {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRelationshipIndex]["relationshipLabel"] !== undefined) ? this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRelationshipIndex]["relationshipLabel"] : "" }</b></label><br></br>
                     </div>
                     <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
@@ -852,7 +852,7 @@ export default class RelationshipComponent extends Component {
                     <div className="container bg-light justify-content-md-center mt-2 pt-3">
                         <div className="text-center ">
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="relationshiplabel"><b>Field Label</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="relationshiplabel">Field Label</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                     type="text" 
@@ -868,7 +868,7 @@ export default class RelationshipComponent extends Component {
                                 /><br></br>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="relationshipname"><b>Field Name</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="relationshipname">Field Name</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                     type="text" 
@@ -891,7 +891,7 @@ export default class RelationshipComponent extends Component {
                                 /><br></br>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label for="relationshiprequired" className="col-md-4 text-left ml-3 my-auto"><b>Mandatory</b></label>
+                                <label for="relationshiprequired" className="col-md-4 text-left ml-3 my-auto">Mandatory</label>
                                 <input 
                                     className="ml-1 mt-2" 
                                     type="checkbox" 
@@ -908,9 +908,9 @@ export default class RelationshipComponent extends Component {
                             </div>
                             <span>  
                             {(!this.state.showAdvancedView) ?
-                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}><i className="fa fa-caret-down fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : (this.state.showAdvancedView) ?
-                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}><i className="fa fa-caret-up fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : ""}
                             </span> 
                         </div>
@@ -921,7 +921,7 @@ export default class RelationshipComponent extends Component {
                         <div className="row justify-content-md-center">
                             <div className="col-md-12">
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label for="relationshipinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
+                                    <label for="relationshipinstructions" className="col-md-4 text-left ml-3 my-auto">Instructions</label>
                                     <textarea 
                                         className="form-control col-md-8" 
                                         id="relationshipinstructions" 
@@ -936,7 +936,7 @@ export default class RelationshipComponent extends Component {
                                     /><br></br>
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Filter by Post Type</b></label>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Filter by Post Type</label>
                                     <div className="col-md-8 nopadding">
                                         <Select 
                                             className="text-align-left select"
@@ -956,7 +956,7 @@ export default class RelationshipComponent extends Component {
                                     </div>
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Filter by Taxonomy</b></label>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Filter by Taxonomy</label>
                                     <div className="col-md-8 nopadding">
                                         <Select 
                                         className="text-align-left select"
@@ -976,7 +976,7 @@ export default class RelationshipComponent extends Component {
                                     </div>  
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Minimum posts</b></label>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Minimum posts</label>
                                     <input 
                                         className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                         type="number" 
@@ -992,7 +992,7 @@ export default class RelationshipComponent extends Component {
                                     </input>
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Maximum posts</b></label>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Maximum posts</label>
                                     <input 
                                         className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                         type="number" 
@@ -1008,7 +1008,7 @@ export default class RelationshipComponent extends Component {
                                     </input>
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto"><b>Return Format</b></label><br></br>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Return Format</label><br></br>
                                     <input 
                                         type="radio" 
                                         className="mr-2 my-auto"  
@@ -1073,8 +1073,8 @@ export default class RelationshipComponent extends Component {
                         }
                     }
                 }>
-                    {/* <label className="nopadding" for="relationship"> <i className="fa fa-handshake-o float-left ml-3 mr-3" aria-hidden="true"></i><b>Relationship</b></label><br></br> */}
-                    <label className="nopadding" for="relationship"> <i className="fa fa-handshake-o float-left ml-3 mr-3" aria-hidden="true"></i><b>Relationship : {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRelationshipIndex]["relationshipLabel"] !== undefined) ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRelationshipIndex]["relationshipLabel"] : "" }</b></label><br></br>
+                    {/* <label className="nopadding" for="relationship"> <i className="fa fa-handshake-o float-left ml-3 mr-3" aria-hidden="true"></i>Relationship</label><br></br> */}
+                    <label className="nopadding" for="relationship"> <i className="fa fa-handshake-o float-left ml-3 mr-3" aria-hidden="true"></i>Relationship : {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRelationshipIndex]["relationshipLabel"] !== undefined) ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRelationshipIndex]["relationshipLabel"] : "" }</label><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?
@@ -1124,7 +1124,7 @@ export default class RelationshipComponent extends Component {
                 <div className="container bg-light justify-content-md-center mt-2 pt-3">
                     <div className="text-center ">
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="relationshiplabel"><b>Field Label</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="relationshiplabel">Field Label</label>
                             <input 
                                 className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                 type="text" 
@@ -1140,7 +1140,7 @@ export default class RelationshipComponent extends Component {
                             /><br></br>
                         </div>
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="relationshipname"><b>Field Name</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="relationshipname">Field Name</label>
                             <input 
                                 className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                 type="text" 
@@ -1163,7 +1163,7 @@ export default class RelationshipComponent extends Component {
                             /><br></br>
                         </div>
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label for="relationshiprequired" className="col-md-4 text-left ml-3 my-auto"><b>Mandatory</b></label>
+                            <label for="relationshiprequired" className="col-md-4 text-left ml-3 my-auto">Mandatory</label>
                             <input 
                                 className="ml-1 mt-2" 
                                 type="checkbox" 
@@ -1180,9 +1180,9 @@ export default class RelationshipComponent extends Component {
                         </div>
                         <span>  
                             {(!this.state.showAdvancedView) ?
-                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}><i className="fa fa-caret-down fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : (this.state.showAdvancedView) ?
-                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}><i className="fa fa-caret-up fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : ""}
                             </span> 
                     </div>
@@ -1193,7 +1193,7 @@ export default class RelationshipComponent extends Component {
                     <div className="row justify-content-md-center">
                         <div className="col-md-12">
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label for="relationshipinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
+                                <label for="relationshipinstructions" className="col-md-4 text-left ml-3 my-auto">Instructions</label>
                                 <textarea 
                                     className="form-control col-md-8" 
                                     id="relationshipinstructions" 
@@ -1208,7 +1208,7 @@ export default class RelationshipComponent extends Component {
                                 /><br></br>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Filter by Post Type</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Filter by Post Type</label>
                                 <div className="col-md-8 nopadding">
                                     <Select 
                                         className="text-align-left select"
@@ -1228,7 +1228,7 @@ export default class RelationshipComponent extends Component {
                                 </div>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Filter by Taxonomy</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Filter by Taxonomy</label>
                                 <div className="col-md-8 nopadding">
                                     <Select 
                                     className="text-align-left select"
@@ -1248,7 +1248,7 @@ export default class RelationshipComponent extends Component {
                                 </div>  
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Minimum posts</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Minimum posts</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                     type="number" 
@@ -1264,7 +1264,7 @@ export default class RelationshipComponent extends Component {
                                 </input>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Maximum posts</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Maximum posts</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                     type="number" 
@@ -1280,7 +1280,7 @@ export default class RelationshipComponent extends Component {
                                 </input>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Return Format</b></label><br></br>
+                                <label className="col-md-4 text-left ml-3 my-auto">Return Format</label><br></br>
                                 <input 
                                     type="radio" 
                                     className="mr-2 my-auto"  

@@ -31,7 +31,7 @@ class SmackFieldGroup
 		if($page_type == "post"){
 			?>
 				<div class="mb-3">
-					<label><b><?php echo $smack_field_label ?></b></label><br>
+					<label><?php echo $smack_field_label ?></label><br>
 					<div class="border col-md-12">
 						<?php
 							self::$instance->sub_group_fields_function($sub_fields,  $extract_group_name, $screen, $current_screen, $postID, $page_type);
@@ -46,7 +46,7 @@ class SmackFieldGroup
 				<table class="form-table">
 					<tr>
 						<th>
-							<label><b><?php echo $smack_field_label ?></b></label>
+							<label><?php echo $smack_field_label ?></label>
 						</th>
 						<td>	
 							<div class="border col-md-12">
@@ -63,7 +63,7 @@ class SmackFieldGroup
 		if($page_type == "taxonomy"){
 			?>
 				<div class="mb-3">
-					<label><b><?php echo $smack_field_label ?></b></label>
+					<label><?php echo $smack_field_label ?></label>
 					<div class="border col-md-12">
 						<?php
 							self::$instance->sub_group_fields_function($sub_fields,  $extract_group_name, $screen, $current_screen, $postID, $page_type);

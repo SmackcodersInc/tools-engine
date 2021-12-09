@@ -73,7 +73,7 @@ export default class MessageComponent extends Component {
                         }
                     }
                 }>
-                    <label className="nopadding" for="message"><i className="fa fa-commenting float-left ml-3 mr-3" aria-hidden="true"></i><b>Message: {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterMessageIndex]["messageLabel"] !== undefined) ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterMessageIndex]["messageLabel"] : ""}</b></label><br></br>
+                    <label className="nopadding" for="message"><i className="fa fa-commenting float-left ml-3 mr-3" aria-hidden="true"></i>Message: {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterMessageIndex]["messageLabel"] !== undefined) ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterMessageIndex]["messageLabel"] : ""}</label><br></br>
                 </div> 
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?
@@ -123,7 +123,7 @@ export default class MessageComponent extends Component {
                 <div className="container justify-content-md-center bg-light mt-2 pt-3">
                     <div className="text-center ">
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="messagelabel"><b>Field Label</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="messagelabel">Field Label</label>
                             <input 
                                 className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                 type="text" 
@@ -140,7 +140,7 @@ export default class MessageComponent extends Component {
                             /><br></br>
                         </div>
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label for="messagearea" className="col-md-4 text-left ml-3 my-auto"><b>Message</b></label>
+                            <label for="messagearea" className="col-md-4 text-left ml-3 my-auto">Message</label>
                             <textarea 
                                 className="form-control col-md-8"
                                 id="messagearea" 
@@ -156,9 +156,9 @@ export default class MessageComponent extends Component {
                         </div> 
                         <span>  
                             {(!this.state.showAdvancedView) ?
-                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}><i className="fa fa-caret-down fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : (this.state.showAdvancedView) ?
-                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}><i className="fa fa-caret-up fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : ""}
                             </span>
                     </div>
@@ -169,7 +169,7 @@ export default class MessageComponent extends Component {
                     <div className="row justify-content-md-center">
                         <div className="col-md-12">
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>New Lines</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">New Lines</label>
                                 <div className="col-md-8 nopadding">
                                     <Select 
                                     className="text-align-left select"
@@ -186,7 +186,7 @@ export default class MessageComponent extends Component {
                                 </div>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="messageescapehtml"><b>Escape HTML</b></label><br></br>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="messageescapehtml">Escape HTML</label><br></br>
                                 <div className="col-md-8 mx-auto my-auto">
                                     <label className="switch" for="messageareaescapehtml">
                                     <input 

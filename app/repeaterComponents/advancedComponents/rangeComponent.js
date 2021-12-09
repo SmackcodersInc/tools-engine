@@ -65,7 +65,7 @@ export default class RangeComponent extends Component {
                     }
                 }
             >
-                <label className="nopadding" for="range"><i className="fa fa-tasks float-left ml-3 mr-3" aria-hidden="true"></i><b>Range : {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRangeIndex] !== undefined) ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRangeIndex]["rangeLabel"] : ""}</b></label><br></br>
+                <label className="nopadding" for="range"><i className="fa fa-tasks float-left ml-3 mr-3" aria-hidden="true"></i>Range : {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRangeIndex] !== undefined) ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterRangeIndex]["rangeLabel"] : ""}</label><br></br>
             </div>
             <div className="nopadding col-md-2 float-right d-flex flex-row-reverse">
                 {(!this.state.showSmartView) ?
@@ -115,7 +115,7 @@ export default class RangeComponent extends Component {
                 <div className="container justify-content-md-center bg-light mt-2 pt-3">
                     <div className="text-center ">
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="rangelabel"><b>Field Label</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="rangelabel">Field Label</label>
                             <input 
                                 className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                 type="text" 
@@ -132,7 +132,7 @@ export default class RangeComponent extends Component {
                             /><br></br>
                         </div>
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="rangename"><b>Field Name</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="rangename">Field Name</label>
                             <input 
                                 className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                 type="text" 
@@ -156,7 +156,7 @@ export default class RangeComponent extends Component {
                             /><br></br>
                         </div>
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="rangerequired"><b>Mandatory</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="rangerequired">Mandatory</label>
                             <input 
                                 type="checkbox" 
                                 className="mt-1 ml-2"
@@ -173,9 +173,9 @@ export default class RangeComponent extends Component {
                         </div>
                         <span>  
                             {(!this.state.showAdvancedView) ?
-                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}><i className="fa fa-caret-down fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : (this.state.showAdvancedView) ?
-                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}><i className="fa fa-caret-up fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : ""}
                             </span>
                     </div>
@@ -186,7 +186,7 @@ export default class RangeComponent extends Component {
                     <div className="row justify-content-md-center">
                         <div className="col-md-12 text-center">
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label for="rangeinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
+                                <label for="rangeinstructions" className="col-md-4 text-left ml-3 my-auto">Instructions</label>
                                 <textarea 
                                     className="form-control float-left col-md-8"
                                     id="rangeinstructions" 
@@ -201,7 +201,7 @@ export default class RangeComponent extends Component {
                                 /><br></br>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Default Value</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Default Value</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
@@ -216,7 +216,7 @@ export default class RangeComponent extends Component {
                                 ></input>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Prepend</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Prepend</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
@@ -231,7 +231,7 @@ export default class RangeComponent extends Component {
                                 />
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Append</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Append</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 

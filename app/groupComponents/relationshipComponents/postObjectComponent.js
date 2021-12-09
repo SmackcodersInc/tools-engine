@@ -134,8 +134,8 @@ export default class PostObjectComponent extends Component {
                         }
                     }
                 }>
-                    {/* <label className="nopadding" for="postobject"><i className="fa fa-modx float-left ml-3 mr-3" aria-hidden="true"></i> <b>Post Object</b></label><br></br> */}
-                    <label className="nopadding" for="postobject"><i className="fa fa-modx float-left ml-3 mr-3" aria-hidden="true"></i> <b>Post Object : {(this.context.displayGroupComponents[this.props.postObjectIndex]["postObjectLabel"] !== undefined) ? this.context.displayGroupComponents[this.props.postObjectIndex]["postObjectLabel"] : "" }</b></label><br></br>
+                    {/* <label className="nopadding" for="postobject"><i className="fa fa-modx float-left ml-3 mr-3" aria-hidden="true"></i> Post Object</label><br></br> */}
+                    <label className="nopadding" for="postobject"><i className="fa fa-modx float-left ml-3 mr-3" aria-hidden="true"></i> Post Object : {(this.context.displayGroupComponents[this.props.postObjectIndex]["postObjectLabel"] !== undefined) ? this.context.displayGroupComponents[this.props.postObjectIndex]["postObjectLabel"] : "" }</label><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?
@@ -205,7 +205,7 @@ export default class PostObjectComponent extends Component {
                 <div className="container justify-content-md-center bg-light mt-2 pt-3">
                     <div className="text-center">
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="postobjectlabel"><b>Field Label</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="postobjectlabel">Field Label</label>
                             <input 
                                 className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                 type="text" 
@@ -221,7 +221,7 @@ export default class PostObjectComponent extends Component {
                             /><br></br>
                         </div>
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="postobjectname"><b>Field Name</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="postobjectname">Field Name</label>
                             <input 
                                 className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                 type="text" 
@@ -244,7 +244,7 @@ export default class PostObjectComponent extends Component {
                             /><br></br>
                         </div>
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label for="postobjectrequired" className="col-md-4 text-left ml-3 my-auto"><b>Mandatory</b></label>
+                            <label for="postobjectrequired" className="col-md-4 text-left ml-3 my-auto">Mandatory</label>
                             <input 
                                 className="mt-1 ml-2"
                                 type="checkbox" 
@@ -261,9 +261,9 @@ export default class PostObjectComponent extends Component {
                         </div>
                         <span>  
                             {(!this.state.showAdvancedView) ?
-                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}><i className="fa fa-caret-down fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : (this.state.showAdvancedView) ?
-                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}><i className="fa fa-caret-up fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : ""}
                             </span>
                     </div>
@@ -274,7 +274,7 @@ export default class PostObjectComponent extends Component {
                     <div className="row justify-content-md-center">
                         <div className="col-md-12">
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label for="postobjectinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
+                                <label for="postobjectinstructions" className="col-md-4 text-left ml-3 my-auto">Instructions</label>
                                 <textarea 
                                     className="form-control col-md-8" 
                                     id="postobjectinstructions" 
@@ -289,7 +289,7 @@ export default class PostObjectComponent extends Component {
                             /><br></br>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Filter by Post Type</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Filter by Post Type</label>
                                 <div className="col-md-8 nopadding">
                                     <Select 
                                         className="text-align-left select"
@@ -308,7 +308,7 @@ export default class PostObjectComponent extends Component {
                                 </div>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Filter by Taxonomy</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Filter by Taxonomy</label>
                                 <div className="col-md-8 nopadding">
                                     <Select 
                                         className="text-align-left select"
@@ -327,7 +327,7 @@ export default class PostObjectComponent extends Component {
                                 </div>
                             </div>
                             {/* <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Allow Null?</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Allow Null?</label>
                                 <div className="col-md-8 mx-auto my-auto">
                                     <label className="switch">
                                         <input 
@@ -350,7 +350,7 @@ export default class PostObjectComponent extends Component {
                                 </div>
                             </div> */}
                             {/* <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Select multiple values?</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Select multiple values?</label>
                                 <div className="col-md-8 mx-auto my-auto">
                                     <label className="switch">
                                         <input 
@@ -373,7 +373,7 @@ export default class PostObjectComponent extends Component {
                                 </div>
                             </div> */}
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Return Format</b></label><br></br>
+                                <label className="col-md-4 text-left ml-3 my-auto">Return Format</label><br></br>
                                 <input 
                                     type="radio" 
                                     className="mr-2 my-auto"
@@ -419,7 +419,7 @@ export default class PostObjectComponent extends Component {
                                 <label className="my-auto" for="postobjectpostid">Post ID</label>
                             </div>
                             {/* <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Conditional Logic</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Conditional Logic</label>
                                 <div className="col-md-8 mx-auto my-auto">
                                     <label className="switch">
                                         <input 
@@ -442,7 +442,7 @@ export default class PostObjectComponent extends Component {
                                 </div>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Wrapper Attributes</b></label><br></br>
+                                <label className="col-md-4 text-left ml-3 my-auto">Wrapper Attributes</label><br></br>
                                 <div className="col-md-8 d-flex">
                                     <div className="ml-2">
                                         <label className="border mb-0">width</label>

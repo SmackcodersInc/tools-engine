@@ -64,7 +64,7 @@ export default class RangeComponent extends Component {
                         }
                     }
                 >
-                    <label className="nopadding" for="range"><i className="fa fa-tasks float-left ml-3 mr-3" aria-hidden="true"></i><b>Range : {(this.context.displayGroupComponents[this.props.rangeIndex]["rangeLabel"] !== undefined) ? this.context.displayGroupComponents[this.props.rangeIndex]["rangeLabel"] : ""}</b></label><br></br>
+                    <label className="nopadding" for="range"><i className="fa fa-tasks float-left ml-3 mr-3" aria-hidden="true"></i>Range : {(this.context.displayGroupComponents[this.props.rangeIndex]["rangeLabel"] !== undefined) ? this.context.displayGroupComponents[this.props.rangeIndex]["rangeLabel"] : ""}</label><br></br>
                 </div>
                 <div className="nopadding col-md-2 float-right d-flex flex-row-reverse">
                     {(!this.state.showSmartView) ?
@@ -134,7 +134,7 @@ export default class RangeComponent extends Component {
                 <div className="container justify-content-md-center bg-light mt-2 pt-3">
                     <div className="text-center ">
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="rangelabel"><b>Field Label</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="rangelabel">Field Label</label>
                             <input 
                                 className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                 type="text" 
@@ -151,7 +151,7 @@ export default class RangeComponent extends Component {
                             /><br></br>
                         </div>
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="rangename"><b>Field Name</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="rangename">Field Name</label>
                             <input 
                                 className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                 type="text" 
@@ -175,7 +175,7 @@ export default class RangeComponent extends Component {
                             /><br></br>
                         </div>
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="rangerequired"><b>Mandatory</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="rangerequired">Mandatory</label>
                             <input 
                                 type="checkbox" 
                                 className="mt-1 ml-2"
@@ -192,9 +192,9 @@ export default class RangeComponent extends Component {
                         </div>
                         <span>  
                             {(!this.state.showAdvancedView) ?
-                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}><i className="fa fa-caret-down fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : (this.state.showAdvancedView) ?
-                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}><i className="fa fa-caret-up fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : ""}
                             </span>
                     </div>
@@ -205,7 +205,7 @@ export default class RangeComponent extends Component {
                     <div className="row justify-content-md-center">
                         <div className="col-md-12 text-center">
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label for="rangeinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
+                                <label for="rangeinstructions" className="col-md-4 text-left ml-3 my-auto">Instructions</label>
                                 <textarea 
                                     className="form-control float-left col-md-8"
                                     id="rangeinstructions" 
@@ -220,7 +220,7 @@ export default class RangeComponent extends Component {
                                 /><br></br>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Default Value</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Default Value</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
@@ -235,7 +235,7 @@ export default class RangeComponent extends Component {
                                 ></input>
                             </div>
                             {/* <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Minimum Value</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Minimum Value</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     placeholder="0" 
@@ -251,7 +251,7 @@ export default class RangeComponent extends Component {
                                 />
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0"> 
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Maximum Value</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Maximum Value</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     placeholder="100" 
@@ -267,7 +267,7 @@ export default class RangeComponent extends Component {
                                 />                                    
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Step Size</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Step Size</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     placeholder="1" 
@@ -283,7 +283,7 @@ export default class RangeComponent extends Component {
                                 />
                             </div> */}
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Prepend</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Prepend</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
@@ -298,7 +298,7 @@ export default class RangeComponent extends Component {
                                 />
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Append</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Append</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                     type="text" 
@@ -313,7 +313,7 @@ export default class RangeComponent extends Component {
                                 />
                             </div>
                             {/* <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="rangeconditional"><b>Conditional Logic</b></label><br></br>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="rangeconditional">Conditional Logic</label><br></br>
                                 <div className="col-md-8 mx-auto my-auto">
                                     <label className="switch" for="rangeconditionallogic">
                                     <input type="checkbox" 
@@ -338,7 +338,7 @@ export default class RangeComponent extends Component {
                                 </div>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Wrapper Attributes</b></label><br></br>
+                                <label className="col-md-4 text-left ml-3 my-auto">Wrapper Attributes</label><br></br>
                                 <div className="col-md-8 d-flex">
                                     <div className="ml-2">
                                         <label className="border mb-0">width</label>

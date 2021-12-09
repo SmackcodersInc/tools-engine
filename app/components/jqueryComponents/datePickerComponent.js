@@ -76,7 +76,7 @@ export default class DatePickerComponent extends Component {
                         }
                     }
                 }>
-                    <label className="nopadding" for="datepicker"><i className="fa fa-calendar float-left ml-3 mr-3" aria-hidden="true"></i><b>Date Picker: {(this.context.displayComponents[this.props.datePickerIndex]["datePickerLabel"] !== undefined) ? this.context.displayComponents[this.props.datePickerIndex]["datePickerLabel"] : ""}</b></label><br></br>
+                    <label className="nopadding" for="datepicker"><i className="fa fa-calendar float-left ml-3 mr-3" aria-hidden="true"></i>Date Picker: {(this.context.displayComponents[this.props.datePickerIndex]["datePickerLabel"] !== undefined) ? this.context.displayComponents[this.props.datePickerIndex]["datePickerLabel"] : ""}</label><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?
@@ -149,7 +149,7 @@ export default class DatePickerComponent extends Component {
                 <div className="container bg-light justify-content-md-center mt-3 pt-3">
                     <div className="text-center">
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="datepickerlabel"><b>Field Label</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="datepickerlabel">Field Label</label>
                             <input 
                                 className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                 type="text" 
@@ -166,7 +166,7 @@ export default class DatePickerComponent extends Component {
                             /><br></br>
                         </div>
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="datepickername"><b>Field Name</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="datepickername">Field Name</label>
                             <input 
                                 className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                 type="text" 
@@ -190,7 +190,7 @@ export default class DatePickerComponent extends Component {
                             /><br></br>
                         </div>
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label for="datepickerrequired" className="col-md-4 text-left ml-3 my-auto"><b>Mandatory</b></label>
+                            <label for="datepickerrequired" className="col-md-4 text-left ml-3 my-auto">Mandatory</label>
                             <input 
                                 className="form-control" 
                                 type="checkbox" 
@@ -207,9 +207,9 @@ export default class DatePickerComponent extends Component {
                         </div>
                         <span>  
                             {(!this.state.showAdvancedView) ?
-                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}><i className="fa fa-caret-down fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : (this.state.showAdvancedView) ?
-                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}><i className="fa fa-caret-up fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : ""}
                             </span>
                     </div>
@@ -220,7 +220,7 @@ export default class DatePickerComponent extends Component {
                     <div className="row justify-content-md-center">
                         <div className="col-md-12 text-center">
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label for="datepickerinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
+                                <label for="datepickerinstructions" className="col-md-4 text-left ml-3 my-auto">Instructions</label>
                                 <textarea 
                                     className="form-control text-center" 
                                     id="datepickerinstructions" 
@@ -235,7 +235,7 @@ export default class DatePickerComponent extends Component {
                                 /><br></br>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Display Format</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Display Format</label>
                                 <div className="col-md-8">
                                     <div className="d-flex">
                                         <input 
@@ -345,7 +345,7 @@ export default class DatePickerComponent extends Component {
                                 </div>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Return Format</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Return Format</label>
                                 <div className="col-md-8">
                                     <div className="d-flex">
                                         <input 
@@ -483,7 +483,7 @@ export default class DatePickerComponent extends Component {
                                 </div>
                             </div>
                             {/* <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Week Starts On</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Week Starts On</label>
                                 <Select 
                                     className="col-md-8"
                                     value={this.context.displayComponents[this.props.datePickerIndex]["datePickerWeekStartsOn"]} 
@@ -497,7 +497,7 @@ export default class DatePickerComponent extends Component {
                                 </Select>   
                             </div> */}
                             {/* <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="datepickerconditional"><b>Conditional Logic</b></label><br></br>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="datepickerconditional">Conditional Logic</label><br></br>
                                 <div className="col-md-8 mx-auto my-auto">
                                     <label className="switch" for="datepickerconditionallogic">
                                     <input 
@@ -522,7 +522,7 @@ export default class DatePickerComponent extends Component {
                                 </div>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Wrapper Attributes</b></label><br></br>
+                                <label className="col-md-4 text-left ml-3 my-auto">Wrapper Attributes</label><br></br>
                                 <div className="col-md-8 d-flex">
                                     <div className="ml-2">
                                         <label className="border mb-0">width</label>

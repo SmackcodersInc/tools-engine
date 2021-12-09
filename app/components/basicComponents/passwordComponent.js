@@ -138,7 +138,7 @@ export default class PasswordComponent extends Component {
                         }
                     }
                 > 
-                    <label className="nopadding" for="password"><i className="fa fa-expeditedssl float-left ml-3 mr-3" aria-hidden="true"></i><b>Password: {(this.context.displayComponents[this.props.passwordIndex]["passwordLabel"] !== undefined) ? this.context.displayComponents[this.props.passwordIndex]["passwordLabel"] : ""}</b></label><br></br>
+                    <b><label className="nopadding" for="password"><i className="fa fa-expeditedssl float-left ml-3 mr-3" aria-hidden="true"></i>Password: {(this.context.displayComponents[this.props.passwordIndex]["passwordLabel"] !== undefined) ? this.context.displayComponents[this.props.passwordIndex]["passwordLabel"] : ""}</label></b><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?
@@ -241,7 +241,7 @@ export default class PasswordComponent extends Component {
                 <div className="container bg-light justify-content-md-center mt-2 pt-3">
                     <div className="text-center">
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="passwordlabel"><b>Field Label</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="passwordlabel">Field Label</label>
                             <input 
                                 className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                 type="text" 
@@ -257,7 +257,7 @@ export default class PasswordComponent extends Component {
                             /><br></br>
                         </div>
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="passwordname"><b>Field Name</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="passwordname">Field Name</label>
                             <input 
                                 className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                 type="text" 
@@ -279,7 +279,7 @@ export default class PasswordComponent extends Component {
                             /><br></br>
                         </div>
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="passwordrequired"><b>Mandatory</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="passwordrequired">Mandatory</label>
                             <input 
                                 type="checkbox" 
                                 className="mt-1 ml-2"
@@ -295,9 +295,9 @@ export default class PasswordComponent extends Component {
                         </div>
                         <span>  
                             {(!this.state.showAdvancedView) ?
-                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}><i className="fa fa-caret-down fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : (this.state.showAdvancedView) ?
-                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}><i className="fa fa-caret-up fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : ""}
                             </span>
                     </div>   
@@ -308,7 +308,7 @@ export default class PasswordComponent extends Component {
                     <div className="row justify-content-md-center">
                         <div className="col-md-12 text-center ">
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label for="passwordinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
+                                <label for="passwordinstructions" className="col-md-4 text-left ml-3 my-auto">Instructions</label>
                                 <textarea 
                                     className="form-control float-left col-md-8"
                                     id="passwordinstructions" 
@@ -322,7 +322,7 @@ export default class PasswordComponent extends Component {
                                 /><br></br>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Placeholder Text</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Placeholder Text</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                     type="text" 
@@ -336,7 +336,7 @@ export default class PasswordComponent extends Component {
                                 />
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="passwordprepend"><b>Prepend</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="passwordprepend">Prepend</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                     type="text" 
@@ -350,7 +350,7 @@ export default class PasswordComponent extends Component {
                                 />
                             </div> 
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Append</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Append</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                     type="text" 
@@ -364,7 +364,7 @@ export default class PasswordComponent extends Component {
                                 />
                             </div>  
                             {/* <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="passwordconditional"><b>Conditional Logic</b></label><br></br>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="passwordconditional">Conditional Logic</label><br></br>
                                 <div className="col-md-8 mx-auto my-auto">
                                     <label className="switch" for="passwordconditionallogic">
                                         <input 
@@ -389,7 +389,7 @@ export default class PasswordComponent extends Component {
                                 </div>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Wrapper Attributes</b></label><br></br>
+                                <label className="col-md-4 text-left ml-3 my-auto">Wrapper Attributes</label><br></br>
                                 <div className="col-md-8 d-flex">
                                     <div className="ml-2">
                                         <label className="border mb-0">width</label>
@@ -474,7 +474,7 @@ export default class PasswordComponent extends Component {
                         }
                     }
                 > 
-                    <label className="nopadding" for="password"><i className="fa fa-expeditedssl float-left ml-3 mr-3" aria-hidden="true"></i><b>Password: {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupPasswordIndex]["passwordLabel"] !== undefined) ? this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupPasswordIndex]["passwordLabel"] : ""}</b></label><br></br>
+                    <label className="nopadding" for="password"><i className="fa fa-expeditedssl float-left ml-3 mr-3" aria-hidden="true"></i>Password: {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupPasswordIndex]["passwordLabel"] !== undefined) ? this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupPasswordIndex]["passwordLabel"] : ""}</label><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?
@@ -552,7 +552,7 @@ export default class PasswordComponent extends Component {
                 <div className="container bg-light justify-content-md-center mt-2 pt-3">
                     <div className="text-center">
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="passwordlabel"><b>Field Label</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="passwordlabel">Field Label</label>
                             <input 
                                 className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                 type="text" 
@@ -568,7 +568,7 @@ export default class PasswordComponent extends Component {
                             /><br></br>
                         </div>
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="passwordname"><b>Field Name</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="passwordname">Field Name</label>
                             <input 
                                 className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                 type="text" 
@@ -590,7 +590,7 @@ export default class PasswordComponent extends Component {
                             /><br></br>
                         </div>
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="passwordrequired"><b>Mandatory</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="passwordrequired">Mandatory</label>
                             <input 
                                 type="checkbox" 
                                 className="mt-1 ml-2"
@@ -606,9 +606,9 @@ export default class PasswordComponent extends Component {
                         </div>
                         <span>  
                             {(!this.state.showAdvancedView) ?
-                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}><i className="fa fa-caret-down fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : (this.state.showAdvancedView) ?
-                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}><i className="fa fa-caret-up fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : ""}
                             </span>
                     </div>   
@@ -619,7 +619,7 @@ export default class PasswordComponent extends Component {
                     <div className="row justify-content-md-center">
                         <div className="col-md-12 text-center ">
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label for="passwordinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
+                                <label for="passwordinstructions" className="col-md-4 text-left ml-3 my-auto">Instructions</label>
                                 <textarea 
                                     className="form-control float-left col-md-8"
                                     id="passwordinstructions" 
@@ -633,7 +633,7 @@ export default class PasswordComponent extends Component {
                                 /><br></br>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Placeholder Text</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Placeholder Text</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                     type="text" 
@@ -647,7 +647,7 @@ export default class PasswordComponent extends Component {
                                 />
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="passwordprepend"><b>Prepend</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="passwordprepend">Prepend</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                     type="text" 
@@ -661,7 +661,7 @@ export default class PasswordComponent extends Component {
                                 />
                             </div> 
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Append</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Append</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                     type="text" 
@@ -695,7 +695,7 @@ export default class PasswordComponent extends Component {
                         }
                     }
                 > 
-                    <label className="nopadding" for="password"><i className="fa fa-expeditedssl float-left ml-3 mr-3" aria-hidden="true"></i><b>Password: {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPasswordIndex]["passwordLabel"] !== undefined) ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPasswordIndex]["passwordLabel"] : ""}</b></label><br></br>
+                    <label className="nopadding" for="password"><i className="fa fa-expeditedssl float-left ml-3 mr-3" aria-hidden="true"></i>Password: {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPasswordIndex]["passwordLabel"] !== undefined) ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPasswordIndex]["passwordLabel"] : ""}</label><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?
@@ -745,7 +745,7 @@ export default class PasswordComponent extends Component {
                 <div className="container bg-light justify-content-md-center mt-2 pt-3">
                     <div className="text-center">
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="passwordlabel"><b>Field Label</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="passwordlabel">Field Label</label>
                             <input 
                                 className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                 type="text" 
@@ -761,7 +761,7 @@ export default class PasswordComponent extends Component {
                             /><br></br>
                         </div>
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="passwordname"><b>Field Name</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="passwordname">Field Name</label>
                             <input 
                                 className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
                                 type="text" 
@@ -783,7 +783,7 @@ export default class PasswordComponent extends Component {
                             /><br></br>
                         </div>
                         <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto" for="passwordrequired"><b>Mandatory</b></label>
+                            <label className="col-md-4 text-left ml-3 my-auto" for="passwordrequired">Mandatory</label>
                             <input 
                                 type="checkbox" 
                                 className="mt-1 ml-2"
@@ -799,9 +799,9 @@ export default class PasswordComponent extends Component {
                         </div>
                         <span>  
                             {(!this.state.showAdvancedView) ?
-                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}><i className="fa fa-caret-down fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : (this.state.showAdvancedView) ?
-                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}><i className="fa fa-caret-up fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : ""}
                             </span>
                     </div>   
@@ -812,7 +812,7 @@ export default class PasswordComponent extends Component {
                     <div className="row justify-content-md-center">
                         <div className="col-md-12 text-center ">
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label for="passwordinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
+                                <label for="passwordinstructions" className="col-md-4 text-left ml-3 my-auto">Instructions</label>
                                 <textarea 
                                     className="form-control float-left col-md-8"
                                     id="passwordinstructions" 
@@ -826,7 +826,7 @@ export default class PasswordComponent extends Component {
                                 /><br></br>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Placeholder Text</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Placeholder Text</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                     type="text" 
@@ -840,7 +840,7 @@ export default class PasswordComponent extends Component {
                                 />
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="passwordprepend"><b>Prepend</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="passwordprepend">Prepend</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                     type="text" 
@@ -854,7 +854,7 @@ export default class PasswordComponent extends Component {
                                 />
                             </div> 
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto"><b>Append</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Append</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                     type="text" 

@@ -62,7 +62,7 @@ export default class AccordionComponent extends Component {
                         }
                     }
                 }>
-                    <label className="nopadding" for="accordion"><i className="fa fa-caret-square-o-down float-left ml-3 mr-3" aria-hidden="true"></i><b>Accordion: {(this.context.displayComponents[this.props.accordionIndex]["accordionLabel"] !== undefined) ? this.context.displayComponents[this.props.accordionIndex]["accordionLabel"] : ""}</b></label><br></br>
+                    <label className="nopadding" for="accordion"><i className="fa fa-caret-square-o-down float-left ml-3 mr-3" aria-hidden="true"></i>Accordion: {(this.context.displayComponents[this.props.accordionIndex]["accordionLabel"] !== undefined) ? this.context.displayComponents[this.props.accordionIndex]["accordionLabel"] : ""}</label><br></br>
                 </div> 
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?
@@ -194,9 +194,9 @@ export default class AccordionComponent extends Component {
                         </div>
                         <span>  
                             {(!this.state.showAdvancedView) ?
-                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}><i className="fa fa-caret-down fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : (this.state.showAdvancedView) ?
-                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}><i className="fa fa-caret-up fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : ""}
                             </span>
                     </div>
@@ -207,7 +207,7 @@ export default class AccordionComponent extends Component {
                     <div className="row justify-content-md-center">
                         <div className="col-md-12 text-center">
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label for="accordioninstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
+                                <label for="accordioninstructions" className="col-md-4 text-left ml-3 my-auto">Instructions</label>
                                 <textarea 
                                     className="form-control text-center" 
                                     id="accordioninstructions" 
@@ -222,7 +222,7 @@ export default class AccordionComponent extends Component {
                                 /><br></br>
                             </div> 
                             <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto" for="accordionopen"><b>Open</b></label><br></br>
+                                    <label className="col-md-4 text-left ml-3 my-auto" for="accordionopen">Open</label><br></br>
                                     <div className="col-md-8 mx-auto my-auto">
                                         <label className="switch" for="accordionopen">
                                         <input 
@@ -247,7 +247,7 @@ export default class AccordionComponent extends Component {
                                     </div>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto" for="accordionmultiexpand"><b>Multiexpand</b></label><br></br>
+                                    <label className="col-md-4 text-left ml-3 my-auto" for="accordionmultiexpand">Multiexpand</label><br></br>
                                     <div className="col-md-8 mx-auto my-auto">
                                         <label className="switch" for="accordionmultiexpand">
                                         <input 
@@ -272,7 +272,7 @@ export default class AccordionComponent extends Component {
                                     </div>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto" for="accordionendpoint"><b>Endpoint</b></label><br></br>
+                                    <label className="col-md-4 text-left ml-3 my-auto" for="accordionendpoint">Endpoint</label><br></br>
                                     <div className="col-md-8 mx-auto my-auto">
                                         <label className="switch" for="accordionendpoint">
                                         <input 
@@ -297,7 +297,7 @@ export default class AccordionComponent extends Component {
                                     </div>
                             </div>
                             {/* <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto" for="accordionconditional"><b>Conditional Logic</b></label><br></br>
+                                    <label className="col-md-4 text-left ml-3 my-auto" for="accordionconditional">Conditional Logic</label><br></br>
                                     <div className="col-md-8 mx-auto my-auto">
                                         <label className="switch" for="accordionconditionallogic">
                                         <input 

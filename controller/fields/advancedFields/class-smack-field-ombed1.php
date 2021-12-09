@@ -37,7 +37,7 @@ class SmackFieldEmbed1
 		$embed_div_id = 'embedDiv' . $field['field_index'];
 		
 		?>
-			<label for="oembed"><b><?php echo $smack_field_label ?></b></label>
+			<label for="oembed"><?php echo $smack_field_label ?></label>
 			
 		<?php
 			if(!empty($smack_field_instructions)){

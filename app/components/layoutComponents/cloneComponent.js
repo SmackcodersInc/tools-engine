@@ -96,7 +96,7 @@ export default class CloneComponent extends Component {
                         }
                     }
                 }>
-                    <label className="nopadding" for="clone"><svg className="float-left ml-3 mr-3" xmlns="http://www.w3.org/2000/svg" width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg><b>Clone: {(this.context.displayComponents[this.props.cloneFieldIndex]["cloneLabel"] !== undefined) ? this.context.displayComponents[this.props.cloneFieldIndex]["cloneLabel"] : ""}</b></label><br></br>
+                    <label className="nopadding" for="clone"><svg className="float-left ml-3 mr-3" xmlns="http://www.w3.org/2000/svg" width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>Clone: {(this.context.displayComponents[this.props.cloneFieldIndex]["cloneLabel"] !== undefined) ? this.context.displayComponents[this.props.cloneFieldIndex]["cloneLabel"] : ""}</label><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?
@@ -213,7 +213,7 @@ export default class CloneComponent extends Component {
                         </div>
             
             <div className="form-group col-md-12 d-flex pl-0">
-                                <label for="clonerequired" className="col-md-4 text-left ml-3 my-auto"><b>Mandatory</b></label>
+                                <label for="clonerequired" className="col-md-4 text-left ml-3 my-auto">Mandatory</label>
                                 <input 
                                     type="checkbox" 
                                     className="mt-1 ml-2"
@@ -229,9 +229,9 @@ export default class CloneComponent extends Component {
                             </div>
                             <span>  
                             {(!this.state.showAdvancedView) ?
-                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>Advanced<i className="fa fa-angle-double-down fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}><i className="fa fa-caret-down fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : (this.state.showAdvancedView) ?
-                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>Advanced<i className="fa fa-angle-double-up fa-lg px-2 py-2 mx-1 my-1" ></i></span>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}><i className="fa fa-caret-up fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
                             : ""}
                             </span>
             </div>
@@ -242,7 +242,7 @@ export default class CloneComponent extends Component {
                         <div className="row justify-content-md-center">
                             <div className="col-md-12 text-center">
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label for="cloneinstructions" className="col-md-4 text-left ml-3 my-auto"><b>Instructions</b></label>
+                                    <label for="cloneinstructions" className="col-md-4 text-left ml-3 my-auto">Instructions</label>
                                     <textarea 
                                         className="form-control float-left col-md-8"
                                         id="cloneinstructions" 
@@ -258,7 +258,7 @@ export default class CloneComponent extends Component {
                                 </div>
                                 
                                 <div className = "form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="clonefields"><b>Fields</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="clonefields">Fields</label>
                                 <input type="hidden" id="select-hidden" name="clonefields"   value={this.context.displayComponents[this.props.cloneFieldIndex]["cloneFields"]}></input>   
                                     <Select
                                     isMulti = {set_multiselect}
@@ -272,7 +272,7 @@ export default class CloneComponent extends Component {
                                 />
                                     </div>
                                     <div className = "form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto" for="clonedisplay"><b>Display</b></label>
+                                <label className="col-md-4 text-left ml-3 my-auto" for="clonedisplay">Display</label>
                                 <input type="hidden" id="select-hidden" name="clonedisplay"   value={this.context.displayComponents[this.props.cloneFieldIndex]["cloneDisplay"]}></input>   
                                     <Select
                                     style = "width:300px;"

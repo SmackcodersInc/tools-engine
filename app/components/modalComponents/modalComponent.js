@@ -2090,7 +2090,7 @@ export default class ModalComponent extends Component {
                         style={customStyles}  
                     >
                         <div className="d-flex justify-content-between">
-                            <h2 className="float-left">{this.state.groupName}</h2>
+                            <h2 className="float-left model_box_heading">{this.state.groupName}</h2>
                             <i className="fa fa-times float-right fa-lg p-1" aria-hidden="true" onClick={this.handleCloseModal}></i>
                         </div>
                         <div className="">
