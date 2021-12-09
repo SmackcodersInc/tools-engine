@@ -103,7 +103,8 @@ export default class CheckboxComponent extends Component {
         return(
             (this.state.checkboxFieldData.field_pagetype === "post") ?
             <div className="checkbox mb-3" id="checkbox">
-               <label style={{fontWeight: "bold"}} for="checkbox">{this.state.checkboxFieldData.field_label}</label><br></br>               
+               <label style={{fontWeight: "bold"}} for="checkbox">{this.state.checkboxFieldData.field_label}{(this.state.checkboxFieldData.field_required) === true ? <span style={{color: "red"}}> *</span> : ""}</label><br></br>         
+               {(this.state.checkboxFieldData.field_required_alert) === true ? <div style={{borderLeft: '6px solid red',padding: '10px',backgroundColor: '#FDEDEC', /* Red */color: 'red',marginBottom: '15px',}}>{this.state.checkboxFieldData.field_label} value is required</div> : ""}               
                 {(this.state.checkboxFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.checkboxFieldData.field_instructions}</p> : ""}
                 <input type="hidden" id="checkbox-hidden" name={this.state.checkboxFieldData.field_name}  value={(this.state.checkboxFieldData.field_value.length > 0) ? JSON.stringify(this.state.checkboxFieldData.field_value) : " "} ></input>
 

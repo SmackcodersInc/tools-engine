@@ -34,6 +34,10 @@ class SmackFieldGallery
     	$default_allowed_file_type[2]["label"] = 'gif';
 		$default_allowed_file_type[2]["value"]= 'image/gif';
 		$attachment_ids[2]['attach_id'] = 'test2';
+
+		if ($field['required'] === true && empty($smack_field_value)){
+			$required_message = true;
+		}
 		
 		if(!empty($field['preview_size']['value'])){
 			if($field['preview_size']['value'] == 'thumbnail'){
@@ -126,6 +130,8 @@ class SmackFieldGallery
 			'field_name' => $smack_field_name,
 			'field_label' => $smack_field_label,
 			'field_value' => $smack_field_values,
+			'field_required' => $field['required'],
+			'field_required_alert' => $required_message,
 			'image_source' => $get_gallery_url,
 			'field_instructions' => $smack_field_instructions,
 			'field_width' => $gallery_width,

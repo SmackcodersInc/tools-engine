@@ -89,7 +89,8 @@ export default class FileComponent extends Component {
 
             (this.state.fileFieldData.field_pagetype ==="post") ?
                 <div className="tools-engine mb-3" id="file">
-                   <label style={{fontWeight: "bold"}} for="file">{this.state.fileFieldData.field_label}</label><br></br>               
+                   <label style={{fontWeight: "bold"}} for="file">{this.state.fileFieldData.field_label}{(this.state.fileFieldData.field_required) === true ? <span style={{color: "red"}}> *</span> : ""}</label><br></br>         
+               {(this.state.fileFieldData.field_required_alert) === true ? <div style={{borderLeft: '6px solid red',padding: '10px',backgroundColor: '#FDEDEC', /* Red */color: 'red',marginBottom: '15px',}}>{this.state.fileFieldData.field_label} value is required</div> : ""}              
                     {(this.state.fileFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.fileFieldData.field_instructions}</p> : ""}
 
                     <input type="hidden" id="file-hidden" name={this.state.fileFieldData.field_name}  value={this.state.fileFieldData.field_value} ></input> 

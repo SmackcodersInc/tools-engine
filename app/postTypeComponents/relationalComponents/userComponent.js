@@ -17,7 +17,8 @@ export default class UserComponent extends Component {
         return(
           (this.state.userFieldData.field_pagetype === "post") ?
           <div className='form-group mb-3'>
-           <label style={{fontWeight: "bold"}} for="user">{this.state.userFieldData.field_label}</label><br></br> 
+           <label style={{fontWeight: "bold"}} for="user">{this.state.userFieldData.field_label}{(this.state.userFieldData.field_required) === true ? <span style={{color: "red"}}> *</span> : ""}</label><br></br>         
+               {(this.state.userFieldData.field_required_alert) === true ? <div style={{borderLeft: '6px solid red',padding: '10px',backgroundColor: '#FDEDEC', /* Red */color: 'red',marginBottom: '15px',}}>{this.state.userFieldData.field_label} value is required</div> : ""}
             {(this.state.userFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.userFieldData.field_instructions}</p> : ""}
             <input type="hidden" id="user-hidden" name={this.state.userFieldData.field_name}  value={JSON.stringify(this.state.userFieldData.field_value)}></input>   
             <Select

@@ -90,7 +90,8 @@ frame.on('insert', function() {
         return(
             (this.state.imageFieldData.field_pagetype ==="post") ?
                 <div className="tools-engine mb-3" id="image">
-                    <label style={{fontWeight: "bold"}} for="image">{this.state.imageFieldData.field_label}</label><br></br>         
+                    <label style={{fontWeight: "bold"}} for="image">{this.state.imageFieldData.field_label}{(this.state.imageFieldData.field_required) === true ? <span style={{color: "red"}}> *</span> : ""}</label><br></br>         
+               {(this.state.imageFieldData.field_required_alert) === true ? <div style={{borderLeft: '6px solid red',padding: '10px',backgroundColor: '#FDEDEC', /* Red */color: 'red',marginBottom: '15px',}}>{this.state.imageFieldData.field_label} value is required</div> : ""}        
                     {(this.state.imageFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.imageFieldData.field_instructions}</p> : ""}
 
                     <input type="hidden" id="image-hidden" name={this.state.imageFieldData.field_name}  value={this.state.imageFieldData.field_value} ></input> 

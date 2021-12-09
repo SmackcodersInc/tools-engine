@@ -81,7 +81,9 @@ class SmackFieldRepeater
         $repeater_id = "tools-engine-" . $field['field_index'];
 		
 		?><div 
-				id="<?php echo $repeater_id ?>"  
+				id="<?php echo $repeater_id ?>" 
+				field-required =  "<?php echo $field['required'] ?>"
+				repeatFieldRequiredAlert = "<?php echo $field['required'] ?>"
 				data-label="<?php echo $smack_field_label ?>" 
 				data-name="<?php echo $smack_field_name ?>" 
 				data-page-type="<?php echo $page_type ?>"	

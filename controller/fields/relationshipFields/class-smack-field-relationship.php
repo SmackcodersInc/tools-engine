@@ -76,10 +76,16 @@ class SmackFieldRelationship
 		// 	$smack_relationship_minimum_posts = $field['minimum_posts'];
 		// }
 
+		if ($field['required'] === true && empty($smack_field_value)){
+			$required_message = true;
+		}
+
 		$relational_field_array = array (
 			'field_name' => $smack_field_name,
 			'field_label' => $smack_field_label,
 			'field_value' => json_encode($field_arr),
+			'field_required' => $field['required'],
+			'field_required_alert' => $required_message,
 			'field_instructions' => $smack_field_instructions,
 			'field_taxos' => json_encode($get_taxonomies),
 			'field_filters' => json_encode($get_filer_array),

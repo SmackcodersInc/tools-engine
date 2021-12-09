@@ -20,6 +20,7 @@ class PostView
 	protected static $instance = null,$widgetInst,$smacktypeInst,$attachInst,$comInst,$plugin,$helperInst,$groupInst,$formTaxInst,$fieldInst,$formmenuInst,$ultimatefield,$userInst;
 	protected static $smackHelperInst = null;
 	public $selected_image = '';
+	public $valid = false;
 
 	/**
 	 * PostView constructor.
@@ -1032,8 +1033,52 @@ public static function renderFieldWrap( $field, $element = 'div', $instruction =
 			$post_id = intval($_POST['ID']);
 		}
 
-		
-		
+
+		if ($post->post_type === 'post'  && !empty($_POST)) {
+			// $valid = false;
+
+			global $wpdb;
+			$postContent = $wpdb->get_results("SELECT post_content , post_name FROM {$wpdb->prefix}posts WHERE (post_type = 'smack-field') AND post_title <> 'Auto Draft'");
+
+			$content_array = array();
+			foreach ($postContent as $post){
+				$content_array = unserialize($post->post_content);
+				if($content_array['required'] === true){
+					$name_array[] = $post->post_name;
+				}
+			}
+
+			$array_key_meta = array_keys($_POST);
+			foreach ($array_key_meta as $array_key){
+				foreach($name_array as $name){
+					if (strstr($array_key,$name) != null){
+						$metaKey = $array_key;
+						$meta_value = $_POST[$metaKey];
+						if (empty($meta_value)){
+							$empty_values_array[] = $metaKey;
+						}
+					}
+				}
+			}
+			if (!empty($empty_values_array)){
+				$GLOBALS['valid'] = true;
+				add_filter( 'post_updated_messages', array(self::$instance,'save_field_data'));
+			}
+			else{
+				$GLOBALS['valid'] = false;
+			}
+			
+		}
+
+		if ($GLOBALS['valid']){
+
+			remove_action('save_post', array(self::$instance,'save_field_data'));
+
+			wp_update_post(array('ID' => $post_id, 'post_status' => 'draft'));
+
+			// re-hook this function
+			add_action('save_post', array(self::$instance,'save_field_data'));
+		}
 		self::$instance->saveFieldsMeta($post_id, 'post');
 		// self::$instamce->checkRequiredFields();
 

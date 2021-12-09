@@ -81,6 +81,8 @@ class SmackFieldDateTime
 				'field_label' => $smack_field_label,
 				'field_value' => $smack_field_value,
 				'field_instructions' => $smack_field_instructions,
+				'field_required' => $field['required'],
+				'field_required_alert' => $required_message,
 				'field_display_date' => $datetimepicker_display_date,
 				'field_display_time' => $datetimepicker_display_time,
 				'field_display_type' => $display_type,
@@ -122,10 +124,17 @@ class SmackFieldDateTime
 				$datepicker_display_format = 'MM/dd/yyyy';
 			}
 	
+
+		if ($field['required'] === true && empty($smack_field_value)){
+			$required_message = true;
+		}
+		
 			$date_field_array = array(
 				'field_name' => $smack_field_name,
 				'field_label' => $smack_field_label,
 				'field_value' => $smack_field_value,
+				'field_required' => $$field['required'],
+				'field_required_alert' => $required_message,
 				'field_instructions' => $smack_field_instructions,
 				'field_display_format' => $datepicker_display_format,
 				'field_pagetype' => $page_type,

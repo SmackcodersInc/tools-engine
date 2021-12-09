@@ -22,7 +22,8 @@ export default class SelectComponent extends Component {
         return(
             (this.state.selectFieldData.field_pagetype === "post") ?
             <div className="tools-engine mb-3" id="select">
-               <label style={{fontWeight: "bold"}} for="select">{this.state.selectFieldData.field_label}</label><br></br>               
+               <label style={{fontWeight: "bold"}} for="select">{this.state.selectFieldData.field_label}{(this.state.selectFieldData.field_required) === true ? <span style={{color: "red"}}> *</span> : ""}</label><br></br>         
+               {(this.state.selectFieldData.field_required_alert) === true ? <div style={{borderLeft: '6px solid red',padding: '10px',backgroundColor: '#FDEDEC', /* Red */color: 'red',marginBottom: '15px',}}>{this.state.selectFieldData.field_label} value is required</div> : ""}               
                 {(this.state.selectFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.selectFieldData.field_instructions}</p> : ""}
                 <input type="hidden" id="select-hidden" name={this.state.selectFieldData.field_name}  value={JSON.stringify(this.state.selectFieldData.field_value)}></input>   
                 <Select

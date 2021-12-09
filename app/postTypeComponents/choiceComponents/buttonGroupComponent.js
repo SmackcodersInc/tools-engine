@@ -38,7 +38,8 @@ export default class ButtonGroupComponent extends Component {
         return(
             (this.state.buttonGroupFieldData.field_pagetype === "post") ?
             <div className="tools-engine mb-3">
-               <label style={{fontWeight: "bold"}} for="checkbox">{this.state.buttonGroupFieldData.field_label}</label><br></br>               
+               <label style={{fontWeight: "bold"}} for="checkbox">{this.state.buttonGroupFieldData.field_label}{(this.state.buttonGroupFieldData.field_required) === true ? <span style={{color: "red"}}> *</span> : ""}</label><br></br>         
+               {(this.state.buttonGroupFieldData.field_required_alert) === true ? <div style={{borderLeft: '6px solid red',padding: '10px',backgroundColor: '#FDEDEC', /* Red */color: 'red',marginBottom: '15px',}}>{this.state.buttonGroupFieldData.field_label} value is required</div> : ""}               
                 {(this.state.buttonGroupFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.buttonGroupFieldData.field_instructions}</p> : ""}
                 <input type="hidden" id="button-group-hidden" name={this.state.buttonGroupFieldData.field_name}  value={this.state.buttonGroupFieldData.field_value}/>
                     

@@ -41,7 +41,8 @@ export default class NumberComponent extends Component {
             (this.state.numberFieldData.field_pagetype === "post") ?
             
             <div className="tools-engine mb-3" id="number">
-               <label style={{fontWeight: "bold"}} for="number">{this.state.numberFieldData.field_label}</label><br></br>               
+               <label style={{fontWeight: "bold"}} for="number">{this.state.numberFieldData.field_label}{(this.state.numberFieldData.field_required) === true ? <span style={{color: "red"}}> *</span> : ""}</label><br></br>         
+               {(this.state.numberFieldData.field_required_alert) === true ? <div style={{borderLeft: '6px solid red',padding: '10px',backgroundColor: '#FDEDEC', /* Red */color: 'red',marginBottom: '15px',}}>{this.state.numberFieldData.field_label} value is required</div> : ""}               
                 {(this.state.numberFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.numberFieldData.field_instructions}</p> : ""} 
                 <div className={this.getClassName()}>
                     

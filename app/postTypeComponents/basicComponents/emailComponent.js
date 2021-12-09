@@ -41,7 +41,8 @@ export default class EmailComponent extends Component {
         return(
             (this.state.emailFieldData.field_pagetype === "post") ?
             <div className="tools-engine mb-3" id="email">
-               <label style={{fontWeight: "bold"}} for="email">{this.state.emailFieldData.field_label}</label><br></br>               
+               <label style={{fontWeight: "bold"}} for="email">{this.state.emailFieldData.field_label}{(this.state.emailFieldData.field_required) === true ? <span style={{color: "red"}}> *</span> : ""}</label><br></br>         
+               {(this.state.emailFieldData.field_required_alert) === true ? <div style={{borderLeft: '6px solid red',padding: '10px',backgroundColor: '#FDEDEC', /* Red */color: 'red',marginBottom: '15px',}}>{this.state.emailFieldData.field_label} value is required</div> : ""}               
                 {(this.state.emailFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.emailFieldData.field_instructions}</p> : ""}
                 
                 <div className={this.getClassName()}>

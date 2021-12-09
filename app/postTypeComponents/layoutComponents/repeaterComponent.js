@@ -35,6 +35,8 @@ export default class RepeaterComponent extends Component {
     constructor(props) {
         super(props);
         this.state = {
+            repeaterFieldRequired : this.props.repeatFieldRequired,
+            repeaterFieldRequiredAlert : this.props.repeatFieldRequiredAlert,
             repeatFieldLabel: this.props.repeatFieldLabel,
             repeatFieldName: this.props.repeatFieldName,
             repeatFieldInstructions: this.props.repeatFieldInstructions,              
@@ -268,7 +270,8 @@ export default class RepeaterComponent extends Component {
         return(
             (this.state.repeatFieldPageType === "post") ?
             <div className="tools-engine mb-3" id="text">
-             {/*   <label style={{fontWeight: "bold"}} for="text">{this.props.repeatFieldLabel}</label><br></br>    */}            
+               <label style={{fontWeight: "bold"}} for="text">{this.props.repeatFieldLabel}{(this.state.repeaterFieldRequired) === true ? <span style={{color: "red"}}> *</span> : ""}</label><br></br>         
+               {(this.state.repeaterFieldRequiredAlert) === true ? <div style={{borderLeft: '6px solid red',padding: '10px',backgroundColor: '#FDEDEC', /* Red */color: 'red',marginBottom: '15px',}}>{this.state.repeatFieldLabel} value is required</div> : ""}               
                 {(this.state.repeatFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.repeatFieldInstructions}</p> : ""}
                 <input type="hidden" id="repeater-hidden" name={this.state.repeatFieldName}  value={this.state.showRowArray.length}></input>
                 <div>

@@ -384,7 +384,8 @@ export default class GalleryComponent extends Component {
         return(
             (this.state.galleryFieldData.field_pagetype ==="post") ?
                 <div className="tools-engine mb-3" id="image">
-                   <label style={{fontWeight: "bold"}} for="image">{this.state.galleryFieldData.field_label}</label><br></br>               
+                   <label style={{fontWeight: "bold"}} for="image">{this.state.galleryFieldData.field_label}{(this.state.galleryFieldData.field_required) === true ? <span style={{color: "red"}}> *</span> : ""}</label><br></br>         
+               {(this.state.galleryFieldData.field_required_alert) === true ? <div style={{borderLeft: '6px solid red',padding: '10px',backgroundColor: '#FDEDEC', /* Red */color: 'red',marginBottom: '15px',}}>{this.state.galleryFieldData.field_label} value is required</div> : ""}               
                     {(this.state.galleryFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.galleryFieldData.field_instructions}</p> : ""}
 
                     <input type="hidden" id={this.state.galleryFieldData.field_hidden_id} name={this.state.galleryFieldData.field_name}  value={this.state.galleryFieldData.field_value} ></input> 

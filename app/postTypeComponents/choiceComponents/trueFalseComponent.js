@@ -24,7 +24,8 @@ export default class TrueFalseComponent extends Component {
         return(
             (this.state.trueFalseFieldData.field_pagetype === "post") ?
             <div className="checkbox mb-3 ram can"  id="checkbox">
-               <label style={{fontWeight: "bold"}} for="checkbox">{this.state.trueFalseFieldData.field_label}</label><br></br>               
+               <label style={{fontWeight: "bold"}} for="checkbox">{this.state.trueFalseFieldData.field_label}{(this.state.trueFalseFieldData.field_required) === true ? <span style={{color: "red"}}> *</span> : ""}</label><br></br>         
+               {(this.state.trueFalseFieldData.field_required_alert) === true ? <div style={{borderLeft: '6px solid red',padding: '10px',backgroundColor: '#FDEDEC', /* Red */color: 'red',marginBottom: '15px',}}>{this.state.trueFalseFieldData.field_label} value is required</div> : ""}              
                 {(this.state.trueFalseFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.trueFalseFieldData.field_instructions}</p> : ""}
                 <input type="hidden" id="true-false-hidden" name={this.state.trueFalseFieldData.field_name}  value={this.state.trueFalseFieldData.field_value} ></input> 
                     <div>

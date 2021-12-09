@@ -821,6 +821,8 @@ document.addEventListener('DOMContentLoaded', function() {
                             
                     <AppProvider>
                         <RepeaterComponent 
+                        repeatFieldRequired = {document.getElementById(divTagNames[i].id).getAttribute('field-required')}
+                        repeatFieldRequiredAlert = {document.getElementById(divTagNames[i].id).getAttribute('field-required-alert')}
                         repeatFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
                         repeatFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
                         repeatFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}

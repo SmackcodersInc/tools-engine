@@ -111,12 +111,18 @@ class SmackFieldImage
 		}
 	}
 
+	if ($field['required'] === true && empty($smack_field_value)){
+		$required_message = true;
+	}
+
         $image_id = "tools-engine-" . $field['field_index'];
 
         $image_field_array = array(
 			'field_name' => $smack_field_name,
 			'field_label' => $smack_field_label,
 			'field_id' => $smack_field_value,
+			'field_required' => $field['required'],
+			'field_required_alert' => $required_message,
             'field_url' => $get_image_url,
 			'field_instructions' => $smack_field_instructions,
 			'field_width' => $image_width,

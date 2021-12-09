@@ -29,12 +29,13 @@ export default class DateTimePickerComponent extends Component {
 
     render() {
         {console.log("Inside datetimepicker Field", this.state.dateTimeFieldData.field_value)}
-        {console.log("Inside datetimepicker display Field", this.state.dateTimeFieldData.field_display_date)}
+        {console.log("Inside datetimepicker display Field", this.state.dateTimeFieldData)}
        
         return(
             (this.state.dateTimeFieldData.field_pagetype === "post") ?
             <div className="tools-engine mb-3" id="datetimepicker">
-               <label style={{fontWeight: "bold"}} for="datetimepicker">{this.state.dateTimeFieldData.field_label}</label><br></br>
+               <label style={{fontWeight: "bold"}} for="datetimepicker">{this.state.dateTimeFieldData.field_label}{(this.state.dateTimeFieldData.field_required) === true ? <span style={{color: "red"}}> *</span> : ""}</label><br></br>         
+               {(this.state.dateTimeFieldData.field_required_alert) === true ? <div style={{borderLeft: '6px solid red',padding: '10px',backgroundColor: '#FDEDEC', /* Red */color: 'red',marginBottom: '15px',}}>{this.state.dateTimeFieldData.field_label} value is required</div> : ""}
                 {(this.state.dateTimeFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.dateTimeFieldData.field_instructions}</p> : ""}
                 <input type="hidden" id="datetimepicker-hidden" name={this.state.dateTimeFieldData.field_name}  value={moment(this.state.dateTimeFieldData.field_value).format('MM/DD/YYYY h:mm A')}></input>
                 <Datetime

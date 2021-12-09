@@ -22,7 +22,8 @@ export default class PageLinkComponent extends Component {
         return(
             (this.state.pageLinkFieldPageType === "post") ?
             <div className='form-group'>
-              <label style={{fontWeight: "bold"}} for="pagelink">{this.state.pagelinkFieldLabel}</label><br></br>
+              <label style={{fontWeight: "bold"}} for="pagelink">{this.state.pagelinkFieldLabel}{(this.state.textFieldData.field_required) === true ? <span style={{color: "red"}}> *</span> : ""}</label><br></br>         
+               {(this.state.textFieldData.field_required_alert) === true ? <div style={{borderLeft: '6px solid red',padding: '10px',backgroundColor: '#FDEDEC', /* Red */color: 'red',marginBottom: '15px',}}>{this.state.textFieldData.field_label} value is required</div> : ""}
               {(this.state.pageLinkFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.pageLinkFieldInstructions}</p> : ""}
               <input type="hidden" id="pagelink-hidden" name={this.state.pagelinkFieldName}  value={JSON.stringify(this.state.selectedOption)}></input>   
               <Select

@@ -110,7 +110,8 @@ export default class CloneComponent extends Component {
              :
              
              <div className="tools-engine mb-3" id="text">
-                <label style={{fontWeight: "bold"}} for="text">{this.props.cloneFieldLabel}</label><br></br>                
+                <label style={{fontWeight: "bold"}} for="text">{this.props.cloneFieldLabel}{(this.state.cloneFieldFields.field_required) === true ? <span style={{color: "red"}}> *</span> : ""}</label><br></br>         
+               {(this.state.cloneFieldFields.field_required_alert) === true ? <div style={{borderLeft: '6px solid red',padding: '10px',backgroundColor: '#FDEDEC', /* Red */color: 'red',marginBottom: '15px',}}>{this.state.cloneFieldFields.field_label} value is required</div> : ""}                
                 {(this.state.cloneFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.cloneFieldInstructions}</p> : ""}
                    {/* <div style={{border: "1px solid blue", width: "200px", height: "80px"}}></div>       */}
                     <div className="border col-md-12">

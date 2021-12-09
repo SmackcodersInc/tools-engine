@@ -33,10 +33,16 @@ class SmackFieldLink
 							);
 		}
 
+		if ($field['required'] === true && empty($smack_field_value)){
+			$required_message = true;
+		}
+
 		$get_titles = self::$helperInst->get_all_post_titles('link');
 		$link_field_array = array (
 			'field_name' => $smack_field_name,
 			'field_label' => $smack_field_label,
+			'field_required' => $field['required'],
+			'field_required_alert' => $required_message,
 			'field_value' => json_encode($smack_field_value),
 			'field_instructions' => $smack_field_instructions,
 			'field_page_type' => $page_type,
