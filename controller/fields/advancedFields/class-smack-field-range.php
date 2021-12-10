@@ -26,7 +26,6 @@ class SmackFieldRange
 		$range_id = "tools-engine-" . $field['field_index'];
 
 
-		error_log(print_r(array('Range_Data' => $field), true), 3, '/var/log/error.log');
 		if ($field['required'] === true && empty($smack_field_value)){
 			$required_message = true;
 		}

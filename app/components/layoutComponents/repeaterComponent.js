@@ -660,7 +660,7 @@ export default class RepeaterComponent extends Component {
                         }
                     }
                 >        
-                    <label className="nopadding" for="repeaterfield"> <i class="fa fa-repeat float-left ml-3 mr-3" aria-hidden="true"></i> Repeater : {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterLabel"] !== undefined) ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterLabel"] : "" }</label><br></br>
+                    <b><label className="nopadding" for="repeaterfield"> <i class="fa fa-repeat float-left ml-3 mr-3" aria-hidden="true"></i> Repeater : {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterLabel"] !== undefined) ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterLabel"] : "" }</label></b><br></br>
                 </div>
                 
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">

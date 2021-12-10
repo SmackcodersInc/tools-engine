@@ -676,7 +676,7 @@ export default class GroupComponent extends Component {
                         }
                     }
                 }>
-                    <label className="nopadding" for="group"><i className="fa fa-users float-left ml-3 mr-3" aria-hidden="true"></i> Group: {(this.context.displayComponents[this.props.groupFieldIndex]["groupLabel"] !== undefined) ? this.context.displayComponents[this.props.groupFieldIndex]["groupLabel"] : ""}</label><br></br>
+                    <b><label className="nopadding" for="group"><i className="fa fa-users float-left ml-3 mr-3" aria-hidden="true"></i> Group: {(this.context.displayComponents[this.props.groupFieldIndex]["groupLabel"] !== undefined) ? this.context.displayComponents[this.props.groupFieldIndex]["groupLabel"] : ""}</label></b><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?
