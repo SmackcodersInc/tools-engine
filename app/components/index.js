@@ -1721,6 +1721,13 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonFileArray"] = response.data.fields[i].sub_fields[j].return_format[0].fileArray;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonFileUrl"] = response.data.fields[i].sub_fields[j].return_format[1].fileUrl;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["radiobuttonFileId"] = response.data.fields[i].sub_fields[j].return_format[2].fileId;
+
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["fileLibrary"] = response.data.fields[i].sub_fields[j].library;                        
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["libraryAll"] = response.data.fields[i].sub_fields[j].all;
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["libraryUploadtoPost"] = response.data.fields[i].sub_fields[j].uploadedToPost;
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["fileMinimumSize"] = response.data.fields[i].sub_fields[j].minimum;
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["fileMaximumSize"] = response.data.fields[i].sub_fields[j].maximum;
+
                                         this.context.displayComponents[i]["groupSubGroups"][j]["flagclone"] = response.data.fields[i].sub_fields[j].flagclone,
                                         this.context.displayComponents[i]["groupSubGroups"][j]["cloneIndex"] = response.data.fields[i].sub_fields[j].cloneIndex,
                 
@@ -2502,6 +2509,12 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonFileArray"] = response.data.fields[i].sub_fields[j].return_format[0].fileArray;
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonFileUrl"] = response.data.fields[i].sub_fields[j].return_format[1].fileUrl;
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["radiobuttonFileId"] = response.data.fields[i].sub_fields[j].return_format[2].fileId;
+
+                                        this.context.displayComponents[i]["repeaterSubFields"][j]["fileLibrary"] = response.data.fields[i].sub_fields[j].library;                        
+                                        this.context.displayComponents[i]["repeaterSubFields"][j]["libraryAll"] = response.data.fields[i].sub_fields[j].all;
+                                        this.context.displayComponents[i]["repeaterSubFields"][j]["libraryUploadtoPost"] = response.data.fields[i].sub_fields[j].uploadedToPost;
+                                        this.context.displayComponents[i]["repeaterSubFields"][j]["fileMinimumSize"] = response.data.fields[i].sub_fields[j].minimum;
+                                        this.context.displayComponents[i]["repeaterSubFields"][j]["fileMaximumSize"] = response.data.fields[i].sub_fields[j].maximum;
                             
                                         // this.context.displayComponents[i]["repeaterSubFields"][j]["imageConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
                                         // this.context.displayComponents[i]["repeaterSubFields"][j]["imageWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];

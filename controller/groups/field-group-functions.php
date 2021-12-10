@@ -734,11 +734,18 @@ class FieldGroup
 		$missing_array = [];
 			foreach($field as $field_key => $field_value){
 				foreach($field_value as $field_per_value){
-					if(empty($field_per_value[3]['label'])){
-						array_push($missing_array, $field_per_value[5]['type']);
+					if (array_keys($field_per_value[5])[0] === 'label'){
+						if(empty($field_per_value[5]['label'])){
+							array_push($missing_array, $field_per_value[7]['type']);
+						}
+					}
+					else{
+						if(empty($field_per_value[3]['label'])){
+							array_push($missing_array, $field_per_value[5]['type']);
+						}
 					}
 
-			/** For Repeater Field */		
+					/** For Repeater Field */		
 					if($field_per_value[5]['type'] == 'repeater') {
 						if(!empty($field_per_value[8]['sub_fields'])){
 							foreach($field_per_value[8]['sub_fields'] as $sub_index => $sub_data){
@@ -752,18 +759,18 @@ class FieldGroup
 						}
 					}
 					/** For Group Field */		
-						if($field_per_value[5]['type'] == 'group') {
-							if(!empty($field_per_value[8]['sub_fields'])){
-								foreach($field_per_value[8]['sub_fields'] as $sub_index => $sub_data){
-									foreach($sub_data as $key => $field_data){
-										if(empty($field_data[3]['label'])){
-											$gp_missing = 'gp_'. $field_data[5]['type'];
-											array_push($missing_array,$gp_missing);
-										}
+					if($field_per_value[5]['type'] == 'group') {
+						if(!empty($field_per_value[8]['sub_fields'])){
+							foreach($field_per_value[8]['sub_fields'] as $sub_index => $sub_data){
+								foreach($sub_data as $key => $field_data){
+									if(empty($field_data[3]['label'])){
+										$gp_missing = 'gp_'. $field_data[5]['type'];
+										array_push($missing_array,$gp_missing);
 									}
 								}
 							}
 						}
+					}
 				}
 		    }
 			

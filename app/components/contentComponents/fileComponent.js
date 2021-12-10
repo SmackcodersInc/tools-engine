@@ -161,6 +161,16 @@ export default class FileComponent extends Component {
                 ]
                 this.context.setDisplayComponents(this.context.displayComponents);
             }
+            if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex]["fileLibrary"] == undefined &&
+            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex]["libraryall"] == undefined) {
+                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex]["libraryAll"] = true;
+                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex]["libararyUploadtoPost"] = false;
+                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex]["fileLibrary"] = [
+                    { "all": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex]["libraryAll"] },
+                    { "uploadedToPost": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex]["libararyUploadtoPost"] }
+                ]
+                this.context.setDisplayComponents(this.context.displayComponents); 
+            }
         }
         else if(this.context.displayComponents[this.props.repeaterFieldIndex] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].length > 0) {
             if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterFileIndex]["radiobuttonFileArray"] == undefined){
@@ -173,6 +183,16 @@ export default class FileComponent extends Component {
                     { "fileId": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterFileIndex]["radiobuttonFileId"] }
                 ]
                 this.context.setDisplayComponents(this.context.displayComponents);
+            }
+            if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterFileIndex]["fileLibrary"] == undefined &&
+            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterFileIndex]["libraryall"] == undefined) {
+                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterFileIndex]["libraryAll"] = true;
+                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterFileIndex]["libararyUploadtoPost"] = false;
+                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterFileIndex]["fileLibrary"] = [
+                    { "all": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterFileIndex]["libraryAll"] },
+                    { "uploadedToPost": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterFileIndex]["libararyUploadtoPost"] }
+                ]
+                this.context.setDisplayComponents(this.context.displayComponents); 
             }
         }
     }
@@ -368,9 +388,9 @@ export default class FileComponent extends Component {
                         </div>
                         <span>  
                             {(!this.state.showAdvancedView) ?
-                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}><i className="fa fa-caret-down fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>&nbsp;<i className="fa fa-caret-down fa-lg my-1 pb-3"></i> &nbsp;&nbsp;&nbsp;Advanced</span>
                             : (this.state.showAdvancedView) ?
-                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}><i className="fa fa-caret-up fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>&nbsp;<i className="fa fa-caret-up fa-lg my-1 pb-3"></i> &nbsp;&nbsp;&nbsp;Advanced</span>
                             : ""}
                             </span>
                     </div>
@@ -848,9 +868,9 @@ export default class FileComponent extends Component {
                         </div>
                         <span>  
                             {(!this.state.showAdvancedView) ?
-                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}><i className="fa fa-caret-down fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>&nbsp;<i className="fa fa-caret-down fa-lg my-1 pb-3"></i> &nbsp;&nbsp;&nbsp;Advanced</span>
                             : (this.state.showAdvancedView) ?
-                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}><i className="fa fa-caret-up fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>&nbsp;<i className="fa fa-caret-up fa-lg my-1 pb-3"></i> &nbsp;&nbsp;&nbsp;Advanced</span>
                             : ""}
                             </span>
                     </div>
@@ -949,6 +969,100 @@ export default class FileComponent extends Component {
                                             } 
                                 />
                                 <label className="mx-auto my-auto" for="fileidarrayreturnvalue">File id</label>
+                            </div>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Library</b></label><br></br>
+                                <input 
+                                    type="radio" 
+                                    className="mt-1 ml-2"
+                                    id="libraryall" 
+                                    value="libraryall" 
+                                    checked={
+                                        (this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex]["libraryAll"] == undefined)
+                                        ? ((this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex]["fileLibrary"] != undefined)
+                                        ? this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex]["libraryAll"] = 
+                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex]["fileLibrary"][0]['all']
+                                        : true)
+                                        : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex]["libraryAll"]
+                                    } 
+                                    onClick={(event)=>{ 
+                                                        if(event.target.checked) { 
+                                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex]["libraryAll"] = event.target.checked; 
+                                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex]["libararyUploadtoPost"] = false;
+                                                                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex]["fileLibrary"] = [
+                                                                    { "all": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex]["libraryAll"] },
+                                                                    { "uploadedToPost": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex]["libararyUploadtoPost"] }
+                                                                ]
+                                                            this.context.setDisplayComponents(this.context.displayComponents); 
+                                                        } 
+                                                    }
+                                            }
+                                />
+                                <label for="libraryall">All</label>
+
+                                <input 
+                                    type="radio" 
+                                    className="mt-1 ml-2"
+                                    id="libraryall" 
+                                    value="libraryall"
+                                    checked={
+                                        (this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex]["libararyUploadtoPost"] == undefined)
+                                        ? ((this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex]["fileLibrary"] != undefined)
+                                        ? this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex]["libararyUploadtoPost"] = 
+                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex]["fileLibrary"][1]['uploadedToPost']
+                                        : true)
+                                        : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex]["libararyUploadtoPost"]
+                                    } 
+                                    onClick={(event)=>{ 
+                                                        if(event.target.checked) { 
+                                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex]["libararyUploadtoPost"] = event.target.checked; 
+                                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex]["libraryAll"] = false;
+                                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex]["fileLibrary"] = [
+                                                                { "all": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex]["libraryAll"] },
+                                                                { "uploadedToPost": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex]["libararyUploadtoPost"] }
+                                                            ]
+                                                            this.context.setDisplayComponents(this.context.displayComponents); 
+                                                        }
+                                                    }
+                                            }
+                                />
+                                <label for="libraryall">Uploaded to post</label>
+                            </div>
+                            <div className="form-group col-md-12 d-flex pl-0">  
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Minimum</b></label><br></br>
+                                    <label>File size</label> 
+                                    <input 
+                                        type="number" 
+                                        id="fileminimumsize" 
+                                        className="form-control ml-2"
+                                        name="fileminimumsize" 
+                                        value={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex]["fileMinimumSize"]}
+                                        onChange={(event)=>{ 
+                                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex]["fileMinimumSize"] =event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                                        }
+                                                }
+                                    >
+                                    </input>
+                                    <label className="ml-1">KB</label><br></br>
+                            </div>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Maximum</b></label><br></br>
+                                    <label>File size</label>
+                                    <input 
+                                        type="number" 
+                                        className="form-control ml-2"
+                                        id="filemaximumsize" 
+                                        name="filemaximumsize" 
+                                        value={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex]["fileMaximumSize"]}
+                                        onChange={(event)=>{ 
+                                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex]["fileMaximumSize"] =event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                                        }
+                                                }
+                                    >
+                                    </input>
+                                    <label className="ml-1">KB</label><br></br>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto" for="filefiletype">Allowed file types</label>
@@ -1095,9 +1209,9 @@ export default class FileComponent extends Component {
                         </div>
                         <span>  
                             {(!this.state.showAdvancedView) ?
-                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}><i className="fa fa-caret-down fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
+                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>&nbsp;<i className="fa fa-caret-down fa-lg my-1 pb-3"></i> &nbsp;&nbsp;&nbsp;Advanced</span>
                             : (this.state.showAdvancedView) ?
-                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}><i className="fa fa-caret-up fa-lg my-1 pb-3"></i> &nbsp;Advanced</span>
+                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>&nbsp;<i className="fa fa-caret-up fa-lg my-1 pb-3"></i> &nbsp;&nbsp;&nbsp;Advanced</span>
                             : ""}
                             </span>
                     </div>
@@ -1196,6 +1310,100 @@ export default class FileComponent extends Component {
                                             } 
                                 />
                                 <label className="mx-auto my-auto" for="fileidarrayreturnvalue">File id</label>
+                            </div>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Library</b></label><br></br>
+                                <input 
+                                    type="radio" 
+                                    className="mt-1 ml-2"
+                                    id="libraryall" 
+                                    value="libraryall"
+                                    checked={
+                                        (this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterFileIndex]["libraryAll"] == undefined)
+                                        ? ((this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterFileIndex]["fileLibrary"] != undefined)
+                                        ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterFileIndex]["libraryAll"] = 
+                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterFileIndex]["fileLibrary"][0]['all']
+                                        : true)
+                                        : this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterFileIndex]["libraryAll"]
+                                       } 
+                                    onClick={(event)=>{ 
+                                                        if(event.target.checked) { 
+                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterFileIndex]["libraryAll"] = event.target.checked; 
+                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterFileIndex]["libraryUploadtoPost"] = false; 
+                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterFileIndex]["fileLibrary"] = [
+                                                                { "all": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterFileIndex]["libraryAll"] },
+                                                                { "uploadedToPost": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterFileIndex]["libraryUploadtoPost"] }
+                                                            ]
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                                        }
+                                                    }
+                                            }
+                                />
+                                <label for="libraryall">All</label>
+
+                                <input 
+                                    type="radio" 
+                                    className="mt-1 ml-2"
+                                    id="libraryall" 
+                                    value="libraryall" 
+                                    checked={
+                                        (this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterFileIndex]["libraryUploadtoPost"] == undefined)
+                                        ? ((this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterFileIndex]["fileLibrary"] != undefined)
+                                        ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterFileIndex]["libraryUploadtoPost"] = 
+                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterFileIndex]["fileLibrary"][1]['uploadedToPost']
+                                        : true)
+                                        : this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterFileIndex]["libraryUploadtoPost"]
+                                    } 
+                                    onClick={(event)=>{ 
+                                                    if(event.target.checked) { 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterFileIndex]["libraryUploadtoPost"] = event.target.checked; 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterFileIndex]["libraryAll"] = false; 
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterFileIndex]["fileLibrary"] = [
+                                                            { "all": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterFileIndex]["libraryAll"] },
+                                                            { "uploadedToPost": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterFileIndex]["libraryUploadtoPost"] }
+                                                        ]
+                                                        this.context.setDisplayComponents(this.context.displayComponents); 
+                                                    }
+                                                }
+                                            }
+                                />
+                                <label for="libraryall">Uploaded to post</label>
+                            </div>
+                            <div className="form-group col-md-12 d-flex pl-0">  
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Minimum</b></label><br></br>
+                                    <label>File size</label> 
+                                    <input 
+                                        type="number" 
+                                        id="fileminimumsize" 
+                                        className="form-control ml-2"
+                                        name="fileminimumsize" 
+                                        value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterFileIndex]["fileMinimumSize"]}
+                                        onChange={(event)=>{ 
+                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterFileIndex]["fileMinimumSize"] =event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                                        }
+                                                }
+                                    >
+                                    </input>
+                                    <label className="ml-1">KB</label><br></br>
+                            </div>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto"><b>Maximum</b></label><br></br>
+                                    <label>File size</label>
+                                    <input 
+                                        type="number" 
+                                        className="form-control ml-2"
+                                        id="filemaximumsize" 
+                                        name="filemaximumsize" 
+                                        value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterFileIndex]["fileMaximumSize"]}
+                                        onChange={(event)=>{ 
+                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterFileIndex]["fileMaximumSize"] =event.target.value; 
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                                        }
+                                                }
+                                    >
+                                    </input>
+                                    <label className="ml-1">KB</label><br></br>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto" for="filefiletype">Allowed file types</label>

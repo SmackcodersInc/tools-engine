@@ -14,11 +14,11 @@ export default class WysiwygComponent extends Component {
     }
 
     componentDidMount() {
-        this.displayWpEditor(this.state.wysiwygFieldData.field_label);
+        this.displayWpEditor(this.state.wysiwygFieldData.field_label,this.state.wysiwygFieldData.media_buttons);
     }
 
            
-    displayWpEditor(editor_id) {
+    displayWpEditor(editor_id,show_media) {
         console.log("WP Editor", wp.editor);
         wp.oldEditor.initialize(
             editor_id,
@@ -30,7 +30,7 @@ export default class WysiwygComponent extends Component {
                 toolbar2: 'formatselect alignjustify forecolor | pastetext removeformat charmap | outdent indent | undo redo | wp_help'
             },
             quicktags: true,
-            mediaButtons: true,
+            mediaButtons: show_media,
             }
         );
 
@@ -58,7 +58,7 @@ export default class WysiwygComponent extends Component {
                     <div className="tools-engine mb-3" id="textarea">
                             <label className="mb-4" style={{fontWeight: "bold"}} for="textarea">{this.state.wysiwygFieldData.field_label}{(this.state.wysiwygFieldData.field_required) === true ? <span style={{color: "red"}}> *</span> : ""}</label><br></br>         
                {(this.state.wysiwygFieldData.field_required_alert) === true ? <div style={{borderLeft: '6px solid red',padding: '10px',backgroundColor: '#FDEDEC', /* Red */color: 'red',marginBottom: '15px',}}>{this.state.wysiwygFieldData.field_label} value is required</div> : ""}   
-                            {/* {(this.state.textareaFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.textareaFieldData.field_instructions}</p> : ""} */}
+                            {(this.state.wysiwygFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.wysiwygFieldData.field_instructions}</p> : ""}
                             <textarea 
                                 className="form-control" 
                                 id={this.state.wysiwygFieldData.field_label} 
@@ -71,9 +71,9 @@ export default class WysiwygComponent extends Component {
                 : 
                 (this.state.wysiwygFieldData.field_pagetype === "user") ?
                 <div className="">
-                    <div className="tools-engine mb-3" id="textarea">
-                            <label className="mb-4" style={{fontWeight: "bold"}} for="textarea">{this.state.wysiwygFieldData.field_label}</label><br></br>                
-                            {/* {(this.state.textareaFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.textareaFieldData.field_instructions}</p> : ""} */}
+                    <div className="tools-engine mb-3 row pl-3" id="textarea">
+                            <label className="mb-4 col-2" style={{fontWeight: "bold"}} for="textarea">{this.state.wysiwygFieldData.field_label}</label><br></br>                
+                            {(this.state.wysiwygFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.wysiwygFieldData.field_instructions}</p> : ""}
                             <textarea 
                                 className="form-control" 
                                 id={this.state.wysiwygFieldData.field_label} 
@@ -88,7 +88,7 @@ export default class WysiwygComponent extends Component {
                 <div className="container  categories_taxonomy"> 
                     <div className="tools-engine mb-3" id="textarea">
                             <label className="mb-4" style={{fontWeight: "bold"}} for="textarea">{this.state.wysiwygFieldData.field_label}</label><br></br>                
-                            {/* {(this.state.textareaFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.textareaFieldData.field_instructions}</p> : ""} */}
+                            {(this.state.wysiwygFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.wysiwygFieldData.field_instructions}</p> : ""}
                             <textarea 
                                 className="form-control" 
                                 id={this.state.wysiwygFieldData.field_label} 

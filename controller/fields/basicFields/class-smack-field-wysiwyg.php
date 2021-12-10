@@ -35,6 +35,8 @@ class SmackFieldSiwyg
 			'field_label' => $smack_field_label,
 			'field_value' => $smack_field_value,
 			'field_required' => $field['required'],
+			'media_buttons' => $field['show_media_upload_buttons'],
+			'field_instructions' => $smack_field_instructions,
 			'field_required_alert' => $required_message,
 			'field_pagetype' => $page_type,
 		);

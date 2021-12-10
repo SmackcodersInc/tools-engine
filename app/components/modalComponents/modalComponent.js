@@ -36,6 +36,7 @@ import MessageComponent from '../layoutComponents/messageComponent.js';
 import AccordionComponent from '../layoutComponents/accordionComponent.js';
 import TabComponent from '../layoutComponents/tabComponent.js';
 import GroupComponent from '../layoutComponents/groupComponent.js';
+import RepeaterComponent from '../layoutComponents/repeaterComponent.js';
 import CloneComponent from '../layoutComponents/cloneComponent.js';
 
 const customStyles = {
@@ -2055,7 +2056,6 @@ export default class ModalComponent extends Component {
             console.log("Exception", e)
         }
     }
-
     
 
     render() {
@@ -2090,7 +2090,7 @@ export default class ModalComponent extends Component {
                         style={customStyles}  
                     >
                         <div className="d-flex justify-content-between">
-                            <h2 className="float-left model_box_heading">{this.state.groupName}</h2>
+                            <h2 className="float-left">{this.state.groupName}</h2>
                             <i className="fa fa-times float-right fa-lg p-1" aria-hidden="true" onClick={this.handleCloseModal}></i>
                         </div>
                         <div className="">
@@ -2239,7 +2239,7 @@ export default class ModalComponent extends Component {
                                                                     (component.field_name === "accordion") ? <AccordionComponent accordionIndex={index}/> :
                                                                     (component.field_name === "tab") ? <TabComponent tabIndex={index}/> : 
                                                                     (component.field_name === "group") ? <GroupComponent groupFieldIndex={index}/> :
-                                                                    (component.field_name === "repeater") ? <GroupComponent repeaterFieldIndex={index}/> :
+                                                                    (component.field_name === "repeater") ? <RepeaterComponent repeaterFieldIndex={index}/> :
                                                                     (component.field_name === "clone") ? <CloneComponent cloneFieldIndex={index}/> : "" }
 
                                                                 </div>
