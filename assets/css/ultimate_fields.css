@@ -7,7 +7,30 @@ Author: Jebakumar Gomer Rajadurai
 ----------------------------------------------------------*/
 @import url("https://fonts.googleapis.com/css?family=Roboto:400,500,700");
 @import url("https://fonts.googleapis.com/css?family=Poppins:400,500,600,700");
-
+body{
+  color: #424242;
+}
+.fa{
+  color: #424242;
+}
+input[type="date"], input[type="datetime-local"], input[type="datetime"], input[type="email"], input[type="month"], input[type="number"], input[type="password"], input[type="search"], input[type="tel"], input[type="text"], input[type="time"], input[type="url"], input[type="week"]{
+  color: #424242;
+}
+a,a:hover{
+  color: #00736a;
+}
+.row-actions > .edit > a, .Duplicate > a, .publish > a , .trash > a ,.manage-column.column-title.column-primary.sortable.desc > a > span , .manage-column.column-date.sortable.asc > a > span{
+  color: #0056b3;
+}
+.wp-person a:focus .gravatar, a:focus, a:focus .media-icon img{
+  box-shadow: 0 0 0 1px #00a699,0 0 2px 1px rgb(57, 193, 183);
+}
+.row-title,.title > strong > a:hover{
+  color: #0056b3;
+}
+#poststuff > #post-body > #postbox-container-2 > #normal-sortables > #tools-engine-options > .postbox-header > .handle-actions.hide-if-no-js  > .handle-order-higher,#poststuff > #post-body > #postbox-container-2 > #normal-sortables > #tools-engine-options > .postbox-header > .handle-actions.hide-if-no-js > .handle-order-lower{
+  display: none;
+}
 .Advance_expand{
   padding: 5px;
   /* border-bottom: 1px solid #00a699; */
@@ -21,7 +44,7 @@ Author: Jebakumar Gomer Rajadurai
 .header_title_style{
   background-color: #00a699;
   color: white;
-  padding: 7px;
+  padding: 5px;
   border-bottom: 2px solid #797373;
 }
 .col-md-4.nopadding.left_align{
@@ -41,7 +64,7 @@ Author: Jebakumar Gomer Rajadurai
   height: 40px;
 }
 .css-26l3qy-menu{
-  z-index: 1!important;
+  z-index: 2!important;
 }
 #wpcontent, #wpfooter{
   background-color: #f0f0f1;
@@ -599,20 +622,31 @@ p.submit{
 .form-wrap {
   position: relative;
 } */
-
+.colorpicker-text.ml-2 {
+  width: 20%;
+}
 /* small screen lap responsive query */
 @media(max-width:1294px){
   .col-md-4.nopadding.left_align{
-    margin-left: -20px!important;
+    margin-left: -15px!important;
   }
   .col-md-4.nopadding.left_align_minus{
-    margin-left: 0px!important;
+    margin-left: 7px!important;
   }
   .setting_index_page{
     margin-left: 0px;
   }
   #postbox-container-2{
     width: 137%!important;
+  }
+  .fa_icon_deign_1{
+    width: 15.5%!important;
+  }
+  .css-1wa3eu0-placeholder {
+    width: 134%;
+  } 
+  .edit-post-layout__metaboxes{
+    width: 74%;
   }
 }
 /* .col-md-6.mt-2.pr-0{
@@ -621,11 +655,24 @@ p.submit{
 .css-26l3qy-menu{
 
 } */
-.ram{
-  padding: 9px;
-  background: red;
+.fa_icon_deign{
+  padding: 10px!important;
+  background:#00a699;
   margin-left: -7px !important;
-  width: auto;
+  width: 21%;
   height: 100%;
-  margin-top: -7px;
+  margin-top: -7px!important;
+  color: white!important;
+}
+.fa_icon_deign_1{
+  padding: 10px!important;
+  background:#00a699;
+  margin-left: -7px !important;
+  width: 12%;
+  height: 100%;
+  margin-top: -6px!important;
+  color: white!important;
+}
+.colorpicker-color {
+  width: 30px!important;
 }

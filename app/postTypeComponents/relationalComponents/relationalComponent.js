@@ -254,7 +254,7 @@ export default class RelationalComponent extends Component {
                             className="col-4" 
                             classNamePrefix="select"
                             isMulti = {true}
-                            menuIsOpen={true}
+                            // menuIsOpen={true}
                             value={this.state.relationalFieldFilterValue}
                             maxMenuHeight={220}
                             //onChange={(value)=>{this.setState({relationalFieldFilterValue: value}); }}
@@ -284,7 +284,7 @@ export default class RelationalComponent extends Component {
 
                     { (this.state.showMaximumAlertMessage) ? <p style={{color: "red"}}>Maximum Posts reached ( {this.state.relationalFieldMaximumPosts} values)</p> : ""}
                     <td>
-                        <table className="form-table" style={{height:300}}> 
+                        <table className="form-table" style={{height:"auto"}}> 
                             <tr>
                             <input type="hidden" id="relational-hidden" name={this.state.relationalFieldName}  value={JSON.stringify(this.state.relationalFieldFilterValue)}></input>   
                                 

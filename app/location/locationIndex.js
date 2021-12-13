@@ -139,7 +139,7 @@ export default class LocationIndex extends Component {
                 <h5 className="text-center header_title_style">Assign to</h5>
                     <div className="row d-flex justify-content-end">                    
                         <div className="col-md-4 mr-4">
-                            <div className="btn-group" role="group" aria-label="Basic example" style={{height: "40px",float:"inline-end"}}>
+                            <div className="btn-group" role="group" aria-label="Basic example" style={{height: "35px",float:"inline-end"}}>
                                 <button 
                                     type="button" 
                                     class="btn btn-secondary py-1"
