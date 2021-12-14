@@ -37,6 +37,7 @@ a,a:hover{
   /* border-radius: 7px; */
   float: left;
   font-weight: bold;
+  color: #424242;
 }
 .col-md-4.nopadding.left_align_minus{
   margin-left: -23px!important;
@@ -626,7 +627,7 @@ p.submit{
   width: 20%;
 }
 /* small screen lap responsive query */
-@media(max-width:1294px){
+@media(min-width:1294px) and (max-width:1360px){
   .col-md-4.nopadding.left_align{
     margin-left: -15px!important;
   }
