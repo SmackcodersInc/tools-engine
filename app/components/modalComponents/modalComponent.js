@@ -36,6 +36,7 @@ import MessageComponent from '../layoutComponents/messageComponent.js';
 import AccordionComponent from '../layoutComponents/accordionComponent.js';
 import TabComponent from '../layoutComponents/tabComponent.js';
 import GroupComponent from '../layoutComponents/groupComponent.js';
+import RepeaterComponent from '../layoutComponents/repeaterComponent.js';
 import CloneComponent from '../layoutComponents/cloneComponent.js';
 
 const customStyles = {
@@ -358,12 +359,12 @@ export default class ModalComponent extends Component {
                         console.log("Context Display Components", this.context.displayComponents); 
                     }
                     if(result.draggableId === "Group") {
-                        this.context.displayComponents.push({"field_name": "group", "field_index": `group-${this.makeid(5)}`});
+                        this.context.displayComponents.push({"field_name": "group", "field_index": `group-${this.makeid(5)}`,"fromModal" : true});
                         this.context.setDisplayComponents(this.context.displayComponents); 
                         console.log("Context Display Components", this.context.displayComponents); 
                     }
                     if(result.draggableId === "Repeater") {
-                        this.context.displayComponents.push({"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`});
+                        this.context.displayComponents.push({"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`,"fromModal" : true});
                         this.context.setDisplayComponents(this.context.displayComponents); 
                         console.log("Context Display Components", this.context.displayComponents); 
                     }
@@ -517,12 +518,12 @@ export default class ModalComponent extends Component {
                         console.log("Context Display Components", this.context.displayComponents);
                     }
                     if(result.draggableId === "Group") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "group", "field_index": `group-${this.makeid(5)}` });
+                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "group", "field_index": `group-${this.makeid(5)}`,"fromModal" : true });
                         this.context.setDisplayComponents(this.context.displayComponents);
                         console.log("Context Display Components", this.context.displayComponents);
                     }
                     if(result.draggableId === "Repeater") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}` });
+                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`,"fromModal" : true });
                         this.context.setDisplayComponents(this.context.displayComponents);
                         console.log("Context Display Components", this.context.displayComponents);
                     }
@@ -2240,7 +2241,7 @@ export default class ModalComponent extends Component {
                                                                     (component.field_name === "accordion") ? <AccordionComponent accordionIndex={index}/> :
                                                                     (component.field_name === "tab") ? <TabComponent tabIndex={index}/> : 
                                                                     (component.field_name === "group") ? <GroupComponent groupFieldIndex={index}/> :
-                                                                    (component.field_name === "repeater") ? <GroupComponent repeaterFieldIndex={index}/> :
+                                                                    (component.field_name === "repeater") ? <RepeaterComponent repeaterFieldIndex={index}/> :
                                                                     (component.field_name === "clone") ? <CloneComponent cloneFieldIndex={index}/> : "" }
 
                                                                 </div>

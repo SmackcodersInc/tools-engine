@@ -820,6 +820,8 @@ export default class TextAreaComponent extends Component {
                                     }
                             }
                 ></i> 
+                 {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTextAreaIndex]["flagclone"] === false)
+                ?
                 <i className="fa fa-clone float-right px-2"
                         style={{cursor: "pointer"}} 
                         onClick={(event) => {
@@ -828,6 +830,8 @@ export default class TextAreaComponent extends Component {
                                             }
                                 }
                     ></i>
+                    : ""
+                    }
                     <i class="fa fa-arrows px-2" 
                         style={{cursor:"pointer"}}
                         aria-hidden="true"

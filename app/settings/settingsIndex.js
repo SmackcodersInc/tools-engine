@@ -374,9 +374,9 @@ export default class SettingsIndex extends Component {
                         {"instructions": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["fileInstructions"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].fileInstructions : "" },
                         {"required": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["fileRequired"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].fileRequired : "" },
                         {"return_format": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["fileReturnFormat"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].fileReturnFormat : "" },
-                        //{"library": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["fileLibrary"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].fileLibrary : "" },
-                        //{"minimum": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["fileMinimum"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].fileMinimum : "" },
-                        //{"maximum": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["fileMaximum"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].fileMaximum : "" },
+                        {"library": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["fileLibrary"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].fileLibrary : "" },
+                        {"minimum": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["fileMinimumSize"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].fileMinimumSize : "" },
+                        {"maximum": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["fileMaximumSize"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].fileMaximumSize : "" },
                         {"allowed_file_types": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["fileFileType"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].fileFileType : "" },
                         //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["fileConditionalLogic"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].fileConditionalLogic : "" },
                         //{"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j]["fileWrapperAttributes"] !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].fileWrapperAttributes : "" },
@@ -1163,9 +1163,9 @@ export default class SettingsIndex extends Component {
                         {"instructions": (typeof this.context.displayComponents[i]["repeaterSubFields"][j]["fileInstructions"] !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].fileInstructions : "" },
                         {"required": (typeof this.context.displayComponents[i]["repeaterSubFields"][j]["fileRequired"] !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].fileRequired : "" },
                         {"return_format": (typeof this.context.displayComponents[i]["repeaterSubFields"][j]["fileReturnFormat"] !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].fileReturnFormat : "" },
-                        //{"library": (typeof this.context.displayComponents[i]["repeaterSubFields"][j]["fileLibrary"] !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].fileLibrary : "" },
-                        //{"minimum": (typeof this.context.displayComponents[i]["repeaterSubFields"][j]["fileMinimum"] !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].fileMinimum : "" },
-                        //{"maximum": (typeof this.context.displayComponents[i]["repeaterSubFields"][j]["fileMaximum"] !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].fileMaximum : "" },
+                        {"library": (typeof this.context.displayComponents[i]["repeaterSubFields"][j]["fileLibrary"] !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].fileLibrary : "" },
+                        {"minimum": (typeof this.context.displayComponents[i]["repeaterSubFields"][j]["fileMinimumSize"] !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].fileMinimumSize : "" },
+                        {"maximum": (typeof this.context.displayComponents[i]["repeaterSubFields"][j]["fileMaximumSize"] !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].fileMaximumSize : "" },
                         {"allowed_file_types": (typeof this.context.displayComponents[i]["repeaterSubFields"][j]["fileFileType"] !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].fileFileType : "" },
                         //{"conditional_logic": (typeof this.context.displayComponents[i]["repeaterSubFields"][j]["fileConditionalLogic"] !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].fileConditionalLogic : "" },
                         //{"wrapper": (typeof this.context.displayComponents[i]["repeaterSubFields"][j]["fileWrapperAttributes"] !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].fileWrapperAttributes : "" },
@@ -3447,7 +3447,7 @@ export default class SettingsIndex extends Component {
                 //     <div>
                 //         <div className="row justify-content-sm-end">                    
                 //             <div className="col-md-12 d-flex mt-3">
-                //                 <div className="col-md-3 offset-md-1 my-auto"> <label>Active</label></div>
+                //                 <div className="col-md-3 offset-md-1 my-auto"> <label><b>Active</b></label></div>
                 //                 <div className="col-md-3 mx-auto my-auto">
                 //                     <label className="switch">
                 //                         <input 
@@ -3473,32 +3473,32 @@ export default class SettingsIndex extends Component {
                 //                 </div>
                 //             </div> 
                 //             <div className="col-md-12 d-flex mt-3">
-                //                 <div className="col-md-3 offset-md-1 my-auto"> <label>Style</label></div>
+                //                 <div className="col-md-3 offset-md-1 my-auto"> <label><b>Style</b></label></div>
                 //                 <div className="col-md-6 my-auto mx-auto">
                 //                     <Select value={this.context.styleField} options={this.options} onChange={(value)=>{ this.context.styleField = value; this.context.setStyleField(this.context.styleField); }}> </Select>                                    
                 //                 </div>
                 //             </div>
                 //             <div className="col-md-12 d-flex mt-3">
-                //                 <div className="col-md-3 offset-md-1 my-auto" style={{width: "5%"}}> <label>Position</label></div>
+                //                 <div className="col-md-3 offset-md-1 my-auto" style={{width: "5%"}}> <label><b>Position</b></label></div>
                 //                 <div className="col-md-6 my-auto mx-auto">
                 //                     <Select value={this.context.positionField} options={this.options1} onChange={(value)=>{this.context.positionField = value; this.context.setPositionField(this.context.positionField);}}></Select>                                    
                 //                 </div>
                 //             </div>
                 //             <div className="col-md-12 d-flex mt-3">
-                //                 <div className="col-md-3 offset-md-1 my-auto" style={{width: "5%"}}> <label>Label placement</label></div>
+                //                 <div className="col-md-3 offset-md-1 my-auto" style={{width: "5%"}}> <label><b>Label placement</b></label></div>
                 //                 <div className="col-md-6 my-auto mx-auto">
                 //                     <Select value={this.context.labelPlacementField} options={this.options2} onChange={(value)=>{this.context.labelPlacementField = value; this.context.setLabelPlacementField(this.context.labelPlacementField);}}></Select>                                    
                 //                 </div>
                 //             </div>
                 //             <div className="col-md-12 d-flex mt-3">
-                //                 <div className="col-md-3 offset-md-1 my-auto" style={{width: "5%"}}> <label>Instruction placement</label></div>
+                //                 <div className="col-md-3 offset-md-1 my-auto" style={{width: "5%"}}> <label><b>Instruction placement</b></label></div>
                 //                 <div className="col-md-6 my-auto mx-auto">
                 //                     <Select value={this.context.instructionPlacementField} options={this.options3} onChange={(value) => {this.context.instructionPlacementField = value; this.context.setInstructionPlacementField(this.context.instructionPlacementField);}}></Select>                                    
                 //                 </div>
                 //             </div>
                 //             <div className="col-md-12 d-flex mt-3">
                 //                 <div className="col-md-3 offset-md-1 my-auto"> 
-                //                     <label>Order No.</label> 
+                //                     <label><b>Order No.</b></label> 
                 //                         <p>
                 //                             <i>Field groups with a lower order will appear first</i>
                 //                         </p>
@@ -3509,7 +3509,7 @@ export default class SettingsIndex extends Component {
                 //             </div>
                 //             <div className="col-md-12 d-flex mt-3">
                 //                 <div className="col-md-3 offset-md-1 my-auto"> 
-                //                     <label>Description</label> 
+                //                     <label><b>Description</b></label> 
                 //                         <p>
                 //                             <i>Shown in field group list</i>
                 //                         </p>
@@ -3521,7 +3521,7 @@ export default class SettingsIndex extends Component {
                 //             </div>
                 //             <div className="col-md-12 d-flex mt-3">
                 //                 <div className="col-md-3 offset-md-1 my-auto"> 
-                //                     <label>Hide on screen</label> 
+                //                     <label><b>Hide on screen</b></label> 
                 //                         <p>
                 //                             <i>Select items to hide them from the edit screen.</i>
                 //                         </p>

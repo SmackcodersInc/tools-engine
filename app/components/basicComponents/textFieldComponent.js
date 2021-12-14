@@ -125,7 +125,6 @@ export default class TextFieldComponent extends Component {
 
 
     render() {
-        
         return( 
             (this.context.displayComponents[this.props.textFieldIndex] !== undefined)  ?  
                 <div className="row border rounded mx-auto my-auto nopadding" id="text">
@@ -837,14 +836,18 @@ export default class TextFieldComponent extends Component {
                                             }
                                     }
                         ></i>
+                        {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTextFieldIndex]["flagclone"] === false)
+                        ?
                         <i className="fa fa-clone px-2"
                             style={{cursor: "pointer"}} 
                             onClick={(event) => {
-                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].splice(this.props.repeaterTextFieldIndex, 0, {"field_name": "textfield"}); 
-                                                this.context.setDisplayComponents(this.context.displayComponents);
-                                            }
+                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].splice(this.props.repeaterTextFieldIndex, 0, {"field_name": "textfield"}); 
+                                        this.context.setDisplayComponents(this.context.displayComponents);
                                     }
+                            }
                         ></i>
+                        : ""
+                        }
                         <i class="fa fa-arrows px-2" 
                             style={{cursor:"pointer"}}
                             aria-hidden="true"
