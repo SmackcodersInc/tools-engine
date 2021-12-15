@@ -841,6 +841,8 @@ export default class LinkComponent extends Component {
                                             }
                                     }
                         ></i>
+                        {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterLinkIndex]["flagclone"] === false)
+                        ?
                         <i className="fa fa-clone px-2" 
                             style={{cursor: "pointer"}}
                             onClick={(event) => {
@@ -849,6 +851,8 @@ export default class LinkComponent extends Component {
                                                 }
                                     }
                         ></i>
+                        : ""
+                        }
                         <i class="fa fa-arrows px-2" 
                             style={{cursor:"pointer"}}
                             aria-hidden="true"

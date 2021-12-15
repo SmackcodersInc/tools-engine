@@ -32,7 +32,8 @@ import DateTimePickerComponent from '../jqueryComponents/dateTimePickerComponent
 //import TimePickerComponent from '../jqueryComponents/timePickerComponent.js';
 import ColorPickerComponent from '../jqueryComponents/colorPickerComponent.js';
 import MessageComponent from '../layoutComponents/messageComponent.js';
-import RepeaterUnderRepeaterComponent from '../../repeaterComponents/layoutComponents/repeaterComponent.js';
+import GroupComponent from '../layoutComponents/groupComponent.js';
+import RepeaterUnderRepeaterComponent from '../layoutComponents/repeaterComponent.js';
 //import AccordionComponent from '../layoutComponents/accordionComponent.js';
 //import TabComponent from '../layoutComponents/tabComponent.js';
 // import GroupComponent from './layoutComponents/groupComponent.js';
@@ -904,6 +905,9 @@ export default class RepeaterComponent extends Component {
                                                 }  
                                                 if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Message") {
                                                     this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "message", "field_index": `message-${this.makeid(5)}`,"flagclone" : true}
+                                                } 
+                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Group") {
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "group", "field_index": `group-${this.makeid(5)}`,"flagclone" : true}
                                                 }  
                                                 if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Repeater") {
                                                     this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`,"flagclone" : true}
@@ -1009,7 +1013,10 @@ export default class RepeaterComponent extends Component {
                                                 }  
                                                 if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Message") {
                                                     this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "message", "field_index": `message-${this.makeid(5)}`,"flagclone" : false}
-                                                }  
+                                                } 
+                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Group") {
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "group", "field_index": `group-${this.makeid(5)}`,"flagclone" : false}
+                                                } 
                                                 if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Repeater") {
                                                     this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`,"flagclone" : false}
                                                 }  
@@ -1081,7 +1088,9 @@ export default class RepeaterComponent extends Component {
                                                                                 (subRepeaterElement.field_name === "message") ? <MessageComponent repeaterMessageIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
                                                                                 (subRepeaterElement.field_name === "accordion") ? <AccordionComponent accordionIndex={index}/> :
                                                                                 (subRepeaterElement.field_name === "tab") ? <TabComponent tabIndex={index}/> : 
-                                                                                (subRepeaterElement.field_name === "repeater") ? <RepeaterUnderRepeaterComponent repeaterRepeaterIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
+                                                                                (subRepeaterElement.field_name === "group") ? <GroupComponent groupFieldIndex={index} 
+                                                                                /> : 
+                                                                                (subRepeaterElement.field_name === "repeater") ? <RepeaterUnderRepeaterComponent repeaterFieldIndex={index}/> : 
                                                                                 "" }
 
                                                                             </div>

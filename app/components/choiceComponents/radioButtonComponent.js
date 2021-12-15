@@ -1176,6 +1176,8 @@ export default class RadioButtonComponent extends Component {
                                             }
                                 }
                     />
+                    {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["flagclone"] === false)
+                    ?
                     <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
@@ -1184,6 +1186,8 @@ export default class RadioButtonComponent extends Component {
                                             }
                                 }
                     />
+                    : ""
+                    }
                     <i class="fa fa-arrows px-2" 
                         style={{cursor:"pointer"}}
                         aria-hidden="true"

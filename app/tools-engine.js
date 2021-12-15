@@ -170,7 +170,6 @@ document.addEventListener('DOMContentLoaded', function() {
                         draggable
                         pauseOnHover
                     />  
-                     <NumberComponent/>       
                     <AppProvider>
                         <NumberComponent 
                         numberFieldParams={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
@@ -520,7 +519,6 @@ document.addEventListener('DOMContentLoaded', function() {
                         checkboxFieldParams={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
                         />
                     </AppProvider>
-                    <TaxonomyComponent />
                 </div>,
     
                 document.getElementById(divTagNames[i].id) 
