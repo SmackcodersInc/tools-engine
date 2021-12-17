@@ -12,7 +12,7 @@ export default class ButtonGroupComponent extends Component {
             showAdvancedView: false,
             showCloseField: false,
             conditionalLogic: "no",
-            allowNullButtonGroup: "no",
+            allowNullButtonGroup: "No",
             setLayout: [],
             deletedCustomFieldStatus: false,
         }
@@ -448,7 +448,7 @@ export default class ButtonGroupComponent extends Component {
                                                        }
                                                         
                                             />
-                                            <span className="slider" style={{textAlign: (this.state.allowNullButtonGroup == "yes") ? "left" : "right"}}>{this.state.allowNullButtonGroup}</span>  
+                                            <span className="slider" style={{textAlign: (this.state.allowNullButtonGroup == "Yes") ? "left" : "right",paddingLeft: (this.state.allowNullButtonGroup == "Yes") ? "4px" : "0px",paddingRight: (this.state.allowNullButtonGroup == "No") ? "4px" : "0px"}}>{this.state.allowNullButtonGroup}</span>
                                         </label>
                                     </div>
                                 </div> 
@@ -928,7 +928,7 @@ export default class ButtonGroupComponent extends Component {
                                                                     }
                                                         }
                                             />
-                                            <span className="slider" style={{textAlign: (this.state.allowNullButtonGroup == "yes") ? "left" : "right"}}>{this.state.allowNullButtonGroup}</span>  
+                                            <span className="slider" style={{textAlign: (this.state.allowNullButtonGroup == "Yes") ? "left" : "right",paddingLeft: (this.state.allowNullButtonGroup == "Yes") ? "4px" : "0px",paddingRight: (this.state.allowNullButtonGroup == "No") ? "4px" : "0px"}}>{this.state.allowNullButtonGroup}</span>  
                                         </label>
                                     </div>
                                 </div> 
@@ -1280,7 +1280,7 @@ export default class ButtonGroupComponent extends Component {
                                                                     }
                                                         }
                                             />
-                                            <span className="slider" style={{textAlign: (this.state.allowNullButtonGroup == "yes") ? "left" : "right"}}>{this.state.allowNullButtonGroup}</span>  
+                                            <span className="slider" style={{textAlign: (this.state.allowNullButtonGroup == "Yes") ? "left" : "right",paddingLeft: (this.state.allowNullButtonGroup == "Yes") ? "4px" : "0px",paddingRight: (this.state.allowNullButtonGroup == "No") ? "4px" : "0px"}}>{this.state.allowNullButtonGroup}</span> 
                                         </label>
                                     </div>
                                 </div> 

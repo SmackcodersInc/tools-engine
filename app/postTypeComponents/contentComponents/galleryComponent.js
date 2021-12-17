@@ -10,11 +10,43 @@ export default class GalleryComponent extends Component {
             galleryFieldData: JSON.parse(this.props.galleryFieldParams),
             galleryFrame: '',
             wpMediaOptions: '',
+            height: '',
         }
         this.imageElement = "";
         this.imageDiv = "";
         this.imageSpan = "";
         this.state.galleryFieldData.field_upload_id = this.state.galleryFieldData.field_name;
+    }
+
+    static getDerivedStateFromProps(props,state){
+        var length = (state.galleryFieldData.field_value).length;
+        var heightVal = state.galleryFieldData.field_height;
+        if (state.galleryFieldData.field_height === "150px" && length >= 7){
+            heightVal = String((parseInt(state.galleryFieldData.field_height) * (length * 0.426))) + "px";
+        }
+        else if (state.galleryFieldData.field_height === "300px" && length >= 4){
+            heightVal = String((parseInt(state.galleryFieldData.field_height) * (length * 0.666))) + "px";
+        }
+        else if (state.galleryFieldData.field_height === "1024px" && length >= 1){
+            heightVal = String((parseInt(state.galleryFieldData.field_height) * (length * 1.05))) + "px";
+        }
+        else if (state.galleryFieldData.field_height === "none" && length >= 1){
+            heightVal = (1600 * (length * 0.54)) + "px";
+        }
+        else if (state.galleryFieldData.field_height === "9999px" && length >= 1){
+            heightVal = String((parseInt(state.galleryFieldData.field_height) * (length * 1.05))) + "px";
+        }
+        else{
+            if (length === 0){
+                heightVal = "300px";
+            }
+            else{
+                heightVal = String((parseInt(state.galleryFieldData.field_height) * 2)) + "px";
+            }
+        }
+        return {
+            height : heightVal
+        };
     }
 
     componentDidMount() {
@@ -31,6 +63,7 @@ export default class GalleryComponent extends Component {
             this.imageElement.setAttribute('id','img'+ parseInt(this.state.galleryFieldData.field_value[i]));
             this.imageElement.setAttribute('class','smackImg');
             this.imageElement.style.paddingLeft = "10px";
+            this.imageElement.style.paddingBottom = "10px";
             this.imageElement.style.height = this.state.galleryFieldData.field_height;
             this.imageElement.style.width = this.state.galleryFieldData.field_width;
             this.imageDiv = document.createElement("div");
@@ -185,6 +218,7 @@ export default class GalleryComponent extends Component {
                 this.imageElement.setAttribute('id','img'+ attachments[i].attributes.id);
                 this.imageElement.setAttribute('class','smackImg');
                 this.imageElement.style.paddingLeft = "10px";
+                this.imageElement.style.paddingBottom = "10px";
                 this.imageElement.style.height = galleryHeight;
                 this.imageElement.style.width = galleryWidth;
 
@@ -390,7 +424,7 @@ export default class GalleryComponent extends Component {
 
                     <input type="hidden" id={this.state.galleryFieldData.field_hidden_id} name={this.state.galleryFieldData.field_name}  value={this.state.galleryFieldData.field_value} ></input> 
                     
-                    <div class="galleryAppend" id={this.state.galleryFieldData.field_upload_id} style={{height: "300px", border: "#EEEEEE solid 1px"}}>
+                    <div class="galleryAppend" id={this.state.galleryFieldData.field_upload_id} style={{height: this.state.height, border: "#EEEEEE solid 1px"}}>
                         
                     </div> 
                     

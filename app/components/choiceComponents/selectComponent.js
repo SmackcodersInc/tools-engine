@@ -442,7 +442,7 @@ export default class SelectComponent extends Component {
                                                                     }
                                                         }
                                             />
-                                            <span className="slider dfsg" style={{textAlign: (this.state.allowNull == "Yes") ? "left" : "",paddingLeft: (this.state.allowNull == "Yes") ? "4px" : "30px"}}>{this.state.allowNull}</span>
+                                            <span className="slider" style={{textAlign: (this.state.allowNull == "Yes") ? "left" : "right",paddingLeft: (this.state.allowNull == "Yes") ? "4px" : "0px",paddingRight: (this.state.allowNull == "No") ? "4px" : "0px"}}>{this.state.allowNull}</span>
                                         </label>
                                     </div>
                                 </div> 
@@ -463,7 +463,7 @@ export default class SelectComponent extends Component {
                                                                     }
                                                         }
                                             />
-                                            <span className="slider" style={{textAlign: (this.state.selectMultipleValues == "Yes") ? "left" : "",paddingLeft: (this.state.selectMultipleValues == "Yes") ? "4px" : "30px"}}>{this.state.selectMultipleValues}</span>
+                                            <span className="slider" style={{textAlign: (this.state.selectMultipleValues == "Yes") ? "left" : "right",paddingLeft: (this.state.selectMultipleValues == "Yes") ? "4px" : "0px",paddingRight: (this.state.selectMultipleValues == "No") ? "4px" : "0px"}}>{this.state.selectMultipleValues}</span>
                                         </label>
                                     </div>
                                 </div>
@@ -911,7 +911,7 @@ export default class SelectComponent extends Component {
                                                                     }
                                                         }
                                             />
-                                            <span className="slider" style={{textAlign: (this.state.allowNull == "Yes") ? "left" : "right",paddingLeft: (this.state.allowNull == "Yes") ? "4px" : "30px"}}>{this.state.allowNull}</span>
+                                            <span className="slider" style={{textAlign: (this.state.allowNull == "Yes") ? "left" : "right",paddingLeft: (this.state.allowNull == "Yes") ? "4px" : "0px",paddingRight: (this.state.allowNull == "No") ? "4px" : "0px"}}>{this.state.allowNull}</span>
                                         </label>
                                     </div>
                                 </div> 
@@ -932,7 +932,7 @@ export default class SelectComponent extends Component {
                                                                     }
                                                         }
                                             />
-                                            <span className="slider" style={{textAlign: (this.state.selectMultipleValues == "Yes") ? "left" : "right",paddingLeft: (this.state.selectMultipleValues == "Yes") ? "4px" : "30px"}}>{this.state.selectMultipleValues}</span>
+                                            <span className="slider" style={{textAlign: (this.state.selectMultipleValues == "Yes") ? "left" : "right",paddingLeft: (this.state.selectMultipleValues == "Yes") ? "4px" : "0px",paddingRight: (this.state.selectMultipleValues == "No") ? "4px" : "0px"}}>{this.state.selectMultipleValues}</span>
                                         </label>
                                     </div>
                                 </div>
@@ -1229,7 +1229,7 @@ export default class SelectComponent extends Component {
                                                                     }
                                                         }
                                             />
-                                            <span className="slider" style={{textAlign: (this.state.allowNull == "Yes") ? "left" : "right"}}>{this.state.allowNull}</span>
+                                            <span className="slider" style={{textAlign: (this.state.allowNull == "Yes") ? "left" : "right",paddingLeft: (this.state.allowNull == "Yes") ? "4px" : "0px",paddingRight: (this.state.allowNull == "No") ? "4px" : "0px"}}>{this.state.allowNull}</span>
                                         </label>
                                     </div>
                                 </div> 
@@ -1250,7 +1250,7 @@ export default class SelectComponent extends Component {
                                                                     }
                                                         }
                                             />
-                                            <span className="slider" style={{textAlign: (this.state.selectMultipleValues == "Yes") ? "left" : "right"}}>{this.state.selectMultipleValues}</span>
+                                            <span className="slider" style={{textAlign: (this.state.selectMultipleValues == "Yes") ? "left" : "right",paddingLeft: (this.state.selectMultipleValues == "Yes") ? "4px" : "0px",paddingRight: (this.state.selectMultipleValues == "No") ? "4px" : "0px"}}>{this.state.selectMultipleValues}</span>
                                         </label>
                                     </div>
                                 </div>

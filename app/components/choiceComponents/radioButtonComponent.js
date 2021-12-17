@@ -10,9 +10,9 @@ export default class RadioButtonComponent extends Component {
             showRadioButtonComponentFields: false,
             showSmartView: false,
             showAdvancedView: false,
-            allowNullRadioButton: "no",
-            other: "no",
-            conditionalLogic: "no",
+            allowNullRadioButton: "No",
+            other: "No",
+            conditionalLogic: "No",
             showCloseField: false ,
             deletedCustomFieldStatus: false,
         }
@@ -441,7 +441,7 @@ export default class RadioButtonComponent extends Component {
                                                                         }
                                                             }
                                             />
-                                            <span className="slider" style={{textAlign: (this.state.allowNullRadioButton == "yes") ? "left" : "right"}}>{this.state.allowNullRadioButton}</span>
+                                            <span className="slider" style={{textAlign: (this.state.allowNullRadioButton == "Yes") ? "left" : "right",paddingLeft: (this.state.allowNullRadioButton == "Yes") ? "4px" : "0px",paddingRight: (this.state.allowNullRadioButton == "No") ? "4px" : "0px"}}>{this.state.allowNullRadioButton}</span>
                                         </label>
                                     </div>
                                 </div> 
@@ -462,7 +462,7 @@ export default class RadioButtonComponent extends Component {
                                                                         }
                                                             }
                                             />
-                                            <span className="slider" style={{textAlign: (this.state.other == "yes") ? "left" : "right"}}>{this.state.other} </span>                                    
+                                            <span className="slider" style={{textAlign: (this.state.other == "Yes") ? "left" : "right",paddingLeft: (this.state.other == "Yes") ? "4px" : "0px",paddingRight: (this.state.other == "No") ? "4px" : "0px"}}>{this.state.other}</span>
                                         </label>
                                     </div>
                                 </div> 
@@ -945,7 +945,7 @@ export default class RadioButtonComponent extends Component {
                                                                         }
                                                             }
                                             />
-                                            <span className="slider" style={{textAlign: (this.state.allowNullRadioButton == "yes") ? "left" : "right"}}>{this.state.allowNullRadioButton}</span>
+                                            <span className="slider" style={{textAlign: (this.state.allowNullRadioButton == "Yes") ? "left" : "right",paddingLeft: (this.state.allowNullRadioButton == "Yes") ? "4px" : "0px",paddingRight: (this.state.allowNullRadioButton == "No") ? "4px" : "0px"}}>{this.state.allowNullRadioButton}</span>
                                         </label>
                                     </div>
                                 </div> 
@@ -966,7 +966,7 @@ export default class RadioButtonComponent extends Component {
                                                                         }
                                                             }
                                             />
-                                            <span className="slider" style={{textAlign: (this.state.other == "yes") ? "left" : "right"}}>{this.state.other} </span>                                    
+                                           <span className="slider" style={{textAlign: (this.state.other == "Yes") ? "left" : "right",paddingLeft: (this.state.other == "Yes") ? "4px" : "0px",paddingRight: (this.state.other == "No") ? "4px" : "0px"}}>{this.state.other}</span>                                    
                                         </label>
                                     </div>
                                 </div> 
@@ -1321,7 +1321,7 @@ export default class RadioButtonComponent extends Component {
                                                                         }
                                                             }
                                             />
-                                            <span className="slider" style={{textAlign: (this.state.allowNullRadioButton == "yes") ? "left" : "right"}}>{this.state.allowNullRadioButton}</span>
+                                            <span className="slider" style={{textAlign: (this.state.allowNullRadioButton == "Yes") ? "left" : "right",paddingLeft: (this.state.allowNullRadioButton == "Yes") ? "4px" : "0px",paddingRight: (this.state.allowNullRadioButton == "No") ? "4px" : "0px"}}>{this.state.allowNullRadioButton}</span>
                                         </label>
                                     </div>
                                 </div> 
@@ -1342,7 +1342,7 @@ export default class RadioButtonComponent extends Component {
                                                                         }
                                                             }
                                             />
-                                            <span className="slider" style={{textAlign: (this.state.other == "yes") ? "left" : "right"}}>{this.state.other} </span>                                    
+                                            <span className="slider" style={{textAlign: (this.state.other == "Yes") ? "left" : "right",paddingLeft: (this.state.other == "Yes") ? "4px" : "0px",paddingRight: (this.state.other == "No") ? "4px" : "0px"}}>{this.state.other}</span>                                    
                                         </label>
                                     </div>
                                 </div> 

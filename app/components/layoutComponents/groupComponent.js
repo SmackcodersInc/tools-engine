@@ -854,98 +854,100 @@ export default class GroupComponent extends Component {
                                         isClearable={true}
                                         options={this.state.options}
                                         onChange={(value) => {
-                                            if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"] == undefined)  {
-                                                this.state.subGroupElements.push(value.value);
-                                                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"] = this.state.subGroupElements;
-                                                this.context.setDisplayComponents(this.context.displayComponents);
-                                                console.log("Display Components", this.context.displayComponents);
-                                            }
-                                            else {
-                                                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].push(value.value)
-                                                this.context.setDisplayComponents(this.context.displayComponents);
-                                                console.log("Display Components", this.context.displayComponents);
-                                            }
-                                            for(var i = 0; i < this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].length; i++) {
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "textfield") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                            if (value != null){
+                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"] == undefined)  {
+                                                    this.state.subGroupElements.push(value.value);
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"] = this.state.subGroupElements;
+                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                    console.log("Display Components", this.context.displayComponents);
                                                 }
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "TextArea") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                else {
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].push(value.value)
+                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                    console.log("Display Components", this.context.displayComponents);
                                                 }
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Number") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "number", "field_index": `number-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Wysiwyg") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Select") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "select", "field_index": `select-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Button Group") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Radio Button") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Checkbox") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "True/False") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }                                     
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Image") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "image", "field_index": `image-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                } 
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Gallery") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                } 
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "File") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "file", "field_index": `file-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Email") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "email", "field_index": `email-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "oEmbed") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                } 
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Color Picker") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "DateTime Picker") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }   
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Range") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "range", "field_index": `range-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Password") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "password", "field_index": `password-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }                                                      
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Link") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "link", "field_index": `link-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Post Object") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "postobject", "field_index": `postobject-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                } 
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Url") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "url", "field_index": `url-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                } 
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Relationship") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "relationship", "field_index": `relationship-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                } 
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Taxonomy") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                } 
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "User") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "user", "field_index": `user-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Message") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "message", "field_index": `message-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Repeater") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Group") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "group", "field_index": `group-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                for(var i = 0; i < this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].length; i++) {
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "textfield") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "TextArea") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Number") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "number", "field_index": `number-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Wysiwyg") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Select") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "select", "field_index": `select-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Button Group") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Radio Button") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Checkbox") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "True/False") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }                                     
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Image") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "image", "field_index": `image-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Gallery") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "File") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "file", "field_index": `file-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Email") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "email", "field_index": `email-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "oEmbed") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Color Picker") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "DateTime Picker") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }   
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Range") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "range", "field_index": `range-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Password") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "password", "field_index": `password-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }                                                      
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Link") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "link", "field_index": `link-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Post Object") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "postobject", "field_index": `postobject-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Url") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "url", "field_index": `url-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Relationship") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "relationship", "field_index": `relationship-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Taxonomy") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "User") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "user", "field_index": `user-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Message") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "message", "field_index": `message-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Repeater") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Group") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "group", "field_index": `group-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }
                                                 }
                                             }
                                         }}
@@ -962,99 +964,101 @@ export default class GroupComponent extends Component {
                                         isClearable={true}
                                         options={this.state.options}
                                         onChange={(value) => {
-                                            if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"] == undefined)  {
-                                                this.state.subGroupElements.push(value.value);
-                                                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"] = this.state.subGroupElements;
-                                                this.context.setDisplayComponents(this.context.displayComponents);
-                                                console.log("Display Components", this.context.displayComponents);
-                                            }
-                                            else {
-                                                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].push(value.value)
-                                                this.context.setDisplayComponents(this.context.displayComponents);
-                                                console.log("Display Components", this.context.displayComponents);
-                                            }
-                                            for(var i = 0; i < this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].length; i++) {
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "textfield") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                            if (value != null){
+                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"] == undefined)  {
+                                                    this.state.subGroupElements.push(value.value);
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"] = this.state.subGroupElements;
+                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                    console.log("Display Components", this.context.displayComponents);
                                                 }
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "TextArea") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                else {
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].push(value.value)
+                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                    console.log("Display Components", this.context.displayComponents);
                                                 }
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Number") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "number", "field_index": `number-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                for(var i = 0; i < this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].length; i++) {
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "textfield") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "TextArea") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Number") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "number", "field_index": `number-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Wysiwyg") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Select") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "select", "field_index": `select-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Button Group") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Radio Button") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Checkbox") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "True/False") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }                                     
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Image") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "image", "field_index": `image-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Gallery") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "File") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "file", "field_index": `file-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Email") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "email", "field_index": `email-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "oEmbed") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Color Picker") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "DateTime Picker") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }   
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Range") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "range", "field_index": `range-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Password") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "password", "field_index": `password-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }                                                      
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Link") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "link", "field_index": `link-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Post Object") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "postobject", "field_index": `postobject-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Url") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "url", "field_index": `url-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Relationship") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "relationship", "field_index": `relationship-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Taxonomy") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "User") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "user", "field_index": `user-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Message") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "message", "field_index": `message-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Repeater") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Group") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "group", "field_index": `group-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    } 
                                                 }
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Wysiwyg") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Select") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "select", "field_index": `select-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Button Group") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Radio Button") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Checkbox") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "True/False") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                }                                     
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Image") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "image", "field_index": `image-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                } 
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Gallery") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                } 
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "File") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "file", "field_index": `file-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Email") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "email", "field_index": `email-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "oEmbed") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                } 
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Color Picker") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                }
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "DateTime Picker") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                }   
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Range") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "range", "field_index": `range-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Password") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "password", "field_index": `password-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                }                                                      
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Link") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "link", "field_index": `link-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                }
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Post Object") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "postobject", "field_index": `postobject-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                } 
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Url") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "url", "field_index": `url-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                } 
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Relationship") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "relationship", "field_index": `relationship-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                } 
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Taxonomy") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                } 
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "User") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "user", "field_index": `user-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Message") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "message", "field_index": `message-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                } 
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Repeater") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                }
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Group") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "group", "field_index": `group-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                } 
                                             }
                                         }}
                                     >
@@ -1342,98 +1346,100 @@ export default class GroupComponent extends Component {
                                         isClearable={true}
                                         options={this.state.options}
                                         onChange={(value) => {
-                                            if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"] == undefined)  {
-                                                this.state.subGroupElements.push(value.value);
-                                                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"] = this.state.subGroupElements;
-                                                this.context.setDisplayComponents(this.context.displayComponents);
-                                                console.log("Display Components", this.context.displayComponents);
-                                            }
-                                            else {
-                                                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"].push(value.value)
-                                                this.context.setDisplayComponents(this.context.displayComponents);
-                                                console.log("Display Components", this.context.displayComponents);
-                                            }
-                                            for(var i = 0; i < this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"].length; i++) {
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "textfield") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                            if (value != null){
+                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"] == undefined)  {
+                                                    this.state.subGroupElements.push(value.value);
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"] = this.state.subGroupElements;
+                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                    console.log("Display Components", this.context.displayComponents);
                                                 }
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "TextArea") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                else {
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"].push(value.value)
+                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                    console.log("Display Components", this.context.displayComponents);
                                                 }
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Number") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "number", "field_index": `number-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Wysiwyg") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Select") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "select", "field_index": `select-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Button Group") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Radio Button") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Checkbox") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "True/False") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }                                     
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Image") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "image", "field_index": `image-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                } 
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Gallery") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                } 
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "File") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "file", "field_index": `file-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Email") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "email", "field_index": `email-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "oEmbed") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                } 
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Color Picker") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "DateTime Picker") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }   
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Range") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "range", "field_index": `range-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Password") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "password", "field_index": `password-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }                                                      
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Link") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "link", "field_index": `link-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Post Object") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "postobject", "field_index": `postobject-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                } 
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Url") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "url", "field_index": `url-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                } 
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Relationship") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "relationship", "field_index": `relationship-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                } 
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Taxonomy") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                } 
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "User") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "user", "field_index": `user-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Message") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "message", "field_index": `message-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Repeater") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Group") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "group", "field_index": `group-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                for(var i = 0; i < this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"].length; i++) {
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "textfield") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "TextArea") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Number") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "number", "field_index": `number-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Wysiwyg") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Select") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "select", "field_index": `select-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Button Group") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Radio Button") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Checkbox") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "True/False") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }                                     
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Image") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "image", "field_index": `image-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Gallery") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "File") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "file", "field_index": `file-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Email") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "email", "field_index": `email-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "oEmbed") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Color Picker") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "DateTime Picker") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }   
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Range") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "range", "field_index": `range-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Password") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "password", "field_index": `password-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }                                                      
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Link") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "link", "field_index": `link-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Post Object") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "postobject", "field_index": `postobject-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Url") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "url", "field_index": `url-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Relationship") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "relationship", "field_index": `relationship-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Taxonomy") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "User") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "user", "field_index": `user-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Message") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "message", "field_index": `message-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Repeater") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Group") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "group", "field_index": `group-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }
                                                 }
                                             }
                                         }}
@@ -1450,99 +1456,101 @@ export default class GroupComponent extends Component {
                                         isClearable={true}
                                         options={this.state.options}
                                         onChange={(value) => {
-                                            if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"] == undefined)  {
-                                                this.state.subGroupElements.push(value.value);
-                                                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"] = this.state.subGroupElements;
-                                                this.context.setDisplayComponents(this.context.displayComponents);
-                                                console.log("Display Components", this.context.displayComponents);
-                                            }
-                                            else {
-                                                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"].push(value.value)
-                                                this.context.setDisplayComponents(this.context.displayComponents);
-                                                console.log("Display Components", this.context.displayComponents);
-                                            }
-                                            for(var i = 0; i < this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"].length; i++) {
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "textfield") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                            if (value != null){
+                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"] == undefined)  {
+                                                    this.state.subGroupElements.push(value.value);
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"] = this.state.subGroupElements;
+                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                    console.log("Display Components", this.context.displayComponents);
                                                 }
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "TextArea") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                else {
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"].push(value.value)
+                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                    console.log("Display Components", this.context.displayComponents);
                                                 }
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Number") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "number", "field_index": `number-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                for(var i = 0; i < this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"].length; i++) {
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "textfield") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "TextArea") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Number") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "number", "field_index": `number-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Wysiwyg") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Select") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "select", "field_index": `select-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Button Group") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Radio Button") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Checkbox") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "True/False") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }                                     
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Image") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "image", "field_index": `image-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Gallery") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "File") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "file", "field_index": `file-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Email") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "email", "field_index": `email-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "oEmbed") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Color Picker") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "DateTime Picker") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }   
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Range") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "range", "field_index": `range-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Password") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "password", "field_index": `password-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }                                                      
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Link") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "link", "field_index": `link-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Post Object") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "postobject", "field_index": `postobject-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Url") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "url", "field_index": `url-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Relationship") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "relationship", "field_index": `relationship-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Taxonomy") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "User") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "user", "field_index": `user-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Message") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "message", "field_index": `message-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Repeater") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Group") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "group", "field_index": `group-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    } 
                                                 }
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Wysiwyg") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Select") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "select", "field_index": `select-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Button Group") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Radio Button") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Checkbox") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "True/False") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                }                                     
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Image") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "image", "field_index": `image-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                } 
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Gallery") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                } 
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "File") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "file", "field_index": `file-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Email") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "email", "field_index": `email-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "oEmbed") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                } 
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Color Picker") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                }
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "DateTime Picker") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                }   
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Range") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "range", "field_index": `range-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Password") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "password", "field_index": `password-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                }                                                      
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Link") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "link", "field_index": `link-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                }
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Post Object") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "postobject", "field_index": `postobject-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                } 
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Url") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "url", "field_index": `url-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                } 
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Relationship") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "relationship", "field_index": `relationship-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                } 
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Taxonomy") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                } 
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "User") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "user", "field_index": `user-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Message") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "message", "field_index": `message-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                } 
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Repeater") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                }
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Group") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "group", "field_index": `group-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                } 
                                             }
                                         }}
                                     >
@@ -1830,98 +1838,100 @@ export default class GroupComponent extends Component {
                                         isClearable={true}
                                         options={this.state.options}
                                         onChange={(value) => {
-                                            if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"] == undefined)  {
-                                                this.state.subGroupElements.push(value.value);
-                                                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"] = this.state.subGroupElements;
-                                                this.context.setDisplayComponents(this.context.displayComponents);
-                                                console.log("Display Components", this.context.displayComponents);
-                                            }
-                                            else {
-                                                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"].push(value.value)
-                                                this.context.setDisplayComponents(this.context.displayComponents);
-                                                console.log("Display Components", this.context.displayComponents);
-                                            }
-                                            for(var i = 0; i < this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"].length; i++) {
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "textfield") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                            if (value != null){
+                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"] == undefined)  {
+                                                    this.state.subGroupElements.push(value.value);
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"] = this.state.subGroupElements;
+                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                    console.log("Display Components", this.context.displayComponents);
                                                 }
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "TextArea") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                else {
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"].push(value.value)
+                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                    console.log("Display Components", this.context.displayComponents);
                                                 }
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Number") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "number", "field_index": `number-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Wysiwyg") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Select") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "select", "field_index": `select-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Button Group") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Radio Button") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Checkbox") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "True/False") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }                                     
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Image") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "image", "field_index": `image-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                } 
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Gallery") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                } 
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "File") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "file", "field_index": `file-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Email") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "email", "field_index": `email-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "oEmbed") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                } 
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Color Picker") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "DateTime Picker") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }   
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Range") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "range", "field_index": `range-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Password") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "password", "field_index": `password-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }                                                      
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Link") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "link", "field_index": `link-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Post Object") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "postobject", "field_index": `postobject-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                } 
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Url") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "url", "field_index": `url-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                } 
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Relationship") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "relationship", "field_index": `relationship-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                } 
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Taxonomy") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                } 
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "User") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "user", "field_index": `user-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Message") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "message", "field_index": `message-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Repeater") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                }
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Group") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "group", "field_index": `group-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                for(var i = 0; i < this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"].length; i++) {
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "textfield") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "TextArea") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Number") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "number", "field_index": `number-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Wysiwyg") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Select") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "select", "field_index": `select-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Button Group") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Radio Button") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Checkbox") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "True/False") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }                                     
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Image") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "image", "field_index": `image-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Gallery") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "File") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "file", "field_index": `file-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Email") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "email", "field_index": `email-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "oEmbed") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Color Picker") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "DateTime Picker") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }   
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Range") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "range", "field_index": `range-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Password") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "password", "field_index": `password-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }                                                      
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Link") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "link", "field_index": `link-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Post Object") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "postobject", "field_index": `postobject-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Url") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "url", "field_index": `url-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Relationship") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "relationship", "field_index": `relationship-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Taxonomy") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "User") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "user", "field_index": `user-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Message") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "message", "field_index": `message-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Repeater") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Group") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "group", "field_index": `group-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }
                                                 }
                                             }
                                         }}
@@ -1938,99 +1948,101 @@ export default class GroupComponent extends Component {
                                         isClearable={true}
                                         options={this.state.options}
                                         onChange={(value) => {
-                                            if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"] == undefined)  {
-                                                this.state.subGroupElements.push(value.value);
-                                                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"] = this.state.subGroupElements;
-                                                this.context.setDisplayComponents(this.context.displayComponents);
-                                                console.log("Display Components", this.context.displayComponents);
-                                            }
-                                            else {
-                                                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"].push(value.value)
-                                                this.context.setDisplayComponents(this.context.displayComponents);
-                                                console.log("Display Components", this.context.displayComponents);
-                                            }
-                                            for(var i = 0; i < this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"].length; i++) {
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "textfield") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                            if (value != null){
+                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"] == undefined)  {
+                                                    this.state.subGroupElements.push(value.value);
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"] = this.state.subGroupElements;
+                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                    console.log("Display Components", this.context.displayComponents);
                                                 }
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "TextArea") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                else {
+                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"].push(value.value)
+                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                    console.log("Display Components", this.context.displayComponents);
                                                 }
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Number") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "number", "field_index": `number-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                for(var i = 0; i < this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"].length; i++) {
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "textfield") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "TextArea") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Number") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "number", "field_index": `number-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Wysiwyg") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Select") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "select", "field_index": `select-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Button Group") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Radio Button") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Checkbox") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "True/False") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }                                     
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Image") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "image", "field_index": `image-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Gallery") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "File") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "file", "field_index": `file-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Email") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "email", "field_index": `email-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "oEmbed") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Color Picker") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "DateTime Picker") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }   
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Range") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "range", "field_index": `range-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Password") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "password", "field_index": `password-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }                                                      
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Link") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "link", "field_index": `link-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Post Object") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "postobject", "field_index": `postobject-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Url") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "url", "field_index": `url-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Relationship") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "relationship", "field_index": `relationship-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Taxonomy") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "User") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "user", "field_index": `user-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Message") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "message", "field_index": `message-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Repeater") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Group") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "group", "field_index": `group-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    } 
                                                 }
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Wysiwyg") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Select") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "select", "field_index": `select-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Button Group") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Radio Button") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Checkbox") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "True/False") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                }                                     
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Image") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "image", "field_index": `image-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                } 
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Gallery") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                } 
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "File") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "file", "field_index": `file-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Email") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "email", "field_index": `email-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "oEmbed") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                } 
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Color Picker") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                }
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "DateTime Picker") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                }   
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Range") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "range", "field_index": `range-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Password") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "password", "field_index": `password-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                }                                                      
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Link") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "link", "field_index": `link-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                }
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Post Object") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "postobject", "field_index": `postobject-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                } 
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Url") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "url", "field_index": `url-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                } 
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Relationship") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "relationship", "field_index": `relationship-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                } 
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Taxonomy") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                } 
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "User") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "user", "field_index": `user-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                }  
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Message") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "message", "field_index": `message-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                } 
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Repeater") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                }
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Group") {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "group", "field_index": `group-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                } 
                                             }
                                         }}
                                     >
