@@ -11,8 +11,8 @@ export default class UserComponent extends Component {
             showUserComponentFields: false,
             showSmartView: false,
             showAdvancedView: false,
-            toggleDisplay: "no",
-            conditionalLogic: "no",
+            toggleDisplay: "No",
+            conditionalLogic: "No",
             showCloseField: false,
             deletedCustomFieldStatus: false,
         },
@@ -434,7 +434,7 @@ export default class UserComponent extends Component {
                                                             }
                                                     }
                                         />
-                                        <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
+                                        <span className="slider" style={{textAlign: (this.state.conditionalLogic == "Yes") ? "left" : "",paddingLeft: (this.state.conditionalLogic == "Yes") ? "4px" : "35px"}}>{this.state.conditionalLogic}</span>
                                         </label>
                                     </div>
                                 </div> 
@@ -448,14 +448,14 @@ export default class UserComponent extends Component {
                                             onClick={(event)=>{
                                                                 this.context.displayComponents[this.props.userIndex]["userSelectMultipleValues"] = event.target.checked; 
                                                                 if(event.target.checked){   
-                                                                    this.setState({conditionalLogic: "Yes"}); 
+                                                                    this.setState({toggleDisplay: "Yes"}); 
                                                                 }else{
-                                                                    this.setState({conditionalLogic: "No"}); 
+                                                                    this.setState({toggleDisplay: "No"}); 
                                                                 }
                                                             }
                                                     }
                                         />
-                                        <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
+                                        <span className="slider" style={{textAlign: (this.state.toggleDisplay == "Yes") ? "left" : "",paddingLeft: (this.state.toggleDisplay == "Yes") ? "4px" : "35px"}}>{this.state.toggleDisplay}</span>
                                         </label>
                                     </div>
                                 </div> 
@@ -868,7 +868,7 @@ export default class UserComponent extends Component {
                                                             }
                                                     }
                                         />
-                                        <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
+                                        <span className="slider" style={{textAlign: (this.state.conditionalLogic == "Yes") ? "left" : "",paddingLeft: (this.state.conditionalLogic == "Yes") ? "4px" : "35px"}}>{this.state.conditionalLogic}</span>
                                         </label>
                                     </div>
                                 </div> 
@@ -882,14 +882,14 @@ export default class UserComponent extends Component {
                                             onClick={(event)=>{
                                                                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUserIndex]["userSelectMultipleValues"] = event.target.checked; 
                                                                 if(event.target.checked){   
-                                                                    this.setState({conditionalLogic: "Yes"}); 
+                                                                    this.setState({toggleDisplay: "Yes"}); 
                                                                 }else{
-                                                                    this.setState({conditionalLogic: "No"}); 
+                                                                    this.setState({toggleDisplay: "No"}); 
                                                                 }
                                                             }
                                                     }
                                         />
-                                        <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
+                                        <span className="slider" style={{textAlign: (this.state.toggleDisplay == "Yes") ? "left" : "",paddingLeft: (this.state.toggleDisplay == "Yes") ? "4px" : "35px"}}>{this.state.toggleDisplay}</span>
                                         </label>
                                     </div>
                                 </div> 
@@ -1159,7 +1159,7 @@ export default class UserComponent extends Component {
                                                             }
                                                     }
                                         />
-                                        <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
+                                        <span className="slider" style={{textAlign: (this.state.conditionalLogic == "Yes") ? "left" : "",paddingLeft: (this.state.conditionalLogic == "Yes") ? "4px" : "35px"}}>{this.state.conditionalLogic}</span>
                                         </label>
                                     </div>
                                 </div> 
@@ -1173,14 +1173,14 @@ export default class UserComponent extends Component {
                                             onClick={(event)=>{
                                                                 this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterUserIndex]["userSelectMultipleValues"] = event.target.checked; 
                                                                 if(event.target.checked){   
-                                                                    this.setState({conditionalLogic: "Yes"}); 
+                                                                    this.setState({toggleDisplay: "Yes"}); 
                                                                 }else{
-                                                                    this.setState({conditionalLogic: "No"}); 
+                                                                    this.setState({toggleDisplay: "No"}); 
                                                                 }
                                                             }
                                                     }
                                         />
-                                        <span className="slider" style={{textAlign: (this.state.conditionalLogic == "yes") ? "left" : "right"}}>{this.state.conditionalLogic}</span>
+                                        <span className="slider" style={{textAlign: (this.state.toggleDisplay == "Yes") ? "left" : "",paddingLeft: (this.state.toggleDisplay == "Yes") ? "4px" : "35px"}}>{this.state.toggleDisplay}</span>
                                         </label>
                                     </div>
                                 </div> 

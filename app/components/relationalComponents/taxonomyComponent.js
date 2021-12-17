@@ -12,7 +12,7 @@ export default class TaxonomyComponent extends Component {
             showCloseField: false,
             showSmartView: false,
             showAdvancedView: false,
-            createTermsRelation: "no",
+            createTermsRelation: "No",
             saveTermsRelation: "no",
             loadTermsRelation: "no",
             conditionalLogic: "no",
@@ -489,7 +489,7 @@ export default class TaxonomyComponent extends Component {
                                                                 }
                                                         }
                                             />
-                                            <span className="slider" style={{textAlign: (this.state.createTermsRelation == "yes") ? "left" : "",paddingLeft:(this.state.createTermsRelation == "yes") ? "4px" : "37px"}}>{this.state.createTermsRelation}</span>
+                                            <span className="slider" style={{textAlign: (this.state.createTermsRelation == "Yes") ? "left" : "",paddingLeft:(this.state.createTermsRelation == "Yes") ? "4px" : "37px"}}>{this.state.createTermsRelation}</span>
                                         </label>
                                     </div> 
                                 </div>

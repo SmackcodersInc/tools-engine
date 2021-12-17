@@ -192,7 +192,7 @@ export default class DatePickerComponent extends Component {
                         <div className="form-group col-md-12 d-flex pl-0">
                             <label for="datepickerrequired" className="col-md-4 text-left ml-3 my-auto">Mandatory</label>
                             <input 
-                                className="form-control" 
+                                className="form-control mt-1" 
                                 type="checkbox" 
                                 id="datepickerrequired" 
                                 name="datepickerrequired" 

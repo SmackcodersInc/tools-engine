@@ -145,7 +145,7 @@ class TEFunctions {
             }
         }
         elseif($source == 'repeater'){
-            
+           
             $group_id = $wpdb->get_var("SELECT post_parent FROM {$wpdb->prefix}posts WHERE post_name = '$field' AND post_type = 'smack-field' ");
            
             $get_group_name = $wpdb->get_var("SELECT post_excerpt FROM {$wpdb->prefix}posts WHERE ID = $group_id AND post_type = 'smack-field' ");
@@ -469,6 +469,8 @@ class TEFunctions {
       
         $result = self::$instance->returnFieldValues($post_id, $field_name, 'array', 'repeater', $post_type);
         return $result;
+        
+         
     }
 
     public static function the_te_sub_field($fieldname, $post_id = null){
@@ -495,6 +497,7 @@ class TEFunctions {
         $result = self::$instance->returnFieldValues($post_id, $fieldname, 'string', 'repeater', $post_type);
         if(is_array($result)){
             $result = implode(', ', $result);
+            
         }
         echo $result;
     }

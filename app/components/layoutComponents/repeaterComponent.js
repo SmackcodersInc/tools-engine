@@ -916,7 +916,7 @@ export default class RepeaterComponent extends Component {
                             </div>
                             :
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label for="repeatersubgroup" className="col-md-4 text-left ml-3 my-auto">Sub Fields</label>
+                                <label for="repeatersubgroup" className="col-md-4 text-left ml-3 my-auto mr-1">Sub Fields</label>
                                 <div className="col-md-8 nopadding">
                                     <Select
                                         className="text-align-left select"
