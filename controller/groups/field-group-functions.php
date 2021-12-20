@@ -641,13 +641,29 @@ class FieldGroup
 		}
 		else {
 			$get_field_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_parent = $get_group_id AND post_name = '$field_name' ");
+			$meta_key = 'wp-smack-'.$field_name;
+			$metaid = $wpdb->get_results("SELECT meta_id FROM {$wpdb->prefix}postmeta WHERE meta_key = '$meta_key'",ARRAY_A);
 		}
 		if(sanitize_text_field ($_POST['field_type']) == 'repeater') {
 			$sub_field_id = $wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_parent = $get_field_id ");
 			if(!empty($sub_field_id)){
 				foreach($sub_field_id as $sub_field => $id){
 					$id = 	json_decode(json_encode($id), true);
-					$id = intval($id['ID']);		
+					$id = intval($id['ID']);	
+					$val = $wpdb->get_var("SELECT post_name FROM {$wpdb->prefix}posts WHERE id = $id");
+					$meta_key = 'wp-smack-'.$field_name;
+					$metavalue = $wpdb->get_results("SELECT meta_value FROM {$wpdb->prefix}postmeta WHERE meta_key = '$meta_key'",ARRAY_A);	
+					foreach($metavalue as $meta_val){
+						$repeat = $meta_val['meta_value'];
+						for($i=0;$i<$repeat;$i++){
+							$meta_key = 'wp-smack-'.$field_name.'_'.$i.'_'.$val;
+							$meta_id = $wpdb->get_results("SELECT meta_id FROM {$wpdb->prefix}postmeta WHERE meta_key = '$meta_key'",ARRAY_A);
+							foreach($meta_id as $meta){
+								$meta_id = $meta['meta_id'];
+								$wpdb->get_results("DELETE FROM {$wpdb->prefix}postmeta where meta_id ='$meta_id'");
+							}
+						} 
+					}	
 					wp_delete_post($id);
 				}
 			}
@@ -657,12 +673,23 @@ class FieldGroup
 			if(!empty($sub_field_id)){
 				foreach($sub_field_id as $sub_field => $id){
 					$id = 	json_decode(json_encode($id), true);
-					$id = intval($id['ID']);		
+					$id = intval($id['ID']);	
+					$val = $wpdb->get_var("SELECT post_name FROM {$wpdb->prefix}posts WHERE id = $id");
+					$meta_key = 'wp-smack-'.$field_name.'_'.$val;
+					$metaid = $wpdb->get_results("SELECT meta_id FROM {$wpdb->prefix}postmeta WHERE meta_key = '$meta_key'",ARRAY_A);
+					foreach($metaid as $meta){
+						$meta_id = $meta['meta_id'];
+						$wpdb->get_results("DELETE FROM {$wpdb->prefix}postmeta where meta_id ='$meta_id'");
+					}	
 					wp_delete_post($id);
 				}
 			}
 		}
 		wp_delete_post($get_field_id);
+		foreach($metaid as $meta){
+			$meta_id = $meta['meta_id'];
+			$wpdb->get_results("DELETE FROM {$wpdb->prefix}postmeta where meta_id ='$meta_id'");
+		}
 		$result['success'] = true;
 		echo wp_json_encode($result);
 		wp_die();

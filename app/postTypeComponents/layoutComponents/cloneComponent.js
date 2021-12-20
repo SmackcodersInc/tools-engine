@@ -22,6 +22,11 @@ import RelationalComponent from '../relationalComponents/relationalComponent.js'
 import TaxonomyComponent from '../relationalComponents/taxonomyComponent.js';
 import UserComponent from '../relationalComponents/userComponent.js';
 import MessageComponent from '../layoutComponents/messageComponent.js';
+import WysiwygComponent from '../contentComponents/wysiwygComponent.js';
+import FileComponent from '../contentComponents/fileComponent.js';
+import OembedComponent from '../contentComponents/oembedComponent.js';
+import ImageComponent from '../contentComponents/imageComponent.js';
+import GalleryComponent from '../contentComponents/galleryComponent.js';
 
 
 export default class CloneComponent extends Component {
@@ -66,6 +71,12 @@ export default class CloneComponent extends Component {
                     (cloneFields.id.includes("tools-engine-innerclone-time")) ? <TimePickerComponent timeFieldParams={JSON.stringify(cloneFields.data_params)} /> :
                     (cloneFields.id.includes("tools-engine-innerclone-colorpicker")) ? <ColorPickerComponent colorFieldParams={JSON.stringify(cloneFields.data_params)} /> :
                     (cloneFields.id.includes("tools-engine-innerclone-message")) ? <MessageComponent messageFieldParams={JSON.stringify(cloneFields.data_params)} /> :
+                    (cloneFields.id.includes("tools-engine-innerclone-file")) ? <FileComponent fileFieldParams={JSON.stringify(cloneFields.data_params)} /> :
+                    (cloneFields.id.includes("tools-engine-innerclone-oEmbed")) ? <OembedComponent oembedFieldParams={JSON.stringify(cloneFields.data_params)} /> :
+                    (cloneFields.id.includes("tools-engine-innerclone-wysiwyg")) ? <WysiwygComponent wysiwygFieldParams={JSON.stringify(cloneFields.data_params)} /> :
+                    (cloneFields.id.includes("tools-engine-innerclone-image")) ? <ImageComponent imageFieldParams={JSON.stringify(cloneFields.data_params)} /> :
+                    (cloneFields.id.includes("tools-engine-innerclone-gallery")) ? <GalleryComponent galleryFieldParams={JSON.stringify(cloneFields.data_params)} /> :
+                    (cloneFields.id.includes("tools-engine-innerclone-group")) ? <GroupComponent groupFieldParams={JSON.stringify(cloneFields.data_params)} /> :
                     ''
                 )
             })

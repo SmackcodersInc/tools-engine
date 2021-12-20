@@ -35,12 +35,13 @@ class SmackFieldClone
         $i =0;
         $field_array =array();
         $result = array();
-        $check_for_group = $wpdb->get_results("SELECT post_title,id FROM {$wpdb->prefix}posts WHERE post_type = 'tools-engine'", ARRAY_A);
+        $check_for_group = $wpdb->get_results("SELECT post_title,id,post_status FROM {$wpdb->prefix}posts WHERE post_type = 'tools-engine'", ARRAY_A);
         foreach($check_for_group  as $field){
             
             $field_group = $field['post_title'];
             $id = $field['id'];
-            if($field_group != 'Auto Draft')
+            $post_status = $field['post_status'];
+            if($field_group != 'Auto Draft'  && $post_status != 'trash')
             {
                 $value = array();
                 $value[] = $field_group;
@@ -50,20 +51,32 @@ class SmackFieldClone
                     $post_content = unserialize($fields['post_content']);
                     $value[] = $fields['post_title'].' '.'('.$post_content['type'].')';
                 }
+                $i++;
+                $field_array[] =$value;
             }
-            $i++;
-            $field_array[] =$value;
+           
            
         }
+        $l =0;
         foreach($field_array as $field_value){
+            $k= 0;
             foreach($field_value as $val){
                 if($val != ''){
+                    if((strpos($val,'fields') !=false)|| (strpos($val,'(') !=false)){
                     $values['label']= $val;
                     $values['value']= $val;
-                    $result[] = $values;
+                    // $result[] = $values;
+                    $new[$k++] =$values;
+                    }
+                    else{
+                        $label =$val;
+                    }
                 }
                 
             }  
+            $result[$l]['label'] =$label;
+            $result[$l]['options']= $new;
+            $l++;
         }
 		echo wp_json_encode($result);
 		wp_die();		

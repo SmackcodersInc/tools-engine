@@ -265,7 +265,7 @@ export default class CloneComponent extends Component {
                                     style = "width:300px;"
                                     options={this.optionclonefield}
                                     value = {this.context.displayComponents[this.props.cloneFieldIndex]["cloneFields"]}
-                                    className="basic-multi-select col-md-8"
+                                    className="basic-multi-select col-md-8 text-left"
                                     classNamePrefix="select"                          
                                     onChange={(value)=>{this.context.displayComponents[this.props.cloneFieldIndex]["cloneFields"] = value;
                                         this.setState({cloneFieldData: this.context.displayComponents[this.props.cloneFieldIndex]["cloneFields"]}); }} 
@@ -278,7 +278,7 @@ export default class CloneComponent extends Component {
                                     style = "width:300px;"
                                     options={this.optionclonedisplay}
                                     value = {this.context.displayComponents[this.props.cloneFieldIndex]["cloneDisplay"]}
-                                    className="basic-multi-select col-md-8"
+                                    className="basic-multi-select col-md-8 text-left"
                                     classNamePrefix="select"                          
                                     onChange={(value)=>{this.context.displayComponents[this.props.cloneFieldIndex]["cloneDisplay"] = value;
                                         this.setState({cloneFieldData: this.context.displayComponents[this.props.cloneFieldIndex]["cloneDisplay"]}); }} 
