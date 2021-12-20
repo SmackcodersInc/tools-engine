@@ -8,18 +8,18 @@ Author: Jebakumar Gomer Rajadurai
 @import url("https://fonts.googleapis.com/css?family=Roboto:400,500,700");
 @import url("https://fonts.googleapis.com/css?family=Poppins:400,500,600,700");
 body{
-  color: #424242;
+  color: #514e4e;
 }
 .fa{
-  color: #424242;
+  color: #514e4e;
 }
 input[type="date"], input[type="datetime-local"], input[type="datetime"], input[type="email"], input[type="month"], input[type="number"], input[type="password"], input[type="search"], input[type="tel"], input[type="text"], input[type="time"], input[type="url"], input[type="week"]{
-  color: #424242;
+  color: #514e4e;
 }
 a,a:hover{
   color: #00736a;
 }
-.row-actions > .edit > a, .Duplicate > a, .publish > a , .trash > a ,.manage-column.column-title.column-primary.sortable.desc > a > span , .manage-column.column-date.sortable.asc > a > span{
+.row-actions > .edit > a, .Duplicate > a, .publish > a , .trash > a ,.manage-column.column-title.column-primary.sortable.desc > a > span , .manage-column.column-date.sortable.asc > a > span,.untrash > a, a:hover, .Duplicate > a, a:hover{
   color: #0056b3;
 }
 .wp-person a:focus .gravatar, a:focus, a:focus .media-icon img{
@@ -28,8 +28,27 @@ a,a:hover{
 .row-title,.title > strong > a:hover{
   color: #0056b3;
 }
+.row-title{
+  font-weight: 400;
+}
 #poststuff > #post-body > #postbox-container-2 > #normal-sortables > #tools-engine-options > .postbox-header > .handle-actions.hide-if-no-js  > .handle-order-higher,#poststuff > #post-body > #postbox-container-2 > #normal-sortables > #tools-engine-options > .postbox-header > .handle-actions.hide-if-no-js > .handle-order-lower{
   display: none;
+}
+.form-control.number-width{
+  width: 200px;
+}
+.wp-admin.wp-core-ui.js.is-fullscreen-mode.post-new-php.auto-fold.admin-bar.post-type-post.branch-5-8.version-5-8-2.admin-color-fresh.locale-en-us.block-editor-page.wp-embed-responsive.customize-support.svg.ReactModal__Body--open.sticky-menu > .ReactModalPortal > .ReactModal__Overlay.ReactModal__Overlay--after-open > .ReactModal__Content.ReactModal__Content--after-open > div > .row > .col-md-6 > .col-md-12.w-100.h-100.overflow-scroll > div > #text > .container > .text-center > .form-group.col-md-12.d-flex.pl-0 >label {
+  font-weight: 200;
+}
+.wp-admin.wp-core-ui.js.is-fullscreen-mode.post-new-php.auto-fold.admin-bar.post-type-post.branch-5-8.version-5-8-2.admin-color-fresh.locale-en-us.block-editor-page.wp-embed-responsive.customize-support.svg.ReactModal__Body--open.sticky-menu > .ReactModal__Overlay.ReactModal__Overlay--after-open >  .ReactModal__Content.ReactModal__Content--after-open > .d-flex.justify-content-between.mb-2 > div > .row > .col-md-6 > .col-md-12.w-100.h-100.overflow-scroll >  div > #text > .container > .row > .col-md-12 > .form-group.col-md-12.d-flex.pl-0 > label{
+  font-weight: 200;
+} 
+.edit-post-layout.is-mode-visual.is-sidebar-opened.has-metaboxes.interface-interface-skeleton.has-footer > .interface-interface-skeleton__editor > .interface-interface-skeleton__body > .interface-interface-skeleton__content > .edit-post-layout__metaboxes > .edit-post-meta-boxes-area.is-normal > .edit-post-meta-boxes-area__container > form > #poststuff > #postbox-container-2 > #normal-sortables > #ultimate-flog8 > .inside > .smack-field.smack-field-message > .smack-input > .smack-field.smack-field-group > .smack-input > .smack-field.smack-field-repeater >  .smack-input >  .smack-field.smack-field-wysiwyg.smack-field-wys > .smack-input > #tools-engine-wysiwyg-8bsBw > .wysiwyg-container > div > #textarea > #wp-wys-wrap{
+  width: 100%;
+}
+#your-profile > #tools-engine-wysiwyg-8bsBw > .wysiwyg-container > div > #textarea > #wp-wys-wrap{
+  width: 78%;
+  margin-left: 34px;
 }
 .Advance_expand{
   padding: 5px;
@@ -37,7 +56,8 @@ a,a:hover{
   /* border-radius: 7px; */
   float: left;
   font-weight: bold;
-  color: #424242;
+  color: #514e4e;
+  font-size: 14px;
 }
 .col-md-4.nopadding.left_align_minus{
   margin-left: -23px!important;
@@ -89,11 +109,15 @@ label{
   margin-left: 10px;
 }
 .file_close_btn{
-background: red;
-border: 1px solid #0f0000;
-color: white;
+  background: transparent;
+  border: 1px solid transparent;
+  /* color: white; */
+  font-size: 25px;
 }
 .clone_lable,.group_label{
+  font-weight: 100;
+}
+.col-md-10.float-left.nopadding > .nopadding{
   font-weight: 700;
 }
 .colorpicker-color{
@@ -190,12 +214,43 @@ color: white;
 }
 .css-2b097c-container{
   padding: 0px;
+  font-weight: 200;
 }
 .field-table {
   border-spacing:10px; 
   border-collapse: separate;
 }
-
+#your-profile > #tools-engine-wysiwyg-5Cbs8 > .wysiwyg-container > div > #textarea > .wp-core-ui.wp-editor-wrap.tmce-active{
+  width: 81.5%;
+}
+#your-profile > #tools-engine-textarea-7zdlA > .textarea-container > .form-table > tr > td > #textarea{
+  width: 100%;
+}
+#profile-page > #your-profile >#tools-engine-wysiwyg-eebuM > .wysiwyg-container > div > #textarea >   .wp-core-ui.wp-editor-wrap.tmce-active,.wp-core-ui.wp-editor-wrap.html-active{
+  width: 82%;
+}
+.wp-admin.wp-core-ui.js.edit-tags-php.auto-fold.admin-bar.post-type-post.taxonomy-category.branch-5-8.version-5-8-2.admin-color-fresh.locale-en-us.customize-support.svg > #wpwrap > #wpcontent > #wpbody > #wpbody-content > .wrap.nosubsub > #col-container > #col-left > .col-wrap > .form-wrap > #addtag > div > #tools-engine-wysiwyg-8bsBw > .wysiwyg-container > .categories_taxonomy > #textarea > .wp-core-ui.wp-editor-wrap.tmce-active{
+  width: 100%;
+} 
+.user-comment-shortcuts-wrap > td > a{
+  color: #0056b3;
+}
+.repeater-container > .form-table > tr > td > div > .form-table{
+  position: relative;
+}
+.repeater-container > .form-table > tr > td > div > .form-table >  tbody > tr > td > .form-table{
+  width: auto;
+  overflow: auto;
+  max-width: 100%;
+  /* max-width: ; */
+  /* position: absolute; */
+}
+td > .regular-text{
+  /* width: 100%!important; */
+}
+p.description > a, p.description > a:hover {
+  color: #0056b3;
+}
 .tools-engine .react-datepicker-wrapper {
   display: block;
 }
@@ -203,7 +258,9 @@ color: white;
 .tools-engine .react-datepicker-wrapper .react-datepicker__input-container {
   display: block;
 }
-
+.smack-field.smack-field-datetimepicker.smack-field-date-time-picker-2 > .smack-input > .smack-field.smack-field-colorpicker.smack-field-color-picker-3 > .smack-input > .smack-field.smack-field-oEmbed.smack-field-oembed-3 > .smack-input > #ultimate-xtydw > .inside > .smack-field.smack-field-gallery > .smack-input > .smack-field.smack-field-image > .smack-input > .smack-field.smack-field-email > .smack-input > .smack-field.smack-field-wysiwyg > .smack-input > #tools-engine-wysiwyg-eebuM {
+  /* width: 100%; */
+}
 .tools-engine .react-datepicker-popper .react-datepicker {
   width: 300px;
   border-color: #e8e8e8;
@@ -549,7 +606,12 @@ div#tools-engine-textarea-iRL6d > .textarea-container > #textarea > #textarea,#t
 .model_box_heading{
   margin-left: 15px;
 }
-
+.form-group.col-md-12.d-flex.pl-0 > label,.col-md-8.nopadding > .d-flex > label , .col-md-8.nopadding > .d-flex > input{
+  font-weight: 200;
+}
+textarea,#profile-page .form-table textarea{
+  width: 100%;
+}
 /* categories */
 /* #tools-engine-taxonomy-gGq4o {
   position: absolute;
@@ -623,6 +685,10 @@ p.submit{
 .form-wrap {
   position: relative;
 } */
+#your-profile > #tools-engine-wysiwyg-8bsBw > .wysiwyg-container > div > #textarea > #wp-wys-wrap{
+  width: 81%;
+  margin-left: 0px;
+}
 .colorpicker-text.ml-2 {
   width: 20%;
 }
@@ -648,6 +714,10 @@ p.submit{
   } 
   .edit-post-layout__metaboxes{
     width: 74%;
+  }
+  #your-profile > #tools-engine-wysiwyg-8bsBw > .wysiwyg-container > div > #textarea > #wp-wys-wrap{
+    width: 78%;
+    margin-left: 34px;
   }
 }
 /* .col-md-6.mt-2.pr-0{
@@ -677,3 +747,50 @@ p.submit{
 .colorpicker-color {
   width: 30px!important;
 }
+
+.rep_table, .rep_thead, .rep_tbody, .rep_th, .rep_td, .rep_tr {
+  display: block;
+}
+.rep_tr{
+  border: .6px solid #dee2e6 !important;
+}
+.rep_td{
+  border: none !important;
+}
+.rep_td:first-child,.rep_td:last-child{
+  border-bottom:.6px solid #dee2e6 !important ;
+}
+.rep_td:last-child{
+  border-top:.6px solid #dee2e6 !important ;
+}
+/* Hide table headers (but not display: none;, for accessibility) */
+.rep_thead .rep_tr {
+  position: absolute;
+  top: -9999px;
+  left: -9999px;
+}
+
+
+
+.rep_td {
+  /* Behave  like a "row" */
+  border: none;
+  border-bottom: 1px solid #eee;
+  position: relative;
+  padding-left: 50%;
+}
+
+.rep_td:before {
+  /* Now like a table header */
+  position: absolute;
+  /* Top/left values mimic padding */
+  top: 6px;
+  left: 6px;
+  width: 45%;
+  padding-right: 10px;
+  white-space: nowrap;
+}
+.form-table td{
+  margin-bottom: -1px;
+}
+

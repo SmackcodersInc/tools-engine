@@ -284,7 +284,7 @@ export default class ColorPickerComponent extends Component {
                         <div className="form-group col-md-12 d-flex pl-0">
                             <label className="col-md-4 text-left ml-3 my-auto" for="colorpickerrequired">Mandatory</label>
                             <input 
-                                className="form-control" 
+                                className="form-control mt-1" 
                                 type="checkbox" 
                                 id="colorpickerrequired" 
                                 name="colorpickerrequired" 

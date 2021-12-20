@@ -414,7 +414,7 @@ export default class FileComponent extends Component {
                                             } 
                                 /><br></br>
                             </div> 
-                            <div className="form-group col-md-12 d-flex pl-0">
+                            <div className="form-group col-md-12 d-flex pl-0 ramm">
                                 <label className="col-md-4 text-left ml-3 my-auto">Return Format</label><br></br>
                                     <input 
                                         type="radio" 
@@ -513,8 +513,8 @@ export default class FileComponent extends Component {
                                                         }
                                                     }
                                             }
-                                />
-                                <label for="libraryall">All</label>
+                                />&nbsp;&nbsp;
+                                <label for="libraryall">&nbsp;&nbsp;&nbsp;All</label>
 
                                 <input 
                                     type="radio" 
@@ -542,7 +542,7 @@ export default class FileComponent extends Component {
                                                 }
                                             }
                                 />
-                                <label for="libraryall">Uploaded to post</label>
+                                <label for="libraryall">  &nbsp;&nbsp;&nbsp;Uploaded to post</label>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">  
                                 <label className="col-md-4 text-left ml-3 my-auto">Minimum</label><br></br>

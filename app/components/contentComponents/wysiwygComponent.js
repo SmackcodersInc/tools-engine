@@ -11,7 +11,7 @@ export default class WysiwygComponent extends Component {
             showWysiwygComponentFields: false,
             showSmartView: false,
             showAdvancedView: false,
-            toggleDisplay: "no",
+            toggleDisplay: "No",
             showCloseField: false,
             deletedCustomFieldStatus: false,
         },
@@ -767,7 +767,7 @@ export default class WysiwygComponent extends Component {
                                                             }
                                                     }
                                         />
-                                        <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
+                                        <span className="slider" style={{textAlign: (this.state.toggleDisplay == "Yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
                                     </label>
                                 </div>
                             </div>
@@ -967,7 +967,7 @@ export default class WysiwygComponent extends Component {
                                                             }
                                                     }
                                         />
-                                        <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
+                                        <span className="slider" style={{textAlign: (this.state.toggleDisplay == "Yes") ? "left" : "",paddingLeft: (this.state.toggleDisplay == "Yes") ? "4px" : "35px"}}>{this.state.toggleDisplay}</span>                                
                                     </label>
                                 </div>
                             </div>

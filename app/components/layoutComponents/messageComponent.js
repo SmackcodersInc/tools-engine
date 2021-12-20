@@ -370,13 +370,13 @@ export default class MessageComponent extends Component {
                                         this.props.messageIndex
                                         ].messageAreaEscapeHtml == true
                                           ? "left"
-                                          : "right",paddingLeft:this.context.displayComponents[
+                                          : "",paddingLeft:this.context.displayComponents[
                                             this.props.messageIndex
                                             ].messageAreaEscapeHtml == true
                                               ? "4px"
-                                              : "30px"}}>{this.context.displayComponents[
+                                              : "35px"}}>{this.context.displayComponents[
                                             this.props.messageIndex
-                                            ].messageAreaEscapeHtml == true?"yes":"no"}</span>                                 
+                                            ].messageAreaEscapeHtml == true?"Yes":"No"}</span>                                 
                                     </label>
                                 </div>
                             </div>
@@ -668,7 +668,7 @@ export default class MessageComponent extends Component {
                                                         }
                                                 }
                                     />
-                                    <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
+                                    <span className="slider" style={{textAlign: (this.state.toggleDisplay == "Yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
                                     </label>
                                 </div>
                             </div>
@@ -829,7 +829,7 @@ export default class MessageComponent extends Component {
                                                         }
                                                 }
                                     />
-                                    <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
+                                    <span className="slider" style={{textAlign: (this.state.toggleDisplay == "Yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
                                     </label>
                                 </div>
                             </div>

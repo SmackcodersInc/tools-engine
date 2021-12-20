@@ -19,7 +19,7 @@ export default class WysiwygComponent extends Component {
 
            
     displayWpEditor(editor_id,show_media) {
-        console.log("WP Editor", wp.editor);
+        console.log("WP Editor sam", wp.editor);
         wp.oldEditor.initialize(
             editor_id,
             {
@@ -56,7 +56,7 @@ export default class WysiwygComponent extends Component {
             (this.state.wysiwygFieldData.field_pagetype === "post") ?
                 <div className=""> 
                     <div className="tools-engine mb-3" id="textarea">
-                            <label className="mb-4" style={{fontWeight: "bold"}} for="textarea">{this.state.wysiwygFieldData.field_label}{(this.state.wysiwygFieldData.field_required) === true ? <span style={{color: "red"}}> *</span> : ""}</label><br></br>         
+                            <label className="mb-4 mt-1" style={{fontWeight: "bold"}} for="textarea">{this.state.wysiwygFieldData.field_label}{(this.state.wysiwygFieldData.field_required) === true ? <span style={{color: "red"}}> *</span> : ""}</label><br></br>         
                {(this.state.wysiwygFieldData.field_required_alert) === true ? <div style={{borderLeft: '6px solid red',padding: '10px',backgroundColor: '#FDEDEC', /* Red */color: 'red',marginBottom: '15px',}}>{this.state.wysiwygFieldData.field_label} value is required</div> : ""}   
                {(this.state.wysiwygFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.wysiwygFieldData.field_instructions}</p> : ""}
                             <textarea 
@@ -71,7 +71,7 @@ export default class WysiwygComponent extends Component {
                 : 
                 (this.state.wysiwygFieldData.field_pagetype === "user") ?
                 <div className="">
-                    <div className="tools-engine mb-3 row pl-3" id="textarea">
+                    <div className="tools-engine mb-3 row" id="textarea">
                             <label className="mb-4 col-2" style={{fontWeight: "bold"}} for="textarea">{this.state.wysiwygFieldData.field_label}</label><br></br>                
                             {(this.state.wysiwygFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.wysiwygFieldData.field_instructions}</p> : ""}
                             <textarea 
@@ -85,9 +85,9 @@ export default class WysiwygComponent extends Component {
                 </div> 
                 : 
                 (this.state.wysiwygFieldData.field_pagetype === "taxonomy") ?
-                <div className="container  categories_taxonomy"> 
+                <div className="categories_taxonomy"> 
                     <div className="tools-engine mb-3" id="textarea">
-                            <label className="mb-4" style={{fontWeight: "bold"}} for="textarea">{this.state.wysiwygFieldData.field_label}</label><br></br>                
+                            <label className="mb-4 mt-1" style={{fontWeight: "bold"}} for="textarea">{this.state.wysiwygFieldData.field_label}</label><br></br>                
                             {(this.state.wysiwygFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.wysiwygFieldData.field_instructions}</p> : ""}
                             <textarea 
                                 className="form-control" 

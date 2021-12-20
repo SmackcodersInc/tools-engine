@@ -12,9 +12,9 @@ export default class PostObjectComponent extends Component {
             showSmartView: false,
             showAdvancedView: false,
             showCloseField: false,
-            allowNullPostObject: "no",
-            selectMultipleValues: "no",
-            conditionalLogic: "no",
+            allowNullPostObject: "No",
+            selectMultipleValues: "No",
+            conditionalLogic: "No",
             deletedCustomFieldStatus: false,
         }
         this.optionsFilterByPostTypePostObject = [];
@@ -485,7 +485,7 @@ export default class PostObjectComponent extends Component {
                                                                 }
                                                         }
                                             />
-                                            <span className="slider" style={{textAlign: (this.state.allowNullPostObject == "yes") ? "left" : "right"}}>{this.state.allowNullPostObject}</span>
+                                            <span className="slider" style={{textAlign: (this.state.allowNullPostObject == "Yes") ? "left" : "",paddingLeft: (this.state.allowNullPostObject == "Yes") ? "4px" : "35px"}}>{this.state.allowNullPostObject}</span>
                                         </label>
                                     </div>
                                 </div>
@@ -507,7 +507,7 @@ export default class PostObjectComponent extends Component {
                                                                 }
                                                         }
                                             />
-                                            <span className="slider" style={{textAlign: (this.state.selectMultipleValues == "yes") ? "left" : "right"}}>{this.state.selectMultipleValues}</span>
+                                            <span className="slider" style={{textAlign: (this.state.selectMultipleValues == "Yes") ? "left" : "",paddingLeft: (this.state.selectMultipleValues == "Yes") ? "4px" : "35px"}}>{this.state.selectMultipleValues}</span>
                                         </label>
                                     </div>
                                 </div> 
@@ -907,7 +907,7 @@ export default class PostObjectComponent extends Component {
                                                                 }
                                                         }
                                             />
-                                            <span className="slider" style={{textAlign: (this.state.allowNullPostObject == "yes") ? "left" : "right"}}>{this.state.allowNullPostObject}</span>
+                                            <span className="slider" style={{textAlign: (this.state.allowNullPostObject == "Yes") ? "left" : "",paddingLeft: (this.state.allowNullPostObject == "Yes") ? "4px" : "35px"}}>{this.state.allowNullPostObject}</span>
                                         </label>
                                     </div>
                                 </div>
@@ -929,7 +929,7 @@ export default class PostObjectComponent extends Component {
                                                                 }
                                                         }
                                             />
-                                            <span className="slider" style={{textAlign: (this.state.selectMultipleValues == "yes") ? "left" : "right"}}>{this.state.selectMultipleValues}</span>
+                                            <span className="slider" style={{textAlign: (this.state.selectMultipleValues == "Yes") ? "left" : "",paddingLeft: (this.state.selectMultipleValues == "Yes") ? "4px" : "35px"}}>{this.state.selectMultipleValues}</span>
                                         </label>
                                     </div>
                                 </div> 
@@ -1195,7 +1195,7 @@ export default class PostObjectComponent extends Component {
                                                                 }
                                                         }
                                             />
-                                            <span className="slider" style={{textAlign: (this.state.allowNullPostObject == "yes") ? "left" : "right"}}>{this.state.allowNullPostObject}</span>
+                                            <span className="slider" style={{textAlign: (this.state.allowNullPostObject == "Yes") ? "left" : "",paddingLeft: (this.state.allowNullPostObject == "Yes") ? "4px" : "35px"}}>{this.state.allowNullPostObject}</span>
                                         </label>
                                     </div>
                                 </div>
@@ -1217,7 +1217,7 @@ export default class PostObjectComponent extends Component {
                                                                 }
                                                         }
                                             />
-                                            <span className="slider" style={{textAlign: (this.state.selectMultipleValues == "yes") ? "left" : "right"}}>{this.state.selectMultipleValues}</span>
+                                            <span className="slider" style={{textAlign: (this.state.selectMultipleValues == "Yes") ? "left" : "",paddingLeft: (this.state.selectMultipleValues == "Yes") ? "4px" : "35px"}}>{this.state.selectMultipleValues}</span>
                                         </label>
                                     </div>
                                 </div> 

@@ -101,7 +101,7 @@ export default class RadioButtonComponent extends Component {
                         (field, index) => {
                             return (
                                 (field !== '') ?
-                                <div>
+                                <div className="">
                                     <input
                                         type='radio'
                                         id='radioButton'
@@ -133,11 +133,11 @@ export default class RadioButtonComponent extends Component {
                                 (field, index) => {
                                     return (
                                         (field !== '') ?
-                                        <div>
+                                        <div className="row">
                                             <input
                                                 type='radio'
                                                 id='radioButton'
-                                                style= {{marginLeft: (this.state.radioButtonFieldData.field_layout) ? "10px": ""}}  
+                                                style= {{marginLeft: (this.state.radioButtonFieldData.field_layout) ? "10px": "",marginTop:"3px"}}  
                                                 name={this.state.radioButtonFieldData.field_name}
                                                 value={this.state.radioButtonFieldData.field_value}  
                                                 onChange={(event)=>{this.state.radioButtonFieldData.field_value = field; this.setState({radioButtonFieldData: this.state.radioButtonFieldData}); }} 
@@ -164,11 +164,11 @@ export default class RadioButtonComponent extends Component {
                         (field, index) => {
                             return (
                                 (field !== '') ?
-                                <div>
+                                <div className="row">
                                     <input
                                         type='radio'
                                         id='radioButton'
-                                        style= {{marginLeft: (this.state.radioButtonFieldData.field_layout) ? "10px": ""}}  
+                                        style= {{marginLeft: (this.state.radioButtonFieldData.field_layout) ? "10px": "",marginTop:"5px"}}  
                                         name={this.state.radioButtonFieldData.field_name}
                                         value={this.state.radioButtonFieldData.field_value} 
                                         onClick={(event)=>{this.state.radioButtonFieldData.field_value = field; this.setState({radioButtonFieldData: this.state.radioButtonFieldData}); }} 
@@ -195,7 +195,7 @@ export default class RadioButtonComponent extends Component {
                                 (field, index) => {
                                     return (
                                         (field !== '') ?
-                                        <div>
+                                        <div className="row">
                                             <input
                                                 type='radio'
                                                 id='radioButton'
