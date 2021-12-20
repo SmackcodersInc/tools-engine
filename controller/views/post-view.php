@@ -1009,6 +1009,8 @@ public static function renderFieldWrap( $field, $element = 'div', $instruction =
 		}
 		else{
 			$smack_field_value = get_post_meta( get_the_ID(), $smack_field_name, true );
+			echo "</$inner_element>" . "\n";
+			echo "</$element>" . "\n";
 		}	
 		self::$smackHelperInst->render_sub_fields($screen, $current_screen, $smack_field_name, $smack_field_label, $smack_field_value, $postID, $field, $page_type, 'via_post');
 		// echo "</$inner_element>" . "\n";
