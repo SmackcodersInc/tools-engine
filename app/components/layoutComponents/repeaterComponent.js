@@ -702,6 +702,7 @@ export default class RepeaterComponent extends Component {
                         onClick={(event) => {
                                             this.context.displayComponents.splice(this.props.repeaterFieldIndex, 0, {"field_name": "repeater"}); 
                                             this.context.setDisplayComponents(this.context.displayComponents);
+                                            console.log('repeat',this.context.displayComponents);
                                         }
                                 }
                     ></i>

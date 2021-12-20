@@ -532,21 +532,26 @@ export default class EmailComponent extends Component {
                             var alterlabel;
                             var labeltext = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex].emailLabel;
                             if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex].emailLabel !== undefined){
-                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex].emailLabel.indexOf('copy') != -1){
-                                    setlabelname = true;
-                                    alterlabel = labeltext.replace(labeltext.slice(labeltext.indexOf('copy'),labeltext.length),'');
+                                // if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex].emailLabel.indexOf('copy') != -1){
+                                //     setlabelname = true;
+                                //     alterlabel = labeltext.replace(labeltext.slice(labeltext.indexOf('copy'),labeltext.length),'');
+                                // }
+                                // else{
+                                //     setlabelname = false;
+                                // }
+                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex].emailLabel != ""){
+                                    setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex].emailLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex].cloneIndex;
                                 }
                                 else{
-                                    setlabelname = false;
+                                    setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex].emailLabel;
                                 }
                             }
                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupEmailIndex + 1 , 0, {"field_name": "email",
                                             "field_index" : `email${this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex]+1}-${this.makeid(5)}`,
                                                 "cloneIndex" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex].cloneIndex + 1 ,
                                                 "flagclone" : true,
-                                                "emailLabel" : setlabelname ? 
-                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex].cloneIndex
-                                                : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex].emailLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex].cloneIndex,
+                                                "emailLabel" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex].emailLabel === undefined ?
+                                                alterlabel : setlabelname, 
                                                 "emailName" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex].emailName,
                                                 "emailInstructions": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex].emailInstructions,
                                                 "emailDefaultValue" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex].emailDefaultValue,

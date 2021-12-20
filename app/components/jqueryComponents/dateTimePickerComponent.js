@@ -1376,21 +1376,19 @@ export default class DateTimePickerComponent extends Component {
                             var alterlabel;
                             var labeltext = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].dateTimePickerLabel;
                             if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].dateTimePickertLabel !== undefined){
-                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].dateTimePickerLabel.indexOf('copy') != -1){
-                                    setlabelname = true;
-                                    alterlabel = labeltext.replace(labeltext.slice(labeltext.indexOf('copy'),labeltext.length),'');
+                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].dateTimePickerLabel != ""){
+                                    setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].dateTimePickerLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].cloneIndex;
                                 }
                                 else{
-                                    setlabelname = false;
+                                    setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].dateTimePickerLabel;
                                 }
                             }
                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupDateTimePickerIndex + 1, 0, {"field_name": "datetimepicker",
                                             "field_index" : `datetimepicker${this.props.dateTimePickerIndex+1}-${this.makeid(5)}`,
                                             "cloneIndex" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].cloneIndex + 1 ,
                                             "flagclone" : true,
-                                            "dateTimePickerLabel" : setlabelname ? 
-                                                alterlabel + 'copy' + this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].cloneIndex
-                                            : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].dateTimePickerLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].cloneIndex,
+                                            "dateTimePickerLabel" :this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].dateTimePickerLabel === undefined ?
+                                            alterlabel : setlabelname,
                                             "dateTimePickerName" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].dateTimePickerName,
                                             "dateTimePickerInstructions": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].dateTimePickerInstructions,
                                             "dateTimePickerDisplayType" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].dateTimePickerDisplayType,

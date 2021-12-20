@@ -528,22 +528,19 @@ export default class ColorPickerComponent extends Component {
                             var alterlabel;
                             var labelcolorpicker = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupColorPickerIndex].colorPickerLabel;
                             if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupColorPickerIndex].colorPickerLabel !== undefined){
-                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupColorPickerIndex].colorPickerLabel.indexOf('copy') != -1){
-                                    setlabelname = true;
-                                    alterlabel = labelcolorpicker.replace(labelcolorpicker.slice(labelcolorpicker.indexOf('copy'),labelcolorpicker.length),'');
+                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupColorPickerIndex].colorPickerLabel != ""){
+                                    setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupColorPickerIndex].colorPickerLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupColorPickerIndex].cloneIndex;
                                 }
                                 else{
-                                    setlabelname = false;
+                                    setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupColorPickerIndex].colorPickerLabel;
                                 }
                             }
                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupColorPickerIndex + 1, 0, {"field_name": "colorpicker",
                                             "field_index" : `colorpicker${this.props.ColorPickerIndex+1}-${this.makeid(5)}`,
                                             "cloneIndex" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupColorPickerIndex].cloneIndex + 1 ,
                                             "flagclone" : true,
-                                            "colorPickerLabel" : setlabelname ? 
-                                                alterlabel + 'copy' + this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupColorPickerIndex].cloneIndex
-                                            : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupColorPickerIndex].colorPickerLabel+'copy'+
-                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupColorPickerIndex].cloneIndex,
+                                            "colorPickerLabel" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupColorPickerIndex].colorPickerLabel === undefined ?
+                                            alterlabel : setlabelname,
                                             "colorPickerName" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupColorPickerIndex].colorPickerName,
                                             "colorPickerInstructions": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupColorPickerIndex].colorPickerInstructions,
                                             "colorPickerRequired" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupColorPickerIndex].colorPickerRequired,

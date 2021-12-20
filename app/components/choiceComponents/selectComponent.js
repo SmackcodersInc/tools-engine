@@ -728,23 +728,20 @@ export default class SelectComponent extends Component {
                         onClick={(event) => {
                             var setlabelname = false;
                             var alterlabel;
-                            var labelselect = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex].selectLabel;
                             if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex].selecttLabel !== undefined){
-                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex].selectLabel.indexOf('copy') != -1){
-                                    setlabelname = true;
-                                    alterlabel = labelselect.replace(labelselect.slice(labelselect.indexOf('copy'),labelselect.length),'');
+                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex].selecttLabel != ""){
+                                    setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex].selecttLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex].cloneIndex;
                                 }
                                 else{
-                                    setlabelname = false;
+                                    setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex].selecttLabel;
                                 }
                             }
                                                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupSelectIndex + 1, 0, {"field_name": "select",
                                                 "field_index" : `select${this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]+1}-${this.makeid(5)}`,
                                                 "cloneIndex" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex].cloneIndex + 1 ,
                                                 "flagclone" : true,
-                                                "selectLabel" : setlabelname ? 
-                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex].cloneIndex
-                                                : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex].selectLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex].cloneIndex,
+                                                "selectLabel" :this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex].selectLabel === undefined ?
+                                                alterlabel : setlabelname,
                                                 "selectName" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex].selectName,
                                                 "selectInstructions": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex].selectInstructions,
                                                 "selectRequired" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex].selectRequired,

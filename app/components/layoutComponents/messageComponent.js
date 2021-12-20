@@ -551,22 +551,19 @@ export default class MessageComponent extends Component {
                                 var alterlabel;
                                 var labelmessage = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupMessageIndex].messageLabel;
                                 if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupMessageIndex].messageLabel !== undefined){
-                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupMessageIndex].messageLabel.indexOf('copy') != -1){
-                                        setlabelname = true;
-                                        alterlabel = labelmessage.replace(labelmessage.slice(labelmessage.indexOf('copy'),labelmessage.length),'');
+                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupMessageIndex].messageLabel != ""){
+                                        setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupMessageIndex].messageLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupMessageIndex].cloneIndex;
                                     }
                                     else{
-                                        setlabelname = false;
+                                        setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupMessageIndex].messageLabel;
                                     }
                                 }
                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupMessageIndex + 1, 0, {"field_name": "message",
                                             "field_index" : `message${this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupMessageIndex]+1}-${this.makeid(5)}`,
                                             "cloneIndex" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupMessageIndex].cloneIndex + 1 ,
                                             "flagclone" : true,
-                                            "messageLabel" : setlabelname ? 
-                                                alterlabel + 'copy' + this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupMessageIndex].cloneIndex
-                                            : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupMessageIndex].messageLabel+'copy'+
-                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupMessageIndex].cloneIndex,
+                                            "messageLabel" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupMessageIndex].messageLabel === undefined ?
+                                            alterlabel : setlabelname,
                                             "messageArea" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupMessageIndex].messageArea,
                                             "messageNewLines" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupMessageIndex].messageNewLines,
                                             "messageAreaEscapeHtml" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupMessageIndex].messageAreaEscapeHtml,

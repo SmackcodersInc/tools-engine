@@ -512,23 +512,21 @@ export default class PasswordComponent extends Component {
                         onClick={(event) => {
                             var setlabelname = false;
                             var alterlabel;
-                            var labeltext = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupPasswordIndex].passwordLabel;
                             if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupPasswordIndex].passwordLabel !== undefined){
-                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupPasswordIndex].passwordLabel.indexOf('copy') != -1){
-                                    setlabelname = true;
-                                    alterlabel = labeltext.replace(labeltext.slice(labeltext.indexOf('copy'),labeltext.length),'');
+                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupPasswordIndex].passwordLabel != ""){
+                                    setlabelname = this.context.displayComponents[this.props.groupPasswordIndex]["groupSubGroups"][this.props.groupPasswordIndex].passwordLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupPasswordIndex].cloneIndex;
                                 }
                                 else{
-                                    setlabelname = false;
+                                    setlabelname = this.context.displayComponents[this.props.groupPasswordIndex]["groupSubGroups"][this.props.groupPasswordIndex].passwordLabel;
                                 }
+
                             }
                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupPasswordIndex + 1 , 0, {"field_name": "password",
                                             "field_index" : `password${this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupPasswordIndex]+1}-${this.makeid(5)}`,
                                                 "cloneIndex" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupPasswordIndex].cloneIndex + 1 ,
                                                 "flagclone" : true,
-                                                "passwordLabel" : setlabelname ? 
-                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupPasswordIndex].cloneIndex
-                                                : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupPasswordIndex].passwordLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupPasswordIndex].cloneIndex,
+                                                "passwordLabel" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupPasswordIndex].passwordLabel === undefined ?
+                                                alterlabel : setlabelname,
                                                 "passwordName" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupPasswordIndex].passwordName,
                                                 "passwordInstructions": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupPasswordIndex].passwordInstructions,
                                                 "passwordPlaceholderText" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupPasswordIndex].passwordPlaceholderText,

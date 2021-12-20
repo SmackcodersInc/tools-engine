@@ -505,23 +505,21 @@ export default class UrlComponent extends Component {
                         onClick={(event) => {
                             var setlabelname = false;
                             var alterlabel;
-                            var labeltext = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUrlIndex].urlLabel;
+                           
                             if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUrlIndex].urlLabel !== undefined){
-                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUrlIndex].urlLabel.indexOf('copy') != -1){
-                                    setlabelname = true;
-                                    alterlabel = labeltext.replace(labeltext.slice(labeltext.indexOf('copy'),labeltext.length),'');
+                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUrlIndex].urlLabel != ""){
+                                    setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUrlIndex].urlLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUrlIndex].cloneIndex;
                                 }
                                 else{
-                                    setlabelname = false;
+                                    setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUrlIndex].urlLabel;
                                 }
                             }
                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupUrlIndex + 1, 0, {"field_name": "url",
                                             "field_index" : `url${this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUrlIndex]+1}-${this.makeid(5)}`,
                                                 "cloneIndex" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUrlIndex].cloneIndex + 1 ,
                                                 "flagclone" : true,
-                                                "urlLabel" : setlabelname ? 
-                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUrlIndex].cloneIndex
-                                                : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUrlIndex].urlLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUrlIndex].cloneIndex,
+                                                "urlLabel" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUrlIndex].urlLabel === undefined ?
+                                                alterlabel : setlabelname,
                                                 "urlName" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUrlIndex].urlName,
                                                 "urlInstructions": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUrlIndex].urlInstructions,
                                                 "urlDefaultValue" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUrlIndex].urlDefaultValue,

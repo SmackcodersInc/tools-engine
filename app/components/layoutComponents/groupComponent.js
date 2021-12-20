@@ -733,6 +733,7 @@ export default class GroupComponent extends Component {
                     onClick={(event) => {
                                             this.context.displayComponents.splice(this.props.groupFieldIndex, 0, {"field_name": "group"}); 
                                             this.context.setDisplayComponents(this.context.displayComponents);
+                                            console.log('group',this.context.displayComponents);
                                         }
                             }
                     ></i>

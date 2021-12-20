@@ -562,23 +562,21 @@ export default class RangeComponent extends Component {
                         onClick={(event) => {
                             var setlabelname = false;
                             var alterlabel;
-                            var labeltext = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex].rangeLabel;
                             if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex].rangeLabel !== undefined){
-                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex].rangeLabel.indexOf('copy') != -1){
-                                    setlabelname = true;
-                                    alterlabel = labeltext.replace(labeltext.slice(labeltext.indexOf('copy'),labeltext.length),'');
-                                }
-                                else{
-                                    setlabelname = false;
-                                }
+                                // if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex].rangeLabel != ""){
+                                //     setlabelname = this.context.displayComponents[this.props.groupRangeIndex]["groupSubGroups"][this.props.groupRangeIndex].rangeLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex].cloneIndex;
+                                // }
+                                // else{
+                                //     setlabelname = this.context.displayComponents[this.props.groupRangeIndex]["groupSubGroups"][this.props.groupRangeIndex].rangeLabel;
+                                // }
+                                
                             }
                                                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupRangeIndex + 1 , 0, {"field_name": "range",
                                                 "field_index" : `range${this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex]+1}-${this.makeid(5)}`,
                                                 "cloneIndex" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex].cloneIndex + 1 ,
                                                 "flagclone" : true,
-                                                "rangeLabel" : setlabelname ? 
-                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex].cloneIndex
-                                                : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex].rangeLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex].cloneIndex,
+                                                "rangeLabel" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex].rangeLabel === undefined ?
+                                                alterlabel : setlabelname,
                                                 "rangeName" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex].rangeName,
                                                 "rangeInstructions": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex].rangeInstructions,
                                                 "rangeDefaultValue" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex].rangeDefaultValue,

@@ -810,22 +810,19 @@ export default class RelationshipComponent extends Component {
                             var alterlabel;
                             var labelrelationship = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRelationshipIndex].postObjectLabel;
                             if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRelationshipIndex].relationshipLabel !== undefined){
-                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRelationshipIndex].relationshipLabel.indexOf('copy') != -1){
-                                    setlabelname = true;
-                                    alterlabel = labelrelationship.replace(labelrelationship.slice(labelrelationship.indexOf('copy'),labelrelationship.length),'');
+                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRelationshipIndex].relationshipLabel != ""){
+                                    setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRelationshipIndex].relationshipLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRelationshipIndex].cloneIndex;
                                 }
                                 else{
-                                    setlabelname = false;
+                                    setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRelationshipIndex].relationshipLabel;
                                 }
                             }
                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupRelationshipIndex + 1, 0, {"field_name": "relationship",
                                                     "field_index" : `relationship${this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRelationshipIndex]+1}-${this.makeid(5)}`,
                                                     "cloneIndex" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRelationshipIndex].cloneIndex + 1 ,
                                                     "flagclone" : true,
-                                                    "relationshipLabel" : setlabelname ? 
-                                                        alterlabel + 'copy' + this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRelationshipIndex].cloneIndex
-                                                    : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRelationshipIndex].relationshipLabel+'copy'+
-                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRelationshipIndex].cloneIndex,
+                                                    "relationshipLabel" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRelationshipIndex].relationshipLabel === undefined ?
+                                                    alterlabel : setlabelname,
                                                     "relationshipName" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRelationshipIndex].relationshipName,
                                                     "relationshipInstructions": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRelationshipIndex].relationshipInstructions,
                                                     "relationshipFilterByPostType" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRelationshipIndex].relationshipFilterByPostType,

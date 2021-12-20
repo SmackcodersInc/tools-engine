@@ -765,23 +765,27 @@ export default class FileComponent extends Component {
                         onClick={(event) => {
                                                 var setlabelname = false;
                                                 var alterlabel;
-                                                var labeltext = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].fileLabel;
                                                 if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].filetLabel !== undefined){
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].fileLabel.indexOf('copy') != -1){
-                                                        setlabelname = true;
-                                                        alterlabel = labeltext.replace(labeltext.slice(labeltext.indexOf('copy'),labeltext.length),'');
+                                                    // if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].fileLabel.indexOf('copy') != -1){
+                                                    //     setlabelname = true;
+                                                    //     alterlabel = labeltext.replace(labeltext.slice(labeltext.indexOf('copy'),labeltext.length),'');
+                                                    // }
+                                                    // else{
+                                                    //     setlabelname = false;
+                                                    // }
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].filetLabel != ""){
+                                                        setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].filetLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].cloneIndex;
                                                     }
                                                     else{
-                                                        setlabelname = false;
+                                                        setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].filetLabel;
                                                     }
                                                 }
                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupFileIndex + 1, 0, {"field_name": "file",
                                             "field_index" : `file${this.props.fileIndex+1}-${this.makeid(5)}`,
                                                 "cloneIndex" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].cloneIndex + 1 ,
                                                 "flagclone" : true,
-                                                "fileLabel" : setlabelname ? 
-                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].cloneIndex
-                                                : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].fileLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].cloneIndex,
+                                                "fileLabel" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].filetLabel === undefined ?
+                                                alterlabel : setlabelname,
                                                 "fileName" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].fileName,
                                                 "fileInstructions": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].fileInstructions,
                                                 "fileReturnFormat" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].fileReturnFormat,

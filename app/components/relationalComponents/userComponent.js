@@ -708,22 +708,19 @@ export default class UserComponent extends Component {
                                 var alterlabel;
                                 var labeluser = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUserIndex].userLabel;
                                 if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUserIndex].userLabel !== undefined){
-                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUserIndex].userLabel.indexOf('copy') != -1){
-                                        setlabelname = true;
-                                        alterlabel = labeluser.replace(labeluser.slice(labeluser.indexOf('copy'),labeluser.length),'');
+                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUserIndex].userLabel != ""){
+                                        setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUserIndex].userLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUserIndex].cloneIndex;
                                     }
                                     else{
-                                        setlabelname = false;
+                                        setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUserIndex].userLabel;
                                     }
                                 }
                                                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupUserIndex + 1, 0, {"field_name": "user",
                                                 "field_index" : `user${this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUserIndex]+1}-${this.makeid(5)}`,
                                                 "cloneIndex" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUserIndex].cloneIndex + 1 ,
                                                 "flagclone" : true,
-                                                "userLabel" : setlabelname ? 
-                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUserIndex].cloneIndex
-                                                : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUserIndex].userLabel+'copy'+
-                                                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUserIndex].cloneIndex,
+                                                "userLabel" :this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUserIndex].userLabel === undefined ?
+                                                alterlabel : setlabelname,
                                                 "userName" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUserIndex].userName,
                                                 "userInstructions": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUserIndex].userInstructions,
                                                 "userAreaNewLines" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUserIndex].userAreaNewLines,

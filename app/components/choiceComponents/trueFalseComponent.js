@@ -554,21 +554,19 @@ export default class TrueFalseComponent extends Component {
                                                 var alterlabel;
                                                 var labeltruefalse = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex].trueFalseLabel;
                                                 if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex].trueFalsetLabel !== undefined){
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex].trueFalseLabel.indexOf('copy') != -1){
-                                                        setlabelname = true;
-                                                        alterlabel = labeltruefalse.replace(labeltruefalse.slice(labeltruefalse.indexOf('copy'),labeltruefalse.length),'');
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex].trueFalsetLabel != ""){
+                                                        setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex].trueFalsetLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex].cloneIndex;
                                                     }
                                                     else{
-                                                        setlabelname = false;
+                                                        setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex].trueFalsetLabel;
                                                     }
                                                 }
                                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupTrueFalseIndex + 1, 0, {"field_name": "truefalse",
                                                         "field_index" : `truefalse${this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex]+1}-${this.makeid(5)}`,
                                                 "cloneIndex" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex].cloneIndex + 1 ,
                                                 "flagclone" : true,
-                                                "trueFalseLabel" : setlabelname ? 
-                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex].cloneIndex
-                                                : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex].trueFalseLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex].cloneIndex,
+                                                "trueFalseLabel" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex].trueFalsetLabel === undefined ?
+                                                alterlabel : setlabelname,
                                                 "trueFalseName" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex].trueFalseName,
                                                 "trueFalseInstructions": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex].trueFalseInstructions,
                                                 "trueFalseRequired" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex].trueFalseRequired,
