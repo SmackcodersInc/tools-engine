@@ -448,7 +448,7 @@ export default class ButtonGroupComponent extends Component {
                                                        }
                                                         
                                             />
-                                            <span className="slider" style={{textAlign: (this.state.allowNullButtonGroup == "Yes") ? "left" : "",paddingLeft: (this.state.allowNullButtonGroup == "Yes") ? "4px" : "30px"}}>{this.state.allowNullButtonGroup}</span>  
+                                            <span className="slider" style={{textAlign: (this.state.allowNullButtonGroup == "Yes") ? "left" : "right",paddingLeft: (this.state.allowNullButtonGroup == "Yes") ? "4px" : "0px",paddingRight: (this.state.allowNullButtonGroup == "No") ? "4px" : "0px"}}>{this.state.allowNullButtonGroup}</span>
                                         </label>
                                     </div>
                                 </div> 
@@ -928,7 +928,7 @@ export default class ButtonGroupComponent extends Component {
                                                                     }
                                                         }
                                             />
-                                            <span className="slider" style={{textAlign: (this.state.allowNullButtonGroup == "yes") ? "left" : "",paddingLeft: (this.state.allowNullButtonGroup == "Yes") ? "4px" : "30px"}}>{this.state.allowNullButtonGroup}</span>  
+                                            <span className="slider" style={{textAlign: (this.state.allowNullButtonGroup == "Yes") ? "left" : "right",paddingLeft: (this.state.allowNullButtonGroup == "Yes") ? "4px" : "0px",paddingRight: (this.state.allowNullButtonGroup == "No") ? "4px" : "0px"}}>{this.state.allowNullButtonGroup}</span>  
                                         </label>
                                     </div>
                                 </div> 
@@ -1132,6 +1132,8 @@ export default class ButtonGroupComponent extends Component {
                                                 }
                                     }
                         />
+                        {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["flagclone"] === false)
+                        ?
                         <i className="fa fa-clone px-2" 
                             style={{cursor: "pointer"}}
                             onClick={(event) => {
@@ -1140,6 +1142,8 @@ export default class ButtonGroupComponent extends Component {
                                                 }
                                     }
                         />
+                        : ""
+                        }
                         <i class="fa fa-arrows px-2" 
                             style={{cursor:"pointer"}}
                             aria-hidden="true"
@@ -1276,7 +1280,7 @@ export default class ButtonGroupComponent extends Component {
                                                                     }
                                                         }
                                             />
-                                            <span className="slider" style={{textAlign: (this.state.allowNullButtonGroup == "Yes") ? "left" : "",paddingLeft: (this.state.allowNullButtonGroup == "Yes") ? "4px" : "30px"}}>{this.state.allowNullButtonGroup}</span>  
+                                            <span className="slider" style={{textAlign: (this.state.allowNullButtonGroup == "Yes") ? "left" : "right",paddingLeft: (this.state.allowNullButtonGroup == "Yes") ? "4px" : "0px",paddingRight: (this.state.allowNullButtonGroup == "No") ? "4px" : "0px"}}>{this.state.allowNullButtonGroup}</span> 
                                         </label>
                                     </div>
                                 </div> 

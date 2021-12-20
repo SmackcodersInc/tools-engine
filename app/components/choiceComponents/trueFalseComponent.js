@@ -769,6 +769,8 @@ export default class TrueFalseComponent extends Component {
                                             }
                                 }
                     />
+                    {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTrueFalseIndex]["flagclone"] === false)
+                    ?
                     <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {   
@@ -777,6 +779,8 @@ export default class TrueFalseComponent extends Component {
                                             }
                                 }
                     />
+                    : ""
+                    }
                     <i class="fa fa-arrows px-2" 
                         style={{cursor:"pointer"}}
                         aria-hidden="true"

@@ -1133,6 +1133,8 @@ export default class FileComponent extends Component {
                                         }
                                 }
                     ></i>
+                    {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterFileIndex]["flagclone"] === false)
+                    ?
                     <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
@@ -1141,6 +1143,8 @@ export default class FileComponent extends Component {
                                         }
                                 }
                     ></i>
+                    : ""
+                    }
                     <i class="fa fa-arrows px-2" 
                         style={{cursor:"pointer"}}
                         aria-hidden="true"

@@ -7,6 +7,7 @@ export default class NumberComponent extends Component {
 
     constructor(props) {
         super(props);
+        console.log("Before This State",this.props.numberFieldParams)
         this.state = {
             numberFieldData: JSON.parse(this.props.numberFieldParams),             
         } 

@@ -32,7 +32,8 @@ import DateTimePickerComponent from '../jqueryComponents/dateTimePickerComponent
 //import TimePickerComponent from '../jqueryComponents/timePickerComponent.js';
 import ColorPickerComponent from '../jqueryComponents/colorPickerComponent.js';
 import MessageComponent from '../layoutComponents/messageComponent.js';
-import RepeaterUnderRepeaterComponent from '../../repeaterComponents/layoutComponents/repeaterComponent.js';
+import GroupComponent from '../layoutComponents/groupComponent.js';
+import RepeaterUnderRepeaterComponent from '../layoutComponents/repeaterComponent.js';
 //import AccordionComponent from '../layoutComponents/accordionComponent.js';
 //import TabComponent from '../layoutComponents/tabComponent.js';
 // import GroupComponent from './layoutComponents/groupComponent.js';
@@ -818,96 +819,101 @@ export default class RepeaterComponent extends Component {
                                         options={this.state.options}
                                         isClearable={true}
                                         onChange={(value) => {
-                                            if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"] == undefined)  {
-                                                this.state.subRepeaterElements.push(value.value);
-                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"] = this.state.subRepeaterElements;
-                                                this.context.setDisplayComponents(this.context.displayComponents);
-                                                console.log("Display Components", this.context.displayComponents);
-                                            }
-                                            else {
-                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].push(value.value)
-                                                this.context.setDisplayComponents(this.context.displayComponents);
-                                                console.log("Display Components", this.context.displayComponents);
-                                            }
-                                            for(var i = 0; i < this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].length; i++) {
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "textfield") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}`,"flagclone" : true}
+                                            if (value != null){
+                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"] == undefined)  {
+                                                    this.state.subRepeaterElements.push(value.value);
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"] = this.state.subRepeaterElements;
+                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                    console.log("Display Components", this.context.displayComponents);
                                                 }
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "TextArea") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}`,"flagclone" : true}
+                                                else {
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].push(value.value)
+                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                    console.log("Display Components", this.context.displayComponents);
                                                 }
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Number") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "number", "field_index": `number-${this.makeid(5)}`,"flagclone" : true}
-                                                }
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Wysiwyg") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`,"flagclone" : true}
-                                                }  
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Select") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "select", "field_index": `select-${this.makeid(5)}`,"flagclone" : true}
-                                                }  
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Button Group") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}`,"flagclone" : true}
-                                                }  
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Radio Button") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}`,"flagclone" : true}
-                                                }  
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Checkbox") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}`,"flagclone" : true}
-                                                }  
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "True/False") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}`,"flagclone" : true}
-                                                }                                     
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Image") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "image", "field_index": `image-${this.makeid(5)}`,"flagclone" : true}
+                                                for(var i = 0; i < this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].length; i++) {
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "textfield") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}`,"flagclone" : true}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "TextArea") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}`,"flagclone" : true}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Number") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "number", "field_index": `number-${this.makeid(5)}`,"flagclone" : true}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Wysiwyg") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`,"flagclone" : true}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Select") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "select", "field_index": `select-${this.makeid(5)}`,"flagclone" : true}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Button Group") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}`,"flagclone" : true}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Radio Button") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}`,"flagclone" : true}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Checkbox") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}`,"flagclone" : true}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "True/False") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}`,"flagclone" : true}
+                                                    }                                     
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Image") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "image", "field_index": `image-${this.makeid(5)}`,"flagclone" : true}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Gallery") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}`,"flagclone" : true}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "File") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "file", "field_index": `file-${this.makeid(5)}`,"flagclone" : true}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Email") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "email", "field_index": `email-${this.makeid(5)}`,"flagclone" : true}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "oEmbed") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}`,"flagclone" : true}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Color Picker") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}`,"flagclone" : true}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "DateTime Picker") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}`,"flagclone" : true}
+                                                    }   
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Range") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "range", "field_index": `range-${this.makeid(5)}`,"flagclone" : true}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Password") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "password", "field_index": `password-${this.makeid(5)}`,"flagclone" : true}
+                                                    }                                                      
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Link") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "link", "field_index": `link-${this.makeid(5)}`,"flagclone" : true}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Post Object") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "postobject", "field_index": `postobject-${this.makeid(5)}`,"flagclone" : true}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Url") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "url", "field_index": `url-${this.makeid(5)}`,"flagclone" : true}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Relationship") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "relationship", "field_index": `relationship-${this.makeid(5)}`,"flagclone" : true}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Taxonomy") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}`,"flagclone" : true}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "User") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "user", "field_index": `user-${this.makeid(5)}`,"flagclone" : true}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Message") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "message", "field_index": `message-${this.makeid(5)}`,"flagclone" : true}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Group") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "group", "field_index": `group-${this.makeid(5)}`,"flagclone" : true}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Repeater") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`,"flagclone" : true}
+                                                    } 
                                                 } 
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Gallery") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}`,"flagclone" : true}
-                                                } 
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "File") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "file", "field_index": `file-${this.makeid(5)}`,"flagclone" : true}
-                                                }  
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Email") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "email", "field_index": `email-${this.makeid(5)}`,"flagclone" : true}
-                                                }  
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "oEmbed") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}`,"flagclone" : true}
-                                                } 
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Color Picker") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}`,"flagclone" : true}
-                                                }
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "DateTime Picker") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}`,"flagclone" : true}
-                                                }   
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Range") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "range", "field_index": `range-${this.makeid(5)}`,"flagclone" : true}
-                                                }  
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Password") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "password", "field_index": `password-${this.makeid(5)}`,"flagclone" : true}
-                                                }                                                      
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Link") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "link", "field_index": `link-${this.makeid(5)}`,"flagclone" : true}
-                                                }
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Post Object") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "postobject", "field_index": `postobject-${this.makeid(5)}`,"flagclone" : true}
-                                                } 
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Url") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "url", "field_index": `url-${this.makeid(5)}`,"flagclone" : true}
-                                                } 
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Relationship") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "relationship", "field_index": `relationship-${this.makeid(5)}`,"flagclone" : true}
-                                                } 
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Taxonomy") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}`,"flagclone" : true}
-                                                } 
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "User") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "user", "field_index": `user-${this.makeid(5)}`,"flagclone" : true}
-                                                }  
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Message") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "message", "field_index": `message-${this.makeid(5)}`,"flagclone" : true}
-                                                }  
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Repeater") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`,"flagclone" : true}
-                                                }  
                                             }
                                         }}
                                     >
@@ -923,96 +929,101 @@ export default class RepeaterComponent extends Component {
                                         options={this.state.options}
                                         isClearable={true}
                                         onChange={(value) => {
-                                            if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"] == undefined)  {
-                                                this.state.subRepeaterElements.push(value.value);
-                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"] = this.state.subRepeaterElements;
-                                                this.context.setDisplayComponents(this.context.displayComponents);
-                                                console.log("Display Components", this.context.displayComponents);
-                                            }
-                                            else {
-                                                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].push(value.value)
-                                                this.context.setDisplayComponents(this.context.displayComponents);
-                                                console.log("Display Components", this.context.displayComponents);
-                                            }
-                                            for(var i = 0; i < this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].length; i++) {
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "textfield") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}`,"flagclone" : false}
+                                            if (value != null){
+                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"] == undefined)  {
+                                                    this.state.subRepeaterElements.push(value.value);
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"] = this.state.subRepeaterElements;
+                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                    console.log("Display Components", this.context.displayComponents);
                                                 }
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "TextArea") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}`,"flagclone" : false}
+                                                else {
+                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].push(value.value)
+                                                    this.context.setDisplayComponents(this.context.displayComponents);
+                                                    console.log("Display Components", this.context.displayComponents);
                                                 }
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Number") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "number", "field_index": `number-${this.makeid(5)}`,"flagclone" : false}
+                                                for(var i = 0; i < this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].length; i++) {
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "textfield") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}`,"flagclone" : false}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "TextArea") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}`,"flagclone" : false}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Number") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "number", "field_index": `number-${this.makeid(5)}`,"flagclone" : false}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Wysiwyg") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`,"flagclone" : false}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Select") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "select", "field_index": `select-${this.makeid(5)}`,"flagclone" : false}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Button Group") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}`,"flagclone" : false}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Radio Button") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}`,"flagclone" : false}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Checkbox") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}`,"flagclone" : false}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "True/False") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}`,"flagclone" : false}
+                                                    }                                     
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Image") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "image", "field_index": `image-${this.makeid(5)}`,"flagclone" : false}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Gallery") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}`,"flagclone" : false}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "File") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "file", "field_index": `file-${this.makeid(5)}`,"flagclone" : false}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Email") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "email", "field_index": `email-${this.makeid(5)}`,"flagclone" : false}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "oEmbed") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}`,"flagclone" : false}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Color Picker") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}`,"flagclone" : false}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "DateTime Picker") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}`,"flagclone" : false}
+                                                    }   
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Range") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "range", "field_index": `range-${this.makeid(5)}`,"flagclone" : false}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Password") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "password", "field_index": `password-${this.makeid(5)}`,"flagclone" : false}
+                                                    }                                                      
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Link") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "link", "field_index": `link-${this.makeid(5)}`,"flagclone" : false}
+                                                    }
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Post Object") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "postobject", "field_index": `postobject-${this.makeid(5)}`,"flagclone" : false}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Url") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "url", "field_index": `url-${this.makeid(5)}`,"flagclone" : false}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Relationship") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "relationship", "field_index": `relationship-${this.makeid(5)}`,"flagclone" : false}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Taxonomy") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}`,"flagclone" : false}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "User") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "user", "field_index": `user-${this.makeid(5)}`,"flagclone" : false}
+                                                    }  
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Message") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "message", "field_index": `message-${this.makeid(5)}`,"flagclone" : false}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Group") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "group", "field_index": `group-${this.makeid(5)}`,"flagclone" : false}
+                                                    } 
+                                                    if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Repeater") {
+                                                        this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`,"flagclone" : false}
+                                                    }  
                                                 }
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Wysiwyg") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`,"flagclone" : false}
-                                                }  
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Select") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "select", "field_index": `select-${this.makeid(5)}`,"flagclone" : false}
-                                                }  
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Button Group") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}`,"flagclone" : false}
-                                                }  
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Radio Button") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}`,"flagclone" : false}
-                                                }  
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Checkbox") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}`,"flagclone" : false}
-                                                }  
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "True/False") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}`,"flagclone" : false}
-                                                }                                     
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Image") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "image", "field_index": `image-${this.makeid(5)}`,"flagclone" : false}
-                                                } 
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Gallery") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}`,"flagclone" : false}
-                                                } 
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "File") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "file", "field_index": `file-${this.makeid(5)}`,"flagclone" : false}
-                                                }  
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Email") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "email", "field_index": `email-${this.makeid(5)}`,"flagclone" : false}
-                                                }  
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "oEmbed") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}`,"flagclone" : false}
-                                                } 
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Color Picker") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}`,"flagclone" : false}
-                                                }
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "DateTime Picker") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}`,"flagclone" : false}
-                                                }   
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Range") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "range", "field_index": `range-${this.makeid(5)}`,"flagclone" : false}
-                                                }  
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Password") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "password", "field_index": `password-${this.makeid(5)}`,"flagclone" : false}
-                                                }                                                      
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Link") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "link", "field_index": `link-${this.makeid(5)}`,"flagclone" : false}
-                                                }
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Post Object") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "postobject", "field_index": `postobject-${this.makeid(5)}`,"flagclone" : false}
-                                                } 
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Url") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "url", "field_index": `url-${this.makeid(5)}`,"flagclone" : false}
-                                                } 
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Relationship") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "relationship", "field_index": `relationship-${this.makeid(5)}`,"flagclone" : false}
-                                                } 
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Taxonomy") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}`,"flagclone" : false}
-                                                } 
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "User") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "user", "field_index": `user-${this.makeid(5)}`,"flagclone" : false}
-                                                }  
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Message") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "message", "field_index": `message-${this.makeid(5)}`,"flagclone" : false}
-                                                }  
-                                                if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "Repeater") {
-                                                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`,"flagclone" : false}
-                                                }  
                                             }
                                         }}
                                     >
@@ -1081,7 +1092,9 @@ export default class RepeaterComponent extends Component {
                                                                                 (subRepeaterElement.field_name === "message") ? <MessageComponent repeaterMessageIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
                                                                                 (subRepeaterElement.field_name === "accordion") ? <AccordionComponent accordionIndex={index}/> :
                                                                                 (subRepeaterElement.field_name === "tab") ? <TabComponent tabIndex={index}/> : 
-                                                                                (subRepeaterElement.field_name === "repeater") ? <RepeaterUnderRepeaterComponent repeaterRepeaterIndex={index} repeaterFieldIndex={this.props.repeaterFieldIndex}/> : 
+                                                                                (subRepeaterElement.field_name === "group") ? <GroupComponent groupFieldIndex={index} 
+                                                                                /> : 
+                                                                                (subRepeaterElement.field_name === "repeater") ? <RepeaterUnderRepeaterComponent repeaterFieldIndex={index}/> : 
                                                                                 "" }
 
                                                                             </div>

@@ -751,7 +751,18 @@ p.submit{
 .rep_table, .rep_thead, .rep_tbody, .rep_th, .rep_td, .rep_tr {
   display: block;
 }
-
+.rep_tr{
+  border: .6px solid #dee2e6 !important;
+}
+.rep_td{
+  border: none !important;
+}
+.rep_td:first-child,.rep_td:last-child{
+  border-bottom:.6px solid #dee2e6 !important ;
+}
+.rep_td:last-child{
+  border-top:.6px solid #dee2e6 !important ;
+}
 /* Hide table headers (but not display: none;, for accessibility) */
 .rep_thead .rep_tr {
   position: absolute;

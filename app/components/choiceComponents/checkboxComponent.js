@@ -437,7 +437,7 @@ export default class CheckboxComponent extends Component {
                                                                         }
                                                             }
                                             />
-                                            <span className="slider" style={{textAlign: (this.state.allowCustom == "Yes") ? "left" : "",paddingLeft: (this.state.allowCustom == "Yes") ? "4px" : "30px"}}>{this.state.allowCustom} </span>                                    
+                                            <span className="slider" style={{textAlign: (this.state.allowCustom == "Yes") ? "left" : "right",paddingLeft: (this.state.allowCustom == "Yes") ? "4px" : "0px",paddingRight: (this.state.allowCustom == "No") ? "4px" : "0px"}}>{this.state.allowCustom}</span>                                    
                                         </label> 
                                     </div> 
                                 </div> 
@@ -516,7 +516,7 @@ export default class CheckboxComponent extends Component {
                                                                         }
                                                             }
                                             />
-                                            <span className="slider" style={{textAlign: (this.state.toggle == "Yes") ? "left" : "",paddingLeft: (this.state.toggle == "Yes") ? "4px" : "30px"}}>{this.state.toggle}</span>     
+                                            <span className="slider" style={{textAlign: (this.state.toggle == "Yes") ? "left" : "right",paddingLeft: (this.state.toggle == "Yes") ? "4px" : "0px",paddingRight: (this.state.toggle == "No") ? "4px" : "0px"}}>{this.state.toggle}</span>    
                                         </label>
                                     </div>
                                 </div> 
@@ -524,7 +524,7 @@ export default class CheckboxComponent extends Component {
                                     <label className="col-md-4 text-left ml-3 my-auto">Return Value</label><br></br>
                                         <input 
                                             type="radio" 
-                                            className="mt-1"
+                                            className="mt-1 ml-2"
                                             id="valuecheckbox" 
                                             value="valuecheckbox"
                                             checked = {
@@ -936,7 +936,7 @@ export default class CheckboxComponent extends Component {
                                                                         }
                                                             }
                                             />
-                                            <span className="slider" style={{textAlign: (this.state.allowCustom == "Yes") ? "left" : "right",paddingLeft: (this.state.allowCustom == "Yes") ? "4px" : "30px"}}>{this.state.allowCustom} </span>                                    
+                                            <span className="slider" style={{textAlign: (this.state.allowCustom == "Yes") ? "left" : "right",paddingLeft: (this.state.allowCustom == "Yes") ? "4px" : "0px",paddingRight: (this.state.allowCustom == "No") ? "4px" : "0px"}}>{this.state.allowCustom}</span>                                    
                                         </label> 
                                     </div> 
                                 </div> 
@@ -1015,7 +1015,7 @@ export default class CheckboxComponent extends Component {
                                                                         }
                                                             }
                                             />
-                                            <span className="slider" style={{textAlign: (this.state.toggle == "Yes") ? "left" : "",paddingLeft: (this.state.toggle == "Yes") ? "4px" : "30px"}}>{this.state.toggle}</span>     
+                                            <span className="slider" style={{textAlign: (this.state.toggle == "Yes") ? "left" : "right",paddingLeft: (this.state.toggle == "Yes") ? "4px" : "0px",paddingRight: (this.state.toggle == "No") ? "4px" : "0px"}}>{this.state.toggle}</span>     
                                         </label>
                                     </div>
                                 </div> 
@@ -1164,6 +1164,8 @@ export default class CheckboxComponent extends Component {
                                                 }
                                     }
                         />
+                        {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["flagclone"] === false)
+                        ?
                         <i className="fa fa-clone px-2" 
                             style={{cursor: "pointer"}}
                             onClick={(event) => {
@@ -1172,6 +1174,8 @@ export default class CheckboxComponent extends Component {
                                                 }
                                     }
                         />
+                        : ""
+                        }
                         <i class="fa fa-arrows px-2" 
                             style={{cursor:"pointer"}}
                             aria-hidden="true"
@@ -1305,7 +1309,7 @@ export default class CheckboxComponent extends Component {
                                                                         }
                                                             }
                                             />
-                                            <span className="slider" style={{textAlign: (this.state.allowCustom == "Yes") ? "left" : "",paddingLeft: (this.state.allowCustom == "Yes") ? "4px" : "30px"}}>{this.state.allowCustom} </span>                                    
+                                            <span className="slider" style={{textAlign: (this.state.allowCustom == "Yes") ? "left" : "right",paddingLeft: (this.state.allowCustom == "Yes") ? "4px" : "0px",paddingRight: (this.state.allowCustom == "No") ? "4px" : "0px"}}>{this.state.allowCustom}</span>                                    
                                         </label> 
                                     </div> 
                                 </div> 
@@ -1387,7 +1391,7 @@ export default class CheckboxComponent extends Component {
                                                                         }
                                                             }
                                             />
-                                            <span className="slider" style={{textAlign: (this.state.toggle == "yes") ? "left" : "right"}}>{this.state.toggle}</span>     
+                                            <span className="slider" style={{textAlign: (this.state.toggle == "Yes") ? "left" : "right",paddingLeft: (this.state.toggle == "Yes") ? "4px" : "0px",paddingRight: (this.state.toggle == "No") ? "4px" : "0px"}}>{this.state.toggle}</span>      
                                         </label>
                                     </div>
                                 </div> 
