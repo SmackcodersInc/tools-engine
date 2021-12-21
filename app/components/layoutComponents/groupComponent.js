@@ -38,7 +38,7 @@ import UserComponent from '../relationalComponents/userComponent.js';
 //import RelationshipComponent from '../../groupComponents/relationshipComponents/relationshipComponent.js';
 //import TaxonomyComponent from '../../groupComponents/relationshipComponents/taxonomyComponent.js';
 //import UserComponent from '../../groupComponents/relationshipComponents/userComponent.js';
-//import GoogleMapComponent from '../jqueryComponents/googleMapComponent.js';
+import GoogleMapComponent from '../jqueryComponents/googleMapComponent.js';
 //import DatePickerComponent from '../jqueryComponents/datePickerComponent.js';
 import DateTimePickerComponent from '../jqueryComponents/dateTimePickerComponent.js';
 //import TimePickerComponent from '../jqueryComponents/timePickerComponent.js';
@@ -202,6 +202,7 @@ export default class GroupComponent extends Component {
                         { label: "Button Group", value: "Button Group" },
                         { label: "Radio Button", value: "Radio Button" },
                         { label: "True/False", value: "True/False" },
+                        { label: "Google Map", value: "Google Map" },
                     ]
                 },
                 {
@@ -949,6 +950,9 @@ export default class GroupComponent extends Component {
                                                     if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Group") {
                                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "group", "field_index": `group-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
                                                     }
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Google Map") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "googlemap", "field_index": `googlemap-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }
                                                 }
                                             }
                                         }}
@@ -1056,8 +1060,8 @@ export default class GroupComponent extends Component {
                                                     if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Repeater") {
                                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
                                                     }
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Group") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "group", "field_index": `group-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Google Map") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "googlemap", "field_index": `googlemap-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
                                                     } 
                                                 }
                                             }
@@ -1119,7 +1123,7 @@ export default class GroupComponent extends Component {
                                                                                 (subGroupElement.field_name === "relationship") ? <RelationshipComponent groupRelationshipIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
                                                                                 (subGroupElement.field_name === "taxonomy") ? <TaxonomyComponent groupTaxonomyIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
                                                                                 (subGroupElement.field_name === "user") ? <UserComponent groupUserIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "googlemap") ? <GoogleMapComponent googleMapIndex={index}/> :
+                                                                                (subGroupElement.field_name === "googlemap") ? <GoogleMapComponent groupgoogleMapIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> :
                                                                                 (subGroupElement.field_name === "datepicker") ? <DatePickerComponent datePickerIndex={index}/> : 
                                                                                 (subGroupElement.field_name === "datetimepicker") ? <DateTimePickerComponent groupDateTimePickerIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> :
                                                                                 (subGroupElement.field_name === "timepicker") ? <TimePickerComponent timePickerIndex={index}/> :
@@ -1611,7 +1615,7 @@ export default class GroupComponent extends Component {
                                                                                 (subGroupElement.field_name === "relationship") ? <RelationshipComponent groupRelationshipIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
                                                                                 (subGroupElement.field_name === "taxonomy") ? <TaxonomyComponent groupTaxonomyIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
                                                                                 (subGroupElement.field_name === "user") ? <UserComponent groupUserIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "googlemap") ? <GoogleMapComponent googleMapIndex={index}/> :
+                                                                                (subGroupElement.field_name === "googlemap") ? <GoogleMapComponent groupgoogleMapIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> :
                                                                                 (subGroupElement.field_name === "datepicker") ? <DatePickerComponent datePickerIndex={index}/> : 
                                                                                 (subGroupElement.field_name === "datetimepicker") ? <DateTimePickerComponent groupDateTimePickerIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> :
                                                                                 (subGroupElement.field_name === "timepicker") ? <TimePickerComponent timePickerIndex={index}/> :
@@ -2103,7 +2107,7 @@ export default class GroupComponent extends Component {
                                                                                 (subGroupElement.field_name === "relationship") ? <RelationshipComponent groupRelationshipIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
                                                                                 (subGroupElement.field_name === "taxonomy") ? <TaxonomyComponent groupTaxonomyIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
                                                                                 (subGroupElement.field_name === "user") ? <UserComponent groupUserIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "googlemap") ? <GoogleMapComponent googleMapIndex={index}/> :
+                                                                                (subGroupElement.field_name === "googlemap") ? <GoogleMapComponent groupgoogleMapIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> :
                                                                                 (subGroupElement.field_name === "datepicker") ? <DatePickerComponent datePickerIndex={index}/> : 
                                                                                 (subGroupElement.field_name === "datetimepicker") ? <DateTimePickerComponent groupDateTimePickerIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> :
                                                                                 (subGroupElement.field_name === "timepicker") ? <TimePickerComponent timePickerIndex={index}/> :
