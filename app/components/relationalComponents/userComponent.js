@@ -255,7 +255,7 @@ export default class UserComponent extends Component {
                                                 }
                                     } 
                         ></i> */}
-                        {(this.context.displayComponents[this.props.userIndex].flagclone === false)  ?
+                        {(this.props.pageType === "Home") ?
                     <i className="fa fa-clone float-right px-2"
                         style={{cursor: "pointer"}} 
                         onClick={(event) => {
@@ -700,7 +700,7 @@ export default class UserComponent extends Component {
                                             }
                                 }
                     ></i>
-                    {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupUserIndex].flagclone === false)  ?
+                    {(this.props.pageType === "Home") ?
                     <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
@@ -1020,7 +1020,7 @@ export default class UserComponent extends Component {
                                             }
                                 }
                     ></i>
-                    {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterUserIndex]["flagclone"] === false)
+                    {(this.props.pageType === "Home")
                     ?
                     <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}

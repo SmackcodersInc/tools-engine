@@ -188,7 +188,7 @@ export default class ColorPickerComponent extends Component {
                                         }
                                 } 
                     ></i> */}
-                    {(this.context.displayComponents[this.props.colorPickerIndex].flagclone === false)  ?
+                    {(this.props.pageType === "Home") ?
                     <i className="fa fa-clone float-right px-2"
                         style={{cursor: "pointer"}} 
                         onClick={(event) => {

@@ -298,7 +298,7 @@ export default class TaxonomyComponent extends Component {
                                                 }
                                     } 
                         ></i> */}
-                        {(this.context.displayComponents[this.props.taxonomyIndex].flagclone === false)  ?
+                        {(this.props.pageType === "Home") ?
                     <i className="fa fa-clone float-right px-2"
                         style={{cursor: "pointer"}} 
                         onClick={(event) => {
@@ -744,7 +744,7 @@ export default class TaxonomyComponent extends Component {
                                                 }
                                     }
                         ></i>
-                        {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTaxonomyIndex].flagclone === false)  ?
+                        {(this.props.pageType === "Home") ?
                         <i className="fa fa-clone px-2" 
                             style={{cursor: "pointer"}}
                             onClick={(event) => {
@@ -1002,7 +1002,7 @@ export default class TaxonomyComponent extends Component {
                                                 }
                                     }
                         ></i>
-                        {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTaxonomyIndex]["flagclone"] === false)
+                        {(this.props.pageType === "Home")
                         ?
                         <i className="fa fa-clone px-2" 
                             style={{cursor: "pointer"}}

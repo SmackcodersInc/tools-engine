@@ -187,7 +187,7 @@ export default class TrueFalseComponent extends Component {
                                                 }
                                     } 
                         /> */}
-                        {(this.context.displayComponents[this.props.trueFalseIndex].flagclone === false)  ?
+                        {(this.props.pageType === "Home") ?
                     <i className="fa fa-clone float-right px-2"
                         style={{cursor: "pointer"}} 
                         onClick={(event) => {
@@ -546,7 +546,7 @@ export default class TrueFalseComponent extends Component {
                                                 }
                                     }
                         />
-                        {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex].flagclone === false)  ?
+                        {(this.props.pageType === "Home") ?
                         <i className="fa fa-clone px-2" 
                             style={{cursor: "pointer"}}
                             onClick={(event) => {   
@@ -767,7 +767,7 @@ export default class TrueFalseComponent extends Component {
                                             }
                                 }
                     />
-                    {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTrueFalseIndex]["flagclone"] === false)
+                    {(this.props.pageType === "Home")
                     ?
                     <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}

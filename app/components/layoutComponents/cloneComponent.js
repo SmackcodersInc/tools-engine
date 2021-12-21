@@ -128,7 +128,7 @@ export default class CloneComponent extends Component {
                                         }
                                 }
                     ></i>
-                    {(this.context.displayComponents[this.props.cloneFieldIndex].flagclone === false)  ?
+                    {(this.props.pageType === "Home") ?
                     <i className="fa fa-clone float-right px-2"
                         style={{cursor: "pointer"}} 
                         onClick={(event) => {

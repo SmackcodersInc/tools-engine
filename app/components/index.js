@@ -3412,40 +3412,40 @@ export default class Index extends Component {
                                                             snapshot.isDragging,
                                                             provided.draggableProps.style
                                                         )}>
-                                                        {(component.field_name === "textfield") ? <TextFieldComponent textFieldIndex={index}/> : 
-                                                        (component.field_name === "textarea") ? <TextAreaComponent textAreaIndex={index}/> : 
-                                                        (component.field_name === "number") ? <NumberComponent numberIndex={index} /> : 
-                                                        (component.field_name === "range") ? <RangeComponent rangeIndex={index} /> :
-                                                        (component.field_name === "email") ? <EmailComponent emailIndex={index} /> :
-                                                        (component.field_name === "url") ? <UrlComponent urlIndex={index} /> :
-                                                        (component.field_name === "password") ? <PasswordComponent passwordIndex={index} /> : 
-                                                        (component.field_name === "image") ? <ImageComponent imageIndex={index}/> : 
-                                                        (component.field_name === "gallery") ? <GalleryComponent galleryIndex={index} /> :
-                                                        (component.field_name === "file") ? <FileComponent fileIndex={index}/> : 
-                                                        (component.field_name === "wysiwyg") ? <WysiwygComponent wysiwygIndex={index}/> : 
-                                                        (component.field_name === "oEmbed") ? <OembedComponent oEmbedIndex={index}/> : 
-                                                        (component.field_name === "select") ? <SelectComponent selectIndex={index}/> : 
-                                                        (component.field_name === "checkbox") ? <CheckboxComponent checkboxIndex={index}/> : 
-                                                        (component.field_name === "radiobutton") ? <RadioButtonComponent radioButtonIndex={index}/> : 
-                                                        (component.field_name === "buttongroup") ? <ButtonGroupComponent buttonGroupIndex={index}/> : 
-                                                        (component.field_name === "truefalse") ? <TrueFalseComponent trueFalseIndex={index}/> :
-                                                        (component.field_name === "link") ? <LinkComponent linkIndex={index}/> : 
-                                                        (component.field_name === "postobject") ? <PostObjectComponent postObjectIndex={index}/> : 
-                                                        (component.field_name === "pagelink") ? <PageLinkComponent pageLinkIndex={index}/> : 
-                                                        (component.field_name === "relationship") ? <RelationshipComponent relationshipIndex={index}/> : 
-                                                        (component.field_name === "taxonomy") ? <TaxonomyComponent taxonomyIndex={index}/> : 
-                                                        (component.field_name === "user") ? <UserComponent userIndex={index}/> : 
-                                                        (component.field_name === "googlemap") ? <GoogleMapComponent googleMapIndex={index}/> :
-                                                        (component.field_name === "datepicker") ? <DatePickerComponent datePickerIndex={index}/> : 
-                                                        (component.field_name === "datetimepicker") ? <DateTimePickerComponent dateTimePickerIndex={index}/> :
-                                                        (component.field_name === "timepicker") ? <TimePickerComponent timePickerIndex={index}/> :
-                                                        (component.field_name === "colorpicker") ? <ColorPickerComponent colorPickerIndex={index}/> : 
-                                                        (component.field_name === "message") ? <MessageComponent messageIndex={index}/> : 
-                                                        (component.field_name === "accordion") ? <AccordionComponent accordionIndex={index}/> :
-                                                        (component.field_name === "tab") ? <TabComponent tabIndex={index}/> : 
-                                                        (component.field_name === "group") ? <GroupComponent groupFieldIndex={index}/> : 
-                                                        (component.field_name === "repeater") ? <RepeaterComponent repeaterFieldIndex={index}/> : 
-                                                        (component.field_name === "clone") ? <CloneComponent cloneFieldIndex={index}/> : "" }
+                                                        {(component.field_name === "textfield") ? <TextFieldComponent textFieldIndex={index} pageType="Home"/> : 
+                                                        (component.field_name === "textarea") ? <TextAreaComponent textAreaIndex={index} pageType="Home"/> : 
+                                                        (component.field_name === "number") ? <NumberComponent numberIndex={index} pageType="Home" /> : 
+                                                        (component.field_name === "range") ? <RangeComponent rangeIndex={index} pageType="Home" /> :
+                                                        (component.field_name === "email") ? <EmailComponent emailIndex={index} pageType="Home" /> :
+                                                        (component.field_name === "url") ? <UrlComponent urlIndex={index} pageType="Home" /> :
+                                                        (component.field_name === "password") ? <PasswordComponent passwordIndex={index} pageType="Home" /> : 
+                                                        (component.field_name === "image") ? <ImageComponent imageIndex={index} pageType="Home"/> : 
+                                                        (component.field_name === "gallery") ? <GalleryComponent galleryIndex={index} pageType="Home" /> :
+                                                        (component.field_name === "file") ? <FileComponent fileIndex={index} pageType="Home"/> : 
+                                                        (component.field_name === "wysiwyg") ? <WysiwygComponent wysiwygIndex={index} pageType="Home"/> : 
+                                                        (component.field_name === "oEmbed") ? <OembedComponent oEmbedIndex={index} pageType="Home"/> : 
+                                                        (component.field_name === "select") ? <SelectComponent selectIndex={index} pageType="Home"/> : 
+                                                        (component.field_name === "checkbox") ? <CheckboxComponent checkboxIndex={index} pageType="Home"/> : 
+                                                        (component.field_name === "radiobutton") ? <RadioButtonComponent radioButtonIndex={index} pageType="Home"/> : 
+                                                        (component.field_name === "buttongroup") ? <ButtonGroupComponent buttonGroupIndex={index} pageType="Home"/> : 
+                                                        (component.field_name === "truefalse") ? <TrueFalseComponent trueFalseIndex={index} pageType="Home"/> :
+                                                        (component.field_name === "link") ? <LinkComponent linkIndex={index} pageType="Home"/> : 
+                                                        (component.field_name === "postobject") ? <PostObjectComponent postObjectIndex={index} pageType="Home"/> : 
+                                                        (component.field_name === "pagelink") ? <PageLinkComponent pageLinkIndex={index} pageType="Home"/> : 
+                                                        (component.field_name === "relationship") ? <RelationshipComponent relationshipIndex={index} pageType="Home"/> : 
+                                                        (component.field_name === "taxonomy") ? <TaxonomyComponent taxonomyIndex={index} pageType="Home"/> : 
+                                                        (component.field_name === "user") ? <UserComponent userIndex={index} pageType="Home"/> : 
+                                                        (component.field_name === "googlemap") ? <GoogleMapComponent googleMapIndex={index} pageType="Home"/> :
+                                                        (component.field_name === "datepicker") ? <DatePickerComponent datePickerIndex={index} pageType="Home"/> : 
+                                                        (component.field_name === "datetimepicker") ? <DateTimePickerComponent dateTimePickerIndex={index} pageType="Home"/> :
+                                                        (component.field_name === "timepicker") ? <TimePickerComponent timePickerIndex={index} pageType="Home"/> :
+                                                        (component.field_name === "colorpicker") ? <ColorPickerComponent colorPickerIndex={index} pageType="Home"/> : 
+                                                        (component.field_name === "message") ? <MessageComponent messageIndex={index} pageType="Home"/> : 
+                                                        (component.field_name === "accordion") ? <AccordionComponent accordionIndex={index} pageType="Home"/> :
+                                                        (component.field_name === "tab") ? <TabComponent tabIndex={index} pageType="Home"/> : 
+                                                        (component.field_name === "group") ? <GroupComponent groupFieldIndex={index} pageType="Home"/> : 
+                                                        (component.field_name === "repeater") ? <RepeaterComponent repeaterFieldIndex={index} pageType="Home"/> : 
+                                                        (component.field_name === "clone") ? <CloneComponent cloneFieldIndex={index} pageType="Home"/> : "" }
 
                                                     </div>
                                                 )}
