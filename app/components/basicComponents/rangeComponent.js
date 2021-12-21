@@ -185,7 +185,7 @@ export default class RangeComponent extends Component {
                                             }
                                 } 
                     ></i> */}
-                    {(this.context.displayComponents[this.props.rangeIndex].flagclone === false)  ?
+                    {(this.props.pageType === "Home")  ?
                     <i className="fa fa-clone float-right px-2"
                         style={{cursor: "pointer"}} 
                         onClick={(event) => {
@@ -556,7 +556,7 @@ export default class RangeComponent extends Component {
                                     }
                             }
                 ></i>
-                {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex].flagclone === false)  ?
+                {(this.props.pageType === "Home") ?
                 <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
@@ -819,7 +819,7 @@ export default class RangeComponent extends Component {
                                     }
                             }
                 ></i>
-                {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRangeIndex]["flagclone"] === false)
+                {(this.props.pageType === "Home")
                 ?
                 <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}

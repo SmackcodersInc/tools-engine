@@ -246,7 +246,7 @@ export default class DateTimePickerComponent extends Component {
                                         }
                                 } 
                     ></i> */}
-                    {(this.context.displayComponents[this.props.dateTimePickerIndex].flagclone === false)  ?
+                    {(this.props.pageType === "Home") ?
                     <i className="fa fa-clone float-right px-2"
                         style={{cursor: "pointer"}} 
                         onClick={(event) => {
@@ -357,7 +357,7 @@ export default class DateTimePickerComponent extends Component {
                         <div className="form-group col-md-12 d-flex pl-0">
                             <label className="col-md-4 text-left ml-3 my-auto" for="datetimepickerrequired">Mandatory</label>
                             <input 
-                                className="form-control mt-1" 
+                                className="form-control" 
                                 type="checkbox" 
                                 id="datetimepickerrequired" 
                                 name="datetimepickerrequired" 
@@ -642,6 +642,7 @@ export default class DateTimePickerComponent extends Component {
                                                                         if(event.target.checked) {
                                                                             this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerDateMonthYearDisplayFormat"] = "d/m/y"; 
                                                                             this.context.displayComponents[this.props.dateTimePickerIndex]["datePickerCheckedDateMonthYearDisplayFormat"] = event.target.checked; 
+                                                                            this.context.displayComponents[this.props.dateTimePickerIndex]["datePickerCheckedYearMonthDateDisplayFormat"] = false; 
                                                                             this.context.displayComponents[this.props.dateTimePickerIndex]["datePickerCheckedMonthDateYearDisplayFormat"] = false; 
                                                                             this.context.displayComponents[this.props.dateTimePickerIndex]["datePickerCheckedFullMonthDayYearDisplayFormat"] = false; 
                                                                             this.context.displayComponents[this.props.dateTimePickerIndex]["datePickerCheckedCustomDateMonthYearDisplayFormat"] = false; 
@@ -665,6 +666,7 @@ export default class DateTimePickerComponent extends Component {
                                                                         if(event.target.checked) {
                                                                             this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerDateMonthYearDisplayFormat"] = "m/d/y"; 
                                                                             this.context.displayComponents[this.props.dateTimePickerIndex]["datePickerCheckedMonthDateYearDisplayFormat"] = event.target.checked; 
+                                                                            this.context.displayComponents[this.props.dateTimePickerIndex]["datePickerCheckedYearMonthDateDisplayFormat"] = false; 
                                                                             this.context.displayComponents[this.props.dateTimePickerIndex]["datePickerCheckedFullMonthDayYearDisplayFormat"] = false; 
                                                                             this.context.displayComponents[this.props.dateTimePickerIndex]["datePickerCheckedDateMonthYearDisplayFormat"] = false; 
                                                                             this.context.displayComponents[this.props.dateTimePickerIndex]["datePickerCheckedCustomDateMonthYearDisplayFormat"] = false; 
@@ -688,6 +690,7 @@ export default class DateTimePickerComponent extends Component {
                                                                         if(event.target.checked) {
                                                                             this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerDateMonthYearDisplayFormat"] = "F j, Y"; 
                                                                             this.context.displayComponents[this.props.dateTimePickerIndex]["datePickerCheckedFullMonthDayYearDisplayFormat"] = event.target.checked; 
+                                                                            this.context.displayComponents[this.props.dateTimePickerIndex]["datePickerCheckedYearMonthDateDisplayFormat"] = false; 
                                                                             this.context.displayComponents[this.props.dateTimePickerIndex]["datePickerCheckedDateMonthYearDisplayFormat"] = false; 
                                                                             this.context.displayComponents[this.props.dateTimePickerIndex]["datePickerCheckedMonthDateYearDisplayFormat"] = false; 
                                                                             this.context.displayComponents[this.props.dateTimePickerIndex]["datePickerCheckedCustomDateMonthYearDisplayFormat"] = false; 
@@ -698,6 +701,29 @@ export default class DateTimePickerComponent extends Component {
                                                 />
                                                 <label className="ml-2 mr-2 my-auto" for="other">March 21, 2020</label>
                                                 <input type="text" size="12" id="fullmonthdayyeardisplayformat" value="F j, Y" disabled={true}/>
+                                            </div>
+                                            <div className="d-flex mt-1">
+                                                <input 
+                                                    type="radio" 
+                                                    className="my-auto"
+                                                    id="datepickerymddisplayformat" 
+                                                    value="datepickerymddisplayformat"
+                                                    checked={(this.context.displayComponents[this.props.dateTimePickerIndex]["datePickerCheckedYearMonthDateDisplayFormat"]) || (this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerDateMonthYearDisplayFormat"] === "Ymd")} 
+                                                    onClick={(event)=>{ 
+                                                                        if(event.target.checked) {
+                                                                            this.context.displayComponents[this.props.dateTimePickerIndex]["dateTimePickerDateMonthYearDisplayFormat"] = "Ymd"; 
+                                                                            this.context.displayComponents[this.props.dateTimePickerIndex]["datePickerCheckedYearMonthDateDisplayFormat"] = event.target.checked; 
+                                                                            this.context.displayComponents[this.props.dateTimePickerIndex]["datePickerCheckedDateMonthYearDisplayFormat"] = false; 
+                                                                            this.context.displayComponents[this.props.dateTimePickerIndex]["datePickerCheckedMonthDateYearDisplayFormat"] = false; 
+                                                                            this.context.displayComponents[this.props.dateTimePickerIndex]["datePickerCheckedFullMonthDayYearDisplayFormat"] = false; 
+                                                                            this.context.displayComponents[this.props.dateTimePickerIndex]["datePickerCheckedCustomDateMonthYearDisplayFormat"] = false; 
+                                                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                                                        }
+                                                                    }
+                                                            }
+                                                />
+                                                <label className="ml-2 mr-2 my-auto" for="datepickerymddisplayformat">2020/03/21</label>
+                                                <input type="text" size="15" id="yearmonthdatedisplayformat" value="Ymd" disabled={true} />
                                             </div>
                                             {/* <div className="d-flex mt-1">
                                                 <input 
@@ -1368,7 +1394,7 @@ export default class DateTimePickerComponent extends Component {
                                         }
                                 }
                     ></i>
-                    {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].flagclone === false)  ?
+                    {(this.props.pageType === "Home") ?
                     <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
@@ -1376,19 +1402,21 @@ export default class DateTimePickerComponent extends Component {
                             var alterlabel;
                             var labeltext = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].dateTimePickerLabel;
                             if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].dateTimePickertLabel !== undefined){
-                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].dateTimePickerLabel != ""){
-                                    setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].dateTimePickerLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].cloneIndex;
+                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].dateTimePickerLabel.indexOf('copy') != -1){
+                                    setlabelname = true;
+                                    alterlabel = labeltext.replace(labeltext.slice(labeltext.indexOf('copy'),labeltext.length),'');
                                 }
                                 else{
-                                    setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].dateTimePickerLabel;
+                                    setlabelname = false;
                                 }
                             }
                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupDateTimePickerIndex + 1, 0, {"field_name": "datetimepicker",
                                             "field_index" : `datetimepicker${this.props.dateTimePickerIndex+1}-${this.makeid(5)}`,
                                             "cloneIndex" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].cloneIndex + 1 ,
                                             "flagclone" : true,
-                                            "dateTimePickerLabel" :this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].dateTimePickerLabel === undefined ?
-                                            alterlabel : setlabelname,
+                                            "dateTimePickerLabel" : setlabelname ? 
+                                                alterlabel + 'copy' + this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].cloneIndex
+                                            : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].dateTimePickerLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].cloneIndex,
                                             "dateTimePickerName" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].dateTimePickerName,
                                             "dateTimePickerInstructions": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].dateTimePickerInstructions,
                                             "dateTimePickerDisplayType" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex].dateTimePickerDisplayType,
@@ -1712,6 +1740,7 @@ export default class DateTimePickerComponent extends Component {
                                                                         if(event.target.checked) {
                                                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex]["dateTimePickerDateMonthYearDisplayFormat"] = "d/m/y"; 
                                                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex]["datePickerCheckedDateMonthYearDisplayFormat"] = event.target.checked; 
+                                                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex]["datePickerCheckedYearMonthDateDisplayFormat"] = false; 
                                                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex]["datePickerCheckedMonthDateYearDisplayFormat"] = false; 
                                                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex]["datePickerCheckedFullMonthDayYearDisplayFormat"] = false; 
                                                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex]["datePickerCheckedCustomDateMonthYearDisplayFormat"] = false; 
@@ -1734,6 +1763,7 @@ export default class DateTimePickerComponent extends Component {
                                                                         if(event.target.checked) {
                                                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex]["dateTimePickerDateMonthYearDisplayFormat"] = "m/d/y"; 
                                                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex]["datePickerCheckedMonthDateYearDisplayFormat"] = event.target.checked; 
+                                                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex]["datePickerCheckedYearMonthDateDisplayFormat"] = false; 
                                                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex]["datePickerCheckedFullMonthDayYearDisplayFormat"] = false; 
                                                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex]["datePickerCheckedDateMonthYearDisplayFormat"] = false; 
                                                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex]["datePickerCheckedCustomDateMonthYearDisplayFormat"] = false; 
@@ -1755,7 +1785,8 @@ export default class DateTimePickerComponent extends Component {
                                                     onClick={(event)=>{
                                                                         if(event.target.checked) {
                                                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex]["dateTimePickerDateMonthYearDisplayFormat"] = "F j, Y"; 
-                                                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex]["datePickerCheckedFullMonthDayYearDisplayFormat"] = event.target.checked; 
+                                                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex]["datePickerCheckedFullMonthDayYearDisplayFormat"] = event.target.checked;
+                                                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex]["datePickerCheckedYearMonthDateDisplayFormat"] = false; 
                                                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex]["datePickerCheckedDateMonthYearDisplayFormat"] = false; 
                                                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex]["datePickerCheckedMonthDateYearDisplayFormat"] = false; 
                                                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex]["datePickerCheckedCustomDateMonthYearDisplayFormat"] = false; 
@@ -1766,6 +1797,29 @@ export default class DateTimePickerComponent extends Component {
                                                 />
                                                 <label className="ml-2 mr-2 my-auto" for="other">March 21, 2020</label>
                                                 <input type="text" size="12" id="fullmonthdayyeardisplayformat" value="F j, Y" disabled={true}/>
+                                            </div>
+                                            <div className="d-flex mt-1">
+                                                <input 
+                                                    type="radio" 
+                                                    className="my-auto"
+                                                    id="datepickerymddisplayformat" 
+                                                    value="datepickerymddisplayformat"
+                                                    checked={(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex]["datePickerCheckedYearMonthDateDisplayFormat"]) || (this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex]["dateTimePickerDateMonthYearDisplayFormat"] === "Ymd")} 
+                                                    onClick={(event)=>{ 
+                                                                        if(event.target.checked) {
+                                                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex]["dateTimePickerDateMonthYearDisplayFormat"] = "Ymd"; 
+                                                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex]["datePickerCheckedYearMonthDateDisplayFormat"] = event.target.checked; 
+                                                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex]["datePickerCheckedDateMonthYearDisplayFormat"] = false; 
+                                                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex]["datePickerCheckedMonthDateYearDisplayFormat"] = false; 
+                                                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex]["datePickerCheckedFullMonthDayYearDisplayFormat"] = false; 
+                                                                            this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupDateTimePickerIndex]["datePickerCheckedCustomDateMonthYearDisplayFormat"] = false; 
+                                                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                                                        }
+                                                                    }
+                                                            }
+                                                />
+                                                <label className="ml-2 mr-2 my-auto" for="datepickerymddisplayformat">2020/03/21</label>
+                                                <input type="text" size="15" id="yearmonthdatedisplayformat" value="Ymd" disabled={true} />
                                             </div>
                                             </>
                                             :
@@ -2139,7 +2193,7 @@ export default class DateTimePickerComponent extends Component {
                                         }
                                 }
                     ></i>
-                     {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterDateTimePickerIndex]["flagclone"] === false)
+                     {(this.props.pageType === "Home")
                     ?
                     <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}
@@ -2446,6 +2500,7 @@ export default class DateTimePickerComponent extends Component {
                                                                         if(event.target.checked) {
                                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterDateTimePickerIndex]["dateTimePickerDateMonthYearDisplayFormat"] = "d/m/y"; 
                                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterDateTimePickerIndex]["datePickerCheckedDateMonthYearDisplayFormat"] = event.target.checked; 
+                                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterDateTimePickerIndex]["datePickerCheckedYearMonthDateDisplayFormat"] = false; 
                                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterDateTimePickerIndex]["datePickerCheckedMonthDateYearDisplayFormat"] = false; 
                                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterDateTimePickerIndex]["datePickerCheckedFullMonthDayYearDisplayFormat"] = false; 
                                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterDateTimePickerIndex]["datePickerCheckedCustomDateMonthYearDisplayFormat"] = false; 
@@ -2467,7 +2522,8 @@ export default class DateTimePickerComponent extends Component {
                                                     onClick={(event)=>{
                                                                         if(event.target.checked) {
                                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterDateTimePickerIndex]["dateTimePickerDateMonthYearDisplayFormat"] = "m/d/y"; 
-                                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterDateTimePickerIndex]["datePickerCheckedMonthDateYearDisplayFormat"] = event.target.checked; 
+                                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterDateTimePickerIndex]["datePickerCheckedMonthDateYearDisplayFormat"] = event.target.checked;
+                                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterDateTimePickerIndex]["datePickerCheckedYearMonthDateDisplayFormat"] = false; 
                                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterDateTimePickerIndex]["datePickerCheckedFullMonthDayYearDisplayFormat"] = false; 
                                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterDateTimePickerIndex]["datePickerCheckedDateMonthYearDisplayFormat"] = false; 
                                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterDateTimePickerIndex]["datePickerCheckedCustomDateMonthYearDisplayFormat"] = false; 
@@ -2490,6 +2546,7 @@ export default class DateTimePickerComponent extends Component {
                                                                         if(event.target.checked) {
                                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterDateTimePickerIndex]["dateTimePickerDateMonthYearDisplayFormat"] = "F j, Y"; 
                                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterDateTimePickerIndex]["datePickerCheckedFullMonthDayYearDisplayFormat"] = event.target.checked; 
+                                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterDateTimePickerIndex]["datePickerCheckedYearMonthDateDisplayFormat"] = false; 
                                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterDateTimePickerIndex]["datePickerCheckedDateMonthYearDisplayFormat"] = false; 
                                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterDateTimePickerIndex]["datePickerCheckedMonthDateYearDisplayFormat"] = false; 
                                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterDateTimePickerIndex]["datePickerCheckedCustomDateMonthYearDisplayFormat"] = false; 
@@ -2500,6 +2557,29 @@ export default class DateTimePickerComponent extends Component {
                                                 />
                                                 <label className="ml-2 mr-2 my-auto" for="other">March 21, 2020</label>
                                                 <input type="text" size="12" id="fullmonthdayyeardisplayformat" value="F j, Y" disabled={true}/>
+                                            </div>
+                                            <div className="d-flex mt-1">
+                                                <input 
+                                                    type="radio" 
+                                                    className="my-auto"
+                                                    id="datepickerymddisplayformat" 
+                                                    value="datepickerymddisplayformat"
+                                                    checked={(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterDateTimePickerIndex]["datePickerCheckedYearMonthDateDisplayFormat"]) || (this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterDateTimePickerIndex]["dateTimePickerDateMonthYearDisplayFormat"] === "Ymd")} 
+                                                    onClick={(event)=>{ 
+                                                                        if(event.target.checked) {
+                                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterDateTimePickerIndex]["dateTimePickerDateMonthYearDisplayFormat"] = "Ymd"; 
+                                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterDateTimePickerIndex]["datePickerCheckedYearMonthDateDisplayFormat"] = event.target.checked; 
+                                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterDateTimePickerIndex]["datePickerCheckedDateMonthYearDisplayFormat"] = false; 
+                                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterDateTimePickerIndex]["datePickerCheckedMonthDateYearDisplayFormat"] = false; 
+                                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterDateTimePickerIndex]["datePickerCheckedFullMonthDayYearDisplayFormat"] = false; 
+                                                                            this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterDateTimePickerIndex]["datePickerCheckedCustomDateMonthYearDisplayFormat"] = false; 
+                                                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                                                        }
+                                                                    }
+                                                            }
+                                                />
+                                                <label className="ml-2 mr-2 my-auto" for="datepickerymddisplayformat">2020/03/21</label>
+                                                <input type="text" size="15" id="yearmonthdatedisplayformat" value="Ymd" disabled={true} />
                                             </div>
                                             </>
                                     :

@@ -282,7 +282,7 @@ export default class RelationshipComponent extends Component {
                                                 }
                                     } 
                         ></i> */}
-                        {(this.context.displayComponents[this.props.relationshipIndex].flagclone === false)  ?
+                        {(this.props.pageType === "Home") ?
                     <i className="fa fa-clone float-right px-2"
                         style={{cursor: "pointer"}} 
                         onClick={(event) => {
@@ -802,7 +802,7 @@ export default class RelationshipComponent extends Component {
                                             }
                                     }
                         ></i>
-                        {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRelationshipIndex].flagclone === false)  ?
+                        {(this.props.pageType === "Home") ?
                         <i className="fa fa-clone px-2" 
                             style={{cursor: "pointer"}}
                             onClick={(event) => {
@@ -1103,7 +1103,7 @@ export default class RelationshipComponent extends Component {
                                         }
                                 }
                     ></i>
-                    {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRelationshipIndex]["flagclone"] === false)
+                    {(this.props.pageType === "Home")
                     ?
                     <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}

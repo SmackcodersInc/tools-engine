@@ -14,7 +14,7 @@ export default class WysiwygComponent extends Component {
     }
 
     componentDidMount() {
-        this.displayWpEditor(this.state.wysiwygFieldData.field_label,this.state.wysiwygFieldData.media_buttons);
+        this.displayWpEditor(this.state.wysiwygFieldData.field_name,this.state.wysiwygFieldData.media_buttons);
     }
 
            
@@ -56,12 +56,12 @@ export default class WysiwygComponent extends Component {
             (this.state.wysiwygFieldData.field_pagetype === "post") ?
                 <div className=""> 
                     <div className="tools-engine mb-3" id="textarea">
-                            <label className="mb-4 mt-1" style={{fontWeight: "bold"}} for="textarea">{this.state.wysiwygFieldData.field_label}{(this.state.wysiwygFieldData.field_required) === true ? <span style={{color: "red"}}> *</span> : ""}</label><br></br>         
+                            <label className="mb-4 mt-1" style={{fontWeight: "bold"}} for={this.state.wysiwygFieldData.field_name}>{this.state.wysiwygFieldData.field_label}{(this.state.wysiwygFieldData.field_required) === true ? <span style={{color: "red"}}> *</span> : ""}</label><br></br>         
                {(this.state.wysiwygFieldData.field_required_alert) === true ? <div style={{borderLeft: '6px solid red',padding: '10px',backgroundColor: '#FDEDEC', /* Red */color: 'red',marginBottom: '15px',}}>{this.state.wysiwygFieldData.field_label} value is required</div> : ""}   
                {(this.state.wysiwygFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.wysiwygFieldData.field_instructions}</p> : ""}
                             <textarea 
                                 className="form-control" 
-                                id={this.state.wysiwygFieldData.field_label} 
+                                id={this.state.wysiwygFieldData.field_name} 
                                 name={this.state.wysiwygFieldData.field_name} 
                                 value={this.state.wysiwygFieldData.field_value} 
                                 onChange={(event)=>{this.state.wysiwygFieldData.field_value = event.target.value; this.setState({wysiwygFieldData: this.state.wysiwygFieldData}); }}  
@@ -76,7 +76,7 @@ export default class WysiwygComponent extends Component {
                             {(this.state.wysiwygFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.wysiwygFieldData.field_instructions}</p> : ""}
                             <textarea 
                                 className="form-control" 
-                                id={this.state.wysiwygFieldData.field_label} 
+                                id={this.state.wysiwygFieldData.field_name} 
                                 name={this.state.wysiwygFieldData.field_name} 
                                 value={this.state.wysiwygFieldData.field_value} 
                                 onChange={(event)=>{this.state.wysiwygFieldData.field_value = event.target.value; this.setState({wysiwygFieldData: this.state.wysiwygFieldData}); }}  
@@ -91,7 +91,7 @@ export default class WysiwygComponent extends Component {
                             {(this.state.wysiwygFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.wysiwygFieldData.field_instructions}</p> : ""}
                             <textarea 
                                 className="form-control" 
-                                id={this.state.wysiwygFieldData.field_label} 
+                                id={this.state.wysiwygFieldData.field_name} 
                                 name={this.state.wysiwygFieldData.field_name} 
                                 value={this.state.wysiwygFieldData.field_value} 
                                 onChange={(event)=>{this.state.wysiwygFieldData.field_value = event.target.value; this.setState({wysiwygFieldData: this.state.wysiwygFieldData}); }}  

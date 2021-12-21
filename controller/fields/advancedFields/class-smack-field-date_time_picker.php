@@ -39,6 +39,10 @@ class SmackFieldDateTime
 
 		$index = explode('-', $field['field_index']);
 
+		if ($field['required'] === true && empty($smack_field_value)){
+			$required_message = true;
+		}
+
 		if($display_type == 'datetime'){
 			//$datetimepicker_id = "tools-engine-" . $field['field_index'];
 			$datetimepicker_id = "tools-engine-datetimepicker-" . $index[0];
@@ -119,15 +123,14 @@ class SmackFieldDateTime
 				elseif($field['display_format'] == 'F j, Y'){
 					$datepicker_display_format = 'MMMM d, yyyy';
 				}
+				elseif($field['display_format'] == 'Ymd'){
+					$datepicker_display_format = 'yyyy/MM/dd';
+				}
 					
 			}else{
 				$datepicker_display_format = 'MM/dd/yyyy';
 			}
 	
-
-		if ($field['required'] === true && empty($smack_field_value)){
-			$required_message = true;
-		}
 		
 			$date_field_array = array(
 				'field_name' => $smack_field_name,

@@ -247,7 +247,7 @@ export default class SelectComponent extends Component {
                                                 }
                                     } 
                         /> */}
-                        {(this.context.displayComponents[this.props.selectIndex].flagclone === false)  ?
+                        {(this.props.pageType === "Home") ?
                     <i className="fa fa-clone float-right px-2"
                         style={{cursor: "pointer"}} 
                         onClick={(event) => {
@@ -722,7 +722,7 @@ export default class SelectComponent extends Component {
                                             }
                                 }
                     />
-                    {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex].flagclone === false)  ?
+                    {(this.props.pageType === "Home") ?
                     <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
@@ -1065,7 +1065,7 @@ export default class SelectComponent extends Component {
                                             }
                                 }
                     />
-                    {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterSelectIndex]["flagclone"] === false)
+                    {(this.props.pageType === "Home")
                     ?
                     <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}

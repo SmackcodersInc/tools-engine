@@ -261,7 +261,7 @@ export default class RadioButtonComponent extends Component {
                                                 }
                                     } 
                         /> */}
-                        {(this.context.displayComponents[this.props.radioButtonIndex].flagclone === false)  ?
+                        {(this.props.pageType === "Home") ?
                     <i className="fa fa-clone float-right px-2"
                         style={{cursor: "pointer"}} 
                         onClick={(event) => {
@@ -770,7 +770,7 @@ export default class RadioButtonComponent extends Component {
                                             }
                                 }
                     />
-                    {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex].flagclone === false)  ?
+                    {(this.props.pageType === "Home") ?
                     <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
@@ -1173,7 +1173,7 @@ export default class RadioButtonComponent extends Component {
                                             }
                                 }
                     />
-                    {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRadioButtonIndex]["flagclone"] === false)
+                    {(this.props.pageType === "Home")
                     ?
                     <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}
