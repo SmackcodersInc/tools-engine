@@ -257,7 +257,7 @@ export default class CheckboxComponent extends Component {
                                                 }
                                     } 
                         /> */}
-                       {(this.context.displayComponents[this.props.checkboxIndex].flagclone === false)  ?
+                       {(this.props.pageType === "Home") ?
                     <i className="fa fa-clone float-right px-2"
                         style={{cursor: "pointer"}} 
                         onClick={(event) => {
@@ -765,7 +765,7 @@ export default class CheckboxComponent extends Component {
                                                 }
                                     }
                         />
-                        {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex].flagclone === false)  ?
+                        {(this.props.pageType === "Home") ?
                         <i className="fa fa-clone px-2" 
                             style={{cursor: "pointer"}}
                             onClick={(event) => {
@@ -773,21 +773,20 @@ export default class CheckboxComponent extends Component {
                                 var alterlabel;
                                 var labelcheckbox = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex].checkboxLabel;
                                 if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex].checkboxtLabel !== undefined){
-                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex].checkboxLabel.indexOf('copy') != -1){
-                                        setlabelname = true;
-                                        alterlabel = labelcheckbox.replace(labelcheckbox.slice(labelcheckbox.indexOf('copy'),labelcheckbox.length),'');
+                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex].checkboxtLabel != ""){
+                                        setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex].checkboxtLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex].cloneIndex;
                                     }
                                     else{
-                                        setlabelname = false;
+                                        setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex].checkboxtLabel;
                                     }
+
                                 }
                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupCheckboxIndex + 1 , 0, {"field_name": "checkbox",
                                                     "field_index" : `checkbox${this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]+1}-${this.makeid(5)}`,
                                                     "cloneIndex" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex].cloneIndex + 1 ,
                                                     "flagclone" : true,
-                                                    "checkboxLabel" : setlabelname ? 
-                                                        alterlabel + 'copy' + this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex].cloneIndex
-                                                    : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex].checkboxLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex].cloneIndex,
+                                                    "checkboxLabel" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex].checkboxtLabel === undefined ?
+                                                    alterlabel : setlabelname,
                                                     "checkboxName" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex].checkboxName,
                                                     "checkboxInstructions": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex].checkboxInstructions,
                                                     "checkboxRequired" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex].checkboxRequired,
@@ -1164,7 +1163,7 @@ export default class CheckboxComponent extends Component {
                                                 }
                                     }
                         />
-                        {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterCheckboxIndex]["flagclone"] === false)
+                        {(this.props.pageType === "Home")
                         ?
                         <i className="fa fa-clone px-2" 
                             style={{cursor: "pointer"}}

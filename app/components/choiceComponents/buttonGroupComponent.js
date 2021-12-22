@@ -264,7 +264,7 @@ export default class ButtonGroupComponent extends Component {
                                                 }
                                     } 
                         /> */}
-                        {(this.context.displayComponents[this.props.buttonGroupIndex].flagclone === false)  ?
+                        {(this.props.pageType === "Home") ?
                     <i className="fa fa-clone float-right px-2"
                         style={{cursor: "pointer"}} 
                         onClick={(event) => {
@@ -752,29 +752,27 @@ export default class ButtonGroupComponent extends Component {
                                                 }
                                     }
                         />
-                        {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].flagclone === false)  ?
+                        {(this.props.pageType === "Home") ?
                         <i className="fa fa-clone px-2" 
                             style={{cursor: "pointer"}}
                             onClick={(event) => {
                                 var setlabelname = false;
                                                 var alterlabel;
-                                                var labelbuttongroup = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].buttonGroupLabel;
                                                 if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].buttonGrouptLabel !== undefined){
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].buttonGroupLabel.indexOf('copy') != -1){
-                                                        setlabelname = true;
-                                                        alterlabel = labelbuttongroup.replace(labelbuttongroup.slice(labelbuttongroup.indexOf('copy'),labelbuttongroup.length),'');
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].buttonGrouptLabel != ""){
+                                                        setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].buttonGrouptLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].cloneIndex;
                                                     }
                                                     else{
-                                                        setlabelname = false;
+                                                        setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].buttonGrouptLabel;
                                                     }
+
                                                 }
                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupButtonGroupIndex + 1, 0, {"field_name": "buttongroup",
                                                     "field_index" : `buttongroup${this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]+1}-${this.makeid(5)}`,
                                                 "cloneIndex" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].cloneIndex + 1 ,
                                                 "flagclone" : true,
-                                                "buttonGroupLabel" : setlabelname ? 
-                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].cloneIndex
-                                                : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].buttonGroupLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].cloneIndex,
+                                                "buttonGroupLabel" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].buttonGrouptLabel === undefined ?
+                                                alterlabel : setlabelname,
                                                 "buttonGroupName" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].buttonGroupName,
                                                 "buttonGroupInstructions": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].buttonGroupInstructions,
                                                 "buttonGroupRequired" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].buttonGroupRequired,
@@ -1132,7 +1130,7 @@ export default class ButtonGroupComponent extends Component {
                                                 }
                                     }
                         />
-                        {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["flagclone"] === false)
+                        {(this.props.pageType === "Home")
                         ?
                         <i className="fa fa-clone px-2" 
                             style={{cursor: "pointer"}}

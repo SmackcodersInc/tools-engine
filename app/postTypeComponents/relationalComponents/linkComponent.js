@@ -71,8 +71,8 @@ export default class LinkComponent extends Component {
         return(
             (this.state.linkFieldPageType === "post") ?
             <div className='form-group mb-3'>
-               <label style={{fontWeight: "bold"}} for="link">{this.state.linkFieldLabel}{(this.state.textFieldData.field_required) === true ? <span style={{color: "red"}}> *</span> : ""}</label><br></br>         
-               {(this.state.textFieldData.field_required_alert) === true ? <div style={{borderLeft: '6px solid red',padding: '10px',backgroundColor: '#FDEDEC', /* Red */color: 'red',marginBottom: '15px',}}>{this.state.textFieldData.field_label} value is required</div> : ""}
+               <label style={{fontWeight: "bold"}} for="link">{this.state.linkFieldLabel}{(this.state.linkFieldLabel.field_required) === true ? <span style={{color: "red"}}> *</span> : ""}</label><br></br>         
+               {(this.state.linkFieldLabel.field_required_alert) === true ? <div style={{borderLeft: '6px solid red',padding: '10px',backgroundColor: '#FDEDEC', /* Red */color: 'red',marginBottom: '15px',}}>{this.state.linkFieldLabel.field_label} value is required</div> : ""}
                 {(this.state.linkFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.linkFieldInstructions}</p> : ""}
                 <input type="hidden" id="link-hidden" name={this.state.linkFieldName}  value={JSON.stringify(this.state.linkFieldValue)}></input>
 

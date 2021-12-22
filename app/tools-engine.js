@@ -978,7 +978,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         if(divTagNames[i].id.includes("tools-engine-googlemap")) {
             ReactDOM.render(
-                <div className='oembed-container'>
+                <div className='googleMap-container'>
                     <ToastContainer
                         position='top-right'
                         autoClose={4000}

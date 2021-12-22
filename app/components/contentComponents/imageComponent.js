@@ -282,7 +282,7 @@ export default class ImageComponent extends Component {
                                                 }
                                     } 
                         ></i> */}
-                        {(this.context.displayComponents[this.props.imageIndex].flagclone === false)  ?
+                        {(this.props.pageType === "Home") ?
                     <i className="fa fa-clone float-right px-2"
                         style={{cursor: "pointer"}} 
                         onClick={(event) => {
@@ -923,7 +923,7 @@ export default class ImageComponent extends Component {
                                             }
                                     }
                         ></i>
-                        {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].flagclone === false)  ?
+                        {(this.props.pageType === "Home") ?
                         <i className="fa fa-clone px-2" 
                             style={{cursor: "pointer"}}
                             onClick={(event) => {
@@ -931,21 +931,19 @@ export default class ImageComponent extends Component {
                             var alterlabel;
                             var labeltext = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].imageLabel;
                             if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].imageLabel !== undefined){
-                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].imageLabel.indexOf('copy') != -1){
-                                    setlabelname = true;
-                                    alterlabel = labeltext.replace(labeltext.slice(labeltext.indexOf('copy'),labeltext.length),'');
+                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].imageLabel != ""){
+                                    setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].imageLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].cloneIndex;
                                 }
                                 else{
-                                    setlabelname = false;
+                                    setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].imageLabel;
                                 }
                             }
                                                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupImageIndex + 1, 0, {"field_name": "image",
                                                 "field_index" : `image${this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex]+1}-${this.makeid(5)}`,
                                                 "cloneIndex" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].cloneIndex + 1 ,
                                                 "flagclone" : true,
-                                                "imageLabel" : setlabelname ? 
-                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].cloneIndex
-                                                : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].imageLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].cloneIndex,
+                                                "imageLabel" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].imageLabel === undefined ?
+                                                alterlabel : setlabelname,
                                                 "imageName" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].imageName,
                                                 "imageInstructions": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].imageInstructions,
                                                 "imageReturnFormat" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].imageReturnFormat,
@@ -1276,7 +1274,7 @@ export default class ImageComponent extends Component {
                                             }
                                     }
                         ></i>
-                        {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterImageIndex]["flagclone"] === false)
+                        {(this.props.pageType === "Home")
                         ?
                         <i className="fa fa-clone px-2" 
                             style={{cursor: "pointer"}}

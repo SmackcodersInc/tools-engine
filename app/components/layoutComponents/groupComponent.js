@@ -38,7 +38,7 @@ import UserComponent from '../relationalComponents/userComponent.js';
 //import RelationshipComponent from '../../groupComponents/relationshipComponents/relationshipComponent.js';
 //import TaxonomyComponent from '../../groupComponents/relationshipComponents/taxonomyComponent.js';
 //import UserComponent from '../../groupComponents/relationshipComponents/userComponent.js';
-//import GoogleMapComponent from '../jqueryComponents/googleMapComponent.js';
+import GoogleMapComponent from '../jqueryComponents/googleMapComponent.js';
 //import DatePickerComponent from '../jqueryComponents/datePickerComponent.js';
 import DateTimePickerComponent from '../jqueryComponents/dateTimePickerComponent.js';
 //import TimePickerComponent from '../jqueryComponents/timePickerComponent.js';
@@ -174,7 +174,7 @@ export default class GroupComponent extends Component {
                 {
                     label : "Basic",
                     options : [
-                        { label: "textfield", value: "textfield" },
+                        { label: "Textfield", value: "textfield" },
                         { label: "TextArea", value: "TextArea" },
                         { label: "Wysiwyg", value: "Wysiwyg" },
                         { label: "Number", value: "Number" },
@@ -202,6 +202,7 @@ export default class GroupComponent extends Component {
                         { label: "Button Group", value: "Button Group" },
                         { label: "Radio Button", value: "Radio Button" },
                         { label: "True/False", value: "True/False" },
+                        { label: "Google Map", value: "Google Map" },
                     ]
                 },
                 {
@@ -733,6 +734,7 @@ export default class GroupComponent extends Component {
                     onClick={(event) => {
                                             this.context.displayComponents.splice(this.props.groupFieldIndex, 0, {"field_name": "group"}); 
                                             this.context.setDisplayComponents(this.context.displayComponents);
+                                            console.log('group',this.context.displayComponents);
                                         }
                             }
                     ></i>
@@ -948,6 +950,9 @@ export default class GroupComponent extends Component {
                                                     if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Group") {
                                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "group", "field_index": `group-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
                                                     }
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Google Map") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "googlemap", "field_index": `googlemap-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
+                                                    }
                                                 }
                                             }
                                         }}
@@ -1055,8 +1060,8 @@ export default class GroupComponent extends Component {
                                                     if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Repeater") {
                                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
                                                     }
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Group") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "group", "field_index": `group-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Google Map") {
+                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "googlemap", "field_index": `googlemap-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
                                                     } 
                                                 }
                                             }
@@ -1095,39 +1100,39 @@ export default class GroupComponent extends Component {
                                                                                     snapshot.isDragging,
                                                                                     provided.draggableProps.style
                                                                                 )}>
-                                                                                {(subGroupElement.field_name === "textfield") ? <TextFieldComponent groupTextFieldIndex={index} groupFieldIndex={this.props.groupFieldIndex} /> : 
-                                                                                (subGroupElement.field_name === "textarea") ? <TextAreaComponent groupTextAreaIndex={index} groupFieldIndex={this.props.groupFieldIndex} /> : 
-                                                                                (subGroupElement.field_name === "number") ? <NumberComponent groupNumberIndex={index} groupFieldIndex={this.props.groupFieldIndex} /> : 
-                                                                                (subGroupElement.field_name === "range") ? <RangeComponent groupRangeIndex={index} groupFieldIndex={this.props.groupFieldIndex} /> :
-                                                                                (subGroupElement.field_name === "email") ? <EmailComponent groupEmailIndex={index} groupFieldIndex={this.props.groupFieldIndex} /> :
-                                                                                (subGroupElement.field_name === "url") ? <UrlComponent groupUrlIndex={index} groupFieldIndex={this.props.groupFieldIndex} /> :
-                                                                                (subGroupElement.field_name === "password") ? <PasswordComponent groupPasswordIndex={index} groupFieldIndex={this.props.groupFieldIndex} /> : 
-                                                                                (subGroupElement.field_name === "image") ? <ImageComponent groupImageIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "gallery") ? <GalleryComponent groupGalleryIndex={index} groupFieldIndex={this.props.groupFieldIndex} /> :
-                                                                                (subGroupElement.field_name === "file") ? <FileComponent groupFileIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "wysiwyg") ? <WysiwygComponent groupWysiwygIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "oEmbed") ? <OembedComponent groupoEmbedIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "select") ? <SelectComponent groupSelectIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "checkbox") ? <CheckboxComponent groupCheckboxIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "radiobutton") ? <RadioButtonComponent groupRadioButtonIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "buttongroup") ? <ButtonGroupComponent groupButtonGroupIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "truefalse") ? <TrueFalseComponent groupTrueFalseIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> :
-                                                                                (subGroupElement.field_name === "link") ? <LinkComponent groupLinkIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "postobject") ? <PostObjectComponent groupPostObjectIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "pagelink") ? <PageLinkComponent pageLinkIndex={index}/> : 
-                                                                                (subGroupElement.field_name === "relationship") ? <RelationshipComponent groupRelationshipIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "taxonomy") ? <TaxonomyComponent groupTaxonomyIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "user") ? <UserComponent groupUserIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "googlemap") ? <GoogleMapComponent googleMapIndex={index}/> :
-                                                                                (subGroupElement.field_name === "datepicker") ? <DatePickerComponent datePickerIndex={index}/> : 
-                                                                                (subGroupElement.field_name === "datetimepicker") ? <DateTimePickerComponent groupDateTimePickerIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> :
-                                                                                (subGroupElement.field_name === "timepicker") ? <TimePickerComponent timePickerIndex={index}/> :
-                                                                                (subGroupElement.field_name === "colorpicker") ? <ColorPickerComponent groupColorPickerIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "message") ? <MessageComponent groupMessageIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "accordion") ? <AccordionComponent accordionIndex={index}/> :
-                                                                                (subGroupElement.field_name === "tab") ? <TabComponent tabIndex={index}/> : 
-                                                                                (subGroupElement.field_name === "repeater") ? <RepeaterComponent groupRepeaterIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> :
-                                                                                (subGroupElement.field_name === "group") ? <GroupUnderGroupComponent groupGroupIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> :  
+                                                                                {(subGroupElement.field_name === "textfield") ? <TextFieldComponent groupTextFieldIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType} /> : 
+                                                                                (subGroupElement.field_name === "textarea") ? <TextAreaComponent groupTextAreaIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType} /> : 
+                                                                                (subGroupElement.field_name === "number") ? <NumberComponent groupNumberIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType} /> : 
+                                                                                (subGroupElement.field_name === "range") ? <RangeComponent groupRangeIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType} /> :
+                                                                                (subGroupElement.field_name === "email") ? <EmailComponent groupEmailIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType} /> :
+                                                                                (subGroupElement.field_name === "url") ? <UrlComponent groupUrlIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType} /> :
+                                                                                (subGroupElement.field_name === "password") ? <PasswordComponent groupPasswordIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType} /> : 
+                                                                                (subGroupElement.field_name === "image") ? <ImageComponent groupImageIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "gallery") ? <GalleryComponent groupGalleryIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType} /> :
+                                                                                (subGroupElement.field_name === "file") ? <FileComponent groupFileIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "wysiwyg") ? <WysiwygComponent groupWysiwygIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "oEmbed") ? <OembedComponent groupoEmbedIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "select") ? <SelectComponent groupSelectIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "checkbox") ? <CheckboxComponent groupCheckboxIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "radiobutton") ? <RadioButtonComponent groupRadioButtonIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "buttongroup") ? <ButtonGroupComponent groupButtonGroupIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "truefalse") ? <TrueFalseComponent groupTrueFalseIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> :
+                                                                                (subGroupElement.field_name === "link") ? <LinkComponent groupLinkIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "postobject") ? <PostObjectComponent groupPostObjectIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "pagelink") ? <PageLinkComponent pageLinkIndex={index} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "relationship") ? <RelationshipComponent groupRelationshipIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "taxonomy") ? <TaxonomyComponent groupTaxonomyIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "user") ? <UserComponent groupUserIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "googlemap") ? <GoogleMapComponent groupgoogleMapIndex={index} groupFieldIndex={this.props.groupFieldIndex}  pageType={this.props.pageType}/> :
+                                                                                (subGroupElement.field_name === "datepicker") ? <DatePickerComponent datePickerIndex={index} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "datetimepicker") ? <DateTimePickerComponent groupDateTimePickerIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> :
+                                                                                (subGroupElement.field_name === "timepicker") ? <TimePickerComponent timePickerIndex={index} pageType={this.props.pageType}/> :
+                                                                                (subGroupElement.field_name === "colorpicker") ? <ColorPickerComponent groupColorPickerIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "message") ? <MessageComponent groupMessageIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "accordion") ? <AccordionComponent accordionIndex={index} pageType={this.props.pageType}/> :
+                                                                                (subGroupElement.field_name === "tab") ? <TabComponent tabIndex={index} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "repeater") ? <RepeaterComponent groupRepeaterIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> :
+                                                                                (subGroupElement.field_name === "group") ? <GroupUnderGroupComponent groupGroupIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> :  
                                                                                 "" }
 
                                                                             </div>
@@ -1587,39 +1592,39 @@ export default class GroupComponent extends Component {
                                                                                     snapshot.isDragging,
                                                                                     provided.draggableProps.style
                                                                                 )}>
-                                                                                {(subGroupElement.field_name === "textfield") ? <TextFieldComponent groupTextFieldIndex={index} groupFieldIndex={this.props.groupFieldIndex} /> : 
-                                                                                (subGroupElement.field_name === "textarea") ? <TextAreaComponent groupTextAreaIndex={index} groupFieldIndex={this.props.groupFieldIndex} /> : 
-                                                                                (subGroupElement.field_name === "number") ? <NumberComponent groupNumberIndex={index} groupFieldIndex={this.props.groupFieldIndex} /> : 
-                                                                                (subGroupElement.field_name === "range") ? <RangeComponent groupRangeIndex={index} groupFieldIndex={this.props.groupFieldIndex} /> :
-                                                                                (subGroupElement.field_name === "email") ? <EmailComponent groupEmailIndex={index} groupFieldIndex={this.props.groupFieldIndex} /> :
-                                                                                (subGroupElement.field_name === "url") ? <UrlComponent groupUrlIndex={index} groupFieldIndex={this.props.groupFieldIndex} /> :
-                                                                                (subGroupElement.field_name === "password") ? <PasswordComponent groupPasswordIndex={index} groupFieldIndex={this.props.groupFieldIndex} /> : 
-                                                                                (subGroupElement.field_name === "image") ? <ImageComponent groupImageIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "gallery") ? <GalleryComponent groupGalleryIndex={index} groupFieldIndex={this.props.groupFieldIndex} /> :
-                                                                                (subGroupElement.field_name === "file") ? <FileComponent groupFileIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "wysiwyg") ? <WysiwygComponent groupWysiwygIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "oEmbed") ? <OembedComponent groupoEmbedIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "select") ? <SelectComponent groupSelectIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "checkbox") ? <CheckboxComponent groupCheckboxIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "radiobutton") ? <RadioButtonComponent groupRadioButtonIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "buttongroup") ? <ButtonGroupComponent groupButtonGroupIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "truefalse") ? <TrueFalseComponent groupTrueFalseIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> :
-                                                                                (subGroupElement.field_name === "link") ? <LinkComponent groupLinkIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "postobject") ? <PostObjectComponent groupPostObjectIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "pagelink") ? <PageLinkComponent pageLinkIndex={index}/> : 
-                                                                                (subGroupElement.field_name === "relationship") ? <RelationshipComponent groupRelationshipIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "taxonomy") ? <TaxonomyComponent groupTaxonomyIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "user") ? <UserComponent groupUserIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "googlemap") ? <GoogleMapComponent googleMapIndex={index}/> :
-                                                                                (subGroupElement.field_name === "datepicker") ? <DatePickerComponent datePickerIndex={index}/> : 
-                                                                                (subGroupElement.field_name === "datetimepicker") ? <DateTimePickerComponent groupDateTimePickerIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> :
-                                                                                (subGroupElement.field_name === "timepicker") ? <TimePickerComponent timePickerIndex={index}/> :
-                                                                                (subGroupElement.field_name === "colorpicker") ? <ColorPickerComponent groupColorPickerIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "message") ? <MessageComponent groupMessageIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "accordion") ? <AccordionComponent accordionIndex={index}/> :
-                                                                                (subGroupElement.field_name === "tab") ? <TabComponent tabIndex={index}/> : 
-                                                                                (subGroupElement.field_name === "repeater") ? <RepeaterComponent groupRepeaterIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> :
-                                                                                (subGroupElement.field_name === "group") ? <GroupUnderGroupComponent groupGroupIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> :  
+                                                                                {(subGroupElement.field_name === "textfield") ? <TextFieldComponent groupTextFieldIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType} /> : 
+                                                                                (subGroupElement.field_name === "textarea") ? <TextAreaComponent groupTextAreaIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType} /> : 
+                                                                                (subGroupElement.field_name === "number") ? <NumberComponent groupNumberIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType} /> : 
+                                                                                (subGroupElement.field_name === "range") ? <RangeComponent groupRangeIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType} /> :
+                                                                                (subGroupElement.field_name === "email") ? <EmailComponent groupEmailIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType} /> :
+                                                                                (subGroupElement.field_name === "url") ? <UrlComponent groupUrlIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType} /> :
+                                                                                (subGroupElement.field_name === "password") ? <PasswordComponent groupPasswordIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType} /> : 
+                                                                                (subGroupElement.field_name === "image") ? <ImageComponent groupImageIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "gallery") ? <GalleryComponent groupGalleryIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType} /> :
+                                                                                (subGroupElement.field_name === "file") ? <FileComponent groupFileIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "wysiwyg") ? <WysiwygComponent groupWysiwygIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "oEmbed") ? <OembedComponent groupoEmbedIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "select") ? <SelectComponent groupSelectIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "checkbox") ? <CheckboxComponent groupCheckboxIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "radiobutton") ? <RadioButtonComponent groupRadioButtonIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "buttongroup") ? <ButtonGroupComponent groupButtonGroupIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "truefalse") ? <TrueFalseComponent groupTrueFalseIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> :
+                                                                                (subGroupElement.field_name === "link") ? <LinkComponent groupLinkIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "postobject") ? <PostObjectComponent groupPostObjectIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "pagelink") ? <PageLinkComponent pageLinkIndex={index} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "relationship") ? <RelationshipComponent groupRelationshipIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "taxonomy") ? <TaxonomyComponent groupTaxonomyIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "user") ? <UserComponent groupUserIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "googlemap") ? <GoogleMapComponent groupgoogleMapIndex={index} groupFieldIndex={this.props.groupFieldIndex}  pageType={this.props.pageType}/> :
+                                                                                (subGroupElement.field_name === "datepicker") ? <DatePickerComponent datePickerIndex={index} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "datetimepicker") ? <DateTimePickerComponent groupDateTimePickerIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> :
+                                                                                (subGroupElement.field_name === "timepicker") ? <TimePickerComponent timePickerIndex={index} pageType={this.props.pageType}/> :
+                                                                                (subGroupElement.field_name === "colorpicker") ? <ColorPickerComponent groupColorPickerIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "message") ? <MessageComponent groupMessageIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "accordion") ? <AccordionComponent accordionIndex={index} pageType={this.props.pageType}/> :
+                                                                                (subGroupElement.field_name === "tab") ? <TabComponent tabIndex={index} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "repeater") ? <RepeaterComponent groupRepeaterIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> :
+                                                                                (subGroupElement.field_name === "group") ? <GroupUnderGroupComponent groupGroupIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> :  
                                                                                 "" }
 
                                                                             </div>
@@ -2079,39 +2084,39 @@ export default class GroupComponent extends Component {
                                                                                     snapshot.isDragging,
                                                                                     provided.draggableProps.style
                                                                                 )}>
-                                                                                {(subGroupElement.field_name === "textfield") ? <TextFieldComponent groupTextFieldIndex={index} groupFieldIndex={this.props.groupFieldIndex} /> : 
-                                                                                (subGroupElement.field_name === "textarea") ? <TextAreaComponent groupTextAreaIndex={index} groupFieldIndex={this.props.groupFieldIndex} /> : 
-                                                                                (subGroupElement.field_name === "number") ? <NumberComponent groupNumberIndex={index} groupFieldIndex={this.props.groupFieldIndex} /> : 
-                                                                                (subGroupElement.field_name === "range") ? <RangeComponent groupRangeIndex={index} groupFieldIndex={this.props.groupFieldIndex} /> :
-                                                                                (subGroupElement.field_name === "email") ? <EmailComponent groupEmailIndex={index} groupFieldIndex={this.props.groupFieldIndex} /> :
-                                                                                (subGroupElement.field_name === "url") ? <UrlComponent groupUrlIndex={index} groupFieldIndex={this.props.groupFieldIndex} /> :
-                                                                                (subGroupElement.field_name === "password") ? <PasswordComponent groupPasswordIndex={index} groupFieldIndex={this.props.groupFieldIndex} /> : 
-                                                                                (subGroupElement.field_name === "image") ? <ImageComponent groupImageIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "gallery") ? <GalleryComponent groupGalleryIndex={index} groupFieldIndex={this.props.groupFieldIndex} /> :
-                                                                                (subGroupElement.field_name === "file") ? <FileComponent groupFileIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "wysiwyg") ? <WysiwygComponent groupWysiwygIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "oEmbed") ? <OembedComponent groupoEmbedIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "select") ? <SelectComponent groupSelectIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "checkbox") ? <CheckboxComponent groupCheckboxIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "radiobutton") ? <RadioButtonComponent groupRadioButtonIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "buttongroup") ? <ButtonGroupComponent groupButtonGroupIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "truefalse") ? <TrueFalseComponent groupTrueFalseIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> :
-                                                                                (subGroupElement.field_name === "link") ? <LinkComponent groupLinkIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "postobject") ? <PostObjectComponent groupPostObjectIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "pagelink") ? <PageLinkComponent pageLinkIndex={index}/> : 
-                                                                                (subGroupElement.field_name === "relationship") ? <RelationshipComponent groupRelationshipIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "taxonomy") ? <TaxonomyComponent groupTaxonomyIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "user") ? <UserComponent groupUserIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "googlemap") ? <GoogleMapComponent googleMapIndex={index}/> :
-                                                                                (subGroupElement.field_name === "datepicker") ? <DatePickerComponent datePickerIndex={index}/> : 
-                                                                                (subGroupElement.field_name === "datetimepicker") ? <DateTimePickerComponent groupDateTimePickerIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> :
-                                                                                (subGroupElement.field_name === "timepicker") ? <TimePickerComponent timePickerIndex={index}/> :
-                                                                                (subGroupElement.field_name === "colorpicker") ? <ColorPickerComponent groupColorPickerIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "message") ? <MessageComponent groupMessageIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> : 
-                                                                                (subGroupElement.field_name === "accordion") ? <AccordionComponent accordionIndex={index}/> :
-                                                                                (subGroupElement.field_name === "tab") ? <TabComponent tabIndex={index}/> : 
-                                                                                (subGroupElement.field_name === "repeater") ? <RepeaterComponent groupRepeaterIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> :
-                                                                                (subGroupElement.field_name === "group") ? <GroupUnderGroupComponent groupGroupIndex={index} groupFieldIndex={this.props.groupFieldIndex}/> :  
+                                                                                {(subGroupElement.field_name === "textfield") ? <TextFieldComponent groupTextFieldIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType} /> : 
+                                                                                (subGroupElement.field_name === "textarea") ? <TextAreaComponent groupTextAreaIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType} /> : 
+                                                                                (subGroupElement.field_name === "number") ? <NumberComponent groupNumberIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType} /> : 
+                                                                                (subGroupElement.field_name === "range") ? <RangeComponent groupRangeIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType} /> :
+                                                                                (subGroupElement.field_name === "email") ? <EmailComponent groupEmailIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType} /> :
+                                                                                (subGroupElement.field_name === "url") ? <UrlComponent groupUrlIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType} /> :
+                                                                                (subGroupElement.field_name === "password") ? <PasswordComponent groupPasswordIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType} /> : 
+                                                                                (subGroupElement.field_name === "image") ? <ImageComponent groupImageIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "gallery") ? <GalleryComponent groupGalleryIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType} /> :
+                                                                                (subGroupElement.field_name === "file") ? <FileComponent groupFileIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "wysiwyg") ? <WysiwygComponent groupWysiwygIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "oEmbed") ? <OembedComponent groupoEmbedIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "select") ? <SelectComponent groupSelectIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "checkbox") ? <CheckboxComponent groupCheckboxIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "radiobutton") ? <RadioButtonComponent groupRadioButtonIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "buttongroup") ? <ButtonGroupComponent groupButtonGroupIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "truefalse") ? <TrueFalseComponent groupTrueFalseIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> :
+                                                                                (subGroupElement.field_name === "link") ? <LinkComponent groupLinkIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "postobject") ? <PostObjectComponent groupPostObjectIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "pagelink") ? <PageLinkComponent pageLinkIndex={index} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "relationship") ? <RelationshipComponent groupRelationshipIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "taxonomy") ? <TaxonomyComponent groupTaxonomyIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "user") ? <UserComponent groupUserIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "googlemap") ? <GoogleMapComponent groupgoogleMapIndex={index} groupFieldIndex={this.props.groupFieldIndex}  pageType={this.props.pageType}/> :
+                                                                                (subGroupElement.field_name === "datepicker") ? <DatePickerComponent datePickerIndex={index} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "datetimepicker") ? <DateTimePickerComponent groupDateTimePickerIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> :
+                                                                                (subGroupElement.field_name === "timepicker") ? <TimePickerComponent timePickerIndex={index} pageType={this.props.pageType}/> :
+                                                                                (subGroupElement.field_name === "colorpicker") ? <ColorPickerComponent groupColorPickerIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "message") ? <MessageComponent groupMessageIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "accordion") ? <AccordionComponent accordionIndex={index} pageType={this.props.pageType}/> :
+                                                                                (subGroupElement.field_name === "tab") ? <TabComponent tabIndex={index} pageType={this.props.pageType}/> : 
+                                                                                (subGroupElement.field_name === "repeater") ? <RepeaterComponent groupRepeaterIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> :
+                                                                                (subGroupElement.field_name === "group") ? <GroupUnderGroupComponent groupGroupIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> :  
                                                                                 "" }
 
                                                                             </div>

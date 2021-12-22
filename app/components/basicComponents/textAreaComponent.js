@@ -199,7 +199,7 @@ export default class TextAreaComponent extends Component {
                                             }
                                 }
                     ></i> */}
-                    {(this.context.displayComponents[this.props.textAreaIndex].flagclone === false)  ?
+                    {(this.props.pageType === "Home") ?
                     <i className="fa fa-clone float-right px-2"
                         style={{cursor: "pointer"}} 
                         onClick={(event) => {
@@ -556,29 +556,27 @@ export default class TextAreaComponent extends Component {
                                     }
                             }
                 ></i> 
-                {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].flagclone === false)  ?
-                <i className="fa fa-clone float-right px-2"
+                {(this.props.pageType === "Home") ?
+                <i className="fa fa-clone px-2"
                         style={{cursor: "pointer"}} 
                         onClick={(event) => {
                                                 var setlabelname = false;
                                                 var alterlabel;
-                                                var labeltext = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].textAreaLabel;
                                                 if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].textAreatLabel !== undefined){
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].textAreaLabel.indexOf('copy') != -1){
-                                                        setlabelname = true;
-                                                        alterlabel = labeltext.replace(labeltext.slice(labeltext.indexOf('copy'),labeltext.length),'');
+                                                   
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].textAreatLabel != ""){
+                                                        setlabelname = this.context.displayComponents[this.props.groupTextAreaIndex]["groupSubGroups"][this.props.groupTextAreaIndex].textAreatLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].cloneIndex;
                                                     }
                                                     else{
-                                                        setlabelname = false;
+                                                        setlabelname = this.context.displayComponents[this.props.groupTextAreaIndex]["groupSubGroups"][this.props.groupTextAreaIndex].textAreatLabel;
                                                     }
                                                 }
                                                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupTextAreaIndex + 1 , 0, {"field_name": "textarea",
                                                 "field_index" : `textarea${this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex]+1}-${this.makeid(5)}`,
                                                 "cloneIndex" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].cloneIndex + 1 ,
                                                 "flagclone" : true,
-                                                "textAreaLabel" : setlabelname ? 
-                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].cloneIndex
-                                                : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].textAreaLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].cloneIndex,
+                                                "textAreaLabel" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].textAreatLabel === undefined ?
+                                                alterlabel : setlabelname,
                                                 "textAreaName" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].textAreaName,
                                                 "textAreaInstructions": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].textAreaInstructions,
                                                 "textAreaDefaultValue" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].textAreaDefaultValue,
@@ -820,7 +818,7 @@ export default class TextAreaComponent extends Component {
                                     }
                             }
                 ></i> 
-                 {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTextAreaIndex]["flagclone"] === false)
+                 {(this.props.pageType === "Home")
                 ?
                 <i className="fa fa-clone float-right px-2"
                         style={{cursor: "pointer"}} 

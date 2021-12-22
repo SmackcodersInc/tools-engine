@@ -284,7 +284,7 @@ export default class PostObjectComponent extends Component {
                                             }
                                     } 
                         ></i> */}
-                        {(this.context.displayComponents[this.props.postObjectIndex].flagclone === false)  ?
+                        {(this.props.pageType === "Home") ?
                     <i className="fa fa-clone float-right px-2"
                         style={{cursor: "pointer"}} 
                         onClick={(event) => {
@@ -719,7 +719,7 @@ export default class PostObjectComponent extends Component {
                                                 }
                                     }
                         ></i>
-                        {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupPostObjectIndex].flagclone === false)  ?
+                        {(this.props.pageType === "Home") ?
                         <i className="fa fa-clone px-2" 
                             style={{cursor: "pointer"}}
                             onClick={(event) => {
@@ -727,22 +727,19 @@ export default class PostObjectComponent extends Component {
                             var alterlabel;
                             var labelpostObject = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupPostObjectIndex].postObjectLabel;
                             if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupPostObjectIndex].postObjectLabel !== undefined){
-                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupPostObjectIndex].postObjectLabel.indexOf('copy') != -1){
-                                    setlabelname = true;
-                                    alterlabel = labelpostObject.replace(labelpostObject.slice(labelpostObject.indexOf('copy'),labelpostObject.length),'');
+                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupPostObjectIndex].postObjectLabel != ""){
+                                    setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupPostObjectIndex].postObjectLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupPostObjectIndex].cloneIndex;
                                 }
                                 else{
-                                    setlabelname = false;
+                                    setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupPostObjectIndex].postObjectLabel;
                                 }
                             }
                                                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupPostObjectIndex + 1, 0, {"field_name": "postobject",
                                                 "field_index" : `postobject${this.props.PostObjectIndex+1}-${this.makeid(5)}`,
                                                 "cloneIndex" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupPostObjectIndex].cloneIndex + 1 ,
                                                 "flagclone" : true,
-                                                "postObjectLabel" : setlabelname ? 
-                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupPostObjectIndex].cloneIndex
-                                                : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupPostObjectIndex].postObjectLabel+'copy'+
-                                                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupPostObjectIndex].cloneIndex,
+                                                "postObjectLabel" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupPostObjectIndex].postObjectLabel === undefined ?
+                                                alterlabel : setlabelname,
                                                 "postObjectName" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupPostObjectIndex].postObjectName,
                                                 "postObjectInstructions": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupPostObjectIndex].postObjectInstructions,
                                                 "postObjectFilterByPostType" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupPostObjectIndex].postObjectFilterByPostType,
@@ -1035,7 +1032,7 @@ export default class PostObjectComponent extends Component {
                                                 }
                                     }
                         ></i>
-                         {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterPostObjectIndex]["flagclone"] === false)
+                         {(this.props.pageType === "Home")
                         ?
                         <i className="fa fa-clone px-2" 
                             style={{cursor: "pointer"}}

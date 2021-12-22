@@ -221,7 +221,7 @@ export default class OembedComponent extends Component {
                                             }
                                 } 
                     ></i> */}
-                    {(this.context.displayComponents[this.props.oEmbedIndex].flagclone === false)  ?
+                    {(this.props.pageType === "Home") ?
                     <i className="fa fa-clone float-right px-2"
                         style={{cursor: "pointer"}} 
                         onClick={(event) => {
@@ -559,7 +559,7 @@ export default class OembedComponent extends Component {
                                         }
                                 }
                     ></i>
-                    {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupoEmbedIndex].flagclone === false)  ?
+                    {(this.props.pageType === "Home") ?
                     <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
@@ -567,22 +567,19 @@ export default class OembedComponent extends Component {
                             var alterlabel;
                             var labeloEmbed = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupoEmbedIndex].oEmbedLabel;
                             if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupoEmbedIndex].oEmbedLabel !== undefined){
-                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupoEmbedIndex].oEmbedLabel.indexOf('copy') != -1){
-                                    setlabelname = true;
-                                    alterlabel = labeloEmbed.replace(labeloEmbed.slice(labeloEmbed.indexOf('copy'),labeloEmbed.length),'');
+                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupoEmbedIndex].oEmbedLabel != ""){
+                                    setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupoEmbedIndex].oEmbedLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupoEmbedIndex].cloneIndex;
                                 }
                                 else{
-                                    setlabelname = false;
+                                    setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupoEmbedIndex].oEmbedLabel;
                                 }
                             }
                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupoEmbedIndex + 1, 0, {"field_name": "oEmbed",
                                             "field_index" : `oEmbed${this.props.oEmbedIndex+1}-${this.makeid(5)}`,
                                                 "cloneIndex" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupoEmbedIndex].cloneIndex + 1 ,
                                                 "flagclone" : true,
-                                                "oEmbedLabel" : setlabelname ? 
-                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupoEmbedIndex].cloneIndex
-                                                : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupoEmbedIndex].oEmbedLabel+'copy'+
-                                                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupoEmbedIndex].cloneIndex,
+                                                "oEmbedLabel" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupoEmbedIndex].oEmbedLabel === undefined ?
+                                                alterlabel : setlabelname,
                                                 "oEmbedName" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupoEmbedIndex].oEmbedName,
                                                 "oembedInstructions": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupoEmbedIndex].oembedInstructions,
                                                 "embedSize" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupoEmbedIndex].embedSize,
@@ -792,7 +789,7 @@ export default class OembedComponent extends Component {
                                         }
                                 }
                     ></i>
-                    {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeateroEmbedIndex]["flagclone"] === false)
+                    {(this.props.pageType === "Home")
                     ?
                     <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}

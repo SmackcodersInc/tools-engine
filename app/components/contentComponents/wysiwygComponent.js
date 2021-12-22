@@ -207,7 +207,7 @@ export default class WysiwygComponent extends Component {
                                             }
                                 } 
                     ></i> */}
-                    {(this.context.displayComponents[this.props.wysiwygIndex].flagclone === false)  ?
+                    {(this.props.pageType === "Home") ?
                     <i className="fa fa-clone float-right px-2"
                         style={{cursor: "pointer"}} 
                         onClick={(event) => {
@@ -602,7 +602,7 @@ export default class WysiwygComponent extends Component {
                                         }
                                 }
                     ></i>
-                    {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupWysiwygIndex].flagclone === false)  ?
+                    {(this.props.pageType === "Home") ?
                     <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
@@ -610,21 +610,19 @@ export default class WysiwygComponent extends Component {
                                                 var alterlabel;
                                                 var labelwysiwyg = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupWysiwygIndex].wysiwygLabel;
                                                 if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupWysiwygIndex].wysiwygLabel !== undefined){
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupWysiwygIndex].wysiwygLabel.indexOf('copy') != -1){
-                                                        setlabelname = true;
-                                                        alterlabel = labelwysiwyg.replace(labelwysiwyg.slice(labelwysiwyg.indexOf('copy'),labelwysiwyg.length),'');
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupWysiwygIndex].wysiwygLabel!= ""){
+                                                        setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupWysiwygIndex].wysiwygLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupWysiwygIndex].cloneIndex;
                                                     }
                                                     else{
-                                                        setlabelname = false;
+                                                        setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupWysiwygIndex].wysiwygLabel;
                                                     }
                                                 }
                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupWysiwygIndex + 1, 0, {"field_name": "wysiwyg",
                                             "field_index" : `wysiwyg${this.props.wysiwygIndex+1}-${this.makeid(5)}`,
                                                 "cloneIndex" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupWysiwygIndex].cloneIndex + 1 ,
                                                 "flagclone" : true,
-                                                "wysiwygLabel" : setlabelname ? 
-                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupWysiwygIndex].cloneIndex
-                                                : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupWysiwygIndex].wysiwygLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupWysiwygIndex].cloneIndex,
+                                                "wysiwygLabel" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupWysiwygIndex].wysiwygLabel === undefined ?
+                                                alterlabel : setlabelname,
                                                 "wysiwygName" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupWysiwygIndex].wysiwygName,
                                                 "wysiwygInstructions": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupWysiwygIndex].wysiwygInstructions,
                                                 "wysiwygDefaultValue" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupWysiwygIndex].wysiwygDefaultValue,
@@ -825,7 +823,7 @@ export default class WysiwygComponent extends Component {
                                         }
                                 }
                     ></i>
-                    {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterWysiwygIndex]["flagclone"] === false)
+                    {(this.props.pageType === "Home")
                     ?
                     <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}

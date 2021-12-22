@@ -184,7 +184,7 @@ export default class NumberComponent extends Component {
                                             }
                                 } 
                     ></i> */}
-                    {(this.context.displayComponents[this.props.numberIndex].flagclone === false)  ?
+                    {(this.props.pageType === "Home")  ?
                     <i className="fa fa-clone float-right px-2"
                         style={{cursor: "pointer"}} 
                         onClick={(event) => {
@@ -565,29 +565,27 @@ export default class NumberComponent extends Component {
                                     }
                             }
                 ></i> 
-                {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupNumberIndex].flagclone === false)  ?
+                {(this.props.pageType === "Home")  ?
                 <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
                             var setlabelname = false;
                             var alterlabel;
-                            var labeltext = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupNumberIndex].numberLabel;
                             if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupNumberIndex].numberLabel !== undefined){
-                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupNumberIndex].numberLabel.indexOf('copy') != -1){
-                                    setlabelname = true;
-                                    alterlabel = labeltext.replace(labeltext.slice(labeltext.indexOf('copy'),labeltext.length),'');
+                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupNumberIndex].numberLabel != ""){
+                                    setlabelname = this.context.displayComponents[this.props.groupNumberIndex]["groupSubGroups"][this.props.groupNumberIndex].numberLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupNumberIndex].cloneIndex;
                                 }
                                 else{
-                                    setlabelname = false;
+                                    setlabelname = this.context.displayComponents[this.props.groupNumberIndex]["groupSubGroups"][this.props.groupNumberIndex].numberLabel;
                                 }
+
                             }
                                                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupNumberIndex + 1, 0, {"field_name": "number",
                                                 "field_index" : `number${this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupNumberIndex]+1}-${this.makeid(5)}`,
                                                 "cloneIndex" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupNumberIndex].cloneIndex + 1 ,
                                                 "flagclone" : true,
-                                                "numberLabel" : setlabelname ? 
-                                                    alterlabel + 'copy' + this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupNumberIndex].cloneIndex
-                                                : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupNumberIndex].numberLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupNumberIndex].cloneIndex,
+                                                "numberLabel" :this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupNumberIndex].numberLabel === undefined ?
+                                                alterlabel : setlabelname, 
                                                 "numberName" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupNumberIndex].numberName,
                                                 "numberInstructions": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupNumberIndex].numberInstructions,
                                                 "numberDefaultValue" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupNumberIndex].numberDefaultValue,
@@ -847,7 +845,7 @@ export default class NumberComponent extends Component {
                                     }
                             }
                 ></i> 
-                {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterNumberIndex]["flagclone"] === false)
+                {(this.props.pageType === "Home")
                 ?
                 <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}

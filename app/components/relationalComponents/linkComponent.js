@@ -258,7 +258,7 @@ export default class LinkComponent extends Component {
                                             }
                                     } 
                         ></i> */}
-                        {(this.context.displayComponents[this.props.linkIndex].flagclone === false)  ? 
+                        {(this.props.pageType === "Home") ? 
                         <i className="fa fa-clone px-2"
                             style={{cursor: "pointer"}} 
                             onClick={(event) => {
@@ -608,7 +608,7 @@ export default class LinkComponent extends Component {
                                             }
                                     }
                         ></i>
-                        {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupLinkIndex].flagclone === false)  ?
+                        {(this.props.pageType === "Home") ?
                         <i className="fa fa-clone px-2" 
                             style={{cursor: "pointer"}}
                             onClick={(event) => {
@@ -616,22 +616,19 @@ export default class LinkComponent extends Component {
                             var alterlabel;
                             var labellink = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupLinkIndex].linkLabel;
                             if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupLinkIndex].linkLabel !== undefined){
-                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupLinkIndex].linkLabel.indexOf('copy') != -1){
-                                    setlabelname = true;
-                                    alterlabel = labellink.replace(labellink.slice(labellink.indexOf('copy'),labellink.length),'');
+                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupLinkIndex].linkLabel!= ""){
+                                    setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupLinkIndex].linkLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupLinkIndex].cloneIndex;
                                 }
                                 else{
-                                    setlabelname = false;
+                                    setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupLinkIndex].linkLabel;
                                 }
                             }
                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupLinkIndex + 1, 0, {"field_name": "link",
                                                     "field_index" : `link${this.props.LinkIndex+1}-${this.makeid(5)}`,
                                                     "cloneIndex" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupLinkIndex].cloneIndex + 1 ,
                                                     "flagclone" : true,
-                                                    "linkLabel" : setlabelname ? 
-                                                        alterlabel + 'copy' + this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupLinkIndex].cloneIndex
-                                                    : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupLinkIndex].linkLabel+'copy'+
-                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupLinkIndex].cloneIndex,
+                                                    "linkLabel" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupLinkIndex].linkLabel === undefined ?
+                                                    alterlabel : setlabelname,
                                                     "linkName" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupLinkIndex].linkName,
                                                     "linkInstructions": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupLinkIndex].linkInstructions,
                                                     "linkReturnValue" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupLinkIndex].linkReturnValue,
@@ -841,7 +838,7 @@ export default class LinkComponent extends Component {
                                             }
                                     }
                         ></i>
-                        {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterLinkIndex]["flagclone"] === false)
+                        {(this.props.pageType === "Home")
                         ?
                         <i className="fa fa-clone px-2" 
                             style={{cursor: "pointer"}}
