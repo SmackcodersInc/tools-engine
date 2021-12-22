@@ -41,6 +41,7 @@ class SmackFieldCheckbox
 			}
 		}
 
+
 		if($field['layout'][1]['horizontal']){
 			$smack_field_layout = "true";
 		}
