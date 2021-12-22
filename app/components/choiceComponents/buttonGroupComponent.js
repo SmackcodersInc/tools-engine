@@ -293,7 +293,7 @@ export default class ButtonGroupComponent extends Component {
                                                 "buttonGroupChoices" : this.context.displayComponents[this.props.buttonGroupIndex].buttonGroupChoices,
                                                 "buttonGroupAllowNull" : this.context.displayComponents[this.props.buttonGroupIndex].buttonGroupAllowNull,
                                                 "buttonGroupDefaultValue" : this.context.displayComponents[this.props.buttonGroupIndex].buttonGroupDefaultValue,
-                                                "buttonGroupLayout": this.context.displayComponents[this.props.buttonGroupIndex].buttonGroupLayout,
+                                                "buttonGroupLayout": this.allowNullButtonGroupcontext.displayComponents[this.props.buttonGroupIndex].buttonGroupLayout,
                                                 "buttonGroupReturnFormat": this.context.displayComponents[this.props.buttonGroupIndex].buttonGroupReturnFormat,
                                                 "buttonGroupHorizontal" : this.context.displayComponents[this.props.buttonGroupIndex].buttonGroupHorizontal,
                                                 "buttonGroupVertical" : this.context.displayComponents[this.props.buttonGroupIndex].buttonGroupVertical,
