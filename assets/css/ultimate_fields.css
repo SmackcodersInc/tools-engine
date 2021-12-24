@@ -693,7 +693,7 @@ p.submit{
   width: 20%;
 }
 /* small screen lap responsive query */
-@media(min-width:1294px) and (max-width:1360px){
+@media(min-width:1294px) and (max-width:1450px){
   .col-md-4.nopadding.left_align{
     margin-left: -15px!important;
   }
@@ -768,6 +768,11 @@ p.submit{
   position: absolute;
   top: -9999px;
   left: -9999px;
+}
+.border.repeated_Component_icons.rep_td{
+  /* display: flex;
+  flex-direction: row;
+  justify-content: space-between; */
 }
 
 

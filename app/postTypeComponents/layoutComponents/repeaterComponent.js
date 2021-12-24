@@ -324,18 +324,18 @@ export default class RepeaterComponent extends Component {
                                                                 <td id={rowIndex + 1} onClick={(event)=>{ 
                                                                     this.setState({click_row: event.target.id});
                                                                     this.setState({rep_showAdvancedView_1: false}); 
-                                                                }} className={`border repeated_Component_icons rep_td table_data_${rowIndex}`} id="foo" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "100%", textAlign: "center", verticalAlign: "middle"}}><span>{rowIndex + 1}</span></td>
+                                                                }} className={`border repeated_Component_icons rep_td table_data_${rowIndex}`} id="foo" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "100%", textAlign: "center", verticalAlign: "middle"}}><span>{rowIndex + 1}</span><span><i className="fa fa-minus-circle" aria-hidden="true" onClick={(event) => {this.minusFunction(rowIndex)}}></i></span></td>
                                                             : (this.state.rep_showAdvancedView_1) ?
                                                             <td id={rowIndex + 1} onClick={(event)=>{ 
                                                                 console.log(event.target.id);
                                                                 this.setState({click_row: event.target.id});
                                                                 this.setState({rep_showAdvancedView_1: true}); 
-                                                            }} className={`border repeated_Component_icons rep_td table_data_${rowIndex}`} style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "100%", textAlign: "center", verticalAlign: "middle"}}><span>{rowIndex + 1}</span></td>
+                                                            }} className={`border repeated_Component_icons rep_td table_data_${rowIndex}`} style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "100%", textAlign: "center", verticalAlign: "middle"}}><span>{rowIndex + 1}</span><span><i className="fa fa-minus-circle" aria-hidden="true" onClick={(event) => {this.minusFunction(rowIndex)}}></i></span></td>
                                                             : ""
                                                         :
-                                                        (this.state.repeatFieldsLength == rowindex + 1) ?
-                                                            <td id={rowindex+1} className="border repeated_Component_icons rep_td" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "100%", textAlign: "center", verticalAlign: "middle"}}><i className="fa fa-minus-circle" aria-hidden="true" onClick={(event) => {this.minusFunction(rowIndex)}}></i></td> 
-                                                        :
+                                                        // (this.state.repeatFieldsLength == rowindex + 1) ?
+                                                        //     <td id={rowindex+1} className="border repeated_Component_icons rep_td" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "100%", textAlign: "center", verticalAlign: "middle"}}><i className="fa fa-minus-circle" aria-hidden="true" onClick={(event) => {this.minusFunction(rowIndex)}}></i></td> 
+                                                        // :
                                                         (this.state.rep_showAdvancedView_1 && this.state.click_row == rowIndex + 1)  ?
                                                         <td key={rowindex} className="border rep_td" style={{paddingTop:"7px", paddingBottom: "7px"}} for="text">{this.repeaterFunction(rowLabel, rowindex, rowIndex)}</td>  
                                                         :""
