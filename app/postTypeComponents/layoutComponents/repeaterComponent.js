@@ -124,7 +124,7 @@ export default class RepeaterComponent extends Component {
             (repeaterLabel.id.includes("tools-engine-innerrepeater-relationship-")) ?  this.relationalFunction(repeaterLabel,repeaterindex,repeaterArrayIndex) :
             (repeaterLabel.id.includes("tools-engine-innerrepeater-checkbox-")) ? <CheckboxComponent checkboxFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
             (repeaterLabel.id.includes("tools-engine-innerrepeater-radiobutton-")) ? <RadioButtonComponent radioButtonFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
-            (repeaterLabel.id.includes("tools-engine-innerrepeater-trueFalse-")) ? <TrueFalseComponent trueFalseFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
+            (repeaterLabel.id.includes("tools-engine-innerrepeater-truefalse-")) ? <TrueFalseComponent trueFalseFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
             (repeaterLabel.id.includes("tools-engine-innerrepeater-buttongroup-")) ? <ButtonGroupComponent buttonGroupFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
             (repeaterLabel.id.includes("tools-engine-innerrepeater-datepicker-")) ? <DatePickerComponent dateFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
             (repeaterLabel.id.includes("tools-engine-innerrepeater-datetimepicker-")) ? <DateTimePickerComponent dateTimeFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
@@ -148,7 +148,7 @@ export default class RepeaterComponent extends Component {
         var url = [];
         testarray = JSON.parse(this.props.repeatFieldFields)[repeaterIndex].data_params;
         testarray.field_name = testarray.field_name + "__" + repeaterArrayIndex;
-        var value = this.state.repeatFieldFields[repeaterIndex].data_params.field_value;
+        var value = JSON.parse(this.props.repeatFieldFields)[repeaterIndex].data_params.field_value;
         var id = this.state.repeatFieldFields[repeaterIndex].id;
         var getfieldtype = id.split('-');
         var innerfield = getfieldtype[3];
@@ -186,7 +186,9 @@ export default class RepeaterComponent extends Component {
                     if(innerfield == 'oEmbed'){
                         testarray.field_frame = repeaterData.field_frame[repeaterArrayIndex];
                     }
-                   testarray.field_value = value[repeaterArrayIndex];
+                    if(innerfield == 'user'){
+                        testarray.field_value = value[repeaterArrayIndex];
+                    }
                 }
                 else {
                     if(repeaterData.field_null !== undefined && repeaterData.field_null == ''){
@@ -201,19 +203,18 @@ export default class RepeaterComponent extends Component {
                     }
                     else {
                         //Set default value for repeater inner fields
-                    testarray.field_value = [];
-                    if(innerfield == 'file'){
-                        testarray.file_name = '';
-                        testarray.file_link = '';
-                        testarray.file_size = '';
-                        testarray.file_title = '';
-                        testarray.file_types = '';
+                        // testarray.field_value = [];
+                        if(innerfield == 'file'){
+                            testarray.file_name = '';
+                            testarray.file_link = '';
+                            testarray.file_size = '';
+                            testarray.file_title = '';
+                            testarray.file_types = '';
+                        }
+                        if(innerfield == 'oEmbed'){
+                            testarray.field_frame = '';
+                        }
                     }
-                    if(innerfield == 'oEmbed'){
-                        testarray.field_frame = '';
-                    }
-                    }
-                    
                 }
             }
             else {

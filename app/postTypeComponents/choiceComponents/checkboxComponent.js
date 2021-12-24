@@ -12,7 +12,7 @@ export default class CheckboxComponent extends Component {
             selectedOptions: [],
             checkboxFieldData: JSON.parse(this.props.checkboxFieldParams),
             customvalue: '',
-        }   
+        } 
     }
 
     componentDidUpdate(prevProps){
