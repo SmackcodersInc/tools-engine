@@ -24,7 +24,7 @@ class SmackFieldImage
 		return self::$instance;
 	}
 
-	public function render_image_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type){
+	public function render_image_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source){
 	
 		$source= isset($source) ? $source: '';
 		global $wpdb;

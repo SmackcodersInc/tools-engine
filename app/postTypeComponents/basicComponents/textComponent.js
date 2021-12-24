@@ -36,6 +36,7 @@ export default class TextComponent extends Component {
     }
 
     render() {
+        console.log("Text_Field",this.state.textFieldData)
         return(
             (this.state.textFieldData.field_pagetype === "post") ?
             <div className="tools-engine mb-3" id="text">

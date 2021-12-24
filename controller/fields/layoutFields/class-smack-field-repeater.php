@@ -80,6 +80,7 @@ class SmackFieldRepeater
 		$sub_field_array[$temp] = [];
         $repeater_id = "tools-engine-" . $field['field_index'];
 		
+
 		?><div 
 				id="<?php echo $repeater_id ?>" 
 				field-required =  "<?php echo $field['required'] ?>"

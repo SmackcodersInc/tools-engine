@@ -31,12 +31,10 @@ class SmackFieldGroup
 		if($page_type == "post"){
 			?>
 				<div class="mb-3">
-					<label><?php echo $smack_field_label ?></label><br>
-					<div class="border col-md-12">
+					
 						<?php
-							self::$instance->sub_group_fields_function($sub_fields,  $extract_group_name, $screen, $current_screen, $postID, $page_type);
+							self::$instance->sub_group_fields_function($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions,$sub_fields,  $extract_group_name, $screen, $current_screen, $postID, $page_type);
 						?>
-					</div>
 				</div>
 			<?php 
 		} 	
@@ -49,9 +47,9 @@ class SmackFieldGroup
 							<label><?php echo $smack_field_label ?></label>
 						</th>
 						<td>	
-							<div class="border col-md-12">
+							<div class="mb-3">
 								<?php
-									self::$instance->sub_group_fields_function($sub_fields,  $extract_group_name, $screen, $current_screen, $postID, 'post');
+									self::$instance->sub_group_fields_function($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions,$sub_fields,  $extract_group_name, $screen, $current_screen, $postID, $page_type);
 								?>
 							</div>
 						</td>
@@ -66,7 +64,7 @@ class SmackFieldGroup
 					<label><?php echo $smack_field_label ?></label>
 					<div class="border col-md-12">
 						<?php
-							self::$instance->sub_group_fields_function($sub_fields,  $extract_group_name, $screen, $current_screen, $postID, $page_type);
+							self::$instance->sub_group_fields_function($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions,$sub_fields,  $extract_group_name, $screen, $current_screen, $postID, $page_type);
 						?>
 					</div>
 				</div>
@@ -74,8 +72,10 @@ class SmackFieldGroup
 		}
 	}
 
-	public function sub_group_fields_function($sub_fields,  $extract_group_name, $screen, $current_screen, $postID, $page_type){
-		$temp = 0;
+	public function sub_group_fields_function($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions,$sub_fields,  $extract_group_name, $screen, $current_screen, $postID, $page_type){
+
+		$sub_field_array = [];
+		$temp = 1;
 		foreach($sub_fields as $sub_field){
 			$field_name = "wp-smack-groupField--". $extract_group_name[1] ."--". $sub_field['name'];
 			$field_meta_key =  "wp-smack-". $extract_group_name[1]  . "_" .  $sub_field['name'];
@@ -91,8 +91,29 @@ class SmackFieldGroup
 				$field_value = get_post_meta( get_the_ID(), $field_meta_key, true );
 			}	
 		
-			self::$smackHelperInst->render_sub_fields($screen, $current_screen, $field_name, $sub_field['label'], $field_value, $postID, $sub_field, $page_type, 'via_post');
+			$sub_field_array[$temp]['id'] = "tools-engine-innergroup-" . $sub_field['field_index'];
+			$sub_field_array[$temp]['data_params'] = self::$smackHelperInst->render_sub_fields($screen, $current_screen, $field_name, $sub_field['label'], $field_value, $postID, $sub_field, $page_type, 'via_group');
+
+			// self::$smackHelperInst->render_sub_fields($screen, $current_screen, $field_name, $sub_field['label'], $field_value, $postID, $sub_field, $page_type, 'via_post');
 			$temp++;
 		}
+        $group_id = "tools-engine-" . $field['field_index'];
+		
+		if ($field['required'] === true && empty($smack_field_value)){
+			$required_message = true;
+		}
+
+		?><div 
+				id="<?php echo $group_id ?>"
+				field_required="<?php echo $field['required'] ?>"
+				field_required_alert="<?php echo $required_message ?>" 
+				data-label="<?php echo $smack_field_label ?>" 
+				data-name="<?php echo $smack_field_name ?>" 
+				data-page-type="<?php echo $page_type ?>"	
+                data-instructions="<?php echo $smack_field_instructions ?>"
+				data-subfields="<?php echo htmlspecialchars(json_encode($sub_field_array), ENT_QUOTES, 'UTF-8'); ?>"
+			>
+			</div>
+		<?php
 	}
 }

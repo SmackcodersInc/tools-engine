@@ -8,6 +8,7 @@ import RangeComponent from '../basicComponents/rangeComponent.js';
 import UrlComponent from '../basicComponents/urlComponent.js';
 import PasswordComponent from '../basicComponents/passwordComponent.js';
 import ButtonGroupComponent from '../choiceComponents/buttonGroupComponent.js';
+
 import CheckboxComponent from '../choiceComponents/checkboxComponent.js';
 import RadioButtonComponent from '../choiceComponents/radioButtonComponent.js';
 import SelectComponent from '../choiceComponents/selectComponent.js';
@@ -22,12 +23,20 @@ import RelationalComponent from '../relationalComponents/relationalComponent.js'
 import TaxonomyComponent from '../relationalComponents/taxonomyComponent.js';
 import UserComponent from '../relationalComponents/userComponent.js';
 import MessageComponent from '../layoutComponents/messageComponent.js';
+import WysiwygComponent from '../contentComponents/wysiwygComponent.js';
+import FileComponent from '../contentComponents/fileComponent.js';
+import OembedComponent from '../contentComponents/oembedComponent.js';
+import ImageComponent from '../contentComponents/imageComponent.js';
+import GalleryComponent from '../contentComponents/galleryComponent.js';
+import GoogleMapComponent from '../jqueryComponents/googleMapComponent.js'
 
 export default class GroupComponent extends Component {
     static contextType = AppContext;
     constructor(props) {
         super(props);
         this.state = {
+            field_required:this.props.field_required,
+            field_required_alert:this.props.field_required_alert,
             groupFieldLabel: this.props.groupFieldLabel,
             groupFieldInstructions: this.props.groupFieldInstructions,              
             groupFieldPageType: this.props.groupFieldPageType,  
@@ -37,35 +46,44 @@ export default class GroupComponent extends Component {
     }
 
     groupFunction(groupFieldFields){
-        
         return(
-            groupFieldFields.map((groupFields, indexGroupFields) => {
+            Object.keys(groupFieldFields).map((subGroupFields, indexGroupFields) => {
+                return (
+                Object.keys(subGroupFields).map((keys, FieldVals) => {
                 return(
-                    (groupFields.id.includes("tools-engine-innergroup-textfield-")) ? <TextComponent textFieldParams={JSON.stringify(groupFields.data_params)} /> :
-                    (groupFields.id.includes("tools-engine-innergroup-textarea-")) ? <TextAreaComponent textareaFieldParams={JSON.stringify(groupFields.data_params)} /> :
-                    (groupFields.id.includes("tools-engine-innergroup-number-")) ? <NumberComponent numberFieldParams={JSON.stringify(groupFields.data_params)} /> :
-                    (groupFields.id.includes("tools-engine-innergroup-range-")) ? <RangeComponent rangeFieldParams={JSON.stringify(groupFields.data_params)} /> :
-                    (groupFields.id.includes("tools-engine-innergroup-email-")) ? <EmailComponent emailFieldParams={JSON.stringify(groupFields.data_params)} /> :
-                    (groupFields.id.includes("tools-engine-innergroup-url-")) ? <UrlComponent urlFieldParams={JSON.stringify(groupFields.data_params)} /> :
-                    (groupFields.id.includes("tools-engine-innergroup-password-")) ? <PasswordComponent passwordFieldParams={JSON.stringify(groupFields.data_params)} /> :
-                    (groupFields.id.includes("tools-engine-innergroup-postobject-")) ? <PostObjectComponent postobjectFieldParams={JSON.stringify(groupFields.data_params)} /> :
-                    (groupFields.id.includes("tools-engine-innergroup-user-")) ? <UserComponent userFieldParams={JSON.stringify(groupFields.data_params)} /> :
-                    (groupFields.id.includes("tools-engine-innergroup-taxonomy-")) ? <TaxonomyComponent taxonomyFieldParams={JSON.stringify(groupFields.data_params)} /> :
-                    (groupFields.id.includes("tools-engine-innergroup-link-")) ? this.linkFunction(groupFields) :
-                    (groupFields.id.includes("tools-engine-innergroup-select-")) ?  <SelectComponent selectFieldParams={JSON.stringify(groupFields.data_params)} /> :
-                    (groupFields.id.includes("tools-engine-innergroup-relational-")) ? this.relationalFunction(groupFields) :
-                    (groupFields.id.includes("tools-engine-innergroup-checkbox-")) ? <CheckboxComponent checkboxFieldParams={JSON.stringify(groupFields.data_params)} /> :
-                    (groupFields.id.includes("tools-engine-innergroup-radioButton-")) ? <RadioButtonComponent radioButtonFieldParams={JSON.stringify(groupFields.data_params)} /> :
-                    (groupFields.id.includes("tools-engine-innergroup-trueFalse-")) ? <TrueFalseComponent trueFalseFieldParams={JSON.stringify(groupFields.data_params)} /> :
-                    (groupFields.id.includes("tools-engine-innergroup-buttonGroup-")) ? <ButtonGroupComponent buttonGroupFieldParams={JSON.stringify(groupFields.data_params)} /> :
-                    (groupFields.id.includes("tools-engine-innergroup-datepicker-")) ? <DatePickerComponent dateFieldParams={JSON.stringify(groupFields.data_params)} /> :
-                    (groupFields.id.includes("tools-engine-innergroup-datetimepicker-")) ? <DateTimePickerComponent dateTimeFieldParams={JSON.stringify(groupFields.data_params)} /> :
-                    (groupFields.id.includes("tools-engine-innergroup-time-")) ? <TimePickerComponent timeFieldParams={JSON.stringify(groupFields.data_params)} /> :
-                    (groupFields.id.includes("tools-engine-innergroup-colorpicker-")) ? <ColorPickerComponent colorFieldParams={JSON.stringify(groupFields.data_params)} /> :
-                    (groupFields.id.includes("tools-engine-innergroup-message-")) ? <MessageComponent messageFieldParams={JSON.stringify(groupFields.data_params)} /> :
+                    (groupFieldFields[subGroupFields]["id"].includes("tools-engine-innergroup-textfield-")) ? <TextComponent textFieldParams={JSON.stringify(groupFieldFields[subGroupFields]["data_params"])} /> :
+                    (groupFieldFields[subGroupFields]["id"].includes("tools-engine-innergroup-textarea-")) ? <TextAreaComponent textareaFieldParams={JSON.stringify(groupFieldFields[subGroupFields]["data_params"])} /> :
+                    (groupFieldFields[subGroupFields]["id"].includes("tools-engine-innergroup-number-")) ? <NumberComponent numberFieldParams={JSON.stringify(groupFieldFields[subGroupFields]["data_params"])} /> :
+                    (groupFieldFields[subGroupFields]["id"].includes("tools-engine-innergroup-range-")) ? <RangeComponent rangeFieldParams={JSON.stringify(groupFieldFields[subGroupFields]["data_params"])} /> :
+                    (groupFieldFields[subGroupFields]["id"].includes("tools-engine-innergroup-email-")) ? <EmailComponent emailFieldParams={JSON.stringify(groupFieldFields[subGroupFields]["data_params"])} /> :
+                    (groupFieldFields[subGroupFields]["id"].includes("tools-engine-innergroup-url-")) ? <UrlComponent urlFieldParams={JSON.stringify(groupFieldFields[subGroupFields]["data_params"])} /> :
+                    (groupFieldFields[subGroupFields]["id"].includes("tools-engine-innergroup-password-")) ? <PasswordComponent passwordFieldParams={JSON.stringify(groupFieldFields[subGroupFields]["data_params"])} /> :
+                    (groupFieldFields[subGroupFields]["id"].includes("tools-engine-innergroup-postobject-")) ? <PostObjectComponent postobjectFieldParams={JSON.stringify(groupFieldFields[subGroupFields]["data_params"])} /> :
+                    (groupFieldFields[subGroupFields]["id"].includes("tools-engine-innergroup-user-")) ? <UserComponent userFieldParams={JSON.stringify(groupFieldFields[subGroupFields]["data_params"])} /> :
+                    (groupFieldFields[subGroupFields]["id"].includes("tools-engine-innergroup-taxonomy-")) ? <TaxonomyComponent taxonomyFieldParams={JSON.stringify(groupFieldFields[subGroupFields]["data_params"])} /> :
+                    (groupFieldFields[subGroupFields]["id"].includes("tools-engine-innergroup-link-")) ? this.linkFunction(groupFieldFields[subGroupFields]["data_params"]) :
+                    (groupFieldFields[subGroupFields]["id"].includes("tools-engine-innergroup-select-")) ?  <SelectComponent selectFieldParams={JSON.stringify(groupFieldFields[subGroupFields]["data_params"])} /> :
+                    (groupFieldFields[subGroupFields]["id"].includes("tools-engine-innergroup-relationship-")) ? this.relationalFunction(groupFieldFields[subGroupFields]["data_params"]) :
+                    (groupFieldFields[subGroupFields]["id"].includes("tools-engine-innergroup-checkbox-")) ? <CheckboxComponent checkboxFieldParams={JSON.stringify(groupFieldFields[subGroupFields]["data_params"])} /> :
+                    (groupFieldFields[subGroupFields]["id"].includes("tools-engine-innergroup-radiobutton-")) ? <RadioButtonComponent radioButtonFieldParams={JSON.stringify(groupFieldFields[subGroupFields]["data_params"])} /> :
+                    (groupFieldFields[subGroupFields]["id"].includes("tools-engine-innergroup-truefalse-")) ? <TrueFalseComponent trueFalseFieldParams={JSON.stringify(groupFieldFields[subGroupFields]["data_params"])} /> :
+                    (groupFieldFields[subGroupFields]["id"].includes("tools-engine-innergroup-buttongroup-")) ? <ButtonGroupComponent buttonGroupFieldParams={JSON.stringify(groupFieldFields[subGroupFields]["data_params"])} /> :
+                    (groupFieldFields[subGroupFields]["id"].includes("tools-engine-innergroup-datepicker-")) ? <DatePickerComponent dateFieldParams={JSON.stringify(groupFieldFields[subGroupFields]["data_params"])} /> :
+                    (groupFieldFields[subGroupFields]["id"].includes("tools-engine-innergroup-datetimepicker-")) ? <DateTimePickerComponent dateTimeFieldParams={JSON.stringify(groupFieldFields[subGroupFields]["data_params"])} /> :
+                    (groupFieldFields[subGroupFields]["id"].includes("tools-engine-innergroup-time-")) ? <TimePickerComponent timeFieldParams={JSON.stringify(groupFieldFields[subGroupFields]["data_params"])} /> :
+                    (groupFieldFields[subGroupFields]["id"].includes("tools-engine-innergroup-colorpicker-")) ? <ColorPickerComponent colorFieldParams={JSON.stringify(groupFieldFields[subGroupFields]["data_params"])} /> :
+                    (groupFieldFields[subGroupFields]["id"].includes("tools-engine-innergroup-message-")) ? <MessageComponent messageFieldParams={JSON.stringify(groupFieldFields[subGroupFields]["data_params"])} /> :
+                    (groupFieldFields[subGroupFields]["id"].includes("tools-engine-innergroup-file-")) ? <FileComponent fileFieldParams={JSON.stringify(groupFieldFields[subGroupFields]["data_params"])} /> :
+                    (groupFieldFields[subGroupFields]["id"].includes("tools-engine-innergroup-oEmbed-")) ? <OembedComponent oembedFieldParams={JSON.stringify(groupFieldFields[subGroupFields]["data_params"])} /> :
+                    (groupFieldFields[subGroupFields]["id"].includes("tools-engine-innergroup-wysiwyg-")) ? <WysiwygComponent wysiwygFieldParams={JSON.stringify(groupFieldFields[subGroupFields]["data_params"])} /> :
+                    (groupFieldFields[subGroupFields]["id"].includes("tools-engine-innergroup-image-")) ? <ImageComponent imageFieldParams={JSON.stringify(groupFieldFields[subGroupFields]["data_params"])} /> :
+                    (groupFieldFields[subGroupFields]["id"].includes("tools-engine-innergroup-gallery-")) ? <GalleryComponent galleryFieldParams={JSON.stringify(groupFieldFields[subGroupFields]["data_params"])} /> :
+                    (groupFieldFields[subGroupFields]["id"].includes("tools-engine-innergroup-googlemap-")) ? <GoogleMapComponent googleMapFieldParams={JSON.stringify(groupFieldFields[subGroupFields]["data_params"])} /> :
                     ''
                 )
             })
+            )
+        })
         )
     }
 
@@ -100,12 +118,12 @@ export default class GroupComponent extends Component {
 
     render() {
         {console.log("Inside groupp Field")}
-        {console.log("fieldlabel",this.props.groupFieldLabel)}
+        {console.log("fieldlabel",this.state)}
         return(
             (this.state.groupFieldPageType === "post") ?
             <div className="tools-engine mb-3" id="text">
-              <label style={{fontWeight: "bold"}} for="text">{this.props.groupFieldLabel}{(this.state.groupFieldFields.field_required) === true ? <span style={{color: "red"}}> *</span> : ""}</label><br></br>         
-               {(this.state.groupFieldFields.field_required_alert) === true ? <div style={{borderLeft: '6px solid red',padding: '10px',backgroundColor: '#FDEDEC', /* Red */color: 'red',marginBottom: '15px',}}>{this.state.groupFieldFields.field_label} value is required</div> : ""}                
+              <label style={{fontWeight: "bold"}} for="text">{this.props.groupFieldLabel}{(this.state.field_required) === "1" ? <span style={{color: "red"}}> *</span> : ""}</label><br></br>         
+               {(this.state.field_required_alert) === "1" ? <div style={{borderLeft: '6px solid red',padding: '10px',backgroundColor: '#FDEDEC', /* Red */color: 'red',marginBottom: '15px',}}>{this.props.groupFieldLabel} value is required</div> : ""}                
                 {(this.state.groupFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.groupFieldInstructions}</p> : ""}
                    {/* <div style={{border: "1px solid blue", width: "200px", height: "80px"}}></div>       */}
                     <div className="border col-md-12">

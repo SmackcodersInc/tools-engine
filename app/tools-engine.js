@@ -790,6 +790,8 @@ document.addEventListener('DOMContentLoaded', function() {
                             
                     <AppProvider>
                         <GroupComponent 
+                        field_required={document.getElementById(divTagNames[i].id).getAttribute('field_required')}
+                        field_required_alert={document.getElementById(divTagNames[i].id).getAttribute('field_required_alert')}
                         groupFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
                         groupFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
                         groupFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}

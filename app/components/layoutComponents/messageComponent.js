@@ -11,7 +11,7 @@ export default class MessageComponent extends Component {
             showMessageComponentFields: false,
             showSmartView: false,
             showAdvancedView: false,
-            toggleDisplay: "no",
+            toggleDisplay: "No",
             showCloseField: false,
             deletedCustomFieldStatus: false,
         },
