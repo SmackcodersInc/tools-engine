@@ -43,13 +43,13 @@ export default class RangeComponent extends Component {
                         max={this.state.maximumRange} 
                         step = {this.state.rangeFieldData.field_stepsize}
                         name={this.state.rangeFieldData.field_name} 
-                        value={this.state.rangeFieldData.field_value} 
+                        value={(this.state.rangeFieldData.field_value) !=''?this.state.rangeFieldData.field_value:0} 
                         onChange={(event)=>{this.state.rangeFieldData.field_value = event.target.value; this.setState({rangeFieldData: this.state.rangeFieldData}); }} 
                     />                
                     <input 
                         className="form-control number-width" 
                         type="number" 
-                        value={this.state.rangeFieldData.field_value} 
+                        value={(this.state.rangeFieldData.field_value) !=''?this.state.rangeFieldData.field_value:0}
                         onChange={(event)=>{this.state.rangeFieldData.field_value = event.target.value; this.setState({rangeFieldData: this.state.rangeFieldData}); }} 
                     />                
                     {(this.state.rangeFieldData.field_append) !== "" ?
@@ -77,14 +77,14 @@ export default class RangeComponent extends Component {
                             max={this.state.maximumRange} 
                             step = {this.state.rangeFieldData.field_stepsize}
                             name={this.state.rangeFieldData.field_name} 
-                            value={this.state.rangeFieldData.field_value} 
+                            value={(this.state.rangeFieldData.field_value) !=''?this.state.rangeFieldData.field_value:0} 
                             onChange={(event)=>{this.state.rangeFieldData.field_value = event.target.value; this.setState({rangeFieldData: this.state.rangeFieldData}); }} 
                         />               
                         <input 
                             size="5"
                             className="ml-2"
                             type="number" 
-                            value={this.state.rangeFieldData.field_value} 
+                            value={(this.state.rangeFieldData.field_value) !=''?this.state.rangeFieldData.field_value:0} 
                             onChange={(event)=>{this.state.rangeFieldData.field_value = event.target.value; this.setState({rangeFieldData: this.state.rangeFieldData}); }} 
                         />
                         {(this.state.rangeFieldData.field_append) !== "" ?
@@ -112,13 +112,13 @@ export default class RangeComponent extends Component {
                         max={this.state.maximumRange} 
                         step={this.state.rangeFieldData.field_stepsize}
                         name={this.state.rangeFieldData.field_name} 
-                        value={this.state.rangeFieldData.field_value} 
+                        value={(this.state.rangeFieldData.field_value) !=''?this.state.rangeFieldData.field_value:0}  
                         onChange={(event)=>{this.state.rangeFieldData.field_value = event.target.value; this.setState({rangeFieldData: this.state.rangeFieldData}); }} 
                     />                
                     <input 
                         className="form-control ml-2" 
                         type="number" style={{width:"3.9em"}} 
-                        value={this.state.rangeFieldData.field_value} 
+                        value={(this.state.rangeFieldData.field_value) !=''?this.state.rangeFieldData.field_value:0}  
                         onChange={(event)=>{this.state.rangeFieldData.field_value = event.target.value; this.setState({rangeFieldData: this.state.rangeFieldData}); }} 
                     />
                     {(this.state.rangeFieldData.field_append) !== "" ?

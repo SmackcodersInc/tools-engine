@@ -1304,8 +1304,8 @@ export default class Index extends Component {
                             this.context.displayComponents[i]["field_name"] =response.data.fields[i].type;
                             this.context.displayComponents[i]["googleMapRequired"] = response.data.fields[i].required; 
                             this.context.displayComponents[i]["googleMapInstructions"] = response.data.fields[i].instructions; 
-                            this.context.displayComponents[i]["googleMapLat"] = response.data.fields[i].latitude;
-                            this.context.displayComponents[i]["googleMapLng"] = response.data.fields[i].longitude;
+                            this.context.displayComponents[i]["googleMapLat"] = response.data.fields[i].center[0].latitude;
+                            this.context.displayComponents[i]["googleMapLng"] = response.data.fields[i].center[1].longitude;
                             this.context.displayComponents[i]["googleMapCenter"] = response.data.fields[i].center;
                             this.context.displayComponents[i]["googleMapZoom"] = response.data.fields[i].zoom;
                             this.context.displayComponents[i]["googleMapHeight"] = response.data.fields[i].height;
@@ -2088,6 +2088,8 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["groupSubGroups"][j]["googleMapRequired"] = response.data.fields[i].sub_fields[j].required; 
                                         this.context.displayComponents[i]["groupSubGroups"][j]["googleMapInstructions"] = response.data.fields[i].sub_fields[j].instructions; 
                                         this.context.displayComponents[i]["groupSubGroups"][j]["googleMapCenter"] = response.data.fields[i].sub_fields[j].center;
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["googleMapLat"] = response.data.fields[i].sub_fields[j].center[0].latitude;
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["googleMapLng"] = response.data.fields[i].sub_fields[j].center[1].longitude;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["googleMapZoom"] = response.data.fields[i].sub_fields[j].zoom;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["googleMapHeight"] = response.data.fields[i].sub_fields[j].height;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["flagclone"] = response.data.fields[i].sub_fields[j].flagclone,
