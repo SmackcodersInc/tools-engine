@@ -55,7 +55,7 @@ export default class CheckboxComponent extends Component {
 
     DynamicOptions() {
         var returndata = 
-        <div>
+        <div className="check_btn_text_box">
         <input type = "text" id = 'customcheckbox_options' name = 'customcheckbox_options'
         value = {this.state.customvalue}
         onChange={(event)=>{this.state.customvalue = event.target.value; this.setState({customvalue: this.state.customvalue}); }} 

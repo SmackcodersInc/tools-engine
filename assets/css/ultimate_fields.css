@@ -692,6 +692,50 @@ p.submit{
 .colorpicker-text.ml-2 {
   width: 20%;
 }
+input#customradio_options,input#customcheckbox_options{
+  width: 200px;
+  margin-left: 10px;
+}
+#radioButton > .d-flex > div > .btn.btn-dark,#checkbox > .checkbox-layout > div > .btn.btn-dark {
+  height: 36px;
+}
+#checkbox > .d-flex > div {
+  /* display: flex;   */
+  /* flex-direction: row; */
+  /* justify-content: space-between; */
+}
+#radioButton > .d-flex > div > #customradio_options,#checkbox > .d-flex > div > #customcheckbox_options{
+  height: 35px;
+}
+#radioButton > .d-flex > div,.check_btn_text_box,.form-table > tr > td > .d-flex > .radio_btn_text{
+  display: flex;
+  flex-direction: row;
+}
+#radioButton > .d-flex > .post_page_radio_btn{
+  display: inline-block;
+}
+.check_btn_text_box > .btn.btn-dark{
+  height: 35px;
+}
+#radioButton > .d-flex > .row > label{
+  width: auto;
+min-width: 100%;
+max-width: 100%;
+}
+#radioButton > .d-flex > .row,#checkbox > .d-flex > div,#radioButton > .d-flex > div,.form-table > tr > td > .d-flex > .row ,.form-table > tr > td > .d-flex > div {
+  width: 48%;
+  min-width: 30%;
+}
+#radioButton > .d-flex,.form-table > tr > td > .d-flex{
+  padding-left: 20px;
+}
+#radioButton > .d-flex,#checkbox > .d-flex,.form-table > tr > td > .d-flex{
+  width: 100%;
+overflow-y: scroll;
+min-width: 100%;
+max-width: 100%;
+}
+
 /* small screen lap responsive query */
 @media(min-width:1294px) and (max-width:1450px){
   .col-md-4.nopadding.left_align{
