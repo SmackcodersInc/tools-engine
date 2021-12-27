@@ -707,6 +707,7 @@ export default class RangeComponent extends Component {
                                     value={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex]["rangeMinimumValue"]}
                                     onChange={(event)=>{ 
                                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex]["rangeMinimumValue"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                     }
                                             } 
                                 />
@@ -721,6 +722,7 @@ export default class RangeComponent extends Component {
                                     value={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex]["rangeMaximumValue"] }
                                     onChange={(event)=>{ 
                                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex]["rangeMaximumValue"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                     }
                                             } 
                                 />                                    
@@ -735,6 +737,7 @@ export default class RangeComponent extends Component {
                                     value={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex]["rangeStepSize"]}
                                     onChange={(event)=>{ 
                                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex]["rangeStepSize"] = event.target.value; 
+                                                        this.context.setDisplayComponents(this.context.displayComponents);
                                                     }
                                             } 
                                 />

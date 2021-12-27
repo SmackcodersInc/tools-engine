@@ -38,6 +38,9 @@ class SmackFieldGallery
 		if ($field['required'] === true && empty($smack_field_value)){
 			$required_message = true;
 		}
+		else{
+			$required_message = false;
+		}
 		
 		if(!empty($field['preview_size']['value'])){
 			if($field['preview_size']['value'] == 'thumbnail'){

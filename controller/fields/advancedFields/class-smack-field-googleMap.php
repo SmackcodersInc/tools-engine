@@ -49,7 +49,9 @@ class SmackFieldGoogleMap
 		if ($field['required'] === true && empty($smack_field_value)){
 			$required_message = true;
 		}
-		
+		else{
+			$required_message = false;
+		}	
 		$googlemap_array = array(
 			'field_name' => $smack_field_name,
 			'field_label' => $smack_field_label,

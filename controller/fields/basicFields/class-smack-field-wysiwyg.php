@@ -29,6 +29,9 @@ class SmackFieldSiwyg
 		if ($field['required'] === true && empty($smack_field_value)){
 			$required_message = true;
 		}
+		else{
+			$required_message = false;
+		}
 
 		$siwyg_field_array = array(
 			'field_name' => $smack_field_name,

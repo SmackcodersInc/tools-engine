@@ -114,6 +114,9 @@ class SmackFieldImage
 	if ($field['required'] === true && empty($smack_field_value)){
 		$required_message = true;
 	}
+	else{
+		$required_message = false;
+	}
 
         $image_id = "tools-engine-" . $field['field_index'];
 

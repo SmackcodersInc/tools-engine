@@ -48,8 +48,11 @@ export default class RangeComponent extends Component {
                     />                
                     <input 
                         className="form-control number-width" 
-                        type="number" 
-                        value={(this.state.rangeFieldData.field_value) !=''?this.state.rangeFieldData.field_value:0}
+                        type="number"
+                        step={this.state.rangeFieldData.field_stepsize} 
+                        min={this.state.minimumRange} 
+                        max={this.state.maximumRange} 
+                        value={(this.state.rangeFieldData.field_value) !=0?this.state.rangeFieldData.field_value:''}
                         onChange={(event)=>{this.state.rangeFieldData.field_value = event.target.value; this.setState({rangeFieldData: this.state.rangeFieldData}); }} 
                     />                
                     {(this.state.rangeFieldData.field_append) !== "" ?
@@ -84,7 +87,10 @@ export default class RangeComponent extends Component {
                             size="5"
                             className="ml-2"
                             type="number" 
-                            value={(this.state.rangeFieldData.field_value) !=''?this.state.rangeFieldData.field_value:0} 
+                            step={this.state.rangeFieldData.field_stepsize}
+                            min={this.state.minimumRange} 
+                            max={this.state.maximumRange} 
+                            value={(this.state.rangeFieldData.field_value) !=0?this.state.rangeFieldData.field_value:''} 
                             onChange={(event)=>{this.state.rangeFieldData.field_value = event.target.value; this.setState({rangeFieldData: this.state.rangeFieldData}); }} 
                         />
                         {(this.state.rangeFieldData.field_append) !== "" ?
@@ -118,7 +124,10 @@ export default class RangeComponent extends Component {
                     <input 
                         className="form-control ml-2" 
                         type="number" style={{width:"3.9em"}} 
-                        value={(this.state.rangeFieldData.field_value) !=''?this.state.rangeFieldData.field_value:0}  
+                        step={this.state.rangeFieldData.field_stepsize}
+                        min={this.state.minimumRange} 
+                        max={this.state.maximumRange} 
+                        value={(this.state.rangeFieldData.field_value) !=0?this.state.rangeFieldData.field_value:''}  
                         onChange={(event)=>{this.state.rangeFieldData.field_value = event.target.value; this.setState({rangeFieldData: this.state.rangeFieldData}); }} 
                     />
                     {(this.state.rangeFieldData.field_append) !== "" ?
@@ -146,14 +155,17 @@ export default class RangeComponent extends Component {
                             max={this.state.maximumRange} 
                             step={this.state.rangeFieldData.field_stepsize}
                             name={this.state.rangeFieldData.field_name} 
-                            value={this.state.rangeFieldData.field_value} 
+                            value={(this.state.rangeFieldData.field_value) !=''?this.state.rangeFieldData.field_value:0}  
                             onChange={(event)=>{this.state.rangeFieldData.field_value = event.target.value; this.setState({rangeFieldData: this.state.rangeFieldData}); }} 
                         />               
                         <input 
                             style={{width:"3.9em"}}
                             className="ml-2"
                             type="number" 
-                            value={this.state.rangeFieldData.field_value} 
+                            step={this.state.rangeFieldData.field_stepsize}
+                            min={this.state.minimumRange} 
+                            max={this.state.maximumRange} 
+                            value={(this.state.rangeFieldData.field_value) !=0?this.state.rangeFieldData.field_value:''}  
                             onChange={(event)=>{this.state.rangeFieldData.field_value = event.target.value; this.setState({rangeFieldData: this.state.rangeFieldData}); }} 
                         />
                         {(this.state.rangeFieldData.field_append) !== "" ?
