@@ -24,7 +24,7 @@ class SmackFieldImage
 		return self::$instance;
 	}
 
-	public function render_image_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type){
+	public function render_image_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source){
 	
 		$source= isset($source) ? $source: '';
 		global $wpdb;
@@ -113,6 +113,9 @@ class SmackFieldImage
 
 	if ($field['required'] === true && empty($smack_field_value)){
 		$required_message = true;
+	}
+	else{
+		$required_message = false;
 	}
 
         $image_id = "tools-engine-" . $field['field_index'];

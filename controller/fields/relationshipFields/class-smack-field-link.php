@@ -36,6 +36,9 @@ class SmackFieldLink
 		if ($field['required'] === true && empty($smack_field_value)){
 			$required_message = true;
 		}
+		else{
+			$required_message = false;
+		}
 
 		$get_titles = self::$helperInst->get_all_post_titles('link');
 		$link_field_array = array (

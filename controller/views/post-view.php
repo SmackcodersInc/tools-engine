@@ -1071,7 +1071,7 @@ public static function renderFieldWrap( $field, $element = 'div', $instruction =
 			}
 			
 		}
-
+		$GLOBALS['valid'] =isset($GLOBALS['valid'])?$GLOBALS['valid']:'';
 		if ($GLOBALS['valid']){
 
 			remove_action('save_post', array(self::$instance,'save_field_data'));

@@ -42,6 +42,9 @@ class SmackFieldDateTime
 		if ($field['required'] === true && empty($smack_field_value)){
 			$required_message = true;
 		}
+		else{
+			$required_message = false;
+		}	
 
 		if($display_type == 'datetime'){
 			//$datetimepicker_id = "tools-engine-" . $field['field_index'];
@@ -136,7 +139,7 @@ class SmackFieldDateTime
 				'field_name' => $smack_field_name,
 				'field_label' => $smack_field_label,
 				'field_value' => $smack_field_value,
-				'field_required' => $$field['required'],
+				'field_required' => $field['required'],
 				'field_required_alert' => $required_message,
 				'field_instructions' => $smack_field_instructions,
 				'field_display_format' => $datepicker_display_format,

@@ -10,7 +10,7 @@ export default class GoogleMapComponent extends Component {
             showGoogleMapComponentFields: false,
             showSmartView: false,
             showAdvancedView: false,
-            toggleDisplay: "no",
+            toggleDisplay: "No",
             showCloseField: false,
             deletedCustomFieldStatus: false,
         }

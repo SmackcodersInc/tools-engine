@@ -231,9 +231,9 @@ class SmackFieldHelper
 
 	public static function render_sub_fields($screen, $current_screen, $smack_field_name, $smack_field_label, $smack_field_value, $postID, $field, $page_type, $source){
 		$field[] = isset($array['default_value']) ? $array['default_value'] : '';
-		if($field['type'] == 'textfield' || $field['type'] == 'textarea' || $field['type'] =='number' || $field['type'] == 'email' || $field['type'] == 'url' || $field['type'] == 'colorpicker' || $field['type'] == 'range' || $field['type'] == 'radiobutton' || $field['type'] == 'truefalse' || $field['type'] == 'wysiwyg'){
-			if($current_screen->action == 'add'){
-				$smack_field_value = $field['default_value'];
+		if($field['type'] == 'textfield' || $field['type'] == 'textarea' || $field['type'] =='number' || $field['type'] == 'email' || $field['type'] == 'url' || $field['type'] == 'colorpicker' || $field['type'] == 'range' || $field['type'] == 'radiobutton' || $field['type'] == 'truefalse' || $field['type'] == 'wysiwyg' || $field['type']=='oEmbed' || $field['type']=='password'){
+			if($smack_field_value == '' || empty($smack_field_value)){
+				$smack_field_value = isset($field['default_value'])?$field['default_value']:'';
 			}
 		}
 
