@@ -12,6 +12,7 @@ export default class FileComponent extends Component {
     }
 
     fileRunUploader(event, test) {
+
         let fileFrame
         event.preventDefault()
 
