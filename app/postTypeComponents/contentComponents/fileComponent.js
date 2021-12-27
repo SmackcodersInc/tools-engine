@@ -84,7 +84,6 @@ export default class FileComponent extends Component {
     }
 
     render() {
-
         return(
 
             (this.state.fileFieldData.field_pagetype ==="post") ?

@@ -35,12 +35,9 @@ class SmackFieldCheckbox
 			$smack_field_value = explode(",",$smack_field_value);
 		}
 
-		if($current_screen->action == 'add'){
-			if(!empty($field['default_value'])){
-				$smack_field_value = explode("\n", $field['default_value']);
-			}
+		if(!empty($field['default_value']) && empty($smack_field_value)){
+			$smack_field_value = explode("\n", $field['default_value']);
 		}
-
 
 		if($field['layout'][1]['horizontal']){
 			$smack_field_layout = "true";

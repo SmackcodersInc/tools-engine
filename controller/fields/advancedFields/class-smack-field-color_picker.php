@@ -25,6 +25,9 @@ class SmackFieldColor
 	public function render_color_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source){
 		$colorpicker_id = "tools-engine-" . $field['field_index'];
 
+		if (!empty($field["default_value"]) && empty($smack_field_value)){
+			$smack_field_value = $field["default_value"];
+		} 
 
 		if ($field['required'] === true && empty($smack_field_value)){
 			$required_message = true;
