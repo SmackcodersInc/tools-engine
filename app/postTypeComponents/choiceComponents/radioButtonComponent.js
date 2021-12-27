@@ -47,7 +47,7 @@ export default class RadioButtonComponent extends Component {
 
     DynamicOptions() {
         var returndata = 
-        <div>
+        <div className="radio_btn_text">
         <input type = "text" id = 'customradio_options' name = 'customradio_options'
         value = {this.state.customvalue}
         onChange={(event)=>{this.state.customvalue = event.target.value; this.setState({customvalue: this.state.customvalue}); }} 
@@ -101,7 +101,7 @@ export default class RadioButtonComponent extends Component {
                         (field, index) => {
                             return (
                                 (field !== '') ?
-                                <div className="">
+                                <div className="post_page_radio_btn">
                                     <input
                                         type='radio'
                                         id='radioButton'

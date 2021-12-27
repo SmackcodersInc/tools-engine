@@ -102,6 +102,9 @@ class SmackFieldGroup
 		if ($field['required'] === true && empty($smack_field_value)){
 			$required_message = true;
 		}
+		else{
+			$required_message = false;
+		}
 
 		?><div 
 				id="<?php echo $group_id ?>"

@@ -64,7 +64,8 @@ function SelectBoxValues(){
 add_action('rest_api_init', function() {
 	register_rest_route('tools-engine/fields', '/mydata', [
 		'method' => 'GET',
-		'callback' => 'Smackcoders\\TOOLSENGINE\\SelectBoxValues'
+		'callback' => 'Smackcoders\\TOOLSENGINE\\SelectBoxValues',
+		'permission_callback' => '__return_true'
 	]);
 });
 
