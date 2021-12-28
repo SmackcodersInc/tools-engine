@@ -27,7 +27,9 @@ class SmackFieldTrueFalse
 		$smack_field_message = $field['message'];
 
 		if (!empty($field['default']) && empty($smack_field_value)){
-			$smack_field_value = $field['default'];
+			if($smack_field_value !=0){
+				$smack_field_value = $field['default'];
+			}
 		}
 
 		$smack_check_value = false;
