@@ -207,7 +207,7 @@ export default class RepeaterComponent extends Component {
                     }
                     else {
                         //Set default value for repeater inner fields
-                        // testarray.field_value = [];
+                        testarray.field_value = [];
                         if(innerfield == 'file'){
                             testarray.file_name = '';
                             testarray.file_link = '';
