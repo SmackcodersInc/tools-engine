@@ -57,10 +57,21 @@ class SmackFieldDateTime
 			}
 
 			if(!empty($field['display_format']) && !empty($smack_field_value)){ 
-				$date_timestamp = strtotime($smack_field_value);
-				$smack_field_value = date($field['display_format'], $date_timestamp);
+				if(is_array($smack_field_value)){
+					
+					foreach($smack_field_value as $smackkey => $smackvalue){
+					
+						$date_timestamp = strtotime($smackvalue);
+						$smack_field_value[$smackkey] = date($field['display_format'], $date_timestamp);
+					}
+					// $date_timestamp = strtotime($smack_field_value[0]);
+				}
+				else{
+					$date_timestamp = strtotime($smack_field_value);
+					$smack_field_value = date($field['display_format'], $date_timestamp);
+				}
+				
 			}
-		
 			if(!empty($field['display_format'])){
 				if($field['display_format'] == 'd/m/y g:i a'){
 					$datetimepicker_display_date = 'DD/MM/YY';
@@ -112,8 +123,18 @@ class SmackFieldDateTime
 			$datepicker_id = "tools-engine-datepicker-" . $index[0];
 
 			if(!empty($field['display_format']) && !empty($smack_field_value)){ 
-				$date_timestamp = strtotime($smack_field_value);
-				$smack_field_value = date($field['display_format'], $date_timestamp);
+				if(is_array($smack_field_value)){
+					
+					foreach($smack_field_value as $smackkey => $smackvalue){
+					
+						$date_timestamp = strtotime($smackvalue);
+						$smack_field_value[$smackkey] = date($field['display_format'], $date_timestamp);
+					}
+				}
+				else{
+					$date_timestamp = strtotime($smack_field_value);
+					$smack_field_value = date($field['display_format'], $date_timestamp);
+				}
 			}
 	
 			if(!empty($field['display_format'])){
@@ -166,7 +187,19 @@ class SmackFieldDateTime
 			}
 	
 			if(!empty($field['display_format']) && !empty($smack_field_value)){ 
-				$smack_field_value = date($field['display_format'], strtotime($smack_field_value));
+				if(is_array($smack_field_value)){
+					
+					foreach($smack_field_value as $smackkey => $smackvalue){
+					
+						$date_timestamp = strtotime($smackvalue);
+						$smack_field_value[$smackkey] = date($field['display_format'], $date_timestamp);
+					}
+					
+				}
+				else{
+					$smack_field_value = date($field['display_format'], strtotime($smack_field_value));
+				}
+				
 			}
 	
 			if(!empty($field['display_format'])){
