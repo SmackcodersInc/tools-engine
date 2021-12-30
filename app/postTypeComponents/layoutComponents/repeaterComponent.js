@@ -173,32 +173,32 @@ export default class RepeaterComponent extends Component {
                             testarray.image_source = url[repeaterArrayIndex];
                         }
                     }
-                    if(innerfield == 'image') {
+                    else if(innerfield == 'image') {
                         url = this.state.repeatFieldFields[repeaterIndex].data_params.field_url;
                         if(url.length){
                             testarray.field_url = url[repeaterArrayIndex];
                         }
                     }
-                    if(innerfield == 'buttongroup'){
+                    else if(innerfield == 'buttongroup'){
                         choices = repeaterData.field_params;
                         choices.map((lists) => 
                         value[repeaterArrayIndex] == lists['label'] ? lists['selected'] = true :
                         lists['selected'] = false);
                         testarray.field_params = repeaterData.field_params;
                     }
-                    if(innerfield == 'file'){
+                    else if(innerfield == 'file'){
                         testarray.file_name = repeaterData.file_name[repeaterArrayIndex];
                         testarray.file_link = repeaterData.file_link[repeaterArrayIndex];
                         testarray.file_size = repeaterData.file_size[repeaterArrayIndex];
                         testarray.file_title = repeaterData.file_title[repeaterArrayIndex];
                     }
-                    if(innerfield == 'oEmbed'){
+                    else if(innerfield == 'oEmbed'){
                         testarray.field_frame = repeaterData.field_frame[repeaterArrayIndex];
                     }
-                    if(innerfield == 'radiobutton' || innerfield == 'user' || testarray.field_value[0].constructor === Array){
+                    else if(innerfield == 'radiobutton' || innerfield == 'user' || testarray.field_value[0].constructor === Array){
                         testarray.field_value = value[repeaterArrayIndex];
                     }
-                    if(innerfield == 'checkbox'){
+                    else if(innerfield == 'checkbox'){
                         if(Array.isArray(value[0])){
                             testarray.field_value = value[repeaterArrayIndex];
                         }
