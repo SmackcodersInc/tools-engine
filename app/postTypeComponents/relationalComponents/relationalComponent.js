@@ -85,7 +85,7 @@ export default class RelationalComponent extends Component {
     }
 
     render() {
-
+    
         return(
             (this.state.relationalFieldPageType === "post") ?
             <div className="tools-engine mb-3" style={{height:300}} id="relationship">
@@ -127,7 +127,7 @@ export default class RelationalComponent extends Component {
                             className="col-4" 
                             classNamePrefix="select"
                             isMulti = {true}
-                            menuIsOpen={true}
+                            // menuIsOpen={true}
                             value={this.state.relationalFieldFilterValue}
                             maxMenuHeight={220}
                             //onChange={(value)=>{this.setState({relationalFieldFilterValue: value}); }}

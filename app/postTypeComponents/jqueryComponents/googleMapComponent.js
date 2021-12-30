@@ -38,9 +38,9 @@ export default class GoogleMapComponent extends Component {
     }
 
     handleResetLocation(){
-        this.setState({location:{lat:this.state.defaultLocation.lat,lng:this.state.defaultLocation.lng}})
-        this.setState({defaultLocation: {lat:this.state.defaultLocation.lat,lng:this.state.defaultLocation.lng}});
-        this.setState({zoom:this.state.defaultZoom});
+        this.setState({location:{lat:8.719911,lng:77.740626}})
+        this.setState({defaultLocation: {lat:8.719911,lng:77.740626}});
+        this.setState({zoom:10});
         this.setState({mapValue: {"lat":this.state.location.lat,"lng":this.state.location.lng,"zoom":this.state.zoom}})
     }
 

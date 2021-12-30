@@ -12,6 +12,7 @@ export default class FileComponent extends Component {
     }
 
     fileRunUploader(event, test) {
+
         let fileFrame
         event.preventDefault()
 
@@ -84,7 +85,6 @@ export default class FileComponent extends Component {
     }
 
     render() {
-
         return(
 
             (this.state.fileFieldData.field_pagetype ==="post") ?

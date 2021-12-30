@@ -37,11 +37,11 @@ class SmackFieldSelect
 			$select_choices[$temp]['value'] = $get_choice;
 			$temp++;
 		}
-		if($current_screen->action == 'add'){
-			if(!empty($field['default_value'])){
-				$smack_field_value = explode("\n", $field['default_value']);
-			}
+
+		if(!empty($field['default_value']) && empty($smack_field_value)){
+			$smack_field_value = explode("\n", $field['default_value']);
 		}
+
 		$field_array =array();
 		$field_arrays =array();
 		$temps = 0;

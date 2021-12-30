@@ -31,6 +31,9 @@ class SmackFieldRadioButton
 			$get_choices = explode("\n", $field['choices']);
 		}
 
+		if(!empty($field['default_value']) && empty($smack_field_value)){
+			$smack_field_value = $field['default_value'];
+		}
 
 		if($field['layout'][1]['horizontal']){
 			$smack_field_layout = "true";

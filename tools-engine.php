@@ -78,7 +78,11 @@ function ToolsEngineBlock(){
 
 }
 
+function load_wp_media_files() {
+	wp_enqueue_media();
+}
 
+add_action( 'admin_enqueue_scripts', 'Smackcoders\\TOOLSENGINE\\load_wp_media_files' );
 
 add_action('enqueue_block_editor_assets','Smackcoders\\TOOLSENGINE\\ToolsEngineBlock');
 
