@@ -153,7 +153,7 @@ export default class RelationalComponent extends Component {
             <table className="form-table">
                 <tr>
                     <th className="" style={{fontWeight: "bold"}} for="select">{this.state.relationalFieldLabel}</th><br></br>  
-                    {(this.state.relationalFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.relationalFieldInstructions}</p> : ""}
+                    {(this.state.relationalFieldInstructions) !== "" ? <td className="user_group_table_td"><p style={{color: "gray"}}>{this.state.relationalFieldInstructions}</p></td> : ""}
 
                     { (this.state.showMaximumAlertMessage) ? <p style={{color: "red"}}>Maximum Posts reached ( {this.state.relationalFieldMaximumPosts} values)</p> : ""}
                     <td>

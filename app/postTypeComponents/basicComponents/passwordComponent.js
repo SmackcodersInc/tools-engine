@@ -76,7 +76,7 @@ export default class PasswordComponent extends Component {
             <table className="form-table">
                 <tr>
                     <th style={{fontWeight: "bold"}} for="password">{this.state.passwordFieldData.field_label}</th>                
-                    {(this.state.passwordFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.passwordFieldData.field_instructions}</p> : ""}
+                    {(this.state.passwordFieldData.field_instructions) !== "" ? <td className="user_group_table_td"><p style={{color: "gray"}}>{this.state.passwordFieldData.field_instructions}</p></td> : ""}
                     <td className={this.getClassName()}>
                     
                         {(this.state.passwordFieldData.field_prepend) !== "" ?
@@ -108,11 +108,11 @@ export default class PasswordComponent extends Component {
             <div className="tools-engine mb-3" id="password">
                 <label style={{fontWeight: "bold"}} for="password">{this.state.passwordFieldData.field_label}</label>              
                 {(this.state.passwordFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.passwordFieldData.field_instructions}</p> : ""}
-                <div className={this.getClassName()}>
+                <div className="ramachandiran">
                     
                     {(this.state.passwordFieldData.field_prepend) !== "" ?
                         <div>
-                            <input className="form-control" type="text" placeholder={this.state.passwordFieldData.field_prepend} style={{width: this.calculatePrependWidth(), textAlign: "center"}} disabled={true}/>
+                            <input className="form-control" type="text" placeholder={this.state.passwordFieldData.field_prepend} style={{width: "100%", textAlign: "center"}} disabled={true}/>
                         </div>
                     : ""
                     } 
@@ -127,7 +127,7 @@ export default class PasswordComponent extends Component {
                     />  
                     {(this.state.passwordFieldData.field_append) !== "" ?
                         <div>
-                            <input className="form-control" type="text" placeholder={this.state.passwordFieldData.field_append} style={{width: this.calculateAppendWidth(), textAlign: "center"}} disabled={true}/>
+                            <input className="form-control" type="text" placeholder={this.state.passwordFieldData.field_append} style={{width: "100%", textAlign: "center"}} disabled={true}/>
                         </div>
                     : ""
                     }

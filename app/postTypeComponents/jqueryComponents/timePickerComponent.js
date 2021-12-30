@@ -56,7 +56,7 @@ export default class TimePickerComponent extends Component {
             <table className="form-table">
                 <tr>
                     <th style={{fontWeight: "bold"}} for="Timepicker">{this.state.timeFieldData.field_label}</th>               
-                    {(this.state.timeFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.timeFieldData.field_instructions}</p> : ""}
+                    {(this.state.timeFieldData.field_instructions) !== "" ? <td className="user_group_table_td"><p style={{color: "gray"}}>{this.state.timeFieldData.field_instructions}</p></td> : ""}
                     <td>
                         <TimePicker
                             id="Timepicker"

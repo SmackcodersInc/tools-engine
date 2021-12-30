@@ -121,7 +121,7 @@ export default class FileComponent extends Component {
                 <table className="form-table">
                     <tr>
                         <th style={{fontWeight: "bold"}} for="file">{this.state.fileFieldData.field_label}</th><br></br>                
-                        {(this.state.fileFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.fileFieldData.field_instructions}</p> : ""}
+                        {(this.state.fileFieldData.field_instructions) !== "" ? <td className="user_group_table_td"><p style={{color: "gray"}}>{this.state.fileFieldData.field_instructions}</p></td> : ""}
                         <td>
                             <input type="hidden" id="file-hidden" name={this.state.fileFieldData.field_name}  value={this.state.fileFieldData.field_value} ></input> 
                 

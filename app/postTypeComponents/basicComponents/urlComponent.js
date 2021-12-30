@@ -41,7 +41,7 @@ export default class UrlComponent extends Component {
             <table className="form-table">
                 <tr className="float-left">
                     <th style={{fontWeight: "bold"}} for="url">{this.state.urlFieldData.field_label}</th>                
-                    {(this.state.urlFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.urlFieldData.field_instructions}</p> : ""}
+                    {(this.state.urlFieldData.field_instructions) !== "" ? <td className="user_group_table_td"><p style={{color: "gray"}}>{this.state.urlFieldData.field_instructions}</p></td> : ""}
                     <td>
                         <input 
                             className="regular-text" 

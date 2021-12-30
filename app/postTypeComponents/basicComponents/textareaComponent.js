@@ -44,7 +44,7 @@ export default class TextAreaComponent extends Component {
             <table className="form-table">
                 <tr>
                     <th style={{fontWeight: "bold"}} for="textarea">{this.state.textareaFieldData.field_label}</th><br></br>                
-                    {(this.state.textareaFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.textareaFieldData.field_instructions}</p> : ""}
+                    {(this.state.textareaFieldData.field_instructions) !== "" ? <td className="user_group_table_td"><p style={{color: "gray"}}>{this.state.textareaFieldData.field_instructions}</p></td> : ""}
                     <td>
                         <textarea 
                             //rows="5" 

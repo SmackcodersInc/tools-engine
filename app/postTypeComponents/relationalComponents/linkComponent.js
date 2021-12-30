@@ -151,7 +151,7 @@ export default class LinkComponent extends Component {
             <table className="form-table">
                 <tr>
                     <th style={{fontWeight: "bold"}} for="link">{this.state.linkFieldLabel}</th>
-                    {(this.state.linkFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.linkFieldInstructions}</p> : ""}
+                    {(this.state.linkFieldInstructions) !== "" ? <td className="user_group_table_td"><p style={{color: "gray"}}>{this.state.linkFieldInstructions}</p></td> : ""}
                     <td>
                         <input type="hidden" id="link-hidden" name={this.state.linkFieldName}  value={JSON.stringify(this.state.linkFieldValue)}></input>
 

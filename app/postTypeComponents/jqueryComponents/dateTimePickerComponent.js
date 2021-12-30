@@ -56,7 +56,7 @@ export default class DateTimePickerComponent extends Component {
             <table className="form-table">
                 <tr>
                 <th style={{fontWeight: "bold"}} for="datetimepicker">{this.state.dateTimeFieldData.field_label}</th>
-                {(this.state.dateTimeFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.dateTimeFieldData.field_instructions}</p> : ""}
+                {(this.state.dateTimeFieldData.field_instructions) !== "" ? <td className="user_group_table_td"><p style={{color: "gray"}}>{this.state.dateTimeFieldData.field_instructions}</p></td> : ""}
                     <td>
                         <input type="hidden" id="datetimepicker-hidden" name={this.state.dateTimeFieldData.field_name}  value={moment(this.state.dateTimeFieldData.field_value).format('MM/DD/YYYY h:mm A')}></input>
                         <Datetime

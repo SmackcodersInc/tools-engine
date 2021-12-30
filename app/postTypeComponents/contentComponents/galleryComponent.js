@@ -480,7 +480,7 @@ export default class GalleryComponent extends Component {
                 <table className="form-table">
                     <tr>
                         <th style={{fontWeight: "bold"}} for="image">{this.state.galleryFieldData.field_label}</th><br></br>                
-                        {(this.state.galleryFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.galleryFieldData.field_instructions}</p> : ""}
+                        {(this.state.galleryFieldData.field_instructions) !== "" ? <td className="user_group_table_td"><p style={{color: "gray"}}>{this.state.galleryFieldData.field_instructions}</p></td> : ""}
                         <td>
                             <input type="hidden" id="image-hidden" name={this.state.galleryFieldData.field_name}  value={this.state.galleryFieldData.field_id} ></input> 
                 

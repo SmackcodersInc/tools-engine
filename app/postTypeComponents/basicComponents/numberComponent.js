@@ -79,7 +79,7 @@ export default class NumberComponent extends Component {
             <table className="form-table">
                 <tr>
                     <th style={{fontWeight: "bold"}} for="number">{this.state.numberFieldData.field_label}</th>                
-                    {(this.state.numberFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.numberFieldData.field_instructions}</p> : ""} 
+                    {(this.state.numberFieldData.field_instructions) !== "" ? <td className="user_group_table_td"><p style={{color: "gray"}}>{this.state.numberFieldData.field_instructions}</p></td> : ""} 
                     <td className={this.getClassName()}>
                     
                         {(this.state.numberFieldData.field_prepend) !== "" ?
@@ -114,11 +114,11 @@ export default class NumberComponent extends Component {
             <div className="tools-engine mb-3" id="number">
                 <label style={{fontWeight: "bold"}} for="number">{this.state.numberFieldData.field_label}</label>               
                 {(this.state.numberFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.numberFieldData.field_instructions}</p> : ""}             
-                <div className={this.getClassName()}>
+                <div className="">
                     
                     {(this.state.numberFieldData.field_prepend) !== "" ?
                         <div>
-                            <input className="form-control" type="text" placeholder={this.state.numberFieldData.field_prepend} style={{width: this.calculatePrependWidth(), textAlign: "center"}} disabled={true}/>
+                            <input className="form-control ram" type="text" placeholder={this.state.numberFieldData.field_prepend} style={{width: "100%", textAlign: "center"}} disabled={true}/>
                         </div>
                     : ""
                     }   
@@ -137,7 +137,7 @@ export default class NumberComponent extends Component {
                     
                     {(this.state.numberFieldData.field_append) !== "" ?
                         <div>
-                            <input className="form-control" type="text" placeholder={this.state.numberFieldData.field_append} style={{width: this.calculateAppendWidth(), textAlign: "center"}} disabled={true}/>
+                            <input className="form-control" type="text" placeholder={this.state.numberFieldData.field_append} style={{width: "100%", textAlign: "center"}} disabled={true}/>
                         </div>
                     : ""
                     }

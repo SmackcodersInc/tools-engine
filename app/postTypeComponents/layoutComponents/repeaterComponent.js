@@ -461,7 +461,7 @@ export default class RepeaterComponent extends Component {
                             : ""}
                             </span> */}
                     <th style={{fontWeight: "bold"}} for="text">{this.props.repeatFieldLabel} </th>                
-                    {(this.state.repeatFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.repeatFieldInstructions} ram</p> : ""}
+                    {(this.state.repeatFieldInstructions) !== "" ? <td className="user_group_table_td"><p style={{color: "gray"}}>{this.state.repeatFieldInstructions} ram</p></td> : ""}
                     <td>
                         <input type="hidden" id="repeater-hidden" name={this.state.repeatFieldName}  value={this.state.showRowArray.length}></input>
                         {(this.state.rep_showAdvancedView) ?

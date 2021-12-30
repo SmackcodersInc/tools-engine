@@ -126,14 +126,14 @@ export default class RadioButtonComponent extends Component {
             <table className="form-table">
                 <tr>
                     <th style={{fontWeight: "bold"}} for="radioButton">{this.state.radioButtonFieldData.field_label}</th>                
-                    {(this.state.radioButtonFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.radioButtonFieldData.field_instructions}</p> : ""}
+                    {(this.state.radioButtonFieldData.field_instructions) !== "" ? <td className="user_group_table_td"><p style={{color: "gray"}}>{this.state.radioButtonFieldData.field_instructions}</p></td> : ""}
                     <td>
                         <div className={`${(this.state.radioButtonFieldData.field_layout) == "true" ? "d-flex" : "radiobutton-layout"}`}>
                             {this.state.radioButtonFieldData.field_params.map(
                                 (field, index) => {
                                     return (
                                         (field !== '') ?
-                                        <div className="row">
+                                        <div className="row user_radio_btn">
                                             <input
                                                 type='radio'
                                                 id='radioButton'

@@ -144,7 +144,7 @@ frame.on('insert', function() {
                 <table className="form-table">
                     <tr>
                         <th style={{fontWeight: "bold"}} for="image">{this.state.imageFieldData.field_label}</th><br></br>                
-                        {(this.state.imageFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.imageFieldData.field_instructions}</p> : ""}
+                        {(this.state.imageFieldData.field_instructions) !== "" ? <td className="user_group_table_td"><p style={{color: "gray"}}>{this.state.imageFieldData.field_instructions}</p></td> : ""}
                         <td>
                             <input type="hidden" id="image-hidden" name={this.state.imageFieldData.field_name}  value={this.state.imageFieldData.field_value} ></input> 
                 

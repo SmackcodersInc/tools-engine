@@ -81,7 +81,7 @@ export default class OembedComponent extends Component {
             <table className="form-table">
                 <tr className="float-left">
                     <th style={{fontWeight: "bold"}} for="url">{this.state.oembedFieldData.field_label}</th>                
-                    {(this.state.oembedFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.oembedFieldData.field_instructions}</p> : ""}
+                    {(this.state.oembedFieldData.field_instructions) !== "" ? <td className="user_group_table_td"><p style={{color: "gray"}}>{this.state.oembedFieldData.field_instructions}</p></td> : ""}
                     <td>
                         <input 
                             className="regular-text" 

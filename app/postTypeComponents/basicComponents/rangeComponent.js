@@ -30,7 +30,7 @@ export default class RangeComponent extends Component {
                <label style={{fontWeight: "bold"}} for="range">{this.state.rangeFieldData.field_label}{(this.state.rangeFieldData.field_required) === true ? <span style={{color: "red"}}> *</span> : ""}</label><br></br>         
                {(this.state.rangeFieldData.field_required_alert) === true ? <div style={{borderLeft: '6px solid red',padding: '10px',backgroundColor: '#FDEDEC', /* Red */color: 'red',marginBottom: '15px',}}>{this.state.rangeFieldData.field_label} value is required</div> : ""}           
                 {(this.state.rangeFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.rangeFieldData.field_instructions}</p> : ""}
-                <div className="d-flex">
+                <div className="d-flex sama">
                     {(this.state.rangeFieldData.field_prepend) !== "" ?
                         <div className="mt-2 mr-2">{this.state.rangeFieldData.field_prepend}</div>
                     : ""
@@ -66,8 +66,8 @@ export default class RangeComponent extends Component {
             <table className="form-table">
                 <tr>
                     <th style={{fontWeight: "bold"}} for="range">{this.state.rangeFieldData.field_label}</th>                
-                    {(this.state.rangeFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.rangeFieldData.field_instructions}</p> : ""}
-                    <td className="d-flex">
+                    {(this.state.rangeFieldData.field_instructions) !== "" ? <td className="user_group_table_td"><p style={{color: "gray"}}>{this.state.rangeFieldData.field_instructions}</p></td> : ""}
+                    <td className="d-flex ramchan">
                         {(this.state.rangeFieldData.field_prepend) !== "" ?
                             <div className="mt-2 mr-2">{this.state.rangeFieldData.field_prepend}</div>
                         : ""
@@ -105,11 +105,12 @@ export default class RangeComponent extends Component {
             <div className="tools-engine mb-3" id="range">
                 <label style={{fontWeight: "bold"}} for="range">{this.state.rangeFieldData.field_label}</label>               
                 {(this.state.rangeFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.rangeFieldData.field_instructions}</p> : ""}
-                <div className="d-flex">
+                <div className="">
                     {(this.state.rangeFieldData.field_prepend) !== "" ?
-                        <div className="mt-2 mr-2">{this.state.rangeFieldData.field_prepend}</div>
+                        <div className="form-control" style={{width:"100%",textAlign:"center",background:"#e9ecef"}}>{this.state.rangeFieldData.field_prepend}</div>
                     : ""
                     }
+                    <div className="d-flex">
                     <input 
                         width="20" 
                         type="range" 
@@ -123,15 +124,16 @@ export default class RangeComponent extends Component {
                     />                
                     <input 
                         className="form-control ml-2" 
-                        type="number" style={{width:"3.9em"}} 
+                        type="number" style={{width:"100%"}} 
                         step={this.state.rangeFieldData.field_stepsize}
                         min={this.state.minimumRange} 
                         max={this.state.maximumRange} 
                         value={(this.state.rangeFieldData.field_value) !=0?this.state.rangeFieldData.field_value:''}  
                         onChange={(event)=>{this.state.rangeFieldData.field_value = event.target.value; this.setState({rangeFieldData: this.state.rangeFieldData}); }} 
                     />
+                    </div>
                     {(this.state.rangeFieldData.field_append) !== "" ?
-                        <div className="mt-2 ml-2">{this.state.rangeFieldData.field_append}</div>
+                        <div className="form-control" style={{width:"100%",textAlign:"center",background:"#e9ecef"}}>{this.state.rangeFieldData.field_append}</div>
                     : ""
                     }
                 </div>
