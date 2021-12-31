@@ -67,7 +67,14 @@ class SmackFieldRepeater
 					$field_value[] = get_term_meta( $get_term_id[1], $field_meta_key, true );
 				}
 				else{
+					if ($sub_field['type'] == 'relationship'){
+						$field_value[$i][] = get_post_meta( get_the_ID(), "wp-smack-". $extract_repeater_name[1]  . "_" . $i . "_postType_" . $sub_field['name'], false );
+						$field_value[$i][] = get_post_meta( get_the_ID(), "wp-smack-". $extract_repeater_name[1]  . "_" . $i . "_taxonomy_" . $sub_field['name'], false );
+						$field_value[$i][] = get_post_meta( get_the_ID(), "wp-smack-". $extract_repeater_name[1]  . "_" . $i . "_fieldFilter_" . $sub_field['name'], false );
+					}
+					else{
 					$field_value[] = get_post_meta( get_the_ID(), $field_meta_key, true );
+					}
 				}	
 			}
 

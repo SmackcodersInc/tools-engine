@@ -13,6 +13,9 @@ export default class ImageComponent extends Component {
     }
 
     runUploader(event, test) {
+
+        var imageTypes = test.state.imageFieldData.file_types.split(',');
+
         let frame
         event.preventDefault()
 
@@ -40,17 +43,21 @@ wp.media.view.MediaFrame.CustomMediaFrame = wp.media.view.MediaFrame.Post.extend
                 displayUserSettings: true,
             }),
         ]);
-        if (test.state.imageFieldData.field_library == 'UploadToPost'){
-            this.states.forEach(function( state ) {
-                var library = state.get( 'library' );
-                if ( library ) {
+        this.states.forEach(function( state ) {
+            var library = state.get( 'library' );
+            if ( library ) {
+                if (test.state.imageFieldData.field_library == 'UploadToPost'){
                     library.props.set( 'uploadedTo', wp.media.view.settings.post.id );
                     library.props.set( 'orderby', 'menuOrder' );
                     library.props.set( 'order', 'ASC' );
-                    /*library.props.set('type',test.state.imageFieldData.file_types);*/
                 }
-            });
-        }
+                else {
+                    library.props.set( 'orderby', 'menuOrder' );
+                    library.props.set( 'order', 'ASC' );
+                    library.props.set('type',imageTypes);
+                }
+            }
+        });
     },
     
  })
