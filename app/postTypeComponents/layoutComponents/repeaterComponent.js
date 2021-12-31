@@ -146,9 +146,6 @@ export default class RepeaterComponent extends Component {
     
     resultFunction(repeaterData, repeaterIndex, repeaterArrayIndex){
         var testarray = {};
- //	console.log('repeaterdata',repeaterData);
- //       console.log('repeaterIndex',repeaterIndex);
- //       console.log('repeaterArrayIndex',repeaterArrayIndex);
         var choices = [];
         var url = [];
         testarray = JSON.parse(this.props.repeatFieldFields)[repeaterIndex].data_params;
@@ -157,12 +154,6 @@ export default class RepeaterComponent extends Component {
         var id = this.state.repeatFieldFields[repeaterIndex].id;
         var getfieldtype = id.split('-');
         var innerfield = getfieldtype[3];
-   //     console.log('innerfield',innerfield);
-   //     console.log('value',value);
-   //     console.log('valueslength',value[0].length);
-        // if(testarray.field_value == undefined){
-        //     testarray.field_value = [];
-        // }
         if(Array.isArray(value)) {
             console.log("Test_Values",JSON.parse(this.props.repeatFieldFields)[repeaterIndex].data_params)
             if(value.length) {
@@ -172,12 +163,14 @@ export default class RepeaterComponent extends Component {
                         if(url.length) {
                             testarray.image_source = url[repeaterArrayIndex];
                         }
+                            testarray.field_value = value[repeaterArrayIndex];  
                     }
                     else if(innerfield == 'image') {
                         url = this.state.repeatFieldFields[repeaterIndex].data_params.field_url;
                         if(url.length){
                             testarray.field_url = url[repeaterArrayIndex];
                         }
+                            // testarray.field_value = value[repeaterArrayIndex];  
                     }
                     else if(innerfield == 'buttongroup'){
                         choices = repeaterData.field_params;
@@ -185,15 +178,18 @@ export default class RepeaterComponent extends Component {
                         value[repeaterArrayIndex] == lists['label'] ? lists['selected'] = true :
                         lists['selected'] = false);
                         testarray.field_params = repeaterData.field_params;
+                        testarray.field_value = value[repeaterArrayIndex];
                     }
                     else if(innerfield == 'file'){
                         testarray.file_name = repeaterData.file_name[repeaterArrayIndex];
                         testarray.file_link = repeaterData.file_link[repeaterArrayIndex];
                         testarray.file_size = repeaterData.file_size[repeaterArrayIndex];
                         testarray.file_title = repeaterData.file_title[repeaterArrayIndex];
+                        testarray.field_value = value[repeaterArrayIndex];
                     }
                     else if(innerfield == 'oEmbed'){
                         testarray.field_frame = repeaterData.field_frame[repeaterArrayIndex];
+                        testarray.field_value = value[repeaterArrayIndex];
                     }
                     else if(innerfield == 'radiobutton' || innerfield == 'user' || testarray.field_value[0].constructor === Array){
                         testarray.field_value = value[repeaterArrayIndex];
@@ -253,6 +249,20 @@ export default class RepeaterComponent extends Component {
                 else {
                     testarray.field_value = '';
                 }
+            }
+        }
+        if(innerfield == 'image') {
+            url = this.state.repeatFieldFields[repeaterIndex].data_params.field_url;
+            if(url[repeaterArrayIndex] !== undefined){
+                if(url.length){
+                    testarray.field_url = url[repeaterArrayIndex];
+                }
+            }
+            else{
+                testarray.file_name = '';
+                testarray.field_id = '';
+                testarray.field_url = '';
+                testarray.field_value = '';  
             }
         }
         return JSON.stringify(testarray);
