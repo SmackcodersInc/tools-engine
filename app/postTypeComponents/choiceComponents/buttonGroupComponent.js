@@ -50,7 +50,7 @@ export default class ButtonGroupComponent extends Component {
                                 (field['label'] !== '') ?
                                 <button
                                     type='button'
-                                    className={`btn btn-${(this.state.buttonGroupFieldData.field_params[index].selected) ? "primary" : ""}`}
+                                    className={`btn btn-${(this.state.buttonGroupFieldData.field_params[index].selected) ? "primary tools_engine_color" : ""}`}
                                     id='button-group'         
                                     onClick={(event)=>{ this.setSelectedButton(field, index) }}
                                 >
@@ -77,7 +77,7 @@ export default class ButtonGroupComponent extends Component {
                                         (field['label'] !== '') ?
                                         <button
                                             type='button'
-                                            className={`btn btn-${(this.state.buttonGroupFieldData.field_params[index].selected) ? "primary" : ""}`}
+                                            className={`btn btn-${(this.state.buttonGroupFieldData.field_params[index].selected) ? "primary tools_engine_color" : ""}`}
                                             id='button-group'         
                                             onClick={(event)=>{ this.setSelectedButton(field, index) }}
                                         >
@@ -105,7 +105,7 @@ export default class ButtonGroupComponent extends Component {
                                 (field['label'] !== '') ?
                                 <button
                                     type='button'
-                                    className={`btn btn-${(this.state.buttonGroupFieldData.field_params[index].selected) ? "primary" : ""}`}
+                                    className={`btn btn-${(this.state.buttonGroupFieldData.field_params[index].selected) ? "primary tools_engine_color" : ""}`}
                                     style= {{marginLeft:"10px"}}  
                                     id='button-group'         
                                     onClick={(event)=>{ this.setSelectedButton(field, index) }}
@@ -133,7 +133,7 @@ export default class ButtonGroupComponent extends Component {
                                         (field['label'] !== '') ?
                                         <button
                                             type='button'
-                                            className={`btn btn-${(this.state.buttonGroupFieldData.field_params[index].selected) ? "primary" : ""}`}
+                                            className={`btn btn-${(this.state.buttonGroupFieldData.field_params[index].selected) ? "primary tools_engine_color" : ""}`}
                                             id='button-group'         
                                             onClick={(event)=>{ this.setSelectedButton(field, index) }}
                                         >

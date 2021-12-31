@@ -74,7 +74,7 @@ export default class WysiwygComponent extends Component {
                     <div className="tools-engine mb-3 row" id="textarea">
                             <label className="mb-4 col-2" style={{fontWeight: "bold"}} for="textarea">{this.state.wysiwygFieldData.field_label}</label><br></br>                
                             {(this.state.wysiwygFieldData.field_instructions) !== "" ? <td className="user_group_table_td wysiwyg_td"><p style={{color: "gray"}}>{this.state.wysiwygFieldData.field_instructions}</p></td> : ""}
-                            <td><textarea 
+                            <td className="wysiwyg_align_md_scr"><textarea 
                                 className="form-control" 
                                 id={this.state.wysiwygFieldData.field_name} 
                                 name={this.state.wysiwygFieldData.field_name} 

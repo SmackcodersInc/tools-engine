@@ -589,7 +589,10 @@ div#tools-engine-textarea-iRL6d > .textarea-container > #textarea > #textarea,#t
   z-index: 2;
 }
 .css-1wa3eu0-placeholder{
-  width: 108%;
+  width: 127%;
+}
+.manage-column.column-name.column-primary.sortable.desc > a > span ,.manage-column.column-description.sortable.desc > a > span, .manage-column.column-slug.sorted.desc > a > span, .manage-column.column-posts.num.sortable.desc > a > span{
+  color: #0056b3;
 }
 .h2, h2 {
   font-size: 1.1rem;
@@ -737,9 +740,36 @@ overflow-y: scroll;
 min-width: 100%;
 max-width: 100%;
 }
-
+.table_relation_width{
+  width: 650px;
+}
+.btn.btn-primary.tools_engine_color{
+  background-color: #00a699;
+  border-color: #00a699;
+  color: #fff;
+}
+.btn-primary.tools_engine_color:not(:disabled):not(.disabled).active, .btn-primary.tools_engine_color:not(:disabled):not(.disabled):active, .show > .btn-primary.tools_engine_color.dropdown-toggle {
+  background-color: #00a699;
+}
+#poststuff .inside{
+  padding-bottom: 32px;
+}
 /* small screen lap responsive query */
 @media(min-width:1294px) and (max-width:1450px){
+  .group-container > .form-table > tr > .border.col-md-12 > div > #textarea > .user_group_table_td.wysiwyg_td{
+    margin-left: 70px !important;
+  }
+  .wysiwyg-container > div > #textarea > .user_group_table_td.wysiwyg_td {
+    margin-left: 39px !important;
+  }
+  .table_relation_width{
+    width: 435px;
+  }
+  .wysiwyg_align_md_scr{
+    width: 50%;
+    margin-left: 417px;
+    margin-top: -62px;
+  }
   .col-md-4.nopadding.left_align{
     margin-left: -15px!important;
   }
@@ -780,6 +810,9 @@ max-width: 100%;
   height: 100%;
   margin-top: -7px!important;
   color: white!important;
+}
+#slug > a > span {
+  color: #0056b3;
 }
 .fa_icon_deign_1{
   padding: 10px!important;
@@ -834,8 +867,11 @@ iframe{
 .user_group_table_td{
   width: 200px;
 }
-.user_group_table_td.wysiwyg_td{
-  margin-left: 32px;
+.group-container > .form-table > tr > .border.col-md-12 > div > #textarea > .user_group_table_td.wysiwyg_td{
+  margin-left: 32px!important;
+}
+.wysiwyg-container > div > #textarea > .user_group_table_td.wysiwyg_td{
+  /* margin-left: 0px; */
 }
 .form-table > tr.float-left{
   float: none!important;
