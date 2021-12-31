@@ -36,7 +36,7 @@ export default class UserComponent extends Component {
           <table className="form-table ">
                 <tr>
                   <th style={{fontWeight: "bold"}} for="user">{this.state.userFieldData.field_label}</th>
-                  {(this.state.userFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.userFieldData.field_instructions}</p> : ""}
+                  {(this.state.userFieldData.field_instructions) !== "" ? <td className="user_group_table_td"><p style={{color: "gray"}}>{this.state.userFieldData.field_instructions}</p></td> : ""}
                   <td>
                     <input type="hidden" id="user-hidden" name={this.state.userFieldData.field_name}  value={JSON.stringify(this.state.userFieldData.field_value)}></input>   
                     <Select

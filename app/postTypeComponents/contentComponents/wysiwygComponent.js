@@ -73,14 +73,14 @@ export default class WysiwygComponent extends Component {
                 <div className="">
                     <div className="tools-engine mb-3 row" id="textarea">
                             <label className="mb-4 col-2" style={{fontWeight: "bold"}} for="textarea">{this.state.wysiwygFieldData.field_label}</label><br></br>                
-                            {(this.state.wysiwygFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.wysiwygFieldData.field_instructions}</p> : ""}
-                            <textarea 
+                            {(this.state.wysiwygFieldData.field_instructions) !== "" ? <td className="user_group_table_td wysiwyg_td"><p style={{color: "gray"}}>{this.state.wysiwygFieldData.field_instructions}</p></td> : ""}
+                            <td className="wysiwyg_align_md_scr"><textarea 
                                 className="form-control" 
                                 id={this.state.wysiwygFieldData.field_name} 
                                 name={this.state.wysiwygFieldData.field_name} 
                                 value={this.state.wysiwygFieldData.field_value} 
                                 onChange={(event)=>{this.state.wysiwygFieldData.field_value = event.target.value; this.setState({wysiwygFieldData: this.state.wysiwygFieldData}); }}  
-                            />                
+                            />   </td>             
                     </div>
                 </div> 
                 : 
@@ -98,6 +98,22 @@ export default class WysiwygComponent extends Component {
                             />                
                     </div>
                 </div>
+                : (this.state.wysiwygFieldData.field_pagetype === "taxonomy-edit") ?
+                <table className="form-table">
+                <tr className="float-left">
+                <div className="tools-engine mb-3" id="textarea">
+                            <label className="mb-4 mt-1" style={{fontWeight: "bold"}} for="textarea">{this.state.wysiwygFieldData.field_label}</label><br></br>                
+                            {(this.state.wysiwygFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.wysiwygFieldData.field_instructions}</p> : ""}
+                            <textarea 
+                                className="form-control" 
+                                id={this.state.wysiwygFieldData.field_name} 
+                                name={this.state.wysiwygFieldData.field_name} 
+                                value={this.state.wysiwygFieldData.field_value} 
+                                onChange={(event)=>{this.state.wysiwygFieldData.field_value = event.target.value; this.setState({wysiwygFieldData: this.state.wysiwygFieldData}); }}  
+                            />                
+                    </div>
+                </tr>
+                </table>
                 : ""
             )
     }

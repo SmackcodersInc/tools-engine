@@ -41,7 +41,7 @@ export default class PageLinkComponent extends Component {
             <table className="form-table">
                   <tr>
                   <th style={{fontWeight: "bold"}} for="pagelink">{this.state.pagelinkFieldLabel}</th>
-                    {(this.state.pageLinkFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.pageLinkFieldInstructions}</p> : ""}
+                    {(this.state.pageLinkFieldInstructions) !== "" ? <td className="user_group_table_td"><p style={{color: "gray"}}>{this.state.pageLinkFieldInstructions}</p></td> : ""}
                     <td>
                       <input type="hidden" id="pagelink-hidden" name={this.state.pagelinkFieldName}  value={JSON.stringify(this.state.selectedOption)}></input>   
                       <Select

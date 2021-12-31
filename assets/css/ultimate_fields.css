@@ -245,9 +245,9 @@ label{
   /* max-width: ; */
   /* position: absolute; */
 }
-td > .regular-text{
-  /* width: 100%!important; */
-}
+/* td > .regular-text{
+  width: 100%!important;
+} */
 p.description > a, p.description > a:hover {
   color: #0056b3;
 }
@@ -258,9 +258,9 @@ p.description > a, p.description > a:hover {
 .tools-engine .react-datepicker-wrapper .react-datepicker__input-container {
   display: block;
 }
-.smack-field.smack-field-datetimepicker.smack-field-date-time-picker-2 > .smack-input > .smack-field.smack-field-colorpicker.smack-field-color-picker-3 > .smack-input > .smack-field.smack-field-oEmbed.smack-field-oembed-3 > .smack-input > #ultimate-xtydw > .inside > .smack-field.smack-field-gallery > .smack-input > .smack-field.smack-field-image > .smack-input > .smack-field.smack-field-email > .smack-input > .smack-field.smack-field-wysiwyg > .smack-input > #tools-engine-wysiwyg-eebuM {
-  /* width: 100%; */
-}
+/* .smack-field.smack-field-datetimepicker.smack-field-date-time-picker-2 > .smack-input > .smack-field.smack-field-colorpicker.smack-field-color-picker-3 > .smack-input > .smack-field.smack-field-oEmbed.smack-field-oembed-3 > .smack-input > #ultimate-xtydw > .inside > .smack-field.smack-field-gallery > .smack-input > .smack-field.smack-field-image > .smack-input > .smack-field.smack-field-email > .smack-input > .smack-field.smack-field-wysiwyg > .smack-input > #tools-engine-wysiwyg-eebuM {
+  width: 100%;
+} */
 .tools-engine .react-datepicker-popper .react-datepicker {
   width: 300px;
   border-color: #e8e8e8;
@@ -360,7 +360,7 @@ p.description > a, p.description > a:hover {
 }
 
 .link-url-element {
-  margin-left: 50px;
+  margin-left: 15px;
 }
 
 .link-text-element {
@@ -368,7 +368,7 @@ p.description > a, p.description > a:hover {
 }
 
 .link-checkbox-element {
-  margin-left: 100px;
+  margin-left: 20px;
 }
 
 .link-close-wrap{
@@ -579,9 +579,9 @@ div#tools-engine-wysiwyg-If8bk {
 div#tools-engine-textarea-iRL6d > .textarea-container > #textarea > #textarea,#tools-engine-textarea-YWZSF > .textarea-container > #textarea > #textarea ,#tools-engine-textarea-2ZHBA > .textarea-container > #textarea > #textarea{
   width: 100%;
 }
-#tools-engine-wysiwyg-rviiq,#tools-engine-wysiwyg-31VUY,#tools-engine-wysiwyg-uNMnc {
-  /* margin-left: -14px; */
-}
+/* #tools-engine-wysiwyg-rviiq,#tools-engine-wysiwyg-31VUY,#tools-engine-wysiwyg-uNMnc {
+  margin-left: -14px;
+} */
 .wp-editor-wrap{
   z-index: 1;
 }
@@ -589,7 +589,10 @@ div#tools-engine-textarea-iRL6d > .textarea-container > #textarea > #textarea,#t
   z-index: 2;
 }
 .css-1wa3eu0-placeholder{
-  width: 108%;
+  width: 127%;
+}
+.manage-column.column-name.column-primary.sortable.desc > a > span ,.manage-column.column-description.sortable.desc > a > span, .manage-column.column-slug.sorted.desc > a > span, .manage-column.column-posts.num.sortable.desc > a > span{
+  color: #0056b3;
 }
 .h2, h2 {
   font-size: 1.1rem;
@@ -699,11 +702,11 @@ input#customradio_options,input#customcheckbox_options{
 #radioButton > .d-flex > div > .btn.btn-dark,#checkbox > .checkbox-layout > div > .btn.btn-dark {
   height: 36px;
 }
-#checkbox > .d-flex > div {
-  /* display: flex;   */
-  /* flex-direction: row; */
-  /* justify-content: space-between; */
-}
+/* #checkbox > .d-flex > div {
+  display: flex;  
+  flex-direction: row;
+  justify-content: space-between;
+} */
 #radioButton > .d-flex > div > #customradio_options,#checkbox > .d-flex > div > #customcheckbox_options{
   height: 35px;
 }
@@ -713,6 +716,8 @@ input#customradio_options,input#customcheckbox_options{
 }
 #radioButton > .d-flex > .post_page_radio_btn{
   display: inline-block;
+  width: 20%;
+  min-width: 20%;
 }
 .check_btn_text_box > .btn.btn-dark{
   height: 35px;
@@ -735,9 +740,36 @@ overflow-y: scroll;
 min-width: 100%;
 max-width: 100%;
 }
-
+.table_relation_width{
+  width: 650px;
+}
+.btn.btn-primary.tools_engine_color{
+  background-color: #00a699;
+  border-color: #00a699;
+  color: #fff;
+}
+.btn-primary.tools_engine_color:not(:disabled):not(.disabled).active, .btn-primary.tools_engine_color:not(:disabled):not(.disabled):active, .show > .btn-primary.tools_engine_color.dropdown-toggle {
+  background-color: #00a699;
+}
+#poststuff .inside{
+  padding-bottom: 32px;
+}
 /* small screen lap responsive query */
 @media(min-width:1294px) and (max-width:1450px){
+  .group-container > .form-table > tr > .border.col-md-12 > div > #textarea > .user_group_table_td.wysiwyg_td{
+    margin-left: 70px !important;
+  }
+  .wysiwyg-container > div > #textarea > .user_group_table_td.wysiwyg_td {
+    margin-left: 39px !important;
+  }
+  .table_relation_width{
+    width: 435px;
+  }
+  .wysiwyg_align_md_scr{
+    width: 50%;
+    margin-left: 417px;
+    margin-top: -62px;
+  }
   .col-md-4.nopadding.left_align{
     margin-left: -15px!important;
   }
@@ -779,6 +811,9 @@ max-width: 100%;
   margin-top: -7px!important;
   color: white!important;
 }
+#slug > a > span {
+  color: #0056b3;
+}
 .fa_icon_deign_1{
   padding: 10px!important;
   background:#00a699;
@@ -813,14 +848,38 @@ max-width: 100%;
   top: -9999px;
   left: -9999px;
 }
-.border.repeated_Component_icons.rep_td{
-  /* display: flex;
+/* .border.repeated_Component_icons.rep_td{
+  display: flex;
   flex-direction: row;
-  justify-content: space-between; */
+  justify-content: space-between;
+} */
+
+
+iframe{
+  width:100%
 }
-
-
-
+/* .form-table td p {
+  margin-top: -20px !important;
+  margin-bottom: 0 !important;
+  position: absolute !important;
+  bottom: 72px;
+} */
+.user_group_table_td{
+  width: 200px;
+}
+.group-container > .form-table > tr > .border.col-md-12 > div > #textarea > .user_group_table_td.wysiwyg_td{
+  margin-left: 32px!important;
+}
+.wysiwyg-container > div > #textarea > .user_group_table_td.wysiwyg_td{
+  /* margin-left: 0px; */
+}
+.form-table > tr.float-left{
+  float: none!important;
+}
+#checkbox > .d-flex > div.post_check,.form-table > tr > td > .d-flex > div.post_check,.form-table > tr > td > .d-flex > .row.user_radio_btn{
+  width: 20%;
+  min-width: 20%;
+}
 .rep_td {
   /* Behave  like a "row" */
   border: none;

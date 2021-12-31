@@ -78,11 +78,11 @@ export default class TextComponent extends Component {
             <div className="tools-engine mb-3" id="text">
                 <label style={{fontWeight: "bold"}} for="text">{this.state.textFieldData.field_label}</label>               
                 {(this.state.textFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.textFieldData.field_instructions}</p> : ""}
-                <div className={this.getClassName()}>
+                <div className="">
                     
                     { (this.state.textFieldData.field_prepend !== "")   ?
                         <div>
-                            <input className="form-control" type="text" placeholder={this.state.textFieldData.field_prepend} style={{width: this.calculatePrependWidth(), textAlign: "center"}} disabled={true}/>
+                            <input className="form-control" type="text" placeholder={this.state.textFieldData.field_prepend} style={{width: "100%", textAlign: "center"}} disabled={true}/>
                         </div>
                     : ""
                     }
@@ -99,7 +99,7 @@ export default class TextComponent extends Component {
                     />  
                     {(this.state.textFieldData.field_append) !== "" ?
                         <div>
-                            <input className="form-control" type="text" placeholder={this.state.textFieldData.field_append} style={{width: this.calculateAppendWidth(), textAlign: "center"}} disabled={true}/>
+                            <input className="form-control" type="text" placeholder={this.state.textFieldData.field_append} style={{width: "100%", textAlign: "center"}} disabled={true}/>
                         </div>
                     : ""
                     }
@@ -110,7 +110,7 @@ export default class TextComponent extends Component {
             <table className="form-table">
                 <tr>
                     <th style={{fontWeight: "bold"}} for="text">{this.state.textFieldData.field_label}</th>                
-                    {(this.state.textFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.textFieldData.field_instructions}</p> : ""}
+                    {(this.state.textFieldData.field_instructions) !== "" ? <td className="user_group_table_td"><p style={{color: "gray"}}>{this.state.textFieldData.field_instructions}</p></td> : ""}
                     <td className={this.getClassName()}>
                         { (this.state.textFieldData.field_prepend !== "")   ?
                             <div>

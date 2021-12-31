@@ -64,7 +64,7 @@ export default class ColorPickerComponent extends Component {
             <table className="form-table">
                 <tr>
                     <th style={{fontWeight: "bold"}} for="colorpicker">{this.state.colorFieldData.field_label}</th>                
-                    {(this.state.colorFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.colorFieldData.field_instructions}</p> : ""}
+                    {(this.state.colorFieldData.field_instructions) !== "" ? <td className="user_group_table_td"><p style={{color: "gray"}}>{this.state.colorFieldData.field_instructions}</p></td> : ""}
                     <td>
                         <input type="text" style={{backgroundColor: this.state.colorFieldData.field_value, position: 'inherit', width:'5%'}}/>
                         <button className="colorpicker-select-button ml-2" type="button" style={{height:'30px'}} onClick={(event)=>{this.setState({showColorPicker: true}); }}>Select Color</button>                

@@ -564,7 +564,7 @@ export default class RelationshipComponent extends Component {
                                     <label for="search">Featured Image</label><br></br>
                                 </div> */}
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto">Minimum posts</label>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Post selection limit (min)</label>
                                     <input 
                                         className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                         type="number" 
@@ -580,7 +580,7 @@ export default class RelationshipComponent extends Component {
                                     </input>
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto">Maximum posts</label>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Post selection limit (max)</label>
                                     <input 
                                         className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                         type="number" 
@@ -973,7 +973,7 @@ export default class RelationshipComponent extends Component {
                                     </div>  
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto">Minimum posts</label>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Post Selection limit (min)</label>
                                     <input 
                                         className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                         type="number" 
@@ -989,7 +989,7 @@ export default class RelationshipComponent extends Component {
                                     </input>
                                 </div>
                                 <div className="form-group col-md-12 d-flex pl-0">
-                                    <label className="col-md-4 text-left ml-3 my-auto">Maximum posts</label>
+                                    <label className="col-md-4 text-left ml-3 my-auto">Post selection limit (max)</label>
                                     <input 
                                         className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                         type="number" 
@@ -1249,7 +1249,7 @@ export default class RelationshipComponent extends Component {
                                 </div>  
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto">Minimum posts</label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Post selection limit (min)</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                     type="number" 
@@ -1265,7 +1265,7 @@ export default class RelationshipComponent extends Component {
                                 </input>
                             </div>
                             <div className="form-group col-md-12 d-flex pl-0">
-                                <label className="col-md-4 text-left ml-3 my-auto">Maximum posts</label>
+                                <label className="col-md-4 text-left ml-3 my-auto">Post selection limit (max)</label>
                                 <input 
                                     className="form-control col-md-8 border-top-0 border-left-0 border-right-0" 
                                     type="number" 

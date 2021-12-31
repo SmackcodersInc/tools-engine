@@ -37,7 +37,7 @@ export default class PostObjectComponent extends Component {
           <table className="form-table">
             <tr>
               <th style={{fontWeight: "bold"}} for="postobject">{this.state.postobjectFieldData.field_label}</th>
-              {(this.state.postobjectFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.postobjectFieldData.field_instructions}</p> : ""}
+              {(this.state.postobjectFieldData.field_instructions) !== "" ? <td className="user_group_table_td"><p style={{color: "gray"}}>{this.state.postobjectFieldData.field_instructions}</p></td> : ""}
               <td>
                 <input type="hidden" id="postobject-hidden" name={this.state.postobjectFieldData.field_name}  value={JSON.stringify(this.state.postobjectFieldData.field_value)}></input>   
                 <Select

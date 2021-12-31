@@ -77,7 +77,7 @@ export default class EmailComponent extends Component {
             <table className="form-table ">
                 <tr>
                     <th style={{fontWeight: "bold"}} for="email">{this.state.emailFieldData.field_label}</th>                
-                    {(this.state.emailFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.emailFieldData.field_instructions}</p> : ""}
+                    {(this.state.emailFieldData.field_instructions) !== "" ? <td className="user_group_table_td"><p style={{color: "gray"}}>{this.state.emailFieldData.field_instructions}</p></td> : ""}
                     <td className={this.getClassName()}>
                         
                         {(this.state.emailFieldData.field_prepend) !== "" ?
@@ -109,11 +109,11 @@ export default class EmailComponent extends Component {
             <div className="tools-engine mb-3" id="email">
                 <label style={{fontWeight: "bold"}} for="email">{this.state.emailFieldData.field_label}</label>               
                 {(this.state.emailFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.emailFieldData.field_instructions}</p> : ""}
-                <div className={this.getClassName()}>
+                <div className="">
                     
                     {(this.state.emailFieldData.field_prepend) !== "" ?
                         <div>
-                            <input className="form-control" type="text" placeholder={this.state.emailFieldData.field_prepend} style={{width: this.calculatePrependWidth(), textAlign: "center"}} disabled={true}/>
+                            <input className="form-control" type="text" placeholder={this.state.emailFieldData.field_prepend} style={{width: "100%", textAlign: "center"}} disabled={true}/>
                         </div>
                     : ""
                     }
@@ -128,7 +128,7 @@ export default class EmailComponent extends Component {
                     /> 
                      {(this.state.emailFieldData.field_append) !== "" ?
                         <div>
-                            <input className="form-control" type="text" placeholder={this.state.emailFieldData.field_append} style={{width: this.calculateAppendWidth(), textAlign: "center"}} disabled={true}/>
+                            <input className="form-control" type="text" placeholder={this.state.emailFieldData.field_append} style={{width: "100%", textAlign: "center"}} disabled={true}/>
                         </div>
                     : ""
                     }

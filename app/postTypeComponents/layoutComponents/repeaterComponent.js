@@ -110,7 +110,6 @@ export default class RepeaterComponent extends Component {
 
     repeaterFunction(repeaterLabel, repeaterindex, repeaterArrayIndex){
         console.log("Repeater_Function",repeaterLabel.id)
-        if (repeaterLabel.id != null){
             return(
                 (repeaterLabel.id.includes("tools-engine-innerrepeater-textfield-")) ? <TextComponent textFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
                 (repeaterLabel.id.includes("tools-engine-innerrepeater-textarea-")) ? <TextAreaComponent textareaFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
@@ -142,8 +141,7 @@ export default class RepeaterComponent extends Component {
                 (repeaterLabel.id.includes("tools-engine-innerrepeater-gallery-")) ? <GalleryComponent galleryFieldParams={this.resultFunction(repeaterLabel.data_params, repeaterindex, repeaterArrayIndex)} /> :
     
                 ""  
-            )
-        }
+            )  
     }
     
     resultFunction(repeaterData, repeaterIndex, repeaterArrayIndex){
@@ -156,44 +154,64 @@ export default class RepeaterComponent extends Component {
         var id = this.state.repeatFieldFields[repeaterIndex].id;
         var getfieldtype = id.split('-');
         var innerfield = getfieldtype[3];
-        // if(testarray.field_value == undefined){
-        //     testarray.field_value = [];
-        // }
         if(Array.isArray(value)) {
             console.log("Test_Values",JSON.parse(this.props.repeatFieldFields)[repeaterIndex].data_params)
             if(value.length) {
-                if(value[repeaterArrayIndex] !== undefined) {
+                if(value[repeaterArrayIndex] !== undefined || (innerfield == 'checkbox' && Array.isArray(value[0]) == false)) {
                     if(innerfield == 'gallery') {
                         url = this.state.repeatFieldFields[repeaterIndex].data_params.image_source;
                         if(url.length) {
                             testarray.image_source = url[repeaterArrayIndex];
                         }
+                            testarray.field_value = value[repeaterArrayIndex];  
                     }
-                    if(innerfield == 'image') {
+                    else if(innerfield == 'image') {
                         url = this.state.repeatFieldFields[repeaterIndex].data_params.field_url;
                         if(url.length){
                             testarray.field_url = url[repeaterArrayIndex];
                         }
+                            // testarray.field_value = value[repeaterArrayIndex];  
                     }
-                    if(innerfield == 'buttongroup'){
+                    else if(innerfield == 'buttongroup'){
                         choices = repeaterData.field_params;
                         choices.map((lists) => 
                         value[repeaterArrayIndex] == lists['label'] ? lists['selected'] = true :
                         lists['selected'] = false);
                         testarray.field_params = repeaterData.field_params;
+                        testarray.field_value = value[repeaterArrayIndex];
                     }
-                    if(innerfield == 'file'){
+                    else if(innerfield == 'file'){
                         testarray.file_name = repeaterData.file_name[repeaterArrayIndex];
                         testarray.file_link = repeaterData.file_link[repeaterArrayIndex];
                         testarray.file_size = repeaterData.file_size[repeaterArrayIndex];
                         testarray.file_title = repeaterData.file_title[repeaterArrayIndex];
-                    }
-                    if(innerfield == 'oEmbed'){
-                        testarray.field_frame = repeaterData.field_frame[repeaterArrayIndex];
-                    }
-                    if(innerfield == 'radiobutton' || innerfield == 'user' || testarray.field_value[0].constructor === Array){
                         testarray.field_value = value[repeaterArrayIndex];
                     }
+                    else if(innerfield == 'oEmbed'){
+                        testarray.field_frame = repeaterData.field_frame[repeaterArrayIndex];
+                        testarray.field_value = value[repeaterArrayIndex];
+                    }
+                    else if(innerfield == 'radiobutton' || innerfield == 'user' || testarray.field_value[0].constructor === Array){
+                        testarray.field_value = value[repeaterArrayIndex];
+                    }
+                    else if(innerfield == 'checkbox'){
+                        if(Array.isArray(value[0])){
+                            testarray.field_value = value[repeaterArrayIndex];
+                        }
+                        else if(Array.isArray(value[0]) == false){
+                            testarray.field_value = [value[0]];
+                        }
+                        else{
+                            testarray.field_value = [value[repeaterArrayIndex]];
+                        }
+                       
+                    }
+                    else{
+                        testarray.field_value = value[repeaterArrayIndex];
+                    }
+                        
+                    
+                   
                 }
                 else {
                     if(repeaterData.field_null !== undefined && repeaterData.field_null == ''){
@@ -208,13 +226,14 @@ export default class RepeaterComponent extends Component {
                     }
                     else {
                         //Set default value for repeater inner fields
-                        // testarray.field_value = [];
+                        testarray.field_value = [];
                         if(innerfield == 'file'){
                             testarray.file_name = '';
                             testarray.file_link = '';
                             testarray.file_size = '';
                             testarray.file_title = '';
-                            testarray.file_types = '';
+                            // testarray.file_types = [];
+                            testarray.field_value = '';
                         }
                         if(innerfield == 'oEmbed'){
                             testarray.field_frame = '';
@@ -230,6 +249,20 @@ export default class RepeaterComponent extends Component {
                 else {
                     testarray.field_value = '';
                 }
+            }
+        }
+        if(innerfield == 'image') {
+            url = this.state.repeatFieldFields[repeaterIndex].data_params.field_url;
+            if(url[repeaterArrayIndex] !== undefined){
+                if(url.length){
+                    testarray.field_url = url[repeaterArrayIndex];
+                }
+            }
+            else{
+                testarray.file_name = '';
+                testarray.field_id = '';
+                testarray.field_url = '';
+                testarray.field_value = '';  
             }
         }
         return JSON.stringify(testarray);
@@ -326,24 +359,19 @@ export default class RepeaterComponent extends Component {
                                                         (rowindex == 0) ? 
                                                         // <td id={rowindex+1} className="border repeated_Component_icons rep_td" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "100%", textAlign: "center", verticalAlign: "middle"}}><span>{rowIndex + 1}</span></td> 
                                                         (!this.state.rep_showAdvancedView_1) ?
-                                                                <td id={rowIndex + 1} onClick={(event)=>{ 
-                                                                    this.setState({click_row: event.target.id});
-                                                                    this.setState({rep_showAdvancedView_1: false}); 
-                                                                }} className={`border repeated_Component_icons rep_td table_data_${rowIndex}`} id="foo" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "100%", textAlign: "center", verticalAlign: "middle"}}><span>{rowIndex + 1}</span></td>
-                                                            : (this.state.rep_showAdvancedView_1) ?
-                                                            <td id={rowIndex + 1} onClick={(event)=>{ 
-                                                                console.log(event.target.id);
-                                                                this.setState({click_row: event.target.id});
-                                                                this.setState({rep_showAdvancedView_1: true}); 
-                                                            }} className={`border repeated_Component_icons rep_td table_data_${rowIndex}`} style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "100%", textAlign: "center", verticalAlign: "middle"}}><span>{rowIndex + 1}</span></td>
-                                                            : ""
-                                                        :
-                                                        (this.state.repeatFieldsLength == rowindex + 1) ?
-                                                            <td id={rowindex+1} className="border repeated_Component_icons rep_td" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "100%", textAlign: "center", verticalAlign: "middle"}}><i className="fa fa-minus-circle" aria-hidden="true" onClick={(event) => {this.minusFunction(rowIndex)}}></i></td> 
-                                                        :
-                                                        (this.state.rep_showAdvancedView_1 && this.state.click_row == rowIndex + 1)  ?
-                                                        <td key={rowindex} className="border rep_td" style={{paddingTop:"7px", paddingBottom: "7px"}} for="text">{this.repeaterFunction(rowLabel, rowindex, rowIndex)}</td>  
-                                                        :""
+                                                        <td key={rowindex} onClick={(event)=>{this.setState({rep_showAdvancedView_1: true});}} className={`border repeated_Component_icons rep_td table_data_${rowIndex}`}   style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "100%", textAlign: "center", verticalAlign: "middle"}}><span>{rowIndex + 1}</span></td>
+                                                    : (this.state.rep_showAdvancedView_1) ?
+                                                    <td key={rowindex} onClick={(event)=>{ this.setState({rep_showAdvancedView_1: false}); }} className={`border repeated_Component_icons rep_td table_data_${rowIndex}`} style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "100%", textAlign: "center", verticalAlign: "middle"}}><span>{rowIndex + 1}</span></td>
+                                                    : ""
+                                                    :
+                                                    (this.state.repeatFieldsLength == rowindex + 1) ?
+                                                        <td key={rowindex} className="border repeated_Component_icons rep_td" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "100%", textAlign: "center", verticalAlign: "middle"}}><i className="fa fa-minus-circle" aria-hidden="true" onClick={(event) => {this.minusFunction(rowIndex)}}></i></td> 
+                                                    :
+
+                                                        
+                                                    (this.state.rep_showAdvancedView_1) ?
+                                                    <td key={rowindex} className="border rep_td" style={{paddingTop:"7px", paddingBottom: "7px"}} for="text">{this.repeaterFunction(rowLabel, rowindex, rowIndex)}</td>  
+                                                    :""
                                                     )
                                                 }) } 
                                             </tr>
@@ -409,15 +437,13 @@ export default class RepeaterComponent extends Component {
                                                     return(
                                                         (rowindex == 0) ? 
                                                         (!this.state.rep_showAdvancedView_1) ?
-                                                                <td id={rowIndex + 1} onClick={(event)=>{ 
-                                                                    this.setState({click_row: event.target.id});
-                                                                    this.setState({rep_showAdvancedView_1: false}); 
+                                                                <td key={rowindex} onClick={(event)=>{ 
+                                                                    this.setState({rep_showAdvancedView_1: true}); 
                                                                 }} className={`border repeated_Component_icons rep_td table_data_${rowIndex}`} id="foo" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "100%", textAlign: "center", verticalAlign: "middle"}}><span>{rowIndex + 1}</span></td>
                                                             : (this.state.rep_showAdvancedView_1) ?
-                                                            <td id={rowIndex + 1} onClick={(event)=>{ 
+                                                            <td key={rowindex} onClick={(event)=>{ 
                                                                 console.log(event.target.id);
-                                                                this.setState({click_row: event.target.id});
-                                                                this.setState({rep_showAdvancedView_1: true}); 
+                                                                this.setState({rep_showAdvancedView_1: false}); 
                                                             }} className={`border repeated_Component_icons rep_td table_data_${rowIndex}`} style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "100%", textAlign: "center", verticalAlign: "middle"}}><span>{rowIndex + 1}</span></td>
                                                             : ""
                                                         // <td key={rowindex} className="border repeated_Component_icons rep_td" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "100%", textAlign: "center", verticalAlign: "middle"}}><span>{rowIndex + 1}</span></td> 
@@ -425,7 +451,7 @@ export default class RepeaterComponent extends Component {
                                                         (this.state.repeatFieldsLength == rowindex + 1) ?
                                                             <td key={rowindex} className="border repeated_Component_icons rep_td" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "100%", textAlign: "center", verticalAlign: "middle"}}><i className="fa fa-minus-circle" aria-hidden="true" onClick={(event) => {this.minusFunction(rowIndex)}}></i></td> 
                                                         :
-                                                        (this.state.rep_showAdvancedView_1 && this.state.click_row == rowIndex + 1)  ?
+                                                        (this.state.rep_showAdvancedView_1)  ?
                                                         <td key={rowindex} className="border rep_td" style={{paddingTop:"7px", paddingBottom: "7px"}} for="text">{this.repeaterFunction(rowLabel, rowindex, rowIndex)}</td>  
                                                         :""
                                                     )
@@ -466,7 +492,7 @@ export default class RepeaterComponent extends Component {
                             : ""}
                             </span> */}
                     <th style={{fontWeight: "bold"}} for="text">{this.props.repeatFieldLabel} </th>                
-                    {(this.state.repeatFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.repeatFieldInstructions} ram</p> : ""}
+                    {(this.state.repeatFieldInstructions) !== "" ? <td className="user_group_table_td"><p style={{color: "gray"}}>{this.state.repeatFieldInstructions} ram</p></td> : ""}
                     <td>
                         <input type="hidden" id="repeater-hidden" name={this.state.repeatFieldName}  value={this.state.showRowArray.length}></input>
                         {(this.state.rep_showAdvancedView) ?
@@ -495,22 +521,20 @@ export default class RepeaterComponent extends Component {
                                                         (rowindex == 0) ? 
                                                         // <td key={rowindex} className="border repeated_Component_icons rep_td" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "100%", textAlign: "center", verticalAlign: "middle"}}><span>{rowIndex + 1}</span></td> 
                                                         (!this.state.rep_showAdvancedView_1) ?
-                                                                <td id={rowIndex + 1} onClick={(event)=>{ 
-                                                                    this.setState({click_row: event.target.id});
-                                                                    this.setState({rep_showAdvancedView_1: false}); 
+                                                                <td key={rowindex} onClick={(event)=>{ 
+                                                                    this.setState({rep_showAdvancedView_1: true}); 
                                                                 }} className={`border repeated_Component_icons rep_td table_data_${rowIndex}`} id="foo" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "100%", textAlign: "center", verticalAlign: "middle"}}><span>{rowIndex + 1}</span></td>
                                                             : (this.state.rep_showAdvancedView_1) ?
-                                                            <td id={rowIndex + 1} onClick={(event)=>{ 
+                                                            <td key={rowindex} onClick={(event)=>{ 
                                                                 console.log(event.target.id);
-                                                                this.setState({click_row: event.target.id});
-                                                                this.setState({rep_showAdvancedView_1: true}); 
+                                                                this.setState({rep_showAdvancedView_1: false}); 
                                                             }} className={`border repeated_Component_icons rep_td table_data_${rowIndex}`} style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "100%", textAlign: "center", verticalAlign: "middle"}}><span>{rowIndex + 1}</span></td>
                                                             : ""
                                                         :
                                                         (this.state.repeatFieldsLength == rowindex + 1) ?
                                                             <td key={rowindex} className="border repeated_Component_icons rep_td" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "100%", textAlign: "center", verticalAlign: "middle"}}><i className="fa fa-minus-circle" aria-hidden="true" onClick={(event) => {this.minusFunction(rowIndex)}}></i></td> 
                                                         :
-                                                        (this.state.rep_showAdvancedView_1 && this.state.click_row==rowIndex+1) ?
+                                                        (this.state.rep_showAdvancedView_1) ?
                                                         <td key={rowindex} className="border rep_td" style={{paddingTop:"7px", paddingBottom: "7px"}} for="text">{this.repeaterFunction(rowLabel, rowindex, rowIndex)}</td>  
                                                         :""
                                                     )
@@ -581,12 +605,19 @@ export default class RepeaterComponent extends Component {
                                                 {this.state.repeatFieldFields.map((rowLabel, rowindex) => {
                                                     return(
                                                         (rowindex == 0) ? 
-                                                        <td key={rowindex} className="border repeated_Component_icons rep_td" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "100%", textAlign: "center", verticalAlign: "middle"}}><span>{rowIndex + 1}</span></td> 
-                                                        :
-                                                        (this.state.repeatFieldsLength == rowindex + 1) ?
-                                                            <td key={rowindex} className="border repeated_Component_icons rep_td" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "100%", textAlign: "center", verticalAlign: "middle"}}><i className="fa fa-minus-circle" aria-hidden="true" onClick={(event) => {this.minusFunction(rowIndex)}}></i></td> 
-                                                        :
-                                                        <td key={rowindex} className="border rep_td" style={{paddingTop:"7px", paddingBottom: "7px"}} for="text">{this.repeaterFunction(rowLabel, rowindex, rowIndex)}</td>  
+                                                        // <td id={rowindex+1} className="border repeated_Component_icons rep_td" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "100%", textAlign: "center", verticalAlign: "middle"}}><span>{rowIndex + 1}</span></td> 
+                                                        (!this.state.rep_showAdvancedView_1) ?
+                                                        <td key={rowindex} onClick={(event)=>{this.setState({rep_showAdvancedView_1: true});}} className={`border repeated_Component_icons rep_td table_data_${rowIndex}`}   style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "100%", textAlign: "center", verticalAlign: "middle"}}><span>{rowIndex + 1}</span></td>
+                                                    : (this.state.rep_showAdvancedView_1) ?
+                                                    <td key={rowindex} onClick={(event)=>{ this.setState({rep_showAdvancedView_1: false}); }} className={`border repeated_Component_icons rep_td table_data_${rowIndex}`} style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "100%", textAlign: "center", verticalAlign: "middle"}}><span>{rowIndex + 1}</span></td>
+                                                    : ""
+                                                    :
+                                                    (this.state.repeatFieldsLength == rowindex + 1) ?
+                                                        <td key={rowindex} className="border repeated_Component_icons rep_td" style={{paddingTop:"7px", paddingBottom: "7px", maxWidth: "100%", textAlign: "center", verticalAlign: "middle"}}><i className="fa fa-minus-circle" aria-hidden="true" onClick={(event) => {this.minusFunction(rowIndex)}}></i></td> 
+                                                    :  
+                                                    (this.state.rep_showAdvancedView_1) ?
+                                                    <td key={rowindex} className="border rep_td" style={{paddingTop:"7px", paddingBottom: "7px"}} for="text">{this.repeaterFunction(rowLabel, rowindex, rowIndex)}</td>  
+                                                    :""
                                                     )
                                                 }) } 
                                             </tr>

@@ -55,7 +55,7 @@ export default class TrueFalseComponent extends Component {
             <table className="form-table">
                 <tr>
                     <th style={{fontWeight: "bold"}} for="checkbox">{this.state.trueFalseFieldData.field_label}</th>               
-                    {(this.state.trueFalseFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.trueFalseFieldData.field_instructions}</p> : ""}
+                    {(this.state.trueFalseFieldData.field_instructions) !== "" ? <td className="user_group_table_td"><p style={{color: "gray"}}>{this.state.trueFalseFieldData.field_instructions}</p></td> : ""}
                     <td>                        
                         <input type="hidden" id="true-false-hidden" name={this.state.trueFalseFieldData.field_name}  value={this.state.trueFalseFieldData.field_value} ></input> 
                         <div>

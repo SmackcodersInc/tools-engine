@@ -65,7 +65,7 @@ class SmackFieldHelper
         $all_post_titles = [];
         $final_array = [];
 		$temps = 0;
-
+		
 		$other_taxo = array('nav_menu','action-group','product_type','product_visibility','product_shipping_class','wpsc-variation','wpsc_log_type','post_format','link_category', 'revision', 'nav_menu_item', 'custom_css', 'customize_changeset', 'oembed_cache', 'user_request', 'wp_block', 'smack-field', 'tools-engine');
 		$get_all_post_types = get_post_types();	
 
@@ -83,6 +83,9 @@ class SmackFieldHelper
 			if(!in_array($post_types, $other_taxo)){
 				if($post_types == 'attachment'){
 					$all_post_titles = $wpdb->get_results("SELECT post_title, ID FROM {$wpdb->prefix}posts WHERE post_type = '$post_types' AND post_status = 'inherit' ", ARRAY_A);
+				}
+				else if($post_types == 'all'){
+					$all_post_titles = $wpdb->get_results("SELECT post_title, ID FROM {$wpdb->prefix}posts WHERE (post_type = 'post' OR post_type = 'page' OR post_type = 'product') AND post_status = 'publish' ", ARRAY_A);
 				}
 				else{
 					$all_post_titles = $wpdb->get_results("SELECT post_title, ID FROM {$wpdb->prefix}posts WHERE post_type = '$post_types' AND post_status = 'publish' ", ARRAY_A);
@@ -232,12 +235,19 @@ class SmackFieldHelper
 	public static function render_sub_fields($screen, $current_screen, $smack_field_name, $smack_field_label, $smack_field_value, $postID, $field, $page_type, $source){
 
 		$field[] = isset($array['default_value']) ? $array['default_value'] : '';
-		if($field['type'] == 'textfield' || $field['type'] == 'textarea' || $field['type'] =='number' || $field['type'] == 'email' || $field['type'] == 'url' || $field['type'] == 'colorpicker' || $field['type'] == 'range' || $field['type'] == 'radiobutton' || $field['type'] == 'truefalse' || $field['type'] == 'wysiwyg' || $field['type']=='oEmbed' || $field['type']=='password'){
+		if($field['type'] == 'textfield' || $field['type'] == 'textarea' || $field['type'] =='number' || $field['type'] == 'email' || $field['type'] == 'url' || $field['type'] == 'colorpicker' || $field['type'] == 'range' || $field['type'] == 'radiobutton' || $field['type'] == 'wysiwyg' || $field['type']=='oEmbed' || $field['type']=='password'){
 			if($smack_field_value == '' || empty($smack_field_value)){
 				$smack_field_value = isset($field['default_value'])?$field['default_value']:'';
 			}
 		}
-
+		if($field['type'] == 'truefalse'){
+			if($smack_field_value == ''){
+				$check = gettype($smack_field_value);
+				if($check == 'boolean'){
+					$smack_field_value = isset($field['default'])?$field['default']:'';
+				}
+			}
+		}
 		if($field['type'] == 'textfield' || $field['type'] == 'textarea' || $field['type'] =='number' || $field['type'] == 'email' || $field['type'] == 'url' || $field['type'] == 'password'){
 			$smack_field_placeholder = $field['placeholder'];
 		}
@@ -317,7 +327,7 @@ class SmackFieldHelper
 					if($field['type'] == 'pagelink'){
 						$smack_field_title = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $field_value ");
 					}
-					if($field['type'] == 'postobject'){
+					if($field['type'] == 'postobject'){				
 						if(is_numeric($field_value)) {
 							$smack_field_title = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $field_value ");
 						}

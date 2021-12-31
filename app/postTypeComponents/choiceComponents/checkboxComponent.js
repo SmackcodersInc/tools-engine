@@ -108,12 +108,12 @@ export default class CheckboxComponent extends Component {
                 {(this.state.checkboxFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.checkboxFieldData.field_instructions}</p> : ""}
                 <input type="hidden" id="checkbox-hidden" name={this.state.checkboxFieldData.field_name}  value={(this.state.checkboxFieldData.field_value.length > 0) ? JSON.stringify(this.state.checkboxFieldData.field_value) : " "} ></input>
 
-                <div className={`${(this.state.checkboxFieldData.field_layout) == "true" ? "d-flex" : "checkbox-layout"}`}>
+                <div className={`${(this.state.checkboxFieldData.field_layout) == "true" ? "d-flex RAM" : "checkbox-layout"}`}>
                     {this.state.checkboxFieldData.field_params.map(
                         (field, index) => {
                             return (
                                 (field !== '') ?
-                                <div>
+                                <div className="post_check">
                                     <input
                                         type='checkbox'
                                         id='checkbox'
@@ -188,7 +188,7 @@ export default class CheckboxComponent extends Component {
             <table className="form-table">
                 <tr>
                     <th style={{fontWeight: "bold"}} for="checkbox">{this.state.checkboxFieldData.field_label}</th>                
-                    {(this.state.checkboxFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.checkboxFieldData.field_instructions}</p> : ""}
+                    {(this.state.checkboxFieldData.field_instructions) !== "" ? <td className="user_group_table_td"><p style={{color: "gray"}}>{this.state.checkboxFieldData.field_instructions}</p></td> : ""}
                     <input type="hidden" id="checkbox-hidden" name={this.state.checkboxFieldData.field_name}  value={(this.state.checkboxFieldData.field_value.length > 0) ? JSON.stringify(this.state.checkboxFieldData.field_value) : " "} ></input>
                     <td>
                         <div className={`${(this.state.checkboxFieldData.field_layout) == "true" ? "d-flex" : "checkbox-layout"}`}>
@@ -196,7 +196,7 @@ export default class CheckboxComponent extends Component {
                                 (field, index) => {
                                     return (
                                         (field !== '') ?
-                                        <div>
+                                        <div className="post_check">
                                             <input
                                                 type='checkbox'
                                                 id='checkbox'

@@ -41,7 +41,7 @@ export default class SelectComponent extends Component {
             <table className="form-table">
                 <tr className="float-left">
                     <th style={{fontWeight: "bold"}} for="select">{this.state.selectFieldData.field_label}</th>                
-                    {(this.state.selectFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.selectFieldData.field_instructions}</p> : ""}
+                    {(this.state.selectFieldData.field_instructions) !== "" ? <td className="user_group_table_td"><p style={{color: "gray"}}>{this.state.selectFieldData.field_instructions}</p></td> : ""}
                     <td>
                         <input type="hidden" id="select-hidden" name={this.state.selectFieldData.field_name}  value={JSON.stringify(this.state.selectFieldData.field_value)}></input>   
                         <Select

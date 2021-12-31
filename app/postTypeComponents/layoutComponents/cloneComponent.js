@@ -156,7 +156,7 @@ export default class CloneComponent extends Component {
        
        <div className="tools-engine mb-3" id="text">
           <label style={{fontWeight: "bold"}} for="text">{this.props.cloneFieldLabel}</label><br></br>                
-          {(this.state.cloneFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.cloneFieldInstructions}</p> : ""}
+          {(this.state.cloneFieldInstructions) !== "" ? <td className="user_group_table_td"><p style={{color: "gray"}}>{this.state.cloneFieldInstructions}</p></td> : ""}
              {/* <div style={{border: "1px solid blue", width: "200px", height: "80px"}}></div>       */}
               <div className="border col-md-12">
                   {this.cloneFunction(this.state.cloneFieldFields)}   

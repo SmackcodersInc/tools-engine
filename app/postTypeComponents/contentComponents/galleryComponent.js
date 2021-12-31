@@ -454,53 +454,35 @@ export default class GalleryComponent extends Component {
             (this.state.galleryFieldData.field_pagetype ==="taxonomy") ?
                 <div className="tools-engine mb-3" id="image">
                     <label style={{fontWeight: "bold"}} for="image">{this.state.galleryFieldData.field_label}</label>
+                    {(this.state.galleryFieldData.field_required_alert) === true ? <div style={{borderLeft: '6px solid red',padding: '10px',backgroundColor: '#FDEDEC', /* Red */color: 'red',marginBottom: '15px',}}>{this.state.galleryFieldData.field_label} value is required</div> : ""}               
                     {(this.state.galleryFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.galleryFieldData.field_instructions}</p> : ""}
-                    
-                    <input type="hidden" id="image-hidden" name={this.state.galleryFieldData.field_name}  value={this.state.galleryFieldData.field_id} ></input> 
-                    {this.state.galleryFieldData.field_url === "" ?
-                        <img type="image" src={this.state.galleryFieldData.field_url}/>
-                    :
-                        <img type="image" style={{width: this.state.galleryFieldData.field_width}, {height: this.state.galleryFieldData.field_height}} src={this.state.galleryFieldData.field_url}/>
-                    }
 
-                    {this.state.galleryFieldData.field_url === "" ?
-                        <button className="image-button" style={{backgroundColor: "#00a699",color: "white"}} type="button" onClick={(event) => this.galleryRunUploader(event, this)}>Add Image</button>               
-                    :
-                        <button className="image-close-button" type="button"
-                            onClick={(event)=>{
-                                this.state.galleryFieldData.field_url = "";
-                                this.state.galleryFieldData.field_id = "";
-                                this.setState({galleryFieldData: this.state.galleryFieldData});
-                            }} 
-                        >Clear Image</button>               
-                    }
+                    <input type="hidden" id={this.state.galleryFieldData.field_hidden_id} name={this.state.galleryFieldData.field_name}  value={this.state.galleryFieldData.field_value} ></input> 
+                    
+                    <div class="galleryAppend" id={this.state.galleryFieldData.field_upload_id} style={{height: this.state.height, border: "#EEEEEE solid 1px"}}>
+                        
+                    </div> 
+                    
+                    <button className="image-button" style={{backgroundColor: "#00a699",color: "white"}} type="button" onClick={(event) => { this.galleryRunUploader(event, this); }}>Add to Gallery</button>               
+                    
+                    
                 </div>
             :
             (this.state.galleryFieldData.field_pagetype ==="user" || this.state.galleryFieldData.field_pagetype ==="taxonomy-edit") ?
                 <table className="form-table">
                     <tr>
-                        <th style={{fontWeight: "bold"}} for="image">{this.state.galleryFieldData.field_label}</th><br></br>                
-                        {(this.state.galleryFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.galleryFieldData.field_instructions}</p> : ""}
+                        <th style={{fontWeight: "bold"}} for="image">{this.state.galleryFieldData.field_label}</th><br></br>   
+                        {(this.state.galleryFieldData.field_required_alert) === true ? <div style={{borderLeft: '6px solid red',padding: '10px',backgroundColor: '#FDEDEC', /* Red */color: 'red',marginBottom: '15px',}}>{this.state.galleryFieldData.field_label} value is required</div> : ""}                            
+                        {(this.state.galleryFieldData.field_instructions) !== "" ? <td className="user_group_table_td"><p style={{color: "gray"}}>{this.state.galleryFieldData.field_instructions}</p></td> : ""}
                         <td>
-                            <input type="hidden" id="image-hidden" name={this.state.galleryFieldData.field_name}  value={this.state.galleryFieldData.field_id} ></input> 
-                
-                            {this.state.galleryFieldData.field_url === "" ?
-                                <img type="image" src={this.state.galleryFieldData.field_url}/>
-                            :
-                                <img type="image" style={{width: this.state.galleryFieldData.field_width}, {height: this.state.galleryFieldData.field_height}} src={this.state.galleryFieldData.field_url}/>
-                            }
-
-                            {this.state.galleryFieldData.field_url === "" ?
-                                <button className="image-button" style={{backgroundColor: "#00a699",color: "white"}} type="button" onClick={(event) => this.galleryRunUploader(event, this)}>Add Image</button>               
-                            :
-                                <button className="image-close-button" type="button"
-                                    onClick={(event)=>{
-                                        this.state.galleryFieldData.field_url = "";
-                                        this.state.galleryFieldData.field_id = "";
-                                        this.setState({galleryFieldData: this.state.galleryFieldData});
-                                    }} 
-                                >Clear Image</button>               
-                            }
+                        <input type="hidden" id={this.state.galleryFieldData.field_hidden_id} name={this.state.galleryFieldData.field_name}  value={this.state.galleryFieldData.field_value} ></input> 
+                    
+                    <div class="galleryAppend" id={this.state.galleryFieldData.field_upload_id} style={{height: this.state.height, border: "#EEEEEE solid 1px"}}>
+                        
+                    </div> 
+                    
+                    <button className="image-button" style={{backgroundColor: "#00a699",color: "white"}} type="button" onClick={(event) => { this.galleryRunUploader(event, this); }}>Add to Gallery</button>               
+                    
                         </td>
                     </tr>            
                 </table>   

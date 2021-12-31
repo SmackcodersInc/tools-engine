@@ -113,10 +113,10 @@ export default class RelationalComponent extends Component {
     }
 
     render() {
-
+    
         return(
             (this.state.relationalFieldPageType === "post") ?
-            <div className="tools-engine mb-3" style={{height:300}} id="relationship">
+            <div className="tools-engine mb-3" style={{height:"auto"}} id="relationship">
                <label style={{fontWeight: "bold"}} for="select">{this.state.relationalFieldLabel}{(this.state.relationalFieldLabel.field_required) === true ? <span style={{color: "red"}}> *</span> : ""}</label><br></br>         
                {(this.state.relationalFieldLabel.field_required_alert) === true ? <div style={{borderLeft: '6px solid red',padding: '10px',backgroundColor: '#FDEDEC', /* Red */color: 'red',marginBottom: '15px',}}>{this.state.relationalFieldLabel.field_label} value is required</div> : ""}
                 {(this.state.relationalFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.relationalFieldInstructions}</p> : ""}
@@ -157,7 +157,7 @@ export default class RelationalComponent extends Component {
                             className="col-4" 
                             classNamePrefix="select"
                             isMulti = {true}
-                            menuIsOpen={true}
+                            // menuIsOpen={true}
                             value={this.state.relationalFieldFilterValue}
                             maxMenuHeight={220}
                             //onChange={(value)=>{this.setState({relationalFieldFilterValue: value}); }}
@@ -183,11 +183,11 @@ export default class RelationalComponent extends Component {
             <table className="form-table">
                 <tr>
                     <th className="" style={{fontWeight: "bold"}} for="select">{this.state.relationalFieldLabel}</th><br></br>  
-                    {(this.state.relationalFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.relationalFieldInstructions}</p> : ""}
+                    {(this.state.relationalFieldInstructions) !== "" ? <td className="user_group_table_td"><p style={{color: "gray"}}>{this.state.relationalFieldInstructions}</p></td> : ""}
 
                     { (this.state.showMaximumAlertMessage) ? <p style={{color: "red"}}>Maximum Posts reached ( {this.state.relationalFieldMaximumPosts} values)</p> : ""}
                     <td>
-                        <table className="form-table" style={{height:300}}> 
+                        <table className="form-table table_relation_width" style={{height:"auto"}}> 
                             <tr>
                             <input type="hidden" id="relational-hidden" name={this.state.relationalFieldName}  value={JSON.stringify(this.state.relationalFieldFilterValue)}></input>   
                                 
@@ -247,7 +247,7 @@ export default class RelationalComponent extends Component {
             </table>  
             :
             (this.state.relationalFieldPageType === "taxonomy") ?
-            <div className="tools-engine mb-3" style={{height:300}} id="relationship">
+            <div className="tools-engine mb-3" style={{height:"auto"}} id="relationship">
                 <label style={{fontWeight: "bold"}} for="select">{this.state.relationalFieldLabel}</label>  
                 {(this.state.relationalFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.relationalFieldInstructions}</p> : ""}
 

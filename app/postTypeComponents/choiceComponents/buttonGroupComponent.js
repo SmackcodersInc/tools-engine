@@ -50,7 +50,7 @@ export default class ButtonGroupComponent extends Component {
                                 (field['label'] !== '') ?
                                 <button
                                     type='button'
-                                    className={`btn btn-${(this.state.buttonGroupFieldData.field_params[index].selected) ? "primary" : ""}`}
+                                    className={`btn btn-${(this.state.buttonGroupFieldData.field_params[index].selected) ? "primary tools_engine_color" : ""}`}
                                     id='button-group'         
                                     onClick={(event)=>{ this.setSelectedButton(field, index) }}
                                 >
@@ -67,7 +67,7 @@ export default class ButtonGroupComponent extends Component {
             <table className="form-table">
                 <tr>
                     <th style={{fontWeight: "bold"}} for="checkbox">{this.state.buttonGroupFieldData.field_label}</th><br></br>                
-                    {(this.state.buttonGroupFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.buttonGroupFieldData.field_instructions}</p> : ""}
+                    {(this.state.buttonGroupFieldData.field_instructions) !== "" ? <td className="user_group_table_td"><p style={{color: "gray"}}>{this.state.buttonGroupFieldData.field_instructions}</p></td> : ""}
                     <td>
                         <input type="hidden" id="button-group-hidden" name={this.state.buttonGroupFieldData.field_name}  value={this.state.buttonGroupFieldData.field_value}/>   
                         <div className= {`${(this.state.buttonGroupFieldData.field_layout) == "true" ? "btn-group ml-2" : "btn-group ml-2 btn-vertical"}`}>    
@@ -77,7 +77,7 @@ export default class ButtonGroupComponent extends Component {
                                         (field['label'] !== '') ?
                                         <button
                                             type='button'
-                                            className={`btn btn-${(this.state.buttonGroupFieldData.field_params[index].selected) ? "primary" : ""}`}
+                                            className={`btn btn-${(this.state.buttonGroupFieldData.field_params[index].selected) ? "primary tools_engine_color" : ""}`}
                                             id='button-group'         
                                             onClick={(event)=>{ this.setSelectedButton(field, index) }}
                                         >
@@ -105,7 +105,7 @@ export default class ButtonGroupComponent extends Component {
                                 (field['label'] !== '') ?
                                 <button
                                     type='button'
-                                    className={`btn btn-${(this.state.buttonGroupFieldData.field_params[index].selected) ? "primary" : ""}`}
+                                    className={`btn btn-${(this.state.buttonGroupFieldData.field_params[index].selected) ? "primary tools_engine_color" : ""}`}
                                     style= {{marginLeft:"10px"}}  
                                     id='button-group'         
                                     onClick={(event)=>{ this.setSelectedButton(field, index) }}
@@ -133,7 +133,7 @@ export default class ButtonGroupComponent extends Component {
                                         (field['label'] !== '') ?
                                         <button
                                             type='button'
-                                            className={`btn btn-${(this.state.buttonGroupFieldData.field_params[index].selected) ? "primary" : ""}`}
+                                            className={`btn btn-${(this.state.buttonGroupFieldData.field_params[index].selected) ? "primary tools_engine_color" : ""}`}
                                             id='button-group'         
                                             onClick={(event)=>{ this.setSelectedButton(field, index) }}
                                         >

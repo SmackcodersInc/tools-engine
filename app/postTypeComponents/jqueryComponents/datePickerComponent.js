@@ -54,7 +54,7 @@ export default class DatePickerComponent extends Component {
             <table className="form-table">
                 <tr>
                 <th style={{fontWeight: "bold"}} for="datepicker">{this.state.dateFieldData.field_label}</th>
-                {(this.state.dateFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.dateFieldData.field_instructions}</p> : ""}
+                {(this.state.dateFieldData.field_instructions) !== "" ? <td className="user_group_table_td"><p style={{color: "gray"}}>{this.state.dateFieldData.field_instructions}</p></td> : ""}
                 <td>
                     <input type="hidden" id="datepicker-hidden" name={this.state.dateFieldData.field_name}  value={moment(this.state.dateFieldData.field_value).format('YYYY/MM/DD')}></input>
                     <DatePicker

@@ -129,6 +129,7 @@ export default class TaxonomyComponent extends Component {
         var returndata = 
             <div>
                 <h6>{'Create Custom Term:'}</h6>
+                <div className="d-flex">
             <input type = "text" id = 'customtaxonomy' name = 'customtaxonomy'
             value = {this.state.customvalue}
             onChange={(event)=>{this.state.customvalue = event.target.value; this.setState({customvalue: this.state.customvalue}); }} 
@@ -136,6 +137,7 @@ export default class TaxonomyComponent extends Component {
             <button style={{backgroundColor: "#00a699",color: "white",marginLeft: "20px"}} type = 'button' name = "createTaxonomy" 
             className="btn btn-dark"
             onClick = {(event) => this.createNewTerms(event)}>{'Add'}</button>
+            </div>
             </div>
         return returndata;
     }
@@ -187,7 +189,7 @@ export default class TaxonomyComponent extends Component {
             <table className="form-table">
                 <tr>
                     <th style={{fontWeight: "bold"}} for="taxonomy">{this.state.taxonomyFieldData.field_label}</th>
-                    {(this.state.taxonomyFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.taxonomyFieldData.field_instructions}</p> : ""}
+                    {(this.state.taxonomyFieldData.field_instructions) !== "" ? <td className="user_group_table_td"><p style={{color: "gray"}}>{this.state.taxonomyFieldData.field_instructions}</p></td> : ""}
                     <td>
                         <input type="hidden" id="taxonomy-hidden" name={this.state.taxonomyFieldData.field_name}  value={(this.state.taxonomyFieldData.field_value.length > 0) ? JSON.stringify(this.state.taxonomyFieldData.field_value) : " "} ></input>
                         {(this.state.taxonomyFieldData.appearance == 'Radio Buttons') ? this.taxonomyRadioAppearance()
