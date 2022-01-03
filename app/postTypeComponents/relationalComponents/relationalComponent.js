@@ -8,11 +8,36 @@ export default class RelationalComponent extends Component {
 
     constructor(props) {
         super(props);
-        var relational_val = JSON.parse(this.props.relationalFieldValue);
+        var values = JSON.parse(this.props.relationalFieldValue);
+        var relational_val = [];
+        var post_val = [];
+        var taxo_val = [];
+        const filter_objects = [];
         if(Array.isArray(relational_val)){
-        if(relational_val.length && typeof relational_val[0][0] !== "undefined"){
+        if(values.length && typeof values[0][0] !== "undefined"){
             if(this.props.relationalrepeaterIndex !== undefined){
-                relational_val = relational_val[this.props.relationalrepeaterIndex];
+                    post_val = values[this.props.relationalrepeaterIndex][0];
+                    taxo_val = values[this.props.relationalrepeaterIndex][1];
+                    values[this.props.relationalrepeaterIndex][2].map(filter => {
+                        if (typeof (filter) === 'object'){
+                            filter_objects.push(Object.values(filter));
+                            relational_val = filter_objects.flat(Infinity);
+                        }
+                        else{
+                            var filterIndex = filter.length;
+                            relational_val = filter[filterIndex-1];
+                        }
+                    })
+            }
+            else {
+                values.map(vals => {
+                    post_val = vals[0];
+                    taxo_val = vals[1];
+                    vals[2].map( filter => {
+                        var filterIndex = filter.length;
+                        relational_val = filter[filterIndex-1];
+                    })
+                })
             }
         }
     }
@@ -23,10 +48,13 @@ export default class RelationalComponent extends Component {
             relationalFieldOptions: JSON.parse(this.props.relationalFieldOptions), 
             relationalFieldTaxos: JSON.parse(this.props.relationalFieldTaxos),
             relationalFieldFilters: JSON.parse(this.props.relationalFieldFilters),
-            relationalFieldTaxoValue: [],
-            relationalFieldPostValue: [],
+            relationalFieldPostValue: post_val,
+            relationalFieldTaxoValue: taxo_val,
             relationalFieldInstructions: this.props.relationalFieldInstructions, 
            // relationalFieldFilterValue: [{"label": "jiko", "value": "36860"}]
+           postTypeName : this.props.relationalFieldName.concat("_postType"),
+           TaxonomyName : this.props.relationalFieldName.concat("_taxonomy"),
+           FieldFilterName : this.props.relationalFieldName.concat("_fieldFilter"),
 
 	        showMaximumAlertMessage: false,
             relationalFieldMaximumPosts: this.props.relationalFieldMaximumPosts,
@@ -88,7 +116,7 @@ export default class RelationalComponent extends Component {
     
         return(
             (this.state.relationalFieldPageType === "post") ?
-            <div className="tools-engine mb-3" style={{height:300}} id="relationship">
+            <div className="tools-engine mb-3" style={{height:"auto"}} id="relationship">
                <label style={{fontWeight: "bold"}} for="select">{this.state.relationalFieldLabel}{(this.state.relationalFieldLabel.field_required) === true ? <span style={{color: "red"}}> *</span> : ""}</label><br></br>         
                {(this.state.relationalFieldLabel.field_required_alert) === true ? <div style={{borderLeft: '6px solid red',padding: '10px',backgroundColor: '#FDEDEC', /* Red */color: 'red',marginBottom: '15px',}}>{this.state.relationalFieldLabel.field_label} value is required</div> : ""}
                 {(this.state.relationalFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.relationalFieldInstructions}</p> : ""}
@@ -96,10 +124,12 @@ export default class RelationalComponent extends Component {
 		        { (this.state.showMaximumAlertMessage) ? <p style={{color: "red"}}>Maximum Posts reached ( {this.state.relationalFieldMaximumPosts} values)</p> : ""}
 
                     <div className="row pl-3">
-                    <input type="hidden" id="relational-hidden" name={this.state.relationalFieldName}  value={JSON.stringify(this.state.relationalFieldFilterValue)}></input>   
+                    <input type="hidden" id="relational-hidden" name={this.state.postTypeName}  value={JSON.stringify(this.state.relationalFieldPostValue)}></input>
+                    <input type="hidden" id="relational-hidden" name={this.state.TaxonomyName}  value={JSON.stringify(this.state.relationalFieldTaxoValue)}></input>
+                    <input type="hidden" id="relational-hidden" name={this.state.FieldFilterName}  value={JSON.stringify(this.state.relationalFieldFilterValue)}></input>   
                        
                         <Select
-                            //name={this.state.relationalFieldName}
+                            // name={this.state.relationalFieldName}
                             value={this.state.relationalFieldPostValue}
                             options={this.state.relationalFieldOptions}
                             isClearable = {true}
@@ -110,7 +140,7 @@ export default class RelationalComponent extends Component {
                             onChange={(value)=> {this.setState({relationalFieldPostValue: value}); this.selectedPostType(value)}}
                         />
                         <Select
-                           // name={this.state.relationalFieldName}
+                        //    name={this.state.relationalFieldName}
                             value={this.state.relationalFieldTaxoValue}
                             options={this.state.relationalFieldTaxos}
                             isClearable = {true}
@@ -121,7 +151,7 @@ export default class RelationalComponent extends Component {
                         />
                         
                         <Select
-                            //name={this.state.relationalFieldName}
+                            // name={this.state.relationalFieldName}
                             //value={this.state.relationalFieldFilterValue}
                             options={this.state.relationalFieldFilters}
                             className="col-4" 
@@ -157,7 +187,7 @@ export default class RelationalComponent extends Component {
 
                     { (this.state.showMaximumAlertMessage) ? <p style={{color: "red"}}>Maximum Posts reached ( {this.state.relationalFieldMaximumPosts} values)</p> : ""}
                     <td>
-                        <table className="form-table" style={{height:300}}> 
+                        <table className="form-table table_relation_width" style={{height:"auto"}}> 
                             <tr>
                             <input type="hidden" id="relational-hidden" name={this.state.relationalFieldName}  value={JSON.stringify(this.state.relationalFieldFilterValue)}></input>   
                                 
@@ -217,7 +247,7 @@ export default class RelationalComponent extends Component {
             </table>  
             :
             (this.state.relationalFieldPageType === "taxonomy") ?
-            <div className="tools-engine mb-3" style={{height:300}} id="relationship">
+            <div className="tools-engine mb-3" style={{height:"auto"}} id="relationship">
                 <label style={{fontWeight: "bold"}} for="select">{this.state.relationalFieldLabel}</label>  
                 {(this.state.relationalFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.relationalFieldInstructions}</p> : ""}
 

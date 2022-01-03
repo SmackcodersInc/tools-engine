@@ -1008,10 +1008,20 @@ public static function renderFieldWrap( $field, $element = 'div', $instruction =
 			}
 		}
 		else{
-			$smack_field_value = get_post_meta( get_the_ID(), $smack_field_name, true );
-			echo "</$inner_element>" . "\n";
-			echo "</$element>" . "\n";
-		}	
+			if ($field['type'] == 'relationship'){
+				$smack_field_value[0][] = get_post_meta( get_the_ID(), $smack_field_name."_postType", false );
+				$smack_field_value[0][] = get_post_meta( get_the_ID(), $smack_field_name."_taxonomy", false );
+				$smack_field_value[0][] = get_post_meta( get_the_ID(), $smack_field_name."_fieldFilter", false );
+			}
+			else {
+				$smack_field_value = get_post_meta( get_the_ID(), $smack_field_name, true );
+				echo "</$inner_element>" . "\n";
+				echo "</$element>" . "\n";
+			}
+		}
+
+		
+
 		self::$smackHelperInst->render_sub_fields($screen, $current_screen, $smack_field_name, $smack_field_label, $smack_field_value, $postID, $field, $page_type, 'via_post');
 		// echo "</$inner_element>" . "\n";
 		// echo "</$element>" . "\n";
@@ -1019,7 +1029,8 @@ public static function renderFieldWrap( $field, $element = 'div', $instruction =
 	}
 
 	public static function save_field_data( $post_id, $post ) {
-	
+		
+
 		if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) return;
 
 		// return if tools engine publish / update is clicked
@@ -1132,15 +1143,20 @@ public static function renderFieldWrap( $field, $element = 'div', $instruction =
 						$meta_key = self::$instance->getGroupMetaKey($all_post_values);
 						self::$instance->updateMetas($post_id, $meta_key, $result_array, $type);
 					}
-					elseif(strpos($_POST[$all_post_values], '[{\"label\":\"') !== false) {
+					elseif(strpos($_POST[$all_post_values], '[{\"label\":\"') !== false || strpos($_POST[$all_post_values], '{\"label\":\"') !== false) {
 						$result_array =  str_replace("\\" , '' , $_POST[$all_post_values]);
 						$result_array = json_decode($result_array, True);
-					
-						if($result_array[0]['value']){
-							$get_ids = array_column($result_array, 'value');
+
+						if ($result_array[0]){
+							if($result_array[0]['value']){
+								$get_ids = array_column($result_array, 'value');
+							}
+							elseif($result_array[0]['id']){
+								$get_ids = array_column($result_array, 'id');
+							}
 						}
-						elseif($result_array[0]['id']){
-							$get_ids = array_column($result_array, 'id');
+						else{
+							$get_ids = $result_array;
 						}
 						// self::$instance->updateMetas($post_id, $all_post_values, $get_ids, $type);
 						$meta_key = self::$instance->getGroupMetaKey($all_post_values);

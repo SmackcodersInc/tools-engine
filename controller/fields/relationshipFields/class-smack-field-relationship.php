@@ -25,6 +25,7 @@ class SmackFieldRelationship
 	}
 	
 	public function render_relationship_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source){
+		
 		$relational_id = "tools-engine-" . $field['field_index'];
 		$get_taxonomies = self::$helperInst->smack_get_taxonomies();
 		$get_filer_array = self::$helperInst->get_all_post_titles('relationship', $field['filter_by_post_type'], $field['filter_by_taxonomy']);
@@ -43,27 +44,25 @@ class SmackFieldRelationship
 
 		$temps = 0;
 		$field_arr = [];
-		if(!empty($smack_field_value) && is_array($smack_field_value)){
+
+		$inc = 0;
+		$filters[$inc] = [];
+		foreach($smack_field_value as $key_1 => $filter_vals){
 			global $wpdb;
-			foreach($smack_field_value as $field_value){
-				if(is_numeric($field_value)){
-				$get_field_title = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $field_value");
-				$field_arr[$temps]['label'] = $get_field_title;
-				$field_arr[$temps]['value'] = $field_value;
-				$temps++;
-				}
-			}
-			//For repeater
-			foreach($smack_field_value as $repkey => $field_value) {
-					if(is_array($field_value)) {
-						$temps = 0;
-						foreach($field_value as $id) {
-						$get_field_title = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $id");
-						$field_arr[$repkey][$temps]['label'] = $get_field_title;
-						$field_arr[$repkey][$temps]['value'] = $id;
-						$temps++;
+			foreach($filter_vals[2] as $key_2 => $valus){
+				$filter_Count = count($valus);
+				foreach($valus as $key_3 => $filter_val){
+					if(is_numeric($filter_val)){
+						$get_filter_title = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $filter_val");
+						if ($filter_Count === $inc){
+							$filters = [];
 						}
+						$filters[$inc]['label'] = $get_filter_title;
+						$filters[$inc]['value'] = $filter_val;
+						$smack_field_value[$key_1][2][$key_2][$key_3] = $filters;
+						$inc++;
 					}
+				}
 			}
 		}
 
@@ -86,7 +85,7 @@ class SmackFieldRelationship
 		$relational_field_array = array (
 			'field_name' => $smack_field_name,
 			'field_label' => $smack_field_label,
-			'field_value' => json_encode($field_arr),
+			'field_value' => json_encode($smack_field_value),
 			'field_required' => $field['required'],
 			'field_required_alert' => $required_message,
 			'field_instructions' => $smack_field_instructions,
@@ -106,7 +105,7 @@ class SmackFieldRelationship
 				data-params="<?php echo htmlspecialchars(json_encode($post_types), ENT_QUOTES, 'UTF-8'); ?>" 
 				data-name="<?php echo $smack_field_name ?>" 
 				data-label="<?php echo $smack_field_label ?>" 
-				data-value="<?php echo htmlspecialchars(json_encode($field_arr), ENT_QUOTES, 'UTF-8'); ?>" 
+				data-value="<?php echo htmlspecialchars(json_encode($smack_field_value), ENT_QUOTES, 'UTF-8'); ?>" 
 				data-instructions="<?php echo $smack_field_instructions ?>"
 				data-taxos="<?php echo htmlspecialchars(json_encode($get_taxonomies), ENT_QUOTES, 'UTF-8'); ?>"
 				data-filters="<?php echo htmlspecialchars(json_encode($get_filer_array), ENT_QUOTES, 'UTF-8'); ?>"
