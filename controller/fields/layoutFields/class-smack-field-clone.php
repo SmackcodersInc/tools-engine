@@ -85,11 +85,11 @@ class SmackFieldClone
         global $wpdb;
         $title = $field_group;
         $fields =array();
-        $check_for_field = $wpdb->get_results("SELECT post_content, id FROM {$wpdb->prefix}posts WHERE post_title ='$title'", ARRAY_A);
+        $check_for_field = $wpdb->get_results("SELECT post_content, id FROM {$wpdb->prefix}posts WHERE post_title ='$title' AND post_status='publish'", ARRAY_A);
         foreach($check_for_field as $field){
             $id = $field['id'];
         }
-        $all_fields = $wpdb->get_results("SELECT post_title FROM {$wpdb->prefix}posts WHERE post_parent ='$id'", ARRAY_A);
+        $all_fields = $wpdb->get_results("SELECT post_title FROM {$wpdb->prefix}posts WHERE post_parent ='$id' AND post_status='publish'", ARRAY_A);
         foreach($all_fields as $fieldtitle){
             $fields[] = $fieldtitle['post_title'];
         }
@@ -118,7 +118,7 @@ class SmackFieldClone
             }   
         }
         foreach($field_title as $title){
-            $check_for_field = $wpdb->get_results("SELECT post_content, id FROM {$wpdb->prefix}posts WHERE post_title ='$title'", ARRAY_A);
+            $check_for_field = $wpdb->get_results("SELECT post_content, id FROM {$wpdb->prefix}posts WHERE post_title ='$title' AND post_status='publish'", ARRAY_A);
             foreach($check_for_field as $fields){
                 
                 $post_content = unserialize($fields['post_content']);
@@ -150,19 +150,20 @@ class SmackFieldClone
     public function render_clone_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instruction, $smack_field_prepend, $smack_field_append, $page_type, $screen, $current_screen, $postID){
         $clonefields = $field['fields'];
         $label = array();
-if(is_array($clonefields)){	
-foreach($clonefields as $value){
-            $label[] =$value['label'];
-	}
-}
+        if(is_array($clonefields)){	
+            foreach($clonefields as $value){
+                $label[] =$value['label'];
+            }
+        }
         $fields_array = $this->smack_clone_fielddetails($label);
         $extract_clone_name = explode('wp-smack-', $smack_field_name);
         $sub_field_array = [];
-		$temp = 0;
+		$temp = 1;
         foreach($fields_array as $sub_field){
-            
+            $sub_field['name'] = explode('[',$sub_field['name']);
+            $sub_field['name'] = substr(end($sub_field['name']),0,-1);
 			$field_name = "wp-smack-cloneField--". $extract_clone_name[1] ."--". $sub_field['name'];
-			$field_meta_key =  "wp-smack-". $extract_clone_name[1];
+			$field_meta_key =  "wp-smack-". $extract_clone_name[1]."_" . $sub_field['name'];
             $display = $field['display'];
         
             $display_value =$display['label'];
@@ -184,28 +185,28 @@ foreach($clonefields as $value){
 			else{
 				$field_value = get_post_meta( get_the_ID(), $field_meta_key, true );
 			}	
-            $fieldval =array();
-            if($field_value != ''){
+           
+        //     $fieldval =array();
+        //     if($field_value != ''){
               
-                foreach($field_value as $key => $val){
-                    $fieldval[] =$val;
-                }
-            }
-           else{
-             $fieldval[$temp] = '';  
-            }
-		
-			$sub_field_array[$temp]['data_params'] =self::$smackHelperInst->render_sub_fields($screen, $current_screen, $field_name, $sub_field['label'], $fieldval[$temp], $postID, $sub_field, $page_type, 'via_group');
-            $sub_field_array[$temp]['id'] = "tools-engine-innerclone-" . $sub_field['type'];
+        //         foreach($field_value as $key => $val){
+        //             $fieldval[] =$val;
+        //         }
+        //     }
+        //    else{
+        //      $fieldval[$temp] = '';  
+        //     }
+            $sub_field_array[$temp]['id'] = "tools-engine-innerclone-" .$sub_field['type'];
+			$sub_field_array[$temp]['data_params'] =self::$smackHelperInst->render_sub_fields($screen, $current_screen, $field_name, $sub_field['label'], $field_value, $postID, $sub_field, $page_type, 'via_group');
+          
           
             $temp++;
 
 		}
-        $repeater_id = "tools-engine-" . $field['field_index'];
-       
+        $clone_id = "tools-engine-" . $field['field_index'];
         	?>
         <div 
-				id="<?php echo $repeater_id ?>"  
+				id="<?php echo $clone_id ?>"  
 				data-label="<?php echo $smack_field_label ?>" 
                 data-display = "<?php echo $display_value ?>"
 				data-name="<?php echo $smack_field_name ?>" 

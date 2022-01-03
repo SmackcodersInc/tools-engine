@@ -729,7 +729,7 @@ class FieldGroup
 		global $wpdb;
 		$name = sanitize_text_field($_POST['name']);
 		$newvalue = sanitize_text_field($_POST['new_option']);
-		if(strstr($name,'groupField') || strstr($name,'repeaterField')) {
+		if(strstr($name,'groupField') || strstr($name,'repeaterField') || strstr($name,'cloneField')) {
 			$getname = explode('--',$name);
 			$name = $getname[2];
 			if(strstr($name,'__')){
