@@ -79,11 +79,31 @@ class SmackFieldGroup
 			$field_meta_key =  "wp-smack-". $extract_group_name[1]  . "_" .  $sub_field['name'];
 			if($screen == 'user'){
 				global $user_id;
-				$field_value = get_user_meta( $user_id, $field_meta_key, true );
+				if ($sub_field['type'] == 'relationship'){
+					$field_value[$index][] = get_user_meta( user_id, $smack_field_name."_".$sub_field['_name']."_postType", false );
+					$field_value[$index][] = get_user_meta( user_id, $smack_field_name."_".$sub_field['_name']."_taxonomy", false );
+					$field_value[$index][] = get_user_meta( user_id, $smack_field_name."_".$sub_field['_name']."_fieldFilter", false );
+
+					$index++;
+
+				}
+				else{
+					$field_value = get_user_meta( $user_id, $field_meta_key, true );
+				}
 			}
 			elseif($screen == 'taxonomy'){
 				$get_term_id = explode('term_', $postID);
-				$field_value = get_term_meta( $get_term_id[1], $field_meta_key, true );
+				if ($sub_field['type'] == 'relationship'){
+					$field_value[$index][] = get_term_meta( $get_term_id[1], $smack_field_name."_".$sub_field['_name']."_postType", false );
+					$field_value[$index][] = get_term_meta( $get_term_id[1], $smack_field_name."_".$sub_field['_name']."_taxonomy", false );
+					$field_value[$index][] = get_term_meta( $get_term_id[1], $smack_field_name."_".$sub_field['_name']."_fieldFilter", false );
+
+					$index++;
+
+				}
+				else{
+					$field_value = get_term_meta( $get_term_id[1], $field_meta_key, true );
+				}
 			}
 			else{
 				if ($sub_field['type'] == 'relationship'){

@@ -42,26 +42,38 @@ class SmackFieldRelationship
 			}
 		}
 
-		$temps = 0;
-		$field_arr = [];
+		$index = 0;
+		$post_value = array();
+		foreach($smack_field_value as $post_values){
+			$post_value[$index] = $post_values[0][0];
+			$index++;
+		}
 
-		$inc = 0;
-		$filters[$inc] = [];
-		foreach($smack_field_value as $key_1 => $filter_vals){
+		$index_1 = 0;
+		$taxo_value = array();
+		foreach($smack_field_value as $taxo_values){
+			$taxo_value[$index_1] = $taxo_values[1][0];
+			$index_1++;
+		}
+
+		$index_2 = 0;
+		$temps_2 = 0;
+		$filter_value = array();
+		$sorted_filter = array();
+		foreach($smack_field_value as $fields_value){
 			global $wpdb;
-			foreach($filter_vals[2] as $key_2 => $valus){
-				$filter_Count = count($valus);
-				foreach($valus as $key_3 => $filter_val){
-					if(is_numeric($filter_val)){
-						$get_filter_title = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $filter_val");
-						if ($filter_Count === $inc){
-							$filters = [];
-						}
-						$filters[$inc]['label'] = $get_filter_title;
-						$filters[$inc]['value'] = $filter_val;
-						$smack_field_value[$key_1][2][$key_2][$key_3] = $filters;
-						$inc++;
-					}
+			foreach($fields_value[2] as $values){
+				$index_2 = 0;
+				foreach ($values as $vals){
+					$get_filter_title = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $vals");
+					$filter_value[$index_2]['label'] = $get_filter_title;
+					$filter_value[$index_2]['value'] = $vals;
+					$index_2++;
+				}
+				if (!empty($filter_value)){
+					$sorted_filter[$temps_2] = $filter_value;
+					$temps_2++;
+					$filter_value = [];
 				}
 			}
 		}
@@ -85,7 +97,9 @@ class SmackFieldRelationship
 		$relational_field_array = array (
 			'field_name' => $smack_field_name,
 			'field_label' => $smack_field_label,
-			'field_value' => json_encode($smack_field_value),
+			'post_value' => json_encode($post_value),
+			'taxo_value' => json_encode($taxo_value),
+			'filter_values' => json_encode($sorted_filter),
 			'field_required' => $field['required'],
 			'field_required_alert' => $required_message,
 			'field_instructions' => $smack_field_instructions,
@@ -105,7 +119,9 @@ class SmackFieldRelationship
 				data-params="<?php echo htmlspecialchars(json_encode($post_types), ENT_QUOTES, 'UTF-8'); ?>" 
 				data-name="<?php echo $smack_field_name ?>" 
 				data-label="<?php echo $smack_field_label ?>" 
-				data-value="<?php echo htmlspecialchars(json_encode($smack_field_value), ENT_QUOTES, 'UTF-8'); ?>" 
+				post-value="<?php echo htmlspecialchars(json_encode($post_value), ENT_QUOTES, 'UTF-8'); ?>"
+				taxo-value="<?php echo htmlspecialchars(json_encode($taxo_value), ENT_QUOTES, 'UTF-8'); ?>"
+				filter-values="<?php echo htmlspecialchars(json_encode($sorted_filter), ENT_QUOTES, 'UTF-8'); ?>"
 				data-instructions="<?php echo $smack_field_instructions ?>"
 				data-taxos="<?php echo htmlspecialchars(json_encode($get_taxonomies), ENT_QUOTES, 'UTF-8'); ?>"
 				data-filters="<?php echo htmlspecialchars(json_encode($get_filer_array), ENT_QUOTES, 'UTF-8'); ?>"

@@ -60,11 +60,25 @@ class SmackFieldRepeater
 				
 				if($screen == 'user'){
 					global $user_id;
-					$field_value[] = get_user_meta( $user_id, $field_meta_key, true );
+					if ($sub_field['type'] == 'relationship'){
+						$field_value[$i][] = get_user_meta( $user_id, "wp-smack-". $extract_repeater_name[1]  . "_" . $i . "_postType_" . $sub_field['name'], false );
+						$field_value[$i][] = get_user_meta( $user_id, "wp-smack-". $extract_repeater_name[1]  . "_" . $i . "_taxonomy_" . $sub_field['name'], false );
+						$field_value[$i][] = get_user_meta( $user_id, "wp-smack-". $extract_repeater_name[1]  . "_" . $i . "_fieldFilter_" . $sub_field['name'], false );
+					}
+					else{
+						$field_value[] = get_user_meta( $user_id, $field_meta_key, true );
+					}
 				}
 				elseif($screen == 'taxonomy'){
 					$get_term_id = explode('term_', $postID);
-					$field_value[] = get_term_meta( $get_term_id[1], $field_meta_key, true );
+					if ($sub_field['type'] == 'relationship'){
+						$field_value[$i][] = get_term_meta( $get_term_id[1], "wp-smack-". $extract_repeater_name[1]  . "_" . $i . "_postType_" . $sub_field['name'], false );
+						$field_value[$i][] = get_term_meta( $get_term_id[1], "wp-smack-". $extract_repeater_name[1]  . "_" . $i . "_taxonomy_" . $sub_field['name'], false );
+						$field_value[$i][] = get_term_meta( $get_term_id[1], "wp-smack-". $extract_repeater_name[1]  . "_" . $i . "_fieldFilter_" . $sub_field['name'], false );
+					}
+					else{
+						$field_value[] = get_term_meta( $get_term_id[1], $field_meta_key, true );
+					}
 				}
 				else{
 					if ($sub_field['type'] == 'relationship'){
@@ -80,6 +94,7 @@ class SmackFieldRepeater
 
 			$sub_field_array[$temp]['id'] = "tools-engine-innerrepeater-" . $sub_field['field_index'];
 			$sub_field_array[$temp]['data_params'] = self::$smackHelperInst->render_sub_fields($screen, $current_screen, $field_name, $sub_field['label'], $field_value, $postID, $sub_field, $page_type, 'via_group');
+
 		
 			$temp++;
 		}

@@ -998,12 +998,26 @@ public static function renderFieldWrap( $field, $element = 'div', $instruction =
 		}
 		if($page_type == 'user'){
 			global $user_id;
-			$smack_field_value = get_user_meta( $user_id, $smack_field_name, true );
+			if ($field['type'] == 'relationship'){
+				$smack_field_value[0][] = get_user_meta( $user_id, $smack_field_name."_postType", false );
+				$smack_field_value[0][] = get_user_meta( $user_id, $smack_field_name."_taxonomy", false );
+				$smack_field_value[0][] = get_user_meta( $user_id, $smack_field_name."_fieldFilter", false );
+			}
+			else {
+				$smack_field_value = get_user_meta( $user_id, $smack_field_name, true );
+			}
 		}
 		elseif($screen == 'taxonomy'){
-			 $get_term_id = explode('term_', $postID);
-			 $smack_field_value = get_term_meta( $get_term_id[1], $smack_field_name, true );
-			 if($smack_field_value == false){
+			$get_term_id = explode('term_', $postID);
+			if ($field['type'] == 'relationship'){
+				$smack_field_value[0][] = get_term_meta( $get_term_id[1], $smack_field_name."_postType", false );
+				$smack_field_value[0][] = get_term_meta( $get_term_id[1], $smack_field_name."_taxonomy", false );
+				$smack_field_value[0][] = get_term_meta( $get_term_id[1], $smack_field_name."_fieldFilter", false );
+			}
+			else {
+				$smack_field_value = get_term_meta( $get_term_id[1], $smack_field_name, true );
+			}
+			if($smack_field_value == false){
 				$smack_field_value= "";
 			}
 		}
@@ -1158,6 +1172,7 @@ public static function renderFieldWrap( $field, $element = 'div', $instruction =
 						else{
 							$get_ids = $result_array;
 						}
+
 						// self::$instance->updateMetas($post_id, $all_post_values, $get_ids, $type);
 						$meta_key = self::$instance->getGroupMetaKey($all_post_values);
 						self::$instance->updateMetas($post_id, $meta_key, $get_ids, $type);
@@ -1204,6 +1219,7 @@ public static function renderFieldWrap( $field, $element = 'div', $instruction =
 
 	public function updateMetas($post_id, $meta_key, $meta_value, $type){
 		if($type == 'post'){
+
 			update_post_meta($post_id, $meta_key, $meta_value);
 		}
 		elseif($type == 'user'){

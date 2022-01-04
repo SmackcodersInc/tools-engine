@@ -105,7 +105,9 @@ export default class GroupComponent extends Component {
             <RelationalComponent
                 relationalFieldName={groupFields.field_name}
                 relationalFieldLabel={groupFields.field_label}
-                relationalFieldValue={groupFields.field_value}
+                relationalPostValue={groupFields.post_value}
+                relationalTaxoValue={groupFields.taxo_value}
+                relationalFilterValue={groupFields.filter_values}
                 relationalFieldOptions={groupFields.field_options}
                 relationalFieldTaxos={groupFields.field_taxos}
                 relationalFieldFilters={groupFields.field_filters}

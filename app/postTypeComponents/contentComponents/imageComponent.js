@@ -9,7 +9,6 @@ export default class ImageComponent extends Component {
         this.state = {
             imageFieldData: JSON.parse(this.props.imageFieldParams),
         }  
-        console.log('Image_Field_Value',this.state)
     }
 
     runUploader(event, test) {

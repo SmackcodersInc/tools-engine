@@ -23,6 +23,7 @@ class SmackFieldSelect
 	}
 
 	public function render_select_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source){
+		
 		$select_id = "tools-engine-" . $field['field_index'];
 		$current_screen = get_current_screen();
 		if (strpos($field['choices'], '<br />') !== false) {
@@ -38,6 +39,20 @@ class SmackFieldSelect
 			$temp++;
 		}
 
+		$default_value = explode("\n", $field['default_value']);
+
+		$default_array = array();
+		if (!($default_value === null) && is_array($default_value)){
+			$inc = 0;
+			foreach($default_value as $default){
+				if (!empty($default) ){
+					$default_array[$inc]['label'] = $default;
+					$default_array[$inc]['value'] = $default;
+					$inc++;
+				}
+			}
+		}
+		
 		if(!empty($field['default_value']) && empty($smack_field_value)){
 			$smack_field_value = explode("\n", $field['default_value']);
 		}
@@ -56,8 +71,11 @@ class SmackFieldSelect
 						$field_arrays[$stemp]['value'] = $value;
 						$stemp++;
 					}
-					$field_array[$tem]=$field_arrays;
-					$tem++;	
+					if (!empty($field_arrays)){
+						$field_array[$tem]=$field_arrays;
+						$tem++;	
+						$field_arrays = [];
+					}
 				}
 				else if (strpos($field_value, 'label') !== false) {
 					$value = explode('"',$field_value);
@@ -67,7 +85,6 @@ class SmackFieldSelect
 				}
 	
 				else{
-				
 						$field_array[$temps]['label'] = $field_value;
 						$field_array[$temps]['value'] = $field_value;
 						$temps++;			
@@ -127,6 +144,7 @@ class SmackFieldSelect
 			'field_name' => $smack_field_name,
 			'field_label' => $smack_field_label,
 			'field_value' => $field_array,
+			'default_value' => $default_array,
 			'field_required' => $field['required'],
 			'field_required_alert' => $required_message,
 			'field_instructions' => $smack_field_instructions,
@@ -134,6 +152,7 @@ class SmackFieldSelect
 			'field_params' => $select_choices,
 			'field_pagetype' => $page_type
 		);
+
 		if($source == 'via_group'){
 			return $select_field_array;
 		}
