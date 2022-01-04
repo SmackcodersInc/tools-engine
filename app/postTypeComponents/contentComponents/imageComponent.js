@@ -72,18 +72,15 @@ wp.media.view.MediaFrame.CustomMediaFrame = wp.media.view.MediaFrame.Post.extend
         }
     }*/
 });
-//console.log('inside frame',frame);
 
 frame.on('insert', function() {
    /* toolbar = frame.content.get().toolbar;
-    console.log('inside frame on event',toolbar);
     var filters = toolbar.get('filters');
-    console.log('filters data',filters);
-    console.log('filters filters dara',filters.filters.uploaded);*/
+    */
             //attachment = frame.state().get('selection').first().toJSON();
             var attachment = frame.state().get('selection').toJSON();
             test.state.imageFieldData.field_url = attachment[0].url;
-            test.state.imageFieldData.field_value = attachment[0].id;
+            test.state.imageFieldData.field_id = attachment[0].id;
             test.setState({imageFieldData: test.state.imageFieldData});
         });
         // Finally, open the modal on click
@@ -91,7 +88,6 @@ frame.on('insert', function() {
     }
 
     render() {
-        // {console.log("Inside image Field",this.state.imageFieldData)}
 
         return(
             (this.state.imageFieldData.field_pagetype ==="post") ?
@@ -100,7 +96,7 @@ frame.on('insert', function() {
                {(this.state.imageFieldData.field_required_alert) === true ? <div style={{borderLeft: '6px solid red',padding: '10px',backgroundColor: '#FDEDEC', /* Red */color: 'red',marginBottom: '15px',}}>{this.state.imageFieldData.field_label} value is required</div> : ""}        
                     {(this.state.imageFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.imageFieldData.field_instructions}</p> : ""}
 
-                    <input type="hidden" id="image-hidden" name={this.state.imageFieldData.field_name}  value={this.state.imageFieldData.field_value} ></input> 
+                    <input type="hidden" id="image-hidden" name={this.state.imageFieldData.field_name}  value={this.state.imageFieldData.field_id} ></input> 
                     {this.state.imageFieldData.field_url === "" ?
                         <img type="image" src={this.state.imageFieldData.field_url}/>
                     :
@@ -113,7 +109,7 @@ frame.on('insert', function() {
                         <button className="image-close-button" type="button"
                             onClick={(event)=>{
                                 this.state.imageFieldData.field_url = "";
-                                this.state.imageFieldData.field_value = "";
+                                this.state.imageFieldData.field_id = "";
                                 this.setState({imageFieldData: this.state.imageFieldData});
                             }} 
                         >Clear Image</button>               
@@ -126,7 +122,7 @@ frame.on('insert', function() {
                     <label style={{fontWeight: "bold"}} for="image">{this.state.imageFieldData.field_label}</label>
                     {(this.state.imageFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.imageFieldData.field_instructions}</p> : ""}
                     
-                    <input type="hidden" id="image-hidden" name={this.state.imageFieldData.field_name}  value={this.state.imageFieldData.field_value} ></input> 
+                    <input type="hidden" id="image-hidden" name={this.state.imageFieldData.field_name}  value={this.state.imageFieldData.field_id} ></input> 
                     {this.state.imageFieldData.field_url === "" ?
                         <img type="image" src={this.state.imageFieldData.field_url}/>
                     :
@@ -139,7 +135,7 @@ frame.on('insert', function() {
                         <button className="image-close-button" type="button"
                             onClick={(event)=>{
                                 this.state.imageFieldData.field_url = "";
-                                this.state.imageFieldData.field_value = "";
+                                this.state.imageFieldData.field_id = "";
                                 this.setState({imageFieldData: this.state.imageFieldData});
                             }} 
                         >Clear Image</button>               
@@ -152,7 +148,7 @@ frame.on('insert', function() {
                         <th style={{fontWeight: "bold"}} for="image">{this.state.imageFieldData.field_label}</th><br></br>                
                         {(this.state.imageFieldData.field_instructions) !== "" ? <td className="user_group_table_td"><p style={{color: "gray"}}>{this.state.imageFieldData.field_instructions}</p></td> : ""}
                         <td>
-                            <input type="hidden" id="image-hidden" name={this.state.imageFieldData.field_name}  value={this.state.imageFieldData.field_value} ></input> 
+                            <input type="hidden" id="image-hidden" name={this.state.imageFieldData.field_name}  value={this.state.imageFieldData.field_id} ></input> 
                 
                             {this.state.imageFieldData.field_url === "" ?
                                 <img type="image" src={this.state.imageFieldData.field_url}/>
@@ -166,7 +162,7 @@ frame.on('insert', function() {
                                 <button className="image-close-button" type="button"
                                     onClick={(event)=>{
                                         this.state.imageFieldData.field_url = "";
-                                        this.state.imageFieldData.field_value = "";
+                                        this.state.imageFieldData.field_id = "";
                                         this.setState({imageFieldData: this.state.imageFieldData});
                                     }} 
                                 >Clear Image</button>               

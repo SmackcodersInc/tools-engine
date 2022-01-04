@@ -1212,7 +1212,7 @@ public static function renderFieldWrap( $field, $element = 'div', $instruction =
 		}
 		elseif(strpos($all_post_values, 'wp-smack-cloneField--') !== false){
 			$get_clone_names = explode('--', $all_post_values);
-			$all_post_values = "wp-smack-". $get_clone_names[1];		
+			$all_post_values = "wp-smack-". $get_clone_names[1]."_". $get_clone_names[2];		
 		}
 		return $all_post_values;
 	}
