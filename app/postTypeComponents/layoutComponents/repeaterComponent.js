@@ -500,7 +500,7 @@ export default class RepeaterComponent extends Component {
                         <input type="hidden" id="repeater-hidden" name={this.state.repeatFieldName}  value={this.state.showRowArray.length}></input>
                         {(this.state.rep_showAdvancedView) ?
                 <div>
-                    <table className="form-table rep_table">
+                    <table className="form-table rep_table user_repeater">
                         <thead className="rep_thead">
                             <tr className="rep_tr">
                                 {this.state.repeatFieldFields.map((rowLabel, rowindex) => {

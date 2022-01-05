@@ -48,7 +48,7 @@ export default class TextAreaComponent extends Component {
                         data: formData,
                         config: { headers: { 'Content-Type': 'multipart/form-data' } }
                     });
-                    console.log("Delete Field Response", response);
+                   // console.log("Delete Field Response", response);
                 }        
                 catch(e) {
                     console.log("Exception", e);
