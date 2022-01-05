@@ -29,7 +29,6 @@ class SmackFieldGoogleMap
 		if(!empty($smack_field_value)){
 			$get_map_details = json_decode($smack_field_value, True);
 		}
-
 		else{
 			$get_map_details['lat'] = '';
 			$get_map_details['lng'] = '';
@@ -45,7 +44,6 @@ class SmackFieldGoogleMap
 			}
 		}		
 		
-
 		if ($field['required'] === true && empty($smack_field_value)){
 			$required_message = true;
 		}
