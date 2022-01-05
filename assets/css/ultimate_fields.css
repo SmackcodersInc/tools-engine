@@ -28,14 +28,12 @@ a,a:hover{
 .row-title,.title > strong > a:hover{
   color: #0056b3;
 }
-.row-title{
-  font-weight: 400;
-}
+
 #poststuff > #post-body > #postbox-container-2 > #normal-sortables > #tools-engine-options > .postbox-header > .handle-actions.hide-if-no-js  > .handle-order-higher,#poststuff > #post-body > #postbox-container-2 > #normal-sortables > #tools-engine-options > .postbox-header > .handle-actions.hide-if-no-js > .handle-order-lower{
   display: none;
 }
 .form-control.number-width{
-  width: 200px;
+  width: 100%;
 }
 .wp-admin.wp-core-ui.js.is-fullscreen-mode.post-new-php.auto-fold.admin-bar.post-type-post.branch-5-8.version-5-8-2.admin-color-fresh.locale-en-us.block-editor-page.wp-embed-responsive.customize-support.svg.ReactModal__Body--open.sticky-menu > .ReactModalPortal > .ReactModal__Overlay.ReactModal__Overlay--after-open > .ReactModal__Content.ReactModal__Content--after-open > div > .row > .col-md-6 > .col-md-12.w-100.h-100.overflow-scroll > div > #text > .container > .text-center > .form-group.col-md-12.d-flex.pl-0 >label {
   font-weight: 200;
@@ -210,8 +208,9 @@ label{
   height: 39px;
 }
 .css-yk16xz-control{
-  height: 38px;
+  /* height: 38px; */
 }
+
 .css-2b097c-container{
   padding: 0px;
   font-weight: 200;
@@ -754,6 +753,20 @@ max-width: 100%;
 #poststuff .inside{
   padding-bottom: 32px;
 }
+.row-title,.wp-list-table.widefat.fixed.striped.table-view-list.posts > #the-list > tr > td > strong > a.row-title,.post-state,.widefat a, .widefat button.button-link{
+  font-weight: 400 !important;
+}
+#radioButton > .d-flex, #checkbox > .d-flex::-webkit-scrollbar, .form-table > tr > td > .d-flex::-webkit-scrollbar{
+  width: 0px !important;
+  height: 0px !important;
+}
+ 
+  /* .form-table.rep_table.user_repeater > .rep_tbody > .rep_tr > .border.rep_td > .form-table > tr > .d-flex > input#text{
+    width: 600px;
+  }  */
+  .form-table.rep_table.user_repeater > .rep_tbody > .rep_tr > .border.rep_td > div > #textarea  > .wysiwyg_align_md_scr{
+    margin-left: 32px;
+  }
 /* small screen lap responsive query */
 @media(min-width:1294px) and (max-width:1450px){
   .group-container > .form-table > tr > .border.col-md-12 > div > #textarea > .user_group_table_td.wysiwyg_td{
@@ -795,7 +808,64 @@ max-width: 100%;
     width: 78%;
     margin-left: 34px;
   }
+  .regular-text{
+    width: 400px;
+  }
+  /* .form-table.rep_table.user_repeater > .rep_tbody > .rep_tr > .border.rep_td > .form-table > tr > .d-flex > input#text{
+    width: 400px;
+  }  */
+  .form-table.rep_table.user_repeater > .rep_tbody > .rep_tr > .border.rep_td > div > #textarea > .wysiwyg_align_md_scr{
+    margin-left: 60px;
+    margin-top: 0px;
+
+  }
 }
+@media(min-width:1213px) and (max-width:1290px) {
+  #poststuff #post-body.columns-2 {
+    margin-right: 0px;
+  }
+  #poststuff .postbox-container {
+    width: 100%!important;
+  }
+  .col-md-4.nopadding.left_align {
+    margin-left: -25px !important;
+  }
+  .col-md-4.nopadding.left_align_minus {
+    margin-left: 0px !important;
+  }
+  .drag_drop_width{
+    width: 185px !important;
+    margin-left: 30px !important;
+  }
+  .setting_index_page{
+    margin-left: 0px !important;
+  }
+  .css-1wa3eu0-placeholder{
+    width:158%
+  }
+  .table_relation_width {
+    width: 353px;
+  }
+  .wysiwyg_align_md_scr {
+    width: 50%;
+    margin-left: 430px;
+    margin-top: -62px;
+  }
+  .wysiwyg-container > div > #textarea > .user_group_table_td.wysiwyg_td {
+    margin-left: 50px;
+  }
+  .group-container > .form-table > tr > .border.col-md-12 > div > #textarea > .user_group_table_td.wysiwyg_td {
+    margin-left: 85px !important;
+  }
+  /* .form-table.rep_table.user_repeater > .rep_tbody > .rep_tr > .border.rep_td > .form-table > tr > .d-flex > input#text{
+    width: 350px;
+  }  */
+  .form-table.rep_table.user_repeater > .rep_tbody > .rep_tr > .border.rep_td > div > #textarea > .wysiwyg_align_md_scr {
+    margin-left: 65px;
+    margin-top: 0px;
+  }
+}
+
 /* .col-md-6.mt-2.pr-0{
   display: none;
 }
@@ -868,7 +938,7 @@ iframe{
   width: 200px;
 }
 .group-container > .form-table > tr > .border.col-md-12 > div > #textarea > .user_group_table_td.wysiwyg_td{
-  margin-left: 32px!important;
+  margin-left: 32px;
 }
 .wysiwyg-container > div > #textarea > .user_group_table_td.wysiwyg_td{
   /* margin-left: 0px; */
@@ -877,8 +947,14 @@ iframe{
   float: none!important;
 }
 #checkbox > .d-flex > div.post_check,.form-table > tr > td > .d-flex > div.post_check,.form-table > tr > td > .d-flex > .row.user_radio_btn{
-  width: 20%;
-  min-width: 20%;
+  width: 25%;
+  min-width: 25%;
+}
+#post-search-input,#tag-search-input {
+    width: auto;
+}
+.row-actions > .edit > a, .Duplicate > a, .publish > a, .trash > a, .manage-column.column-title.column-primary.sortable.desc > a > span, .manage-column.column-date.sortable.asc > a > span, .untrash > a, a:hover, .Duplicate > a, a:hover {
+  color:#00736a
 }
 .rep_td {
   /* Behave  like a "row" */
@@ -900,5 +976,28 @@ iframe{
 }
 .form-table td{
   margin-bottom: -1px;
+}
+.form-table.user_sub_group > tr > td.border.col-md-12 > .form-table > tr  > .d-flex,.form-table.rep_table.user_repeater > .rep_tbody > .rep_tr > .border.rep_td > .form-table > tr > .d-flex {
+  display: block !important;
+}
+.form-table.user_sub_group > tr > td.border.col-md-12 > .form-table > tr  > .d-flex > div > input,.form-table.user_sub_group > tr > td.border.col-md-12 > .form-table > tr  > .d-flex > input#range,.form-table.rep_table.user_repeater > .rep_tbody > .rep_tr > .border.rep_td > .form-table > tr > .d-flex > div > input,.form-table.rep_table.user_repeater > .rep_tbody > .rep_tr > .border.rep_td > .form-table > tr > .d-flex > input#range{
+  width: 100%!important;
+}
+.form-table.user_sub_group > tr > td.border.col-md-12 > .form-table > tr  > .d-flex >div.mt-2.mr-2,.form-table.user_sub_group > tr > td.border.col-md-12 > .form-table > tr  > .d-flex >div.mt-2.ml-2{
+  width: 100% !important;
+  text-align: center;
+  background-color: #e9ecef;
+  opacity: 1;
+}
+.mt-2.mr-2.form-control,.mt-2.ml-2.form-control{
+  text-align: center;
+  background-color: #e9ecef;
+  opacity: 1;
+}
+.publish > a,.trash > a,.row-actions > .edit > a,.Duplicate > a,#title > a > span{
+  color: #0056b3;
+}
+a.row-title{
+  font-weight: 400;
 }
 

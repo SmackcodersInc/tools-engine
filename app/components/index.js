@@ -3169,7 +3169,7 @@ export default class Index extends Component {
                                     <div className="col-md-4 nopadding left_align">
                                         <Droppable droppableId="droppable2">
                                             {(provided, snapshot) => (
-                                                <div
+                                                <div className="drag_drop_width"
                                                     ref={provided.innerRef}
                                                     style={getListStyle(snapshot.isDraggingOver)}>
                                                     {this.state.selected.map((item, index) => (
@@ -3232,7 +3232,7 @@ export default class Index extends Component {
                                     <div className="col-md-4 nopadding left_align_minus">
                                         <Droppable droppableId="droppable2">
                                             {(provided, snapshot) => (
-                                                <div
+                                                <div className="drag_drop_width"
                                                     ref={provided.innerRef}
                                                     style={getListStyle(snapshot.isDraggingOver)}>
                                                     {this.state.selected1.map((item, index) => (

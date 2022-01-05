@@ -141,7 +141,7 @@ export default class GroupComponent extends Component {
             </div>
             :
             (this.state.groupFieldPageType === "user") ?
-            <table className="form-table">                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          
+            <table className="form-table user_sub_group">                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          
                 <tr>
                     <th style={{fontWeight: "bold",display:"inherit"}} for="text">{this.props.groupFieldLabel}</th>                
                     {(this.state.groupFieldInstructions) !== "" ? <td className="user_group_table_td"><p style={{color: "gray"}}>{this.state.groupFieldInstructions}</p></td> : ""}
