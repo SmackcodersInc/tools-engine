@@ -53,7 +53,7 @@ export default class GoogleMapComponent extends Component {
                 <label style={{fontWeight: "bold",marginBottom:"10px"}} for="googlemap">{this.state.googleMapFieldData.field_label}{(this.state.googleMapFieldData.field_required) === true ? <span style={{color: "red"}}> *</span> : ""}</label><br></br>         
                {(this.state.googleMapFieldData.field_required_alert) === true ? <div style={{borderLeft: '6px solid red',padding: '10px',backgroundColor: '#FDEDEC', /* Red */color: 'red',marginBottom: '15px',}}>{this.state.googleMapFieldData.field_label} value is required</div> : ""}
                {(this.state.googleMapFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.googleMapFieldData.field_instructions}</p> : ""}
-                <button className="mb-2 map_reset" onClick={this.handleResetLocation.bind(this)}>Reset Location</button><br></br>
+                <button className="mb-2 map_reset" type ="button" onClick={this.handleResetLocation.bind(this)}>Reset Location</button><br></br>
                 <label className="mb-2 ml-3">Latitute : </label><input className="mb-2 ml-3" type='text' value={(this.state.location.lat !=="")? this.state.location.lat : this.state.defaultLocation.lat} disabled/>
                 <label className="mb-2 ml-3">Longitute : </label><input className="mb-2 ml-3" type='text'value={(this.state.location.lng !=="")? this.state.location.lng : this.state.defaultLocation.lng} disabled/>
                 <label className="mb-2 ml-3">Zoom : </label><input className="mb-2 ml-3" type='text' value={(this.state.zoom !== "")? this.state.zoom:this.state.defaultZoom}  disabled/>
@@ -73,7 +73,7 @@ export default class GoogleMapComponent extends Component {
                 <tr>
                     <th><label style={{fontWeight: "bold",marginBottom:"10px"}} for="googlemap">{this.state.googleMapFieldData.field_label}</label><br></br></th>
                     <td>
-                        <button className="mb-2 map_reset" onClick={this.handleResetLocation.bind(this)}>Reset Location</button>
+                        <button className="mb-2 map_reset" type="button" onClick={this.handleResetLocation.bind(this)}>Reset Location</button>
                         <label className="mb-2 ml-2">Latitute : </label><input className="mb-2 ml-2" type='text' style={{width:'60px'}} value={(this.state.location.lat !=="")? this.state.location.lat : this.state.defaultLocation.lat} disabled/>
                         <label className="mb-2 ml-2">Longitute : </label><input className="mb-2 ml-2" type='text' style={{width:'60px'}} value={(this.state.location.lng !=="")? this.state.location.lng : this.state.defaultLocation.lng} disabled/>
                         <label className="mb-2 ml-2">Zoom : </label><input className="mb-2 ml-2" type='text' style={{width:'60px'}} value={(this.state.zoom !== "")? this.state.zoom:this.state.defaultZoom}  disabled/>
@@ -94,7 +94,7 @@ export default class GoogleMapComponent extends Component {
             <table className="form-table">
                 <th><label style={{fontWeight: "bold",marginBottom:"10px"}} for="googlemap">{this.state.googleMapFieldData.field_label}</label><br></br></th>
                 <td>
-                    <button className="mb-2 map_reset" onClick={this.handleResetLocation.bind(this)}>Reset Location</button>
+                    <button className="mb-2 map_reset" type="button" onClick={this.handleResetLocation.bind(this)}>Reset Location</button>
                     <label className="mb-2 ml-3">Latitute : </label><input className="mb-2 ml-3" type='text' style={{width:'100px'}} value={(this.state.location.lat !=="")? this.state.location.lat : this.state.defaultLocation.lat} disabled/>
                     <label className="mb-2 ml-3">Longitute : </label><input className="mb-2 ml-3" type='text' style={{width:'100px'}} value={(this.state.location.lng !=="")? this.state.location.lng : this.state.defaultLocation.lng} disabled/>
                     <label className="mb-2 ml-3">Zoom : </label><input className="mb-2 ml-3" type='text' style={{width:'100px'}} value={(this.state.zoom !== "")? this.state.zoom:this.state.defaultZoom}  disabled/>
@@ -114,7 +114,7 @@ export default class GoogleMapComponent extends Component {
             <div>
                 <label style={{fontWeight: "bold",marginBottom:"10px"}} for="googlemap">{this.state.googleMapFieldData.field_label}</label>
                 <div className="d-flex">
-                    <button className="mb-2 map_reset" onClick={this.handleResetLocation.bind(this)}>Reset Location</button>
+                    <button className="mb-2 map_reset" type= "button" onClick={this.handleResetLocation.bind(this)}>Reset Location</button>
                     <label className="mb-2 ml-3">Latitute : </label><input className="mb-2 ml-2" type='text' style={{width:'100px'}} value={(this.state.location.lat !=="")? this.state.location.lat : this.state.defaultLocation.lat} disabled/>
                 </div>
                 <div className="d-flex mt-1">

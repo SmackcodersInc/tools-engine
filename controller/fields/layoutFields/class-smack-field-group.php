@@ -80,9 +80,9 @@ class SmackFieldGroup
 			if($screen == 'user'){
 				global $user_id;
 				if ($sub_field['type'] == 'relationship'){
-					$field_value[$index][] = get_user_meta( user_id, $smack_field_name."_".$sub_field['_name']."_postType", false );
-					$field_value[$index][] = get_user_meta( user_id, $smack_field_name."_".$sub_field['_name']."_taxonomy", false );
-					$field_value[$index][] = get_user_meta( user_id, $smack_field_name."_".$sub_field['_name']."_fieldFilter", false );
+					$field_value[$index][] = get_user_meta( $user_id, $smack_field_name."_".$sub_field['_name']."_postType", false );
+					$field_value[$index][] = get_user_meta( $user_id, $smack_field_name."_".$sub_field['_name']."_taxonomy", false );
+					$field_value[$index][] = get_user_meta( $user_id, $smack_field_name."_".$sub_field['_name']."_fieldFilter", false );
 
 					$index++;
 
