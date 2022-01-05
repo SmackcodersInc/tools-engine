@@ -9,7 +9,7 @@ export default class SelectComponent extends Component {
         super(props);
         this.state = {
             selectFieldData: JSON.parse(this.props.selectFieldParams),
-        }   
+        }  
     }
 
     componentDidUpdate(prevProps){
@@ -18,8 +18,7 @@ export default class SelectComponent extends Component {
         }
     }
 
-    render() {  
-
+    render() { 
         return(
             (this.state.selectFieldData.field_pagetype === "post") ?
             <div className="tools-engine mb-3" id="select">

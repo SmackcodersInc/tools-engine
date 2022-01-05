@@ -61,12 +61,9 @@ class SmackFieldGroup
 		if($page_type == "taxonomy"){
 			?>
 				<div class="mb-3">
-					<label><?php echo $smack_field_label ?></label>
-					<div class="border col-md-12">
-						<?php
-							self::$instance->sub_group_fields_function($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions,$sub_fields,  $extract_group_name, $screen, $current_screen, $postID, $page_type);
-						?>
-					</div>
+					<?php
+						self::$instance->sub_group_fields_function($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions,$sub_fields,  $extract_group_name, $screen, $current_screen, $postID, $page_type);
+					?>
 				</div>
 			<?php
 		}
@@ -76,21 +73,52 @@ class SmackFieldGroup
 
 		$sub_field_array = [];
 		$temp = 1;
+		$index = 0;
 		foreach($sub_fields as $sub_field){
 			$field_name = "wp-smack-groupField--". $extract_group_name[1] ."--". $sub_field['name'];
 			$field_meta_key =  "wp-smack-". $extract_group_name[1]  . "_" .  $sub_field['name'];
 			if($screen == 'user'){
 				global $user_id;
-				$field_value = get_user_meta( $user_id, $field_meta_key, true );
+				if ($sub_field['type'] == 'relationship'){
+					$field_value[$index][] = get_user_meta( user_id, $smack_field_name."_".$sub_field['_name']."_postType", false );
+					$field_value[$index][] = get_user_meta( user_id, $smack_field_name."_".$sub_field['_name']."_taxonomy", false );
+					$field_value[$index][] = get_user_meta( user_id, $smack_field_name."_".$sub_field['_name']."_fieldFilter", false );
+
+					$index++;
+
+				}
+				else{
+					$field_value = get_user_meta( $user_id, $field_meta_key, true );
+				}
 			}
 			elseif($screen == 'taxonomy'){
 				$get_term_id = explode('term_', $postID);
-				$field_value = get_term_meta( $get_term_id[1], $field_meta_key, true );
+				if ($sub_field['type'] == 'relationship'){
+					$field_value[$index][] = get_term_meta( $get_term_id[1], $smack_field_name."_".$sub_field['_name']."_postType", false );
+					$field_value[$index][] = get_term_meta( $get_term_id[1], $smack_field_name."_".$sub_field['_name']."_taxonomy", false );
+					$field_value[$index][] = get_term_meta( $get_term_id[1], $smack_field_name."_".$sub_field['_name']."_fieldFilter", false );
+
+					$index++;
+
+				}
+				else{
+					$field_value = get_term_meta( $get_term_id[1], $field_meta_key, true );
+				}
 			}
 			else{
-				$field_value = get_post_meta( get_the_ID(), $field_meta_key, true );
+				if ($sub_field['type'] == 'relationship'){
+					$field_value[$index][] = get_post_meta( get_the_ID(), $smack_field_name."_".$sub_field['_name']."_postType", false );
+					$field_value[$index][] = get_post_meta( get_the_ID(), $smack_field_name."_".$sub_field['_name']."_taxonomy", false );
+					$field_value[$index][] = get_post_meta( get_the_ID(), $smack_field_name."_".$sub_field['_name']."_fieldFilter", false );
+
+					$index++;
+
+				}
+				else{
+					$field_value = get_post_meta( get_the_ID(), $field_meta_key, true );
+				}
 			}	
-		
+					
 			$sub_field_array[$temp]['id'] = "tools-engine-innergroup-" . $sub_field['field_index'];
 			$sub_field_array[$temp]['data_params'] = self::$smackHelperInst->render_sub_fields($screen, $current_screen, $field_name, $sub_field['label'], $field_value, $postID, $sub_field, $page_type, 'via_group');
 

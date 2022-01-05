@@ -533,7 +533,7 @@ export default class Index extends Component {
     }
 
     copyThemeCode(themeCode){
-        console.log("Clicked Copy Icon", themeCode); 
+        //console.log("Clicked Copy Icon", themeCode); 
         navigator.clipboard.writeText(themeCode)
     }
 

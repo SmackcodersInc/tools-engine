@@ -482,7 +482,9 @@ document.addEventListener('DOMContentLoaded', function() {
                         <RelationalComponent 
                         relationalFieldName={document.getElementById(divTagNames[i].id).getAttribute('data-name')}
                         relationalFieldLabel={document.getElementById(divTagNames[i].id).getAttribute('data-label')}
-                        relationalFieldValue={document.getElementById(divTagNames[i].id).getAttribute('data-value')}
+                        relationalPostValue={document.getElementById(divTagNames[i].id).getAttribute('post-value')}
+                        relationalTaxoValue={document.getElementById(divTagNames[i].id).getAttribute('taxo-value')}
+                        relationalFilterValue={document.getElementById(divTagNames[i].id).getAttribute('filter-values')}
                         relationalFieldOptions={document.getElementById(divTagNames[i].id).getAttribute('data-params')}
                         relationalFieldTaxos={document.getElementById(divTagNames[i].id).getAttribute('data-taxos')}
                         relationalFieldFilters={document.getElementById(divTagNames[i].id).getAttribute('data-filters')}

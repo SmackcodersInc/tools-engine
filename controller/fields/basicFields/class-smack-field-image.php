@@ -124,6 +124,7 @@ class SmackFieldImage
 			'field_name' => $smack_field_name,
 			'field_label' => $smack_field_label,
 			'field_id' => $smack_field_value,
+			'field_value' => $smack_field_value,
 			'field_required' => $field['required'],
 			'field_required_alert' => $required_message,
             'field_url' => $get_image_url,

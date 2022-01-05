@@ -27,7 +27,7 @@ import FileComponent from '../contentComponents/fileComponent.js';
 import OembedComponent from '../contentComponents/oembedComponent.js';
 import ImageComponent from '../contentComponents/imageComponent.js';
 import GalleryComponent from '../contentComponents/galleryComponent.js';
-
+import GoogleMapComponent from '../jqueryComponents/googleMapComponent.js'
 
 export default class CloneComponent extends Component {
     static contextType = AppContext;
@@ -45,41 +45,48 @@ export default class CloneComponent extends Component {
     }
 
     cloneFunction(cloneFieldFields){
-
+       
         return(
-            cloneFieldFields.map((cloneFields, indexcloneFields) => {
+            Object.keys(cloneFieldFields).map((cloneFields, indexcloneFields) => {
+                return (
+                    Object.keys(cloneFields).map((keys, FieldVals) => {
+                
                 return(
-                    (cloneFields.id.includes("tools-engine-innerclone-textarea")) ? <TextAreaComponent textareaFieldParams={JSON.stringify(cloneFields.data_params)} /> :
-                    (cloneFields.id.includes("tools-engine-innerclone-textfield")) ? <TextComponent textFieldParams={JSON.stringify(cloneFields.data_params)} /> :
-                    (cloneFields.id.includes("tools-engine-innerclone-number")) ? <NumberComponent numberFieldParams={JSON.stringify(cloneFields.data_params)} /> :
-                    (cloneFields.id.includes("tools-engine-innerclone-range")) ? <RangeComponent rangeFieldParams={JSON.stringify(cloneFields.data_params)} /> :
-                    (cloneFields.id.includes("tools-engine-innerclone-email")) ? <EmailComponent emailFieldParams={JSON.stringify(cloneFields.data_params)} /> :
-                    (cloneFields.id.includes("tools-engine-innerclone-url")) ? <UrlComponent urlFieldParams={JSON.stringify(cloneFields.data_params)} /> :
-                    (cloneFields.id.includes("tools-engine-innerclone-password")) ? <PasswordComponent passwordFieldParams={JSON.stringify(cloneFields.data_params)} /> :
-                    (cloneFields.id.includes("tools-engine-innerclone-postobject")) ? <PostObjectComponent postobjectFieldParams={JSON.stringify(cloneFields.data_params)} /> :
-                    (cloneFields.id.includes("tools-engine-innerclone-user")) ? <UserComponent userFieldParams={JSON.stringify(cloneFields.data_params)} /> :
-                    (cloneFields.id.includes("tools-engine-innerclone-taxonomy")) ? <TaxonomyComponent taxonomyFieldParams={JSON.stringify(cloneFields.data_params)} /> :
-                    (cloneFields.id.includes("tools-engine-innerclone-link")) ? this.linkFunction(cloneFields) :
-                    (cloneFields.id.includes("tools-engine-innerclone-select")) ?  <SelectComponent selectFieldParams={JSON.stringify(cloneFields.data_params)} /> :
-                    (cloneFields.id.includes("tools-engine-innerclone-relational")) ? this.relationalFunction(cloneFields) :
-                    (cloneFields.id.includes("tools-engine-innerclone-checkbox")) ? <CheckboxComponent checkboxFieldParams={JSON.stringify(cloneFields.data_params)} /> :
-                    (cloneFields.id.includes("tools-engine-innerclone-radiobutton")) ? <RadioButtonComponent radioButtonFieldParams={JSON.stringify(cloneFields.data_params)} /> :
-                    (cloneFields.id.includes("tools-engine-innerclone-truefalse")) ? <TrueFalseComponent trueFalseFieldParams={JSON.stringify(cloneFields.data_params)} /> :
-                    (cloneFields.id.includes("tools-engine-innerclone-buttongroup")) ? <ButtonGroupComponent buttonGroupFieldParams={JSON.stringify(cloneFields.data_params)} /> :
-                    (cloneFields.id.includes("tools-engine-innerclone-datepicker")) ? <DatePickerComponent dateFieldParams={JSON.stringify(cloneFields.data_params)} /> :
-                    (cloneFields.id.includes("tools-engine-innerclone-datetimepicker")) ? <DateTimePickerComponent dateTimeFieldParams={JSON.stringify(cloneFields.data_params)} /> :
-                    (cloneFields.id.includes("tools-engine-innerclone-time")) ? <TimePickerComponent timeFieldParams={JSON.stringify(cloneFields.data_params)} /> :
-                    (cloneFields.id.includes("tools-engine-innerclone-colorpicker")) ? <ColorPickerComponent colorFieldParams={JSON.stringify(cloneFields.data_params)} /> :
-                    (cloneFields.id.includes("tools-engine-innerclone-message")) ? <MessageComponent messageFieldParams={JSON.stringify(cloneFields.data_params)} /> :
-                    (cloneFields.id.includes("tools-engine-innerclone-file")) ? <FileComponent fileFieldParams={JSON.stringify(cloneFields.data_params)} /> :
-                    (cloneFields.id.includes("tools-engine-innerclone-oEmbed")) ? <OembedComponent oembedFieldParams={JSON.stringify(cloneFields.data_params)} /> :
-                    (cloneFields.id.includes("tools-engine-innerclone-wysiwyg")) ? <WysiwygComponent wysiwygFieldParams={JSON.stringify(cloneFields.data_params)} /> :
-                    (cloneFields.id.includes("tools-engine-innerclone-image")) ? <ImageComponent imageFieldParams={JSON.stringify(cloneFields.data_params)} /> :
-                    (cloneFields.id.includes("tools-engine-innerclone-gallery")) ? <GalleryComponent galleryFieldParams={JSON.stringify(cloneFields.data_params)} /> :
-                    (cloneFields.id.includes("tools-engine-innerclone-group")) ? <GroupComponent groupFieldParams={JSON.stringify(cloneFields.data_params)} /> :
+                    (cloneFieldFields[cloneFields]["id"].includes("tools-engine-innerclone-textarea")) ? <TextAreaComponent textareaFieldParams={JSON.stringify(cloneFieldFields[cloneFields].data_params)} /> :
+                    (cloneFieldFields[cloneFields]["id"].includes("tools-engine-innerclone-textfield")) ? <TextComponent textFieldParams={JSON.stringify(cloneFieldFields[cloneFields].data_params)} /> :
+                    (cloneFieldFields[cloneFields]["id"].includes("tools-engine-innerclone-number")) ? <NumberComponent numberFieldParams={JSON.stringify(cloneFieldFields[cloneFields].data_params)} /> :
+                    (cloneFieldFields[cloneFields]["id"].includes("tools-engine-innerclone-range")) ? <RangeComponent rangeFieldParams={JSON.stringify(cloneFieldFields[cloneFields].data_params)} /> :
+                    (cloneFieldFields[cloneFields]["id"].includes("tools-engine-innerclone-email")) ? <EmailComponent emailFieldParams={JSON.stringify(cloneFieldFields[cloneFields].data_params)} /> :
+                    (cloneFieldFields[cloneFields]["id"].includes("tools-engine-innerclone-url")) ? <UrlComponent urlFieldParams={JSON.stringify(cloneFieldFields[cloneFields].data_params)} /> :
+                    (cloneFieldFields[cloneFields]["id"].includes("tools-engine-innerclone-password")) ? <PasswordComponent passwordFieldParams={JSON.stringify(cloneFieldFields[cloneFields].data_params)} /> :
+                    (cloneFieldFields[cloneFields]["id"].includes("tools-engine-innerclone-postobject")) ? <PostObjectComponent postobjectFieldParams={JSON.stringify(cloneFieldFields[cloneFields].data_params)} /> :
+                    (cloneFieldFields[cloneFields]["id"].includes("tools-engine-innerclone-user")) ? <UserComponent userFieldParams={JSON.stringify(cloneFieldFields[cloneFields].data_params)} /> :
+                    (cloneFieldFields[cloneFields]["id"].includes("tools-engine-innerclone-taxonomy")) ? <TaxonomyComponent taxonomyFieldParams={JSON.stringify(cloneFieldFields[cloneFields].data_params)} /> :
+                    (cloneFieldFields[cloneFields]["id"].includes("tools-engine-innerclone-link")) ? this.linkFunction(cloneFieldFields[cloneFields].data_params) :
+                    (cloneFieldFields[cloneFields]["id"].includes("tools-engine-innerclone-select")) ?  <SelectComponent selectFieldParams={JSON.stringify(cloneFieldFields[cloneFields].data_params)} /> :
+                    (cloneFieldFields[cloneFields]["id"].includes("tools-engine-innerclone-relationship")) ? this.relationalFunction(cloneFieldFields[cloneFields].data_params) :
+                    (cloneFieldFields[cloneFields]["id"].includes("tools-engine-innerclone-checkbox")) ? <CheckboxComponent checkboxFieldParams={JSON.stringify(cloneFieldFields[cloneFields].data_params)} /> :
+                    (cloneFieldFields[cloneFields]["id"].includes("tools-engine-innerclone-radiobutton")) ? <RadioButtonComponent radioButtonFieldParams={JSON.stringify(cloneFieldFields[cloneFields].data_params)} /> :
+                    (cloneFieldFields[cloneFields]["id"].includes("tools-engine-innerclone-truefalse")) ? <TrueFalseComponent trueFalseFieldParams={JSON.stringify(cloneFieldFields[cloneFields].data_params)} /> :
+                    (cloneFieldFields[cloneFields]["id"].includes("tools-engine-innerclone-buttongroup")) ? <ButtonGroupComponent buttonGroupFieldParams={JSON.stringify(cloneFieldFields[cloneFields].data_params)} /> :
+                    (cloneFieldFields[cloneFields]["id"].includes("tools-engine-innerclone-datepicker")) ? <DatePickerComponent dateFieldParams={JSON.stringify(cloneFieldFields[cloneFields].data_params)} /> :
+                    (cloneFieldFields[cloneFields]["id"].includes("tools-engine-innerclone-datetimepicker")) ? <DateTimePickerComponent dateTimeFieldParams={JSON.stringify(cloneFieldFields[cloneFields].data_params)} /> :
+                    (cloneFieldFields[cloneFields]["id"].includes("tools-engine-innerclone-time")) ? <TimePickerComponent timeFieldParams={JSON.stringify(cloneFieldFields[cloneFields].data_params)} /> :
+                    (cloneFieldFields[cloneFields]["id"].includes("tools-engine-innerclone-colorpicker")) ? <ColorPickerComponent colorFieldParams={JSON.stringify(cloneFieldFields[cloneFields].data_params)} /> :
+                    (cloneFieldFields[cloneFields]["id"].includes("tools-engine-innerclone-message")) ? <MessageComponent messageFieldParams={JSON.stringify(cloneFieldFields[cloneFields].data_params)} /> :
+                    (cloneFieldFields[cloneFields]["id"].includes("tools-engine-innerclone-file")) ? <FileComponent fileFieldParams={JSON.stringify(cloneFieldFields[cloneFields].data_params)} /> :
+                    (cloneFieldFields[cloneFields]["id"].includes("tools-engine-innerclone-oEmbed")) ? <OembedComponent oembedFieldParams={JSON.stringify(cloneFieldFields[cloneFields].data_params)} /> :
+                    (cloneFieldFields[cloneFields]["id"].includes("tools-engine-innerclone-wysiwyg")) ? <WysiwygComponent wysiwygFieldParams={JSON.stringify(cloneFieldFields[cloneFields].data_params)} /> :
+                    (cloneFieldFields[cloneFields]["id"].includes("tools-engine-innerclone-image")) ? <ImageComponent imageFieldParams={JSON.stringify(cloneFieldFields[cloneFields].data_params)} /> :
+                    (cloneFieldFields[cloneFields]["id"].includes("tools-engine-innerclone-gallery")) ? <GalleryComponent galleryFieldParams={JSON.stringify(cloneFieldFields[cloneFields].data_params)} /> :
+                    (cloneFieldFields[cloneFields]["id"].includes("tools-engine-innerclone-group")) ? <GroupComponent groupFieldParams={JSON.stringify(cloneFieldFields[cloneFields].data_params)} /> :
+                    (cloneFieldFields[cloneFields]["id"].includes("tools-engine-innerclone-googlemap")) ? <GoogleMapComponent googleMapFieldParams={JSON.stringify(cloneFieldFields[cloneFields].data_params)} /> :
                     ''
                 )
             })
+            )
+        })
+           
         )
         
     }
@@ -129,7 +136,22 @@ export default class CloneComponent extends Component {
                         {this.cloneFunction(this.state.cloneFieldFields)}   
                     </div>      
             </div> 
-          
+          :
+          (this.state.cloneFieldPageType === "taxonomy") ?
+          (this.state.cloneFieldDisplay === "Seamless(replace this fields with selected fields)") ?
+              <div>
+                   {this.cloneFunction(this.state.cloneFieldFields)}   
+                  </div>
+             :
+          <div className="checkbox mb-3" id="taxonomy">
+              <label style={{fontWeight: "bold"}} for="text">{this.props.cloneFieldLabel}{(this.state.cloneFieldFields.field_required) === true ? <span style={{color: "red"}}> *</span> : ""}</label><br></br>         
+               {(this.state.cloneFieldFields.field_required_alert) === true ? <div style={{borderLeft: '6px solid red',padding: '10px',backgroundColor: '#FDEDEC', /* Red */color: 'red',marginBottom: '15px',}}>{this.state.cloneFieldFields.field_label} value is required</div> : ""}                
+                {(this.state.cloneFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.cloneFieldInstructions}</p> : ""}
+                   {/* <div style={{border: "1px solid blue", width: "200px", height: "80px"}}></div>       */}
+                    <div className="border col-md-12">
+                        {this.cloneFunction(this.state.cloneFieldFields)}   
+                    </div>   
+          </div>
         : 
         (this.state.cloneFieldPageType === "taxonomy-edit") ?
         (this.state.cloneFieldDisplay === "Seamless(replace this fields with selected fields)") ?

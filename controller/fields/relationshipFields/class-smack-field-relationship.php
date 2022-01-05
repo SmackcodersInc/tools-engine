@@ -25,6 +25,7 @@ class SmackFieldRelationship
 	}
 	
 	public function render_relationship_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source){
+		
 		$relational_id = "tools-engine-" . $field['field_index'];
 		$get_taxonomies = self::$helperInst->smack_get_taxonomies();
 		$get_filer_array = self::$helperInst->get_all_post_titles('relationship', $field['filter_by_post_type'], $field['filter_by_taxonomy']);
@@ -41,29 +42,39 @@ class SmackFieldRelationship
 			}
 		}
 
-		$temps = 0;
-		$field_arr = [];
-		if(!empty($smack_field_value) && is_array($smack_field_value)){
+		$index = 0;
+		$post_value = array();
+		foreach($smack_field_value as $post_values){
+			$post_value[$index] = $post_values[0][0];
+			$index++;
+		}
+
+		$index_1 = 0;
+		$taxo_value = array();
+		foreach($smack_field_value as $taxo_values){
+			$taxo_value[$index_1] = $taxo_values[1][0];
+			$index_1++;
+		}
+
+		$index_2 = 0;
+		$temps_2 = 0;
+		$filter_value = array();
+		$sorted_filter = array();
+		foreach($smack_field_value as $fields_value){
 			global $wpdb;
-			foreach($smack_field_value as $field_value){
-				if(is_numeric($field_value)){
-				$get_field_title = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $field_value");
-				$field_arr[$temps]['label'] = $get_field_title;
-				$field_arr[$temps]['value'] = $field_value;
-				$temps++;
+			foreach($fields_value[2] as $values){
+				$index_2 = 0;
+				foreach ($values as $vals){
+					$get_filter_title = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $vals");
+					$filter_value[$index_2]['label'] = $get_filter_title;
+					$filter_value[$index_2]['value'] = $vals;
+					$index_2++;
 				}
-			}
-			//For repeater
-			foreach($smack_field_value as $repkey => $field_value) {
-					if(is_array($field_value)) {
-						$temps = 0;
-						foreach($field_value as $id) {
-						$get_field_title = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $id");
-						$field_arr[$repkey][$temps]['label'] = $get_field_title;
-						$field_arr[$repkey][$temps]['value'] = $id;
-						$temps++;
-						}
-					}
+				if (!empty($filter_value)){
+					$sorted_filter[$temps_2] = $filter_value;
+					$temps_2++;
+					$filter_value = [];
+				}
 			}
 		}
 
@@ -86,7 +97,9 @@ class SmackFieldRelationship
 		$relational_field_array = array (
 			'field_name' => $smack_field_name,
 			'field_label' => $smack_field_label,
-			'field_value' => json_encode($field_arr),
+			'post_value' => json_encode($post_value),
+			'taxo_value' => json_encode($taxo_value),
+			'filter_values' => json_encode($sorted_filter),
 			'field_required' => $field['required'],
 			'field_required_alert' => $required_message,
 			'field_instructions' => $smack_field_instructions,
@@ -106,7 +119,9 @@ class SmackFieldRelationship
 				data-params="<?php echo htmlspecialchars(json_encode($post_types), ENT_QUOTES, 'UTF-8'); ?>" 
 				data-name="<?php echo $smack_field_name ?>" 
 				data-label="<?php echo $smack_field_label ?>" 
-				data-value="<?php echo htmlspecialchars(json_encode($field_arr), ENT_QUOTES, 'UTF-8'); ?>" 
+				post-value="<?php echo htmlspecialchars(json_encode($post_value), ENT_QUOTES, 'UTF-8'); ?>"
+				taxo-value="<?php echo htmlspecialchars(json_encode($taxo_value), ENT_QUOTES, 'UTF-8'); ?>"
+				filter-values="<?php echo htmlspecialchars(json_encode($sorted_filter), ENT_QUOTES, 'UTF-8'); ?>"
 				data-instructions="<?php echo $smack_field_instructions ?>"
 				data-taxos="<?php echo htmlspecialchars(json_encode($get_taxonomies), ENT_QUOTES, 'UTF-8'); ?>"
 				data-filters="<?php echo htmlspecialchars(json_encode($get_filer_array), ENT_QUOTES, 'UTF-8'); ?>"

@@ -729,7 +729,7 @@ class FieldGroup
 		global $wpdb;
 		$name = sanitize_text_field($_POST['name']);
 		$newvalue = sanitize_text_field($_POST['new_option']);
-		if(strstr($name,'groupField') || strstr($name,'repeaterField')) {
+		if(strstr($name,'groupField') || strstr($name,'repeaterField') || strstr($name,'cloneField')) {
 			$getname = explode('--',$name);
 			$name = $getname[2];
 			if(strstr($name,'__')){
@@ -771,28 +771,31 @@ class FieldGroup
 							array_push($missing_array, $field_per_value[5]['type']);
 						}
 					}
-
 					/** For Repeater Field */		
-					if($field_per_value[5]['type'] == 'repeater') {
-						if(!empty($field_per_value[8]['sub_fields'])){
-							foreach($field_per_value[8]['sub_fields'] as $sub_index => $sub_data){
-								foreach($sub_data as $key => $field_data){
-									if(empty($field_data[3]['label'])){
-										$rep_missing = 'rep_'. $field_data[5]['type'];
-										array_push($missing_array,$rep_missing);
+					if (isset($field_per_value[5]['type'])){
+						if($field_per_value[5]['type'] == 'repeater') {
+							if(!empty($field_per_value[8]['sub_fields'])){
+								foreach($field_per_value[8]['sub_fields'] as $sub_index => $sub_data){
+									foreach($sub_data as $key => $field_data){
+										if(empty($field_data[3]['label'])){
+											$rep_missing = 'rep_'. $field_data[5]['type'];
+											array_push($missing_array,$rep_missing);
+										}
 									}
 								}
 							}
 						}
 					}
 					/** For Group Field */		
-					if($field_per_value[5]['type'] == 'group') {
-						if(!empty($field_per_value[8]['sub_fields'])){
-							foreach($field_per_value[8]['sub_fields'] as $sub_index => $sub_data){
-								foreach($sub_data as $key => $field_data){
-									if(empty($field_data[3]['label'])){
-										$gp_missing = 'gp_'. $field_data[5]['type'];
-										array_push($missing_array,$gp_missing);
+					if (isset($field_per_value[5]['type'])){
+						if($field_per_value[5]['type'] == 'group') {
+							if(!empty($field_per_value[8]['sub_fields'])){
+								foreach($field_per_value[8]['sub_fields'] as $sub_index => $sub_data){
+									foreach($sub_data as $key => $field_data){
+										if(empty($field_data[3]['label'])){
+											$gp_missing = 'gp_'. $field_data[5]['type'];
+											array_push($missing_array,$gp_missing);
+										}
 									}
 								}
 							}

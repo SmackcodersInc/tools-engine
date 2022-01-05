@@ -8,26 +8,48 @@ export default class RelationalComponent extends Component {
 
     constructor(props) {
         super(props);
-        var relational_val = JSON.parse(this.props.relationalFieldValue);
-        if(Array.isArray(relational_val)){
-        if(relational_val.length && typeof relational_val[0][0] !== "undefined"){
-            if(this.props.relationalrepeaterIndex !== undefined){
-                relational_val = relational_val[this.props.relationalrepeaterIndex];
+        var post_val = JSON.parse(this.props.relationalPostValue);
+        var taxo_val = JSON.parse(this.props.relationalTaxoValue);
+        var filter_val = JSON.parse(this.props.relationalFilterValue);
+
+        if (this.props.relationalrepeaterIndex !== undefined){
+            if (Array.isArray(post_val)){
+                if (post_val.length && typeof post_val[0][0] !== undefined){
+                    post_val = JSON.parse(this.props.relationalPostValue)[this.props.relationalrepeaterIndex]
+                }
+            }
+
+            if (Array.isArray(taxo_val)){
+                if (taxo_val.length && typeof taxo_val[0][0] !== undefined){
+                    taxo_val = JSON.parse(this.props.relationalTaxoValue)[this.props.relationalrepeaterIndex]
+                }
+            }
+
+            if (Array.isArray(filter_val)){
+                if (filter_val.length && typeof filter_val[0][0] !== undefined){
+                    filter_val = JSON.parse(this.props.relationalFilterValue)[this.props.relationalrepeaterIndex]
+                }
             }
         }
-    }
+        else {
+            post_val = JSON.parse(this.props.relationalPostValue).flat(Infinity);
+            taxo_val = JSON.parse(this.props.relationalTaxoValue).flat(Infinity);
+            filter_val = JSON.parse(this.props.relationalFilterValue).flat(Infinity);
+        }
+
         this.state = {
             relationalFieldLabel: this.props.relationalFieldLabel,
             relationalFieldName: this.props.relationalFieldName,
-            relationalFieldFilterValue: relational_val,
+            relationalFieldPostValue: post_val,
+            relationalFieldTaxoValue: taxo_val,
+            relationalFieldFilterValue: filter_val,
             relationalFieldOptions: JSON.parse(this.props.relationalFieldOptions), 
             relationalFieldTaxos: JSON.parse(this.props.relationalFieldTaxos),
             relationalFieldFilters: JSON.parse(this.props.relationalFieldFilters),
-            relationalFieldTaxoValue: [],
-            relationalFieldPostValue: [],
             relationalFieldInstructions: this.props.relationalFieldInstructions, 
-           // relationalFieldFilterValue: [{"label": "jiko", "value": "36860"}]
-
+            postTypeName : this.props.relationalFieldName.concat("_postType"),
+            TaxonomyName : this.props.relationalFieldName.concat("_taxonomy"),
+            FieldFilterName : this.props.relationalFieldName.concat("_fieldFilter"),
 	        showMaximumAlertMessage: false,
             relationalFieldMaximumPosts: this.props.relationalFieldMaximumPosts,
             relationalFieldPageType: this.props.relationalFieldPageType,
@@ -35,57 +57,60 @@ export default class RelationalComponent extends Component {
     }
 
     async selectedPostType(postType) {
-        console.log("postType", postType.value);
-        console.log("taxoType", this.state.relationalFieldTaxoValue.value);
-        var formData = new FormData();
-        formData.set('action', 'smack_posttype_based_filter');
-        formData.set('post_type', postType.value);
-        formData.set('taxo_type', this.state.relationalFieldTaxoValue.value);
+        if (postType != null){
+            console.log("postType", postType.value);
+            console.log("taxoType", this.state.relationalFieldTaxoValue.value);
+            var formData = new FormData();
+            formData.set('action', 'smack_posttype_based_filter');
+            formData.set('post_type', postType.value);
+            formData.set('taxo_type', this.state.relationalFieldTaxoValue.value);
 
-        try {
-            const response = await axios({
-                method: 'post',
-                url: ajaxurl,
-                data: formData,
-                config: { headers: { 'Content-Type': 'multipart/form-data' } }
-            });
-            
-            if(response.status === 200) {
-                console.log("Ajax Response", response.data.post_fields); 
-                this.setState({relationalFieldFilters: response.data.post_fields});             
+            try {
+                const response = await axios({
+                    method: 'post',
+                    url: ajaxurl,
+                    data: formData,
+                    config: { headers: { 'Content-Type': 'multipart/form-data' } }
+                });
+                
+                if(response.status === 200) {
+                    console.log("Ajax Response", response.data.post_fields); 
+                    this.setState({relationalFieldFilters: response.data.post_fields});             
+                }
             }
-        }
-        catch (e) {
-            console.log(e)
-        }            
+            catch (e) {
+                console.log(e)
+            }          
+        }  
     }
 
     async selectedTaxoType(taxoType) {
-        var formData = new FormData();
-        formData.set('action', 'smack_taxo_based_filter');
-        formData.set('post_type',this.state.relationalFieldPostValue.value);
-        formData.set('taxo_type', taxoType.value);
+        if (taxoType != null){
+            var formData = new FormData();
+            formData.set('action', 'smack_taxo_based_filter');
+            formData.set('post_type',this.state.relationalFieldPostValue.value);
+            formData.set('taxo_type', taxoType.value);
 
-        try {
-            const response = await axios({
-                method: 'post',
-                url: ajaxurl,
-                data: formData,
-                config: { headers: { 'Content-Type': 'multipart/form-data' } }
-            });
-            
-            if(response.status === 200) {
-                console.log("Ajax Response", response.data.taxo_fields); 
-                this.setState({relationalFieldFilters: response.data.taxo_fields});             
+            try {
+                const response = await axios({
+                    method: 'post',
+                    url: ajaxurl,
+                    data: formData,
+                    config: { headers: { 'Content-Type': 'multipart/form-data' } }
+                });
+                
+                if(response.status === 200) {
+                    console.log("Ajax Response", response.data.taxo_fields); 
+                    this.setState({relationalFieldFilters: response.data.taxo_fields});             
+                }
             }
-        }
-        catch (e) {
-            console.log(e)
-        }            
+            catch (e) {
+                console.log(e)
+            } 
+        }           
     }
 
     render() {
-    
         return(
             (this.state.relationalFieldPageType === "post") ?
             <div className="tools-engine mb-3" style={{height:"auto"}} id="relationship">
@@ -96,10 +121,12 @@ export default class RelationalComponent extends Component {
 		        { (this.state.showMaximumAlertMessage) ? <p style={{color: "red"}}>Maximum Posts reached ( {this.state.relationalFieldMaximumPosts} values)</p> : ""}
 
                     <div className="row pl-3">
-                    <input type="hidden" id="relational-hidden" name={this.state.relationalFieldName}  value={JSON.stringify(this.state.relationalFieldFilterValue)}></input>   
+                    <input type="hidden" id="relational-hidden" name={this.state.postTypeName}  value={JSON.stringify(this.state.relationalFieldPostValue)}></input>
+                    <input type="hidden" id="relational-hidden" name={this.state.TaxonomyName}  value={JSON.stringify(this.state.relationalFieldTaxoValue)}></input>
+                    <input type="hidden" id="relational-hidden" name={this.state.FieldFilterName}  value={JSON.stringify(this.state.relationalFieldFilterValue)}></input>   
                        
                         <Select
-                            //name={this.state.relationalFieldName}
+                            // name={this.state.relationalFieldName}
                             value={this.state.relationalFieldPostValue}
                             options={this.state.relationalFieldOptions}
                             isClearable = {true}
@@ -110,7 +137,7 @@ export default class RelationalComponent extends Component {
                             onChange={(value)=> {this.setState({relationalFieldPostValue: value}); this.selectedPostType(value)}}
                         />
                         <Select
-                           // name={this.state.relationalFieldName}
+                        //    name={this.state.relationalFieldName}
                             value={this.state.relationalFieldTaxoValue}
                             options={this.state.relationalFieldTaxos}
                             isClearable = {true}
@@ -121,7 +148,7 @@ export default class RelationalComponent extends Component {
                         />
                         
                         <Select
-                            //name={this.state.relationalFieldName}
+                            // name={this.state.relationalFieldName}
                             //value={this.state.relationalFieldFilterValue}
                             options={this.state.relationalFieldFilters}
                             className="col-4" 
@@ -159,7 +186,9 @@ export default class RelationalComponent extends Component {
                     <td>
                         <table className="form-table table_relation_width" style={{height:"auto"}}> 
                             <tr>
-                            <input type="hidden" id="relational-hidden" name={this.state.relationalFieldName}  value={JSON.stringify(this.state.relationalFieldFilterValue)}></input>   
+                            <input type="hidden" id="relational-hidden" name={this.state.postTypeName}  value={JSON.stringify(this.state.relationalFieldPostValue)}></input>
+                            <input type="hidden" id="relational-hidden" name={this.state.TaxonomyName}  value={JSON.stringify(this.state.relationalFieldTaxoValue)}></input>
+                            <input type="hidden" id="relational-hidden" name={this.state.FieldFilterName}  value={JSON.stringify(this.state.relationalFieldFilterValue)}></input> 
                                 
                                 <td className="align-top pl-0">
                                     <Select
@@ -224,7 +253,9 @@ export default class RelationalComponent extends Component {
 		        { (this.state.showMaximumAlertMessage) ? <p style={{color: "red"}}>Maximum Posts reached ( {this.state.relationalFieldMaximumPosts} values)</p> : ""}
 
                     <div className="row" style={{marginLeft:"0px"}}>
-                    <input type="hidden" id="relational-hidden" name={this.state.relationalFieldName}  value={JSON.stringify(this.state.relationalFieldFilterValue)}></input>   
+                    <input type="hidden" id="relational-hidden" name={this.state.postTypeName}  value={JSON.stringify(this.state.relationalFieldPostValue)}></input>
+                    <input type="hidden" id="relational-hidden" name={this.state.TaxonomyName}  value={JSON.stringify(this.state.relationalFieldTaxoValue)}></input>
+                    <input type="hidden" id="relational-hidden" name={this.state.FieldFilterName}  value={JSON.stringify(this.state.relationalFieldFilterValue)}></input> 
                        
                         <Select
                             //name={this.state.relationalFieldName}
@@ -286,7 +317,9 @@ export default class RelationalComponent extends Component {
                     <td>
                         <table className="form-table" style={{height:"auto"}}> 
                             <tr>
-                            <input type="hidden" id="relational-hidden" name={this.state.relationalFieldName}  value={JSON.stringify(this.state.relationalFieldFilterValue)}></input>   
+                            <input type="hidden" id="relational-hidden" name={this.state.postTypeName}  value={JSON.stringify(this.state.relationalFieldPostValue)}></input>
+                            <input type="hidden" id="relational-hidden" name={this.state.TaxonomyName}  value={JSON.stringify(this.state.relationalFieldTaxoValue)}></input>
+                            <input type="hidden" id="relational-hidden" name={this.state.FieldFilterName}  value={JSON.stringify(this.state.relationalFieldFilterValue)}></input> 
                                 
                                 <td className="align-top pl-0">
                                 <Select
