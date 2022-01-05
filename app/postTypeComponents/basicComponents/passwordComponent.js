@@ -27,7 +27,7 @@ export default class PasswordComponent extends Component {
     }
 
     getClassName(){
-        if(this.state.passwordFieldData.field_prepend !== "" || this.state.passwordFieldData.field_append !== ""){
+        if(this.state.passwordFieldData.field_prepend !== "" || this.state.passwordFieldData.field_append !== "" && this.state.passwordFieldData.prevProps ==""){
             return "d-flex";
         }
         else{

@@ -21,8 +21,21 @@ export default class GalleryComponent extends Component {
     static getDerivedStateFromProps(props,state){
         var length = (state.galleryFieldData.field_value).length;
         var heightVal = state.galleryFieldData.field_height;
-        if (state.galleryFieldData.field_height === "150px" && length >= 7){
+        var pagetype = state.galleryFieldData.field_pagetype;
+        if (state.galleryFieldData.field_height === "150px" && length >= 7 && pagetype === "post"){
             heightVal = String((parseInt(state.galleryFieldData.field_height) * (length * 0.426))) + "px";
+        }
+        else if(state.galleryFieldData.field_height === "150px" && length >= 4 && pagetype === "user"){
+            heightVal = String((parseInt(state.galleryFieldData.field_height) * (length * 0.550))) + "px";
+
+        }
+        else if(state.galleryFieldData.field_height === "150px" && length >= 3 && pagetype === "taxonomy"){
+            heightVal = String((parseInt(state.galleryFieldData.field_height) * (length * 0.700))) + "px";
+
+        }
+        else if(state.galleryFieldData.field_height === "150px" && length >= 2 && pagetype === "taxonomy-edit"){
+            heightVal = String((parseInt(state.galleryFieldData.field_height) * (length * 1.100))) + "px";
+
         }
         else if (state.galleryFieldData.field_height === "300px" && length >= 4){
             heightVal = String((parseInt(state.galleryFieldData.field_height) * (length * 0.666))) + "px";
@@ -38,7 +51,12 @@ export default class GalleryComponent extends Component {
         }
         else{
             if (length === 0){
-                heightVal = "300px";
+                if(state.galleryFieldData.field_pagetype === 'user'){
+                    heightVal = "400px";
+                }
+                else{
+                    heightVal = "300px";
+                }
             }
             else{
                 heightVal = String((parseInt(state.galleryFieldData.field_height) * 2)) + "px";

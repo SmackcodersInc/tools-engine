@@ -285,15 +285,15 @@ export default class GroupComponent extends Component {
 
         if ((source.droppableId === destination.droppableId) && (JSON.stringify(source) != JSON.stringify(destination))) {
             if(destination.droppableId === 'groupdroppable'){
-                console.log("Reordering");
-                this.context.displayGroupComponents = reorder(
+                this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"] = reorder(
                     // this.getList(source.droppableId),
-                    this.context.displayGroupComponents,
+                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"],
                     source.index,
                     destination.index
                 );
-                this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                
+                // this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
+                // this.context.setDisplayGroupComponents(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"]);
+                this.context.setDisplayComponents(this.context.displayComponents);
                 // let state = { items };
     
                 // if (source.droppableId === 'droppable2') {

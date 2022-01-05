@@ -323,16 +323,6 @@ export default class RelationalComponent extends Component {
                                 
                                 <td className="align-top pl-0">
                                 <Select
-                                // name={this.state.relationalFieldName}
-                                    value={this.state.relationalFieldTaxoValue}
-                                    options={this.state.relationalFieldTaxos}
-                                    
-                                    classNamePrefix="select"
-                                    onChange={(value)=>{this.setState({relationalFieldTaxoValue: value}); this.selectedTaxoType(value)}}
-                                />
-                                </td>
-                                <td className="align-top pl-0 pr-0">
-                                <Select
                                     //name={this.state.relationalFieldName}
                                     value={this.state.relationalFieldPostValue}
                                     options={this.state.relationalFieldOptions}
@@ -340,6 +330,17 @@ export default class RelationalComponent extends Component {
                                     classNamePrefix="select"
                                     // onChange={(value)=>{this.setState({relationalFieldPostValue: value}); }}
                                     onChange={(value)=> {this.setState({relationalFieldPostValue: value}); this.selectedPostType(value)}}
+                                />
+                                
+                                </td>
+                                <td className="align-top pl-0 pr-0">
+                                <Select
+                                // name={this.state.relationalFieldName}
+                                    value={this.state.relationalFieldTaxoValue}
+                                    options={this.state.relationalFieldTaxos}
+                                    
+                                    classNamePrefix="select"
+                                    onChange={(value)=>{this.setState({relationalFieldTaxoValue: value}); this.selectedTaxoType(value)}}
                                 />
                                 </td>
                 
@@ -351,7 +352,7 @@ export default class RelationalComponent extends Component {
                                     
                                     classNamePrefix="select"
                                     isMulti = {true}
-                                    menuIsOpen={true}
+                                    // menuIsOpen={true}
                                     value={this.state.relationalFieldFilterValue}
                                     maxMenuHeight={220}
                                     //onChange={(value)=>{this.setState({relationalFieldFilterValue: value}); }}

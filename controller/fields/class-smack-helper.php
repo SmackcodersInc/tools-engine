@@ -333,7 +333,7 @@ class SmackFieldHelper
 						}
 					}
 					if($field['type'] == 'user'){
-						if(!is_array($field_value)){
+						if(is_numeric($field_value)){
 						$smack_user_login = $wpdb->get_var("SELECT user_login FROM {$wpdb->prefix}users WHERE ID = $field_value ");
 						$smack_display_name = $wpdb->get_var("SELECT display_name FROM {$wpdb->prefix}users WHERE ID = $field_value ");
 						$smack_field_title = $smack_user_login .'('. $smack_display_name .')';

@@ -150,23 +150,22 @@ class TEFunctions {
            
             $get_group_name = $wpdb->get_var("SELECT post_excerpt FROM {$wpdb->prefix}posts WHERE ID = $group_id AND post_type = 'smack-field' ");
             $temp = 'wp-smack-'.$get_group_name;
-            $get_rows = get_post_meta($post_id, $temp, true);
+            $get_rows = get_post_meta($post_id, $temp, true);    
             for($i = 0; $i < $get_rows; $i++){
            
-            $field_meta_key = 'wp-smack-'. $get_group_name . '_' . $i . '_'. $field;
-            
+            $field_meta_key = 'wp-smack-'. $get_group_name . '_' . $i . '_'. $field;            
           
             if($post_type == 'term'){
-                $get_value = get_term_meta($post_id, $field_meta_key, true);
+                $get_value[$i] = get_term_meta($post_id, $field_meta_key, true);
             }
             elseif($post_type == 'user'){
-                $get_value = get_user_meta($post_id, $field_meta_key, true);
+                $get_value[$i] = get_user_meta($post_id, $field_meta_key, true);
             }
             elseif($post_type == 'comment'){
-                $get_value = get_comment_meta($post_id, $field_meta_key, true);
+                $get_value[$i] = get_comment_meta($post_id, $field_meta_key, true);
             }
             else{
-                $get_value = get_post_meta($post_id, $field_meta_key, true);
+                $get_value[$i] = get_post_meta($post_id, $field_meta_key, true);
               
         }
         }
@@ -199,7 +198,7 @@ class TEFunctions {
         $get_postcontent = $wpdb->get_var("SELECT post_content FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_excerpt = '$field' ");
         $get_content = unserialize($get_postcontent);
         $get_type = $get_content['type'];
-       
+        
         if($get_type == 'textarea') {
 
             switch($get_content['textAreaNewLines']['label']) {
@@ -292,31 +291,66 @@ class TEFunctions {
                 }
             }
             }    
-            else {
-                if($get_content['return_format'][0]['return_value']) {
-                    foreach($get_value as $item) {
-                        $both[] = $item;
-                        if(!$get_content["select_multiple_values"]) 
-                        break;                      
-                    }
-                    return $both;
-                }
-                if($get_content['return_format'][1]['return_label']) {
-                    foreach($get_value as $item) {
-                        $both[] = $item;
-                        if(!$get_content["select_multiple_values"]) 
-                        break;                      
-                    }
-                    return $both;
-                }
-                if($get_content['return_format'][2]['return_both']) {
-                    foreach($get_value as $item) {
-                        $both[] = $item ." ".$item; 
-                        if(!$get_content["select_multiple_values"]) {
-                            break;
+            else {            
+                if($get_content['return_format'][0]['return_value'] || $get_content['return_format'][1]['return_label']) {
+                    foreach($get_value as $repkey => $item) {
+                        //For repeater
+                        if(is_array($item)){
+                            if($get_content["select_multiple_values"]) {
+                                $multiple_select_rep = implode(',',$item);
+                                $both[$repkey] = $multiple_select_rep;
+                            }
+                            else {
+                            foreach($item as $data) {
+                                $both[$repkey] = $data;
+                                break;
+                            }
                         }
-                    } 
+                        }
+                        else {
+                            $both[] = $item;
+                            if(!$get_content["select_multiple_values"]) 
+                            break;                      
+                        }
+                    }
+                    
+                    if(is_array($both) && count($both) > 1){
+                        $both = implode(',',$both);
+                    }
                     return $both;
+                }
+            
+                if($get_content['return_format'][2]['return_both']) {
+                    
+                    foreach($get_value as $repkey => $item) {
+                        //For repeater
+                        if(is_array($item)){
+                            if($get_content["select_multiple_values"]) {
+                                foreach($item as $data){
+                                    $result_array[$repkey][] = $data . " ". $data;
+                                }                                
+                                foreach($result_array as $key => $value){
+                                     $both[$key] = implode(',',$value);
+                                }
+                            }
+                            else {
+                            foreach($item as $data) {
+                                $both[$repkey] = $data . " ". $data;
+                                break;
+                            }
+                        }
+                        }
+                        else {
+                            $both[] = $item . " ".$item;
+                            if(!$get_content["select_multiple_values"]) 
+                            break;                      
+                        }
+                    }
+                    
+                    if(is_array($both) && count($both) > 1){
+                        $both = implode(',',$both);
+                    }   
+                    return $both;                    
                 }
             }
         }
@@ -440,7 +474,6 @@ class TEFunctions {
     }
 
     public static function check_rows($group_name){
-       
         global $wpdb;
         $group_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_excerpt = '$group_name' ");
         
@@ -453,7 +486,7 @@ class TEFunctions {
             return false;
         }
     }
-
+    
     public static function get_te_sub_field($field_name, $post_id = null){
         $get_post_id_type = self::$instance->get_post_id_type($post_id);
         $post_id = $get_post_id_type['post_id'];
@@ -468,7 +501,10 @@ class TEFunctions {
         $post_type = $get_post_id_type['post_type'];
       
         $result = self::$instance->returnFieldValues($post_id, $field_name, 'array', 'repeater', $post_type);
-        return $result;
+        if(is_array($result)){
+            $result = implode(', ', $result);            
+        }
+        echo $result;
         
          
     }
@@ -481,23 +517,22 @@ class TEFunctions {
        
         $result = self::$instance->returnFieldValues($post_id, $fieldname, 'string', 'group', $post_type);
         if(is_array($result)){
-            $result = implode(', ', $result);
-        }
+            $result = implode(',', $result);
+        }        
         echo $result;
+        
     }
     public static function the_te_repsub_field($fieldname, $post_id = null){
-       
         $get_post_id_type = self::$instance->get_post_id_type($post_id);
         
         $post_id = $get_post_id_type['post_id'];
         
-        $post_type = $get_post_id_type['post_type'];
-        
+        $post_type = $get_post_id_type['post_type'];        
        
         $result = self::$instance->returnFieldValues($post_id, $fieldname, 'string', 'repeater', $post_type);
+        
         if(is_array($result)){
-            $result = implode(', ', $result);
-            
+            $result = implode(', ', $result);            
         }
         echo $result;
     }

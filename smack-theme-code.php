@@ -111,9 +111,13 @@ class SmackThemeCode {
                 $choice_code = '';
                 $choice_code .= "<?php $" . $get_field['post_excerpt'] . "_values = \Smackcoders\TOOLSENGINE\TEFunctions::".$get_function_name. "( '" . $get_field['post_excerpt'] . "' ); ?>\n";
                 $choice_code .= "<?php if ( $".$get_field['post_excerpt']."_values ) : ?>\n";
+                $choice_code .= "<?php if( is_array($".$get_field['post_excerpt']."_values) ) : ?>\n";                    
                 $choice_code .= "   <?php foreach ( $".$get_field['post_excerpt']."_values as $". $get_field['post_excerpt']."_value ) : ?>\n";
                 $choice_code .= "       <?php echo esc_html( $".$get_field['post_excerpt']."_value ); ?>\n";
                 $choice_code .= "   <?php endforeach; ?>\n";
+                $choice_code .= " <?php else : ?>\n";
+                $choice_code .= "<?php echo esc_html($".$get_field['post_excerpt']."_values ); ?>\n";
+                $choice_code .= "<?php endif; ?>\n";
                 $choice_code .= "<?php endif; ?>";
 
                 // $field_code[$get_field['post_excerpt']] = $choice_code;
