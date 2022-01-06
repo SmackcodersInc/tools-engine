@@ -108,7 +108,9 @@ export default class CloneComponent extends Component {
             <RelationalComponent
                 relationalFieldName={cloneFields.field_name}
                 relationalFieldLabel={cloneFields.field_label}
-                relationalFieldValue={cloneFields.field_value}
+                relationalPostValue={cloneFields.post_value}
+                relationalTaxoValue={cloneFields.taxo_value}
+                relationalFilterValue={cloneFields.filter_values}
                 relationalFieldOptions={cloneFields.field_options}
                 relationalFieldTaxos={cloneFields.field_taxos}
                 relationalFieldFilters={cloneFields.field_filters}
