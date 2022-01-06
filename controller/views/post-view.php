@@ -1001,7 +1001,7 @@ public static function renderFieldWrap( $field, $element = 'div', $instruction =
 			if ($field['type'] == 'relationship'){
 				$smack_field_value[0][] = get_user_meta( $user_id, $smack_field_name."_postType", false );
 				$smack_field_value[0][] = get_user_meta( $user_id, $smack_field_name."_taxonomy", false );
-				$smack_field_value[0][] = get_user_meta( $user_id, $smack_field_name."_fieldFilter", false );
+				$smack_field_value[0][] = get_user_meta( $user_id, $smack_field_name, false );
 			}
 			else {
 				$smack_field_value = get_user_meta( $user_id, $smack_field_name, true );
@@ -1012,7 +1012,7 @@ public static function renderFieldWrap( $field, $element = 'div', $instruction =
 			if ($field['type'] == 'relationship'){
 				$smack_field_value[0][] = get_term_meta( $get_term_id[1], $smack_field_name."_postType", false );
 				$smack_field_value[0][] = get_term_meta( $get_term_id[1], $smack_field_name."_taxonomy", false );
-				$smack_field_value[0][] = get_term_meta( $get_term_id[1], $smack_field_name."_fieldFilter", false );
+				$smack_field_value[0][] = get_term_meta( $get_term_id[1], $smack_field_name, false );
 			}
 			else {
 				$smack_field_value = get_term_meta( $get_term_id[1], $smack_field_name, true );
@@ -1025,7 +1025,7 @@ public static function renderFieldWrap( $field, $element = 'div', $instruction =
 			if ($field['type'] == 'relationship'){
 				$smack_field_value[0][] = get_post_meta( get_the_ID(), $smack_field_name."_postType", false );
 				$smack_field_value[0][] = get_post_meta( get_the_ID(), $smack_field_name."_taxonomy", false );
-				$smack_field_value[0][] = get_post_meta( get_the_ID(), $smack_field_name."_fieldFilter", false );
+				$smack_field_value[0][] = get_post_meta( get_the_ID(), $smack_field_name, false );
 			}
 			else {
 				$smack_field_value = get_post_meta( get_the_ID(), $smack_field_name, true );
@@ -1161,16 +1161,21 @@ public static function renderFieldWrap( $field, $element = 'div', $instruction =
 						$result_array =  str_replace("\\" , '' , $_POST[$all_post_values]);
 						$result_array = json_decode($result_array, True);
 
-						if ($result_array[0]){
-							if($result_array[0]['value']){
-								$get_ids = array_column($result_array, 'value');
-							}
-							elseif($result_array[0]['id']){
-								$get_ids = array_column($result_array, 'id');
-							}
+						if (strpos($all_post_values,"_postType") !== false || strpos($all_post_values,"_taxonomy") !== false){
+							$get_ids = $result_array;
 						}
 						else{
-							$get_ids = $result_array;
+							if ($result_array[0]){
+								if($result_array[0]['value']){
+									$get_ids = array_column($result_array, 'value');
+								}
+								elseif($result_array[0]['id']){
+									$get_ids = array_column($result_array, 'id');
+								}
+							}
+							else{
+								$get_ids = $result_array;
+							}
 						}
 
 						// self::$instance->updateMetas($post_id, $all_post_values, $get_ids, $type);

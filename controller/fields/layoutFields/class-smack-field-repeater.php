@@ -63,7 +63,7 @@ class SmackFieldRepeater
 					if ($sub_field['type'] == 'relationship'){
 						$field_value[$i][] = get_user_meta( $user_id, "wp-smack-". $extract_repeater_name[1]  . "_" . $i . "_postType_" . $sub_field['name'], false );
 						$field_value[$i][] = get_user_meta( $user_id, "wp-smack-". $extract_repeater_name[1]  . "_" . $i . "_taxonomy_" . $sub_field['name'], false );
-						$field_value[$i][] = get_user_meta( $user_id, "wp-smack-". $extract_repeater_name[1]  . "_" . $i . "_fieldFilter_" . $sub_field['name'], false );
+						$field_value[$i][] = get_user_meta( $user_id, "wp-smack-". $extract_repeater_name[1]  . "_" . $i ."_".  $sub_field['name'], false );
 					}
 					else{
 						$field_value[] = get_user_meta( $user_id, $field_meta_key, true );
@@ -74,7 +74,7 @@ class SmackFieldRepeater
 					if ($sub_field['type'] == 'relationship'){
 						$field_value[$i][] = get_term_meta( $get_term_id[1], "wp-smack-". $extract_repeater_name[1]  . "_" . $i . "_postType_" . $sub_field['name'], false );
 						$field_value[$i][] = get_term_meta( $get_term_id[1], "wp-smack-". $extract_repeater_name[1]  . "_" . $i . "_taxonomy_" . $sub_field['name'], false );
-						$field_value[$i][] = get_term_meta( $get_term_id[1], "wp-smack-". $extract_repeater_name[1]  . "_" . $i . "_fieldFilter_" . $sub_field['name'], false );
+						$field_value[$i][] = get_term_meta( $get_term_id[1], "wp-smack-". $extract_repeater_name[1]  . "_" . $i ."_".  $sub_field['name'], false );
 					}
 					else{
 						$field_value[] = get_term_meta( $get_term_id[1], $field_meta_key, true );
@@ -84,7 +84,7 @@ class SmackFieldRepeater
 					if ($sub_field['type'] == 'relationship'){
 						$field_value[$i][] = get_post_meta( get_the_ID(), "wp-smack-". $extract_repeater_name[1]  . "_" . $i . "_postType_" . $sub_field['name'], false );
 						$field_value[$i][] = get_post_meta( get_the_ID(), "wp-smack-". $extract_repeater_name[1]  . "_" . $i . "_taxonomy_" . $sub_field['name'], false );
-						$field_value[$i][] = get_post_meta( get_the_ID(), "wp-smack-". $extract_repeater_name[1]  . "_" . $i . "_fieldFilter_" . $sub_field['name'], false );
+						$field_value[$i][] = get_post_meta( get_the_ID(), "wp-smack-". $extract_repeater_name[1]  . "_" . $i ."_". $sub_field['name'], false );
 					}
 					else{
 					$field_value[] = get_post_meta( get_the_ID(), $field_meta_key, true );
