@@ -49,7 +49,7 @@ export default class RelationalComponent extends Component {
             relationalFieldInstructions: this.props.relationalFieldInstructions, 
             postTypeName : this.props.relationalFieldName.concat("_postType"),
             TaxonomyName : this.props.relationalFieldName.concat("_taxonomy"),
-            FieldFilterName : this.props.relationalFieldName.concat("_fieldFilter"),
+            FieldFilterName : this.props.relationalFieldName,
 	        showMaximumAlertMessage: false,
             relationalFieldMaximumPosts: this.props.relationalFieldMaximumPosts,
             relationalFieldPageType: this.props.relationalFieldPageType,

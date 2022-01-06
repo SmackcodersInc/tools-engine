@@ -141,7 +141,7 @@ class TEFunctions {
                 $get_value = get_comment_meta($post_id, 'wp-smack-'.$field, true);
             }
             else{
-                $get_value = get_post_meta($post_id, 'wp-smack-'.$field, true);
+                $get_value = get_post_meta($post_id, 'wp-smack-'.$field, true);                
             }
         }
         elseif($source == 'repeater'){
@@ -165,8 +165,7 @@ class TEFunctions {
                 $get_value[$i] = get_comment_meta($post_id, $field_meta_key, true);
             }
             else{
-                $get_value[$i] = get_post_meta($post_id, $field_meta_key, true);
-              
+                $get_value[$i] = get_post_meta($post_id, $field_meta_key, true);                
         }
         }
     }
@@ -233,24 +232,66 @@ class TEFunctions {
                 }
             }
         }
-        elseif($get_type == 'checkbox'){
-            if(is_array($get_value) && in_array("Toggle all",$get_value)) {
+        elseif($get_type == 'checkbox'){            
+            if(is_array($get_value)){ 
+                foreach($get_value as $repkey => $value){
+                    //For repeater
+                    if(is_array($value)){
+                        foreach($value as $item){
+                            if(in_array("Toggle all",$value)) {
+                                $key = array_search('Toggle all',$value);
+                                unset($value[$key]);
+                            }                       
+                            $get_value[$repkey] = $value;
+                        }                        
+                    }    
+                    else {
+                 if(in_array("Toggle all",$get_value)) {
                 $key = array_search('Toggle all',$get_value);
                 unset($get_value[$key]);
-            }
+                 }
+                }
+                 }
+                }                   
+            
             if(!empty($get_content['return_format'])){
-                if($get_content['return_format'][0]['return_value']) {
-                    return $get_value;
-                }
-                elseif($get_content['return_format'][1]['return_label']) {
-                    return $get_value;
-                }
-                else {
-                    foreach($get_value as $item) {
-                        $both[] = $item ." ".$item;
+
+                foreach($get_value as $repkey => $data){
+                    if(is_array($data)){
+                        // For repeater
+                        if($get_content['return_format'][0]['return_value'] || $get_content['return_format'][1]['return_label'] ) {
+                            $get_value[$repkey] = implode(',',$data); 
+                        }
+                        else{
+                        // For repeater,Return format both (changed the value as twice in array)
+                        foreach($data as $key => $item){
+                            $get_value[$repkey][$key] = $item . " " . $item;                            
+                        }                                    
+                        }
                     }
-                    $get_value = $both;
+                    else {
+                        // Basic checkbox control
+                        if($get_content['return_format'][0]['return_value'] || $get_content['return_format'][1]['return_label'] ) {
+                            return $get_value;
+                        }
+                        else {
+                            foreach($get_value as $item) {
+                                $both[] = $item ." ".$item;
+                            }
+                            $get_value = $both;
+                            return $get_value;
+                        }
+                    }
                 }
+                //For repeater (return format both property)
+                foreach($get_value as $repkey => $changed_data){
+                    if(is_array($data) && $get_content['return_format'][2]['return_both']){
+                        $get_value[$repkey] = implode(',',$changed_data);
+                    }
+                }                                
+                return $get_value;
+                
+                
             }
         }
         elseif($get_type == 'radiobutton' || $get_type == 'buttongroup') {
@@ -500,7 +541,7 @@ class TEFunctions {
         $post_id = $get_post_id_type['post_id'];
         $post_type = $get_post_id_type['post_type'];
       
-        $result = self::$instance->returnFieldValues($post_id, $field_name, 'array', 'repeater', $post_type);
+        $result = self::$instance->returnFieldValues($post_id, $field_name, 'array', 'repeater', $post_type);        
         if(is_array($result)){
             $result = implode(', ', $result);            
         }
