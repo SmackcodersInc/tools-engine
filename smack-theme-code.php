@@ -127,7 +127,7 @@ class SmackThemeCode {
 
             if($get_content_details['type'] == 'truefalse'){
                 $truefalse_code = '';
-                $truefalse_code .= "<?php if ( \Smackcoders\TOOLSENGINE\TEFunctions::".$get_function_name." ( '" . $get_field['post_excerpt'] . "' ); == 1 ) : ?>\n";
+                $truefalse_code .= "<?php if ( \Smackcoders\TOOLSENGINE\TEFunctions::".$get_function_name." ( '" . $get_field['post_excerpt'] . "' ) == 1 ) : ?>\n";
                 $truefalse_code .= "    <?php // echo 'true'; ?>\n";
                 $truefalse_code .= "<?php else : ?>\n";
                 $truefalse_code .= "    <?php // echo 'false'; ?>\n"; 
