@@ -166,16 +166,26 @@ class FieldGroup
 			$action = 'new';
 		}
 
-		$grp = self::$instance->updateFieldGroup( $fieldGroup,$url,$id);
+		// $grp = self::$instance->updateFieldGroup( $fieldGroup,$url,$id);
 		
-		$Id = $grp['ID'];
-	   
+		// $Id = $grp['ID'];
+
 		$required_fields = [];
 
 		if( !empty(wp_kses_post($_POST['ultimate_smack_fields']) )) {
 			$fields = wp_kses_post($_POST['ultimate_smack_fields']);
 			$field = str_replace( "\\", "", $fields );
 			$field = json_decode( $field, true );
+			if(!empty($field)){
+				$grp = self::$instance->updateFieldGroup( $fieldGroup,$url,$id);
+				$Id = $grp['ID'];
+			}
+			else{
+				$result['success'] = false;
+				$result['message'] = "custom fields not found";
+				echo wp_json_encode($result);
+				wp_die();
+			}
 			$key=str_replace("\\","",sanitize_text_field($_POST['key']));
 			$key=json_decode($key,true);
 
@@ -230,16 +240,7 @@ class FieldGroup
 		{
 			$result['success']=true;
 		}
-		else{
 		
-				
-				$result['success'] = false;
-				$result['message'] = "custom fields not found";
-				echo wp_json_encode($result);
-				wp_die();
-
-			
-		}
 		$result['field_group_name'] = $grp['title'];
 		$url=admin_url('post.php?post=' . $grp['ID'] . '&action=edit');
 		if($grp['title']){
