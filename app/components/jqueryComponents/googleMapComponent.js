@@ -284,7 +284,7 @@ export default class GoogleMapComponent extends Component {
                             <div className="form-group col-md-12 d-flex pl-0">
                                 <label for="googlemapinstructions" className="col-md-4 text-left ml-3 my-auto">Instructions</label>
                                 <textarea 
-                                    className="form-control text-center" 
+                                    className="form-control " 
                                     id="googlemapinstructions" 
                                     name="googlemapinstructions" rows="4" cols="25"
                                     value={this.context.displayComponents[this.props.googleMapIndex]["googleMapInstructions"]}
