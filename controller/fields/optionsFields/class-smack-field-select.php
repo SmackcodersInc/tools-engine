@@ -22,7 +22,7 @@ class SmackFieldSelect
 		return self::$instance;
 	}
 
-	public function render_select_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source){				
+	public function render_select_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source){						
 		$select_id = "tools-engine-" . $field['field_index'];
 		$select_multiple = $field['select_multiple_values'] ? true : false;
 		$current_screen = get_current_screen();
@@ -136,10 +136,19 @@ class SmackFieldSelect
 				}
 			}
 		}
-		
+				
 		if($smack_field_value == '' && $field['allow_null'] == '') {
 			$field_array[0]['label'] = $get_choices[0];
 			$field_array[0]['value'] = $get_choices[0];
+		}
+		//For repeater
+		if(is_array($smack_field_value) && $field['allow_null'] == ''){
+			foreach($smack_field_value as $repkey => $value){
+				if($value == ''){
+					$field_array[$repkey]['label'] = $get_choices[0];
+					$field_array[$repkey]['value'] = $get_choices[0];
+				}
+			}
 		}
 		
 		if ($field['required'] === true && empty($smack_field_value)){
@@ -161,6 +170,7 @@ class SmackFieldSelect
 			'field_params' => $select_choices,
 			'field_pagetype' => $page_type
 		);		
+		
 		if($source == 'via_group'){
 			return $select_field_array;
 		}
