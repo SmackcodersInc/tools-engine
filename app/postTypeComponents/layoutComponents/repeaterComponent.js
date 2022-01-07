@@ -243,6 +243,11 @@ export default class RepeaterComponent extends Component {
                         if(innerfield == 'truefalse') {
                             testarray.field_check = false;
                         }
+                        /*After post update,add row button field value have old data to avoid this
+                        below code was added */
+                        if(innerfield == 'checkbox') {
+                            testarray.field_value = [];
+                        }
                     }
                 }
             }
