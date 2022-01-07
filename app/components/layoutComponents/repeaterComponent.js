@@ -269,13 +269,13 @@ export default class RepeaterComponent extends Component {
 
         if ((source.droppableId === destination.droppableId) && (JSON.stringify(source) != JSON.stringify(destination))) {
             if(destination.droppableId === 'repeaterdroppable'){
-                this.context.displayRepeaterComponents = reorder(
+                this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"] = reorder(
                     // this.getList(source.droppableId),
-                    this.context.displayRepeaterComponents,
+                    this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"],
                     source.index,
                     destination.index
                 );
-                this.context.setDisplayRepeaterComponents( this.context.displayRepeaterComponents);
+                this.context.setDisplayComponents(this.context.displayComponents);
                 
                 // let state = { items };
     

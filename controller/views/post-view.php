@@ -1032,9 +1032,7 @@ public static function renderFieldWrap( $field, $element = 'div', $instruction =
 				echo "</$inner_element>" . "\n";
 				echo "</$element>" . "\n";
 			}
-		}
-
-		
+		}		
 
 		self::$smackHelperInst->render_sub_fields($screen, $current_screen, $smack_field_name, $smack_field_label, $smack_field_value, $postID, $field, $page_type, 'via_post');
 		// echo "</$inner_element>" . "\n";
