@@ -22,16 +22,16 @@ class SmackFieldSelect
 		return self::$instance;
 	}
 
-	public function render_select_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source){
-		
+	public function render_select_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source){				
 		$select_id = "tools-engine-" . $field['field_index'];
+		$select_multiple = $field['select_multiple_values'] ? true : false;
 		$current_screen = get_current_screen();
 		if (strpos($field['choices'], '<br />') !== false) {
 			$get_choices = explode("<br />", $field['choices']);
 		}else{
 			$get_choices = explode("\n", $field['choices']);
 		}
-		// $get_choices = explode("\n", $field['choices']);
+		
 		$temp = 0;
 		foreach($get_choices as $get_choice){
 			$select_choices[$temp]['label'] = $get_choice;
@@ -40,8 +40,7 @@ class SmackFieldSelect
 		}
 
 		$default_value = explode("\n", $field['default_value']);
-
-		$default_array = array();
+		$default_array = array();		
 		if (!($default_value === null) && is_array($default_value)){
 			$inc = 0;
 			foreach($default_value as $default){
@@ -51,8 +50,7 @@ class SmackFieldSelect
 					$inc++;
 				}
 			}
-		}
-		
+		}		
 		if(!empty($field['default_value']) && empty($smack_field_value)){
 			$smack_field_value = explode("\n", $field['default_value']);
 		}
@@ -61,15 +59,20 @@ class SmackFieldSelect
 		$field_arrays =array();
 		$temps = 0;
 		$tem = 0;
-		if(!empty($smack_field_value) && is_array($smack_field_value)){
-			
+		if(!empty($smack_field_value) && is_array($smack_field_value)){			
 			foreach($smack_field_value as $field_value){
 				$stemp =0;
 				if(!($field_value === null) && is_array($field_value)){
+					//For repeater field
 					foreach($field_value as $value){
 						$field_arrays[$stemp]['label'] = $value;
-						$field_arrays[$stemp]['value'] = $value;
-						$stemp++;
+						$field_arrays[$stemp]['value'] = $value;						
+						if(array_key_exists('label',$field_value)){
+							break;
+						}
+						else {
+							$stemp++;	
+						}						
 					}
 					if (!empty($field_arrays)){
 						$field_array[$tem]=$field_arrays;
@@ -84,15 +87,23 @@ class SmackFieldSelect
 					$temps++;	
 				}
 	
-				else{
+				else{	
+					// Basic select field
 						$field_array[$temps]['label'] = $field_value;
 						$field_array[$temps]['value'] = $field_value;
-						$temps++;			
+						//Single select
+						if(array_key_exists('label',$smack_field_value)){
+							break;
+						}	
+						//Multi select
+						else {
+							$temps++;	
+						}						
 				}
 			}
-		}
+		}	
 //** Set the value for single select  */
-		if($smack_field_value != '' && !is_array($smack_field_value)){
+		if($smack_field_value != '' && !is_array($smack_field_value)){			
 			if(strpos($smack_field_value, '[{"label"') !== false){
 				$temp =0;
 				$field_arrayy=array();
@@ -130,9 +141,7 @@ class SmackFieldSelect
 			$field_array[0]['label'] = $get_choices[0];
 			$field_array[0]['value'] = $get_choices[0];
 		}
-
-		$select_multiple = $field['select_multiple_values'] ? true : false;
-
+		
 		if ($field['required'] === true && empty($smack_field_value)){
 			$required_message = true;
 		}
@@ -151,8 +160,7 @@ class SmackFieldSelect
 			'field_multiple' => $select_multiple,
 			'field_params' => $select_choices,
 			'field_pagetype' => $page_type
-		);
-
+		);		
 		if($source == 'via_group'){
 			return $select_field_array;
 		}
