@@ -477,7 +477,7 @@ export default class GalleryComponent extends Component {
 
                     <input type="hidden" id={this.state.galleryFieldData.field_hidden_id} name={this.state.galleryFieldData.field_name}  value={this.state.galleryFieldData.field_value} ></input> 
                     
-                    <div class="galleryAppend" id={this.state.galleryFieldData.field_upload_id} style={{height: this.state.height, border: "#EEEEEE solid 1px"}}>
+                    <div class="galleryAppend" id={this.state.galleryFieldData.field_upload_id} style={{height: this.state.height, border: "#A3A3A3 solid 1px"}}>
                         
                     </div> 
                     
@@ -495,7 +495,7 @@ export default class GalleryComponent extends Component {
                         <td>
                         <input type="hidden" id={this.state.galleryFieldData.field_hidden_id} name={this.state.galleryFieldData.field_name}  value={this.state.galleryFieldData.field_value} ></input> 
                     
-                    <div class="galleryAppend" id={this.state.galleryFieldData.field_upload_id} style={{height: this.state.height, border: "#EEEEEE solid 1px"}}>
+                    <div class="galleryAppend" id={this.state.galleryFieldData.field_upload_id} style={{height: this.state.height, border: "#A3A3A3 solid 1px"}}>
                         
                     </div> 
                     

@@ -159,6 +159,7 @@ class SmackFieldClone
         $extract_clone_name = explode('wp-smack-', $smack_field_name);
         $sub_field_array = [];
 		$temp = 1;
+        $index = 0; 
         foreach($fields_array as $sub_field){
             $sub_field['name'] = explode('[',$sub_field['name']);
             $sub_field['name'] = substr(end($sub_field['name']),0,-1);
@@ -176,14 +177,46 @@ class SmackFieldClone
         
 			if($screen == 'user'){
 				global $user_id;
-				$field_value = get_user_meta( $user_id, $field_meta_key, true );
+                if ($sub_field['type'] == 'relationship'){
+					$field_value[$index][] = get_user_meta( $user_id, "wp-smack-". $extract_clone_name[1]."_" . $sub_field['name']."_postType", false );
+					$field_value[$index][] = get_user_meta( $user_id, "wp-smack-". $extract_clone_name[1]."_" . $sub_field['name']."_taxonomy", false );
+					$field_value[$index][] = get_user_meta( $user_id, "wp-smack-". $extract_clone_name[1]."_" . $sub_field['name'], false );
+
+					$index++;
+
+				}
+                else{
+                    $field_value = get_user_meta( $user_id, $field_meta_key, true );
+                }	
 			}
 			elseif($screen == 'taxonomy'){
+                
 				$get_term_id = explode('term_', $postID);
-				$field_value = get_term_meta( $get_term_id[1], $field_meta_key, true );
+                if ($sub_field['type'] == 'relationship'){
+					$field_value[$index][] = get_term_meta( $get_term_id[1], "wp-smack-". $extract_clone_name[1]."_" . $sub_field['name']."_postType", false );
+					$field_value[$index][] = get_term_meta( $get_term_id[1], "wp-smack-". $extract_clone_name[1]."_" . $sub_field['name']."_taxonomy", false );
+					$field_value[$index][] = get_term_meta( $get_term_id[1], "wp-smack-". $extract_clone_name[1]."_" . $sub_field['name'], false );
+
+					$index++;
+
+				}
+                else{
+                    $field_value = get_term_meta( $get_term_id[1], $field_meta_key, true );
+                }
+				
 			}
 			else{
-				$field_value = get_post_meta( get_the_ID(), $field_meta_key, true );
+                if ($sub_field['type'] == 'relationship'){
+					$field_value[$index][] = get_post_meta( get_the_ID(), "wp-smack-". $extract_clone_name[1]."_" . $sub_field['name']."_postType", false );
+					$field_value[$index][] = get_post_meta( get_the_ID(), "wp-smack-". $extract_clone_name[1]."_" . $sub_field['name']."_taxonomy", false );
+					$field_value[$index][] = get_post_meta( get_the_ID(), "wp-smack-". $extract_clone_name[1]."_" . $sub_field['name'], false );
+
+					$index++;
+
+				}
+                else{
+                    $field_value = get_post_meta( get_the_ID(), $field_meta_key, true );
+                }
 			}	
            
         //     $fieldval =array();
