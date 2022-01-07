@@ -23,38 +23,29 @@ export default class LinkComponent extends Component {
                         linkfd_val = linkfd_val[this.props.linkrepeaterIndex];
                     }
                     else {
-                        linkfd_val = [ 
-                            {"url": ""},
-                            {"title": ""},
-                            {"target": ""}                      
-                          ] 
+                        linkfd_val = [ {"url": ""},{"title": ""},{"target": ""} ] 
                     }
                 }
             }
         }
-	    	this.state = {
-                linkFieldValue: linkfd_val,
-                linkField: JSON.parse(this.props.linkFieldOptions),
-                linkFieldName: this.props.linkFieldName,
-                linkFieldLabel: this.props.linkFieldLabel,
-                linkFieldInstructions: this.props.linkFieldInstructions, 
-                linkFieldPageType: this.props.linkFieldPageType, 
-            
-                showModal: false,
-                showLink: linkfd_val[0].url !== "" ? false : true,
-                linkUrl: linkfd_val[0].url,
-                linkText: linkfd_val[1].title,
-                linkChecked: linkfd_val[2].target === "_blank" ?
-                selectedLink: [ 
-                                {"url": ""},
-                                {"title": ""},
-                                {"target": ""}                      
-                              ] 
+        this.state = {
+            linkFieldValue: linkfd_val,
+            linkField: JSON.parse(this.props.linkFieldOptions),
+            linkFieldName: this.props.linkFieldName,
+            linkFieldLabel: this.props.linkFieldLabel,
+            linkFieldInstructions: this.props.linkFieldInstructions, 
+            linkFieldPageType: this.props.linkFieldPageType, 
+        
+            showModal: false,
+            showLink: linkfd_val[0].url !== "" ? false : true,
+            linkUrl: linkfd_val[0].url,
+            linkText: linkfd_val[1].title,
+            linkChecked: linkfd_val[2].target === "_blank",
+            selectedLink: [ {"url": ""},{"title": ""},{"target": ""} ] 
 
-            }
-
-            this.handleOpenModal = this.handleOpenModal.bind(this);
-            this.handleCloseModal = this.handleCloseModal.bind(this);
+        }
+        this.handleOpenModal = this.handleOpenModal.bind(this);
+        this.handleCloseModal = this.handleCloseModal.bind(this);
     }
 
     handleOpenModal () {
@@ -84,13 +75,14 @@ export default class LinkComponent extends Component {
                 
                     <span class="link-close-title">{this.state.linkFieldValue[1].title}</span>
                     <a class="link-close-url" href="" target="_blank">{this.state.linkFieldValue[0].url}</a>
-                    <i class="fa fa-times float-right fa-lg p-1" aria-hidden="true" onClick={(event) => {this.setState({showLink: true});
-                                                                                                        this.state.linkFieldValue = this.state.selectedLink; 
-                                                                                                        this.setState({linkFieldValue: this.state.linkFieldValue});
-                                                                                                        this.setState({linkUrl: ""});
-                                                                                                        this.setState({linkText: ""});
-                                                                                                        this.setState({linkChecked: false});
-                                                                                                    }}></i>
+                    <i class="fa fa-times float-right fa-lg p-1" aria-hidden="true" onClick={(event) => {
+                        this.setState({showLink: true });
+                        this.setState({linkFieldValue: this.state.selectedLink});
+                        this.setState({linkUrl: ""});
+                        this.setState({linkText: ""});
+                        this.setState({linkChecked: false});
+                        }}>     
+                    </i>
                     <i class="fa fa-pencil float-right fa-lg mx-2 p-1" aria-hidden="true" onClick={(event) => {this.setState({showModal: true});}}></i>  
                     </div>
             
@@ -163,13 +155,14 @@ export default class LinkComponent extends Component {
                         
                             <span class="link-close-title">{this.state.linkFieldValue[1].title}</span>
                             <a class="link-close-url" href="" target="_blank">{this.state.linkFieldValue[0].url}</a>
-                            <i class="fa fa-times float-right fa-lg p-1" aria-hidden="true" onClick={(event) => {this.setState({showLink: true});
-                                                                                                                this.state.linkFieldValue = this.state.selectedLink; 
-                                                                                                                this.setState({linkFieldValue: this.state.linkFieldValue});
-                                                                                                                this.setState({linkUrl: ""});
-                                                                                                                this.setState({linkText: ""});
-                                                                                                                this.setState({linkChecked: false});
-                                                                                                            }}></i>
+                            <i class="fa fa-times float-right fa-lg p-1" aria-hidden="true" onClick={(event) => {
+                                this.setState({showLink: true});
+                                this.setState({linkFieldValue: this.state.selectedLink});
+                                this.setState({linkUrl: ""});
+                                this.setState({linkText: ""});
+                                this.setState({linkChecked: false});
+                                }}>
+                            </i>
                             <i class="fa fa-pencil float-right fa-lg mx-2 p-1" aria-hidden="true" onClick={(event) => {this.setState({showModal: true});}}></i>  
                             </div>
                     
@@ -242,13 +235,14 @@ export default class LinkComponent extends Component {
                 
                     <span class="link-close-title">{this.state.linkFieldValue[1].title}</span>
                     <a class="link-close-url" href="" target="_blank">{this.state.linkFieldValue[0].url}</a>
-                    <i class="fa fa-times float-right p-1" aria-hidden="true" onClick={(event) => {this.setState({showLink: true});
-                                                                                                        this.state.linkFieldValue = this.state.selectedLink; 
-                                                                                                        this.setState({linkFieldValue: this.state.linkFieldValue});
-                                                                                                        this.setState({linkUrl: ""});
-                                                                                                        this.setState({linkText: ""});
-                                                                                                        this.setState({linkChecked: false});
-                                                                                                    }}></i>
+                    <i class="fa fa-times float-right p-1" aria-hidden="true" onClick={(event) => {
+                        this.setState({showLink: true});
+                        this.setState({linkFieldValue: this.state.linkFieldValue});
+                        this.setState({linkUrl: ""});
+                        this.setState({linkText: ""});
+                        this.setState({linkChecked: false});
+                        }}>
+                    </i>
                     <i class="fa fa-pencil float-right mx-2 p-1" aria-hidden="true" onClick={(event) => {this.setState({showModal: true});}}></i>  
                     </div>
             
@@ -321,13 +315,14 @@ export default class LinkComponent extends Component {
                         
                             <span class="link-close-title">{this.state.linkFieldValue[1].title}</span>
                             <a class="link-close-url" href="" target="_blank">{this.state.linkFieldValue[0].url}</a>
-                            <i class="fa fa-times float-right fa-lg p-1" aria-hidden="true" onClick={(event) => {this.setState({showLink: true});
-                                                                                                                this.state.linkFieldValue = this.state.selectedLink; 
-                                                                                                                this.setState({linkFieldValue: this.state.linkFieldValue});
-                                                                                                                this.setState({linkUrl: ""});
-                                                                                                                this.setState({linkText: ""});
-                                                                                                                this.setState({linkChecked: false});
-                                                                                                            }}></i>
+                            <i class="fa fa-times float-right fa-lg p-1" aria-hidden="true" onClick={(event) => {
+                                this.setState({showLink: true});
+                                this.setState({linkFieldValue: this.state.selectedLink});
+                                this.setState({linkUrl: ""});
+                                this.setState({linkText: ""});
+                                this.setState({linkChecked: false});
+                                }}>
+                            </i>
                             <i class="fa fa-pencil float-right fa-lg mx-2 p-1" aria-hidden="true" onClick={(event) => {this.setState({showModal: true});}}></i>  
                             </div>
                     
