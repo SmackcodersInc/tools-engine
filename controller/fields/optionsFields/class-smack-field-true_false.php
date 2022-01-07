@@ -22,17 +22,32 @@ class SmackFieldTrueFalse
 		return self::$instance;
 	}
 
-	public function render_truefalse_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source){
+	public function render_truefalse_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source){		
 		$truefalse_id = "tools-engine-" . $field['field_index'];
 		$smack_field_message = $field['message'];
-
+		
 		if (isset($field['default']) && $smack_field_value == null){
 				$smack_field_value = $field['default'];
 		}
 
 		$smack_check_value = false;
+
+		//For repeater
+		if(is_array($smack_field_value)){
+			foreach($smack_field_value as $value){
+				if($value == 1 || $value == true){
+					$smack_check_value[] = true;
+				}
+				else {
+					$smack_check_value[] = false;
+				}
+			}
+		}
+		//Basic truefalse
+		else {
 		if($smack_field_value == 1 || $smack_field_value == true){
 			$smack_check_value = true;
+		}
 		}
 	
 		if ($field['required'] === true && $smack_field_value == null){
@@ -53,7 +68,6 @@ class SmackFieldTrueFalse
 			'field_check' => $smack_check_value,
 			'field_pagetype' => $page_type
 		);
-
 		if($source == 'via_group'){
 			return $truefalse_field_array;
 		}

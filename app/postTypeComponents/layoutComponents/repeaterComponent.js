@@ -142,7 +142,7 @@ export default class RepeaterComponent extends Component {
             )  
     }
     
-    resultFunction(repeaterData, repeaterIndex, repeaterArrayIndex){
+    resultFunction(repeaterData, repeaterIndex, repeaterArrayIndex){        
         var testarray = {};
         var choices = [];
         var url = [];
@@ -153,9 +153,10 @@ export default class RepeaterComponent extends Component {
         var id = this.state.repeatFieldFields[repeaterIndex].id;
         var getfieldtype = id.split('-');
         var innerfield = getfieldtype[3];
+       
         if(Array.isArray(value)) {
-            if(value.length) {
-                if(value[repeaterArrayIndex] !== undefined || (innerfield == 'checkbox' && Array.isArray(value[0]) == false)) {
+            if(value.length) {                
+                if(value[repeaterArrayIndex] !== undefined || (innerfield == 'checkbox' && Array.isArray(value[0]) == false)) {                    
                     if(innerfield == 'gallery') {
                         url = this.state.repeatFieldFields[repeaterIndex].data_params.image_source;
                         if(url.length) {
@@ -192,6 +193,10 @@ export default class RepeaterComponent extends Component {
                     else if(innerfield == 'radiobutton' || innerfield == 'user' || testarray.field_value[0].constructor === Array){
                         testarray.field_value = value[repeaterArrayIndex];
                     }
+                    else if(innerfield == 'truefalse'){
+                        testarray.field_check = repeaterData.field_check[repeaterArrayIndex];
+                        testarray.field_value = repeaterData.field_value[repeaterArrayIndex];
+                    }
                     else if(innerfield == 'checkbox'){
                         if(Array.isArray(value[0])){
                             testarray.field_value = value[repeaterArrayIndex];
@@ -208,7 +213,7 @@ export default class RepeaterComponent extends Component {
                         testarray.field_value = value[repeaterArrayIndex];
                     }
                 }
-                else {
+                else {                    
                     if(repeaterData.field_null !== undefined && repeaterData.field_null == ''){
                         if(innerfield == 'postobject' || innerfield == 'user') {
                             if(repeaterData.field_params[0]['options'] !== undefined ) {
@@ -235,10 +240,13 @@ export default class RepeaterComponent extends Component {
                         if(innerfield == 'oEmbed'){
                             testarray.field_frame = '';
                         }
+                        if(innerfield == 'truefalse') {
+                            testarray.field_check = false;
+                        }
                     }
                 }
             }
-            else {
+            else {                
                 //Set default value
                 if(innerfield == 'checkbox' || innerfield == 'taxonomy' || innerfield == 'gallery') {
                     testarray.field_value = [];
@@ -250,7 +258,7 @@ export default class RepeaterComponent extends Component {
                     testarray.field_value = '';
                 }
             }
-        }
+        }        
         if(innerfield == 'image') {
             url = this.state.repeatFieldFields[repeaterIndex].data_params.field_url;
             if(url[repeaterArrayIndex] !== undefined){
