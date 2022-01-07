@@ -23,6 +23,7 @@ class TEFunctions {
         $post_type = $get_post_id_type['post_type'];
        
         $result = self::$instance->returnFieldValues($post_id, $fieldname, 'array', 'basic', $post_type);
+
         return $result;
     }
 
@@ -85,9 +86,11 @@ class TEFunctions {
         $post_type = $get_post_id_type['post_type'];
        
         $result = self::$instance->returnFieldValues($post_id, $fieldname, 'string', 'basic', $post_type);
+
         if(is_array($result)){
             $result = implode(', ', $result);
         }
+
         echo $result;
     }
 
@@ -127,7 +130,6 @@ class TEFunctions {
 
     public function returnFieldValues($post_id, $field, $return_type, $source = null, $post_type = null){
         
-        
         global $wpdb;
         
         if($source == 'basic'){
@@ -148,30 +150,31 @@ class TEFunctions {
            
             $group_id = $wpdb->get_var("SELECT post_parent FROM {$wpdb->prefix}posts WHERE post_name = '$field' AND post_type = 'smack-field' ");
            
-            $get_group_name = $wpdb->get_var("SELECT post_excerpt FROM {$wpdb->prefix}posts WHERE ID = $group_id AND post_type = 'smack-field' ");
+            $get_group_name = $wpdb->get_var("SELECT post_name FROM {$wpdb->prefix}posts WHERE ID = $group_id AND post_type = 'smack-field' ");
             $temp = 'wp-smack-'.$get_group_name;
+
             $get_rows = get_post_meta($post_id, $temp, true);    
             for($i = 0; $i < $get_rows; $i++){
            
-            $field_meta_key = 'wp-smack-'. $get_group_name . '_' . $i . '_'. $field;            
-          
-            if($post_type == 'term'){
-                $get_value[$i] = get_term_meta($post_id, $field_meta_key, true);
+                $field_meta_key = 'wp-smack-'. $get_group_name . '_' . $i . '_'. $field; 
+                        
+                if($post_type == 'term'){
+                    $get_value[$i] = get_term_meta($post_id, $field_meta_key, true);
+                }
+                elseif($post_type == 'user'){
+                    $get_value[$i] = get_user_meta($post_id, $field_meta_key, true);
+                }
+                elseif($post_type == 'comment'){
+                    $get_value[$i] = get_comment_meta($post_id, $field_meta_key, true);
+                }
+                else{
+                    $get_value[$i] = get_post_meta($post_id, $field_meta_key, true);
+                }
             }
-            elseif($post_type == 'user'){
-                $get_value[$i] = get_user_meta($post_id, $field_meta_key, true);
-            }
-            elseif($post_type == 'comment'){
-                $get_value[$i] = get_comment_meta($post_id, $field_meta_key, true);
-            }
-            else{
-                $get_value[$i] = get_post_meta($post_id, $field_meta_key, true);                
         }
-        }
-    }
         elseif($source == 'group'){
             $group_id = $wpdb->get_var("SELECT post_parent FROM {$wpdb->prefix}posts WHERE post_name = '$field' AND post_type = 'smack-field' ");
-            $get_group_name = $wpdb->get_var("SELECT post_excerpt FROM {$wpdb->prefix}posts WHERE ID = $group_id AND post_type = 'smack-field' ");
+            $get_group_name = $wpdb->get_var("SELECT post_name FROM {$wpdb->prefix}posts WHERE ID = $group_id AND post_type = 'smack-field' ");
             $field_meta_key = 'wp-smack-'. $get_group_name . '_' . $field;
           
             if($post_type == 'term'){
@@ -184,17 +187,14 @@ class TEFunctions {
                 $get_value = get_comment_meta($post_id, $field_meta_key, true);
             }
             else{
-               
-               
                 $get_value = get_post_meta($post_id, $field_meta_key, true);
-                
             }
         }
         
         if(empty($get_value)){
             return;
         }
-        $get_postcontent = $wpdb->get_var("SELECT post_content FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_excerpt = '$field' ");
+        $get_postcontent = $wpdb->get_var("SELECT post_content FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_name = '$field' ");
         $get_content = unserialize($get_postcontent);
         $get_type = $get_content['type'];
         
@@ -447,13 +447,26 @@ class TEFunctions {
         elseif($get_type == 'link'){
             if(!empty($get_content['return_value'])){
                 if($get_content['return_value'][0]['linkarray']){
-                    $link_arr['url'] = $get_value[0]['url'];
-                    $link_arr['title'] = $get_value[1]['title'];
-                    $link_arr['target'] = $get_value[2]['target'];
-                    $get_value = $link_arr;
+                    if ($get_value[0]['url']){
+                        $link_arr['url'] = $get_value[0]['url'];
+                        $link_arr['title'] = $get_value[1]['title'];
+                        $link_arr['target'] = $get_value[2]['target'];
+                        $get_value = $link_arr;
+                    }
+                    else{
+                        $link_arr['url'] = $get_value[0][0]['url'];
+                        $link_arr['title'] = $get_value[0][1]['title'];
+                        $link_arr['target'] = $get_value[0][2]['target'];
+                        $get_value = $link_arr;
+                    }
                 }
                 elseif($get_content['return_value'][1]['linkurl']){
-                    $get_value = $get_value[0]['url'];
+                    if ($get_value[0]['url']){
+                        $get_value = $get_value[0]['url'];
+                    }
+                    else{
+                        $get_value = $get_value[0][0]['url'];
+                    }
                 }
             }
         }
@@ -480,7 +493,7 @@ class TEFunctions {
                     foreach($get_gallery_ids as $gallery_id){
                         $gallery_arr[$temp]['url'] = $wpdb->get_var("SELECT guid FROM {$wpdb->prefix}posts WHERE ID = $gallery_id AND post_type = 'attachment' ");
                         $gallery_arr[$temp]['alt'] = get_post_meta($gallery_id, '_wp_attachment_image_alt', true);
-                        $gallery_arr[$temp]['caption'] = $wpdb->get_var("SELECT post_excerpt FROM {$wpdb->prefix}posts WHERE ID = $gallery_id AND post_type = 'attachment' ");
+                        $gallery_arr[$temp]['caption'] = $wpdb->get_var("SELECT post_name FROM {$wpdb->prefix}posts WHERE ID = $gallery_id AND post_type = 'attachment' ");
                         $gallery_arr[$temp]['description'] = $wpdb->get_var("SELECT post_content FROM {$wpdb->prefix}posts WHERE ID = $gallery_id AND post_type = 'attachment' ");
                         $gallery_arr[$temp]['id'] = $gallery_id; 
                         $temp++;
@@ -516,7 +529,7 @@ class TEFunctions {
 
     public static function check_rows($group_name){
         global $wpdb;
-        $group_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_excerpt = '$group_name' ");
+        $group_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_name = '$group_name' ");
         
         $check_sub_fields = $wpdb->get_results("SELECT * FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_parent = $group_id ", ARRAY_A);
         
@@ -534,6 +547,7 @@ class TEFunctions {
         $post_type = $get_post_id_type['post_type'];
       
         $result = self::$instance->returnFieldValues($post_id, $field_name, 'array', 'group', $post_type);
+
         return $result;
     }
     public static function get_te_repsub_field($field_name, $post_id = null){
@@ -541,13 +555,18 @@ class TEFunctions {
         $post_id = $get_post_id_type['post_id'];
         $post_type = $get_post_id_type['post_type'];
       
-        $result = self::$instance->returnFieldValues($post_id, $field_name, 'array', 'repeater', $post_type);        
+        $result = self::$instance->returnFieldValues($post_id, $field_name, 'array', 'repeater', $post_type);  
+
+        if ((is_array($result) && $result['url'])){
+            return $result;
+        }
+        
         if(is_array($result)){
             $result = implode(', ', $result);            
         }
-        echo $result;
-        
-         
+
+        return $result;
+            
     }
 
     public static function the_te_sub_field($fieldname, $post_id = null){
