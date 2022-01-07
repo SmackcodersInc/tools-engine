@@ -1637,7 +1637,7 @@ export default class SettingsIndex extends Component {
                     this.state.subRepeaterData[j] = obj;
                 }
             
-                if(this.context.displayComponents[i]["repeaterSubFields"][j].field_name === "group") {
+                if(this.context.displayComponents[i]["repeaterSubFields"][j].field_name === "group") {           
                     var val = [
                         {"ID":(typeof this.context.displayComponents[i]["repeaterSubFields"][j].ID !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].ID : i},
                         {"field_index": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].field_index !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].field_index : "" },

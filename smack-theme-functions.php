@@ -305,7 +305,7 @@ class TEFunctions {
                     $get_value = $get_value ." ". $get_value;
                 }
         }
-        elseif($get_type == 'select') {
+        elseif($get_type == 'select') {            
             $both = [];
             if(!is_array($get_value)) {
                 $selectitems = json_decode($get_value);
