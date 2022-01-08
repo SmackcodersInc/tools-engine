@@ -631,7 +631,7 @@ export default class RepeaterComponent extends Component {
                                 onChange={(event) => { 
                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterLabel"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-co                                                    }
+                                                    }
                                         }
                             />
                             <br></br>
@@ -654,7 +654,7 @@ co                                                    }
                                 onChange={(event) => {                                                          
                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterName"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-co                                                    }
+                                                    }
                                         }
                             />
                             <br></br>
@@ -670,7 +670,7 @@ co                                                    }
                                 onClick={(event)=>{ 
                                                     this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterRequired"] = event.target.checked;
                                                     this.context.setDisplayComponents(this.context.displayComponents); 
-co                                                }
+                                                }
                                         } 
                             /><br></br>
                         </div>
@@ -698,7 +698,7 @@ co                                                }
                                     onChange={(event)=>{ 
                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterInstructions"] = event.target.value;
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-co                                                    }
+                                                    }
                                             } 
                                 />                                    
                                 <br></br>
@@ -721,11 +721,11 @@ co                                                    }
                                                     this.state.subRepeaterElements.push(value.value);
                                                     this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"] = this.state.subRepeaterElements;
                                                     this.context.setDisplayComponents(this.context.displayComponents);
-co                                                }
+                                                }
                                                 else {
                                                     this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].push(value.value)
                                                     this.context.setDisplayComponents(this.context.displayComponents);
-co                                                }
+                                                }
                                                 for(var i = 0; i < this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].length; i++) {
                                                     if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "textfield") {
                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}`,"flagclone" : true}
@@ -823,11 +823,11 @@ co                                                }
                                                     this.state.subRepeaterElements.push(value.value);
                                                     this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"] = this.state.subRepeaterElements;
                                                     this.context.setDisplayComponents(this.context.displayComponents);
-co                                                }
+                                                }
                                                 else {
                                                     this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].push(value.value)
                                                     this.context.setDisplayComponents(this.context.displayComponents);
-co                                                }
+                                                }
                                                 for(var i = 0; i < this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].length; i++) {
                                                     if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] === "textfield") {
                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][i] = {"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}`,"flagclone" : false}

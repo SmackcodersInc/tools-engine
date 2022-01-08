@@ -248,7 +248,7 @@ export default class RelationalComponent extends Component {
 
 		        { (this.state.showMaximumAlertMessage) ? <p style={{color: "red"}}>Maximum Posts reached ( {this.state.relationalFieldMaximumPosts} values)</p> : ""}
 
-                    <div className="row" style={{marginLeft:"0px"}}>
+                    <div className="row" style={{marginLeft:"0px",width:"100%"}}>
                     <input type="hidden" id="relational-hidden" name={this.state.postTypeName}  value={JSON.stringify(this.state.relationalFieldPostValue)}></input>
                     <input type="hidden" id="relational-hidden" name={this.state.TaxonomyName}  value={JSON.stringify(this.state.relationalFieldTaxoValue)}></input>
                     <input type="hidden" id="relational-hidden" name={this.state.FieldFilterName}  value={JSON.stringify(this.state.relationalFieldFilterValue)}></input> 

@@ -767,20 +767,68 @@ max-width: 100%;
   .form-table.rep_table.user_repeater > .rep_tbody > .rep_tr > .border.rep_td > div > #textarea  > .wysiwyg_align_md_scr{
     margin-left: 32px;
   }
+  .btn-primary:not(:disabled):not(.disabled).active, .btn-primary:not(:disabled):not(.disabled):active, .show > .btn-primary.dropdown-toggle{
+    border-color: #00a699;
+  }
+  .btn-primary:not(:disabled):not(.disabled).active:focus, .btn-primary:not(:disabled):not(.disabled):active:focus, .show > .btn-primary.dropdown-toggle:focus{
+    box-shadow: 0 0 0 .2rem rgb(46, 189, 178);
+  }
+  .css-9gakcf-option{
+    background-color: #00a699 !important;
+  }
+  .fa-tencent-weibo::before{
+    margin-left: 4px;
+  }
+  .mt-2.mr-2.form-control{
+    margin-left: 8px;
+  }
+  .form-table.rep_table.user_repeater > .rep_tbody > .rep_tr > .border.rep_td > .form-table > tr > .d-flex > input#text{
+    
+  } 
+  .form-table.user_sub_group > tr > .border.col-md-12 > .form-table > tr > .d-flex > input#range{
+    margin-left: 8px;
+  }
+  .form-table.user_sub_group > tr > .border.col-md-12 > .form-table > tr > .d-flex {
+    margin-left: -10px;
+  }
+  .form-table.rep_table.user_repeater > .rep_tbody > .rep_tr > .border.rep_td > .form-table > tr > .d-flex{
+    width: 300px;
+  } 
+  .form-table.rep_table.user_repeater > .rep_tbody > .rep_tr > .border.rep_td > .form-table > tr > .d-flex > input#range {
+    margin-left: 7px;
+  }
+  .form-table.rep_table.user_repeater > .rep_tbody > .rep_tr > .border.rep_td > .form-table > tr > .d-flex{
+    width: 500px;
+  }
+  .form-table.rep_table.user_repeater > .rep_tbody > .rep_tr > .border.rep_td > .form-table > tr > td > textarea#textarea{
+    width: 480px;
+  }
+  .form-table.rep_table.user_repeater > .rep_tbody > .rep_tr > .border.rep_td > .form-table > tr > td > input.regular-text{
+    width: 480px;
+  }
+  .form-group.col-md-12.d-flex.pl-0 > .col-md-8.css-2b097c-container > .css-yk16xz-control > .css-1hwfws3 > .css-1wa3eu0-placeholder{
+    width: auto;
+  }
 /* small screen lap responsive query */
 @media(min-width:1294px) and (max-width:1450px){
   .group-container > .form-table > tr > .border.col-md-12 > div > #textarea > .user_group_table_td.wysiwyg_td{
     margin-left: 70px !important;
   }
   .wysiwyg-container > div > #textarea > .user_group_table_td.wysiwyg_td {
-    margin-left: 39px !important;
+    margin-left: 36px !important;
+  } 
+  .form-table.user_sub_group > tr >  td.border.col-md-12 > div > #textarea >  td.wysiwyg_align_md_scr{
+    margin-left: 414px;
   }
   .table_relation_width{
     width: 435px;
   }
+  .form-table.user_sub_group > tr >  .border.col-md-12 > .form-table > tr > td > input#url{
+    width: 400px;
+  }  
   .wysiwyg_align_md_scr{
     width: 50%;
-    margin-left: 417px;
+    margin-left: 424px;
     margin-top: -62px;
   }
   .col-md-4.nopadding.left_align{
@@ -818,6 +866,26 @@ max-width: 100%;
     margin-left: 60px;
     margin-top: 0px;
 
+  }
+  .form-table.rep_table.user_repeater > .rep_tbody > .rep_tr > .border.rep_td > .form-table > tr > .d-flex{
+    width: 450px;
+  }
+  .form-table.rep_table.user_repeater > .rep_tbody > .rep_tr > .border.rep_td > .form-table > tr > td > textarea#textarea{
+    width: 430px;
+  }
+  .form-table.rep_table.user_repeater > .rep_tbody > .rep_tr > .border.rep_td > .form-table > tr > td > input.regular-text{
+    width: 430px;
+  }
+  .fa-tencent-weibo::before{
+    margin-left: 2.5px;
+  }
+}
+@media(width:1401px){
+  #postbox-container-2{
+    width: 133% !important;
+  }
+  .fa-tencent-weibo::before{
+    margin-left: 2px;
   }
 }
 @media(min-width:1213px) and (max-width:1290px) {
@@ -863,6 +931,10 @@ max-width: 100%;
   .form-table.rep_table.user_repeater > .rep_tbody > .rep_tr > .border.rep_td > div > #textarea > .wysiwyg_align_md_scr {
     margin-left: 65px;
     margin-top: 0px;
+  }
+  
+  .fa-tencent-weibo::before{
+    margin-left: 1.5px;
   }
 }
 

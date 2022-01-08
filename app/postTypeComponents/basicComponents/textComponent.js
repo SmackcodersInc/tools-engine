@@ -87,7 +87,7 @@ export default class TextComponent extends Component {
                     }
                     <input 
                         size={(this.state.textFieldData.field_prepend !== "" && this.state.textFieldData.field_append !== "") ? "23":(this.state.textFieldData.field_append !== "" || this.state.textFieldData.field_append !== "")?"29": "35"}
-                        className="mb-2"
+                        className=""
                         type="text" 
                         id="text" 
                         name={this.state.textFieldData.field_name} 
