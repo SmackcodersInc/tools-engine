@@ -38,7 +38,6 @@ export default class GoogleMapComponent extends Component {
                         data: formData,
                         config: { headers: { 'Content-Type': 'multipart/form-data' } }
                     });
-                    console.log("Delete Field Response", response);
                 }        
                 catch(e) {
                     console.log("Exception", e);
@@ -221,7 +220,6 @@ export default class GoogleMapComponent extends Component {
                                 onChange={(event) => {
                                                         this.context.displayComponents[this.props.googleMapIndex]["googleMapLabel"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -236,7 +234,6 @@ export default class GoogleMapComponent extends Component {
                                 placeholder="Field Name"
                                 value={this.context.displayComponents[this.props.googleMapIndex]["googleMapName"]}
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayComponents[this.props.googleMapIndex]["googleMapName"]);
                                     if(this.context.displayComponents[this.props.googleMapIndex]["googleMapName"] === "" || this.context.displayComponents[this.props.googleMapIndex]["googleMapName"] === undefined) {
                                         this.context.displayComponents[this.props.googleMapIndex]["googleMapName"] = this.context.displayComponents[this.props.googleMapIndex]["googleMapLabel"].toLowerCase().replace(/ /g,"_");
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -245,7 +242,6 @@ export default class GoogleMapComponent extends Component {
                                 onChange={(event) => {
                                                         this.context.displayComponents[this.props.googleMapIndex]["googleMapName"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -261,7 +257,6 @@ export default class GoogleMapComponent extends Component {
                                 onClick={(event)=>{ 
                                                     this.context.displayComponents[this.props.googleMapIndex]["googleMapRequired"] = event.target.checked; 
                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                    console.log("Display Components", this.context.displayComponents);
                                                 }
                                         } 
                             />
@@ -291,7 +286,6 @@ export default class GoogleMapComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayComponents[this.props.googleMapIndex]["googleMapInstructions"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 /><br></br>
@@ -314,7 +308,6 @@ export default class GoogleMapComponent extends Component {
                                                                     {"longitude": this.context.displayComponents[this.props.googleMapIndex]["googleMapLng"]}
                                                                 ]
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
                                         >
@@ -335,7 +328,6 @@ export default class GoogleMapComponent extends Component {
                                                                     {"longitude": this.context.displayComponents[this.props.googleMapIndex]["googleMapLng"]}
                                                                 ]
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
                                         >
@@ -354,7 +346,6 @@ export default class GoogleMapComponent extends Component {
                                     onChange={(event) => {
                                                             this.context.displayComponents[this.props.googleMapIndex]["googleMapZoom"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
                                 /><br></br>
@@ -370,7 +361,6 @@ export default class GoogleMapComponent extends Component {
                                     onChange={(event) => {
                                                             this.context.displayComponents[this.props.googleMapIndex]["googleMapHeight"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
                                 />
@@ -387,7 +377,6 @@ export default class GoogleMapComponent extends Component {
                                         value={this.context.displayComponents[this.props.googleMapIndex]["googleMapConditionalLogic"]}
                                         onClick={(event)=>{
                                                             this.context.displayComponents[this.props.googleMapIndex]["googleMapConditionalLogic"] = event.target.checked;
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                             if(event.target.checked) { 
                                                                 this.setState({toggleDisplay: "yes"});
                                                             } 
@@ -420,7 +409,6 @@ export default class GoogleMapComponent extends Component {
                                                                     {"id": this.context.displayComponents[this.props.googleMapIndex]["googleMapWrapperAttributesId"]}
                                                                 ]
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
                                         >
@@ -443,7 +431,6 @@ export default class GoogleMapComponent extends Component {
                                                                     {"id": this.context.displayComponents[this.props.googleMapIndex]["googleMapWrapperAttributesId"]}
                                                                 ]
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
                                         >
@@ -465,7 +452,6 @@ export default class GoogleMapComponent extends Component {
                                                                     {"id": this.context.displayComponents[this.props.googleMapIndex]["googleMapWrapperAttributesId"]}
                                                                 ]
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
                                         >
@@ -496,7 +482,6 @@ export default class GoogleMapComponent extends Component {
                      (this.context.displayComponents[this.props.groupFieldIndex] !== undefined && this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"] !== undefined && this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].length > 0) ?
                      
                      <div className="row border rounded mx-auto my-auto" id="text">
-                          {console.log("Group Group", this.context.displayComponents[this.props.groupFieldIndex])} 
                          <div className="col-md-10 float-left nopadding"
                              style={{cursor: "pointer"}}
                              onClick={(event)=>{ 
@@ -690,7 +675,6 @@ export default class GoogleMapComponent extends Component {
                                                                              {"longitude": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupgoogleMapIndex]["googleMapLng"]}
                                                                          ]
                                                                          this.context.setDisplayComponents(this.context.displayComponents);
-                                                                         console.log("Display Components", this.context.displayComponents);
                                                                      }
                                                              }
                                                  >
@@ -711,7 +695,6 @@ export default class GoogleMapComponent extends Component {
                                                                              {"longitude": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupgoogleMapIndex]["googleMapLng"]}
                                                                          ]
                                                                          this.context.setDisplayComponents(this.context.displayComponents);
-                                                                         console.log("Display Components", this.context.displayComponents);
                                                                      }
                                                              }
                                                  >
@@ -730,7 +713,6 @@ export default class GoogleMapComponent extends Component {
                                              onChange={(event) => {
                                                                      this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupgoogleMapIndex]["googleMapZoom"] = event.target.value; 
                                                                      this.context.setDisplayComponents(this.context.displayComponents);
-                                                                     console.log("Display Components", this.context.displayComponents); 
                                                                  }
                                                      }
                                          /><br></br>
@@ -746,7 +728,6 @@ export default class GoogleMapComponent extends Component {
                                              onChange={(event) => {
                                                                      this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupgoogleMapIndex]["googleMapHeight"] = event.target.value; 
                                                                      this.context.setDisplayComponents(this.context.displayComponents);
-                                                                     console.log("Display Components", this.context.displayComponents); 
                                                                  }
                                                      }
                                          />
@@ -926,7 +907,6 @@ export default class GoogleMapComponent extends Component {
                                                                              {"longitude": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeatergoogleMapIndex]["googleMapLng"]}
                                                                          ]
                                                                          this.context.setDisplayComponents(this.context.displayComponents);
-                                                                         console.log("Display Components", this.context.displayComponents);
                                                                      }
                                                              }
                                                  >
@@ -947,7 +927,6 @@ export default class GoogleMapComponent extends Component {
                                                                              {"longitude": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeatergoogleMapIndex]["googleMapLng"]}
                                                                          ]
                                                                          this.context.setDisplayComponents(this.context.displayComponents);
-                                                                         console.log("Display Components", this.context.displayComponents);
                                                                      }
                                                              }
                                                  >
@@ -966,7 +945,6 @@ export default class GoogleMapComponent extends Component {
                                              onChange={(event) => {
                                                                      this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeatergoogleMapIndex]["googleMapZoom"] = event.target.value; 
                                                                      this.context.setDisplayComponents(this.context.displayComponents);
-                                                                     console.log("Display Components", this.context.displayComponents); 
                                                                  }
                                                      }
                                          /><br></br>
@@ -982,7 +960,6 @@ export default class GoogleMapComponent extends Component {
                                              onChange={(event) => {
                                                                      this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeatergoogleMapIndex]["googleMapHeight"] = event.target.value; 
                                                                      this.context.setDisplayComponents(this.context.displayComponents);
-                                                                     console.log("Display Components", this.context.displayComponents); 
                                                                  }
                                                      }
                                          />

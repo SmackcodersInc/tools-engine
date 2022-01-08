@@ -19,7 +19,6 @@ export default class WysiwygComponent extends Component {
 
            
     displayWpEditor(editor_id,show_media) {
-        console.log("WP Editor sam", wp.editor);
         wp.oldEditor.initialize(
             editor_id,
             {
@@ -34,7 +33,6 @@ export default class WysiwygComponent extends Component {
             }
         );
 
-        // console.log("Window Editor", window.wp.editor);
         // tinyMCE.init({
         //     mode : "none",
         //     statusbar: false,
@@ -51,7 +49,6 @@ export default class WysiwygComponent extends Component {
     }
 
     render() {
-        {console.log("Inside wysiwyg Field", this.state.wysiwygFieldData)}
         return(
             (this.state.wysiwygFieldData.field_pagetype === "post") ?
                 <div className=""> 

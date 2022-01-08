@@ -49,7 +49,6 @@ export default class FileComponent extends Component {
                     data: formData,
                     config: { headers: { 'Content-Type': 'multipart/form-data' } }
                 });
-                console.log("Delete Field Response", response);
             }        
             catch(e) {
                 console.log("Exception", e);
@@ -152,7 +151,6 @@ export default class FileComponent extends Component {
                                 onChange={(event) => {
                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["fileLabel"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -167,7 +165,6 @@ export default class FileComponent extends Component {
                                 name="filename" 
                                 value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["fileName"]}
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["fileName"]);
                                     if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["fileName"] === "" || this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["fileName"] === undefined) {
                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["fileName"] = this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["fileLabel"].toLowerCase().replace(/ /g,"_");
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -176,7 +173,6 @@ export default class FileComponent extends Component {
                                 onChange={(event) => {
                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["fileName"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -192,7 +188,6 @@ export default class FileComponent extends Component {
                                 onClick={(event)=>{ 
                                                     this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["fileRequired"] = event.target.checked; 
                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                    console.log("Display Components", this.context.displayComponents);
                                                 }
                                         } 
                             /><br></br>
@@ -221,7 +216,6 @@ export default class FileComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["fileInstructions"] = event.target.value;
                                                         this.context.setDisplayComponents(this.context.displayComponents); 
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 /><br></br>
@@ -247,7 +241,6 @@ export default class FileComponent extends Component {
                                                                 ]
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                             }
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                                 }
                                     />
@@ -271,7 +264,6 @@ export default class FileComponent extends Component {
                                                             ]
                                                             this.context.setDisplayComponents(this.context.displayComponents);
                                                         }
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 />
@@ -295,7 +287,6 @@ export default class FileComponent extends Component {
                                                         ]
                                                         this.context.setDisplayComponents(this.context.displayComponents); 
                                                         }
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 />
@@ -312,7 +303,6 @@ export default class FileComponent extends Component {
                                         onChange={(value) => { 
                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterFileIndex]["fileFileType"] = value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                             }}>
                                     </Select>
                                 </div>

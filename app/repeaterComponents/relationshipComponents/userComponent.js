@@ -68,7 +68,6 @@ export default class UserComponent extends Component {
                     data: formData,
                     config: { headers: { 'Content-Type': 'multipart/form-data' } }
                 });
-                console.log("Delete Field Response", response);
             }        
             catch(e) {
                 console.log("Exception", e);
@@ -154,7 +153,6 @@ export default class UserComponent extends Component {
                                 onChange={(event) => {
                                                     this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["userLabel"] = event.target.value; 
                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                    console.log("Display Components", this.context.displayComponents); 
                                                 }
                                         }
                             /><br></br>
@@ -168,7 +166,6 @@ export default class UserComponent extends Component {
                                 name="username" 
                                 value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["userName"]}
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["userName"]);
                                     if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["userName"] === "" || this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["userName"] === undefined) {
                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["userName"] = this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["userLabel"].toLowerCase().replace(/ /g,"_");
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -177,7 +174,6 @@ export default class UserComponent extends Component {
                                 onChange={(event) => {
                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["userName"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -193,7 +189,6 @@ export default class UserComponent extends Component {
                                 onChange={(event) => {
                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["userRequired"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -222,7 +217,6 @@ export default class UserComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["userInstructions"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 /><br></br>
@@ -238,7 +232,6 @@ export default class UserComponent extends Component {
                                     onChange={(value) => { 
                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterUserIndex]["userAreaNewLines"] = value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
                                     >
@@ -267,7 +260,6 @@ export default class UserComponent extends Component {
                                                                 ];  
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                             }
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
                                 />
@@ -291,7 +283,6 @@ export default class UserComponent extends Component {
                                                                 ]; 
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                             } 
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             } 
                                 />
@@ -315,7 +306,6 @@ export default class UserComponent extends Component {
                                                                 ]; 
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                             }
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             } 
                                 />

@@ -20,7 +20,6 @@ export default class LocationIndex extends Component {
     componentDidMount() {
         var ref = window.location.href;        
         var page = this.parseQueryString("?", ref);
-        console.log("Reference", page);
         if((page.post == "") && (page.action !== "edit")) {
             // this.sendPostIdAction(page.post, page.action);
             // this.getLocationTypes();
@@ -51,7 +50,6 @@ export default class LocationIndex extends Component {
     }
 
     async getLocationTypes() {
-        console.log("Inside Get Location Rules");
         var indexRuleArray = 0;
         var indexTableArray = 0;
         var formData = new FormData();
@@ -64,7 +62,6 @@ export default class LocationIndex extends Component {
                 config: { headers: { 'Content-Type': 'multipart/form-data' } }
             });
             if(response.status === 200) {
-                console.log("Location Start Response", response.data);
                     this.context.locationRuleArray[indexRuleArray].typeOptions[indexTableArray].options = response.data;
                     this.context.locationRuleArray[indexRuleArray].typeRule[indexTableArray] = response.data[0];
                     this.context.setLocationRuleArray(this.context.locationRuleArray);
@@ -77,7 +74,6 @@ export default class LocationIndex extends Component {
     }
 
     handleLocationRule(selectedValue, indexRuleArray, indexTableArray) {
-        // console.log("selected value", selectedValue);
         this.setState({locationRule: selectedValue});
         this.selectedOption = selectedValue;
         this.getOptionsTypeRule(indexRuleArray, indexTableArray);        
@@ -117,7 +113,6 @@ export default class LocationIndex extends Component {
             });
             
             if(response.status === 200) {
-                console.log("Location Response", response.data);
                     this.context.locationRuleArray[indexRuleArray].typeOptions[indexTableArray].options = response.data;
                     this.context.locationRuleArray[indexRuleArray].typeRule[indexTableArray] = response.data[0];
                     this.context.setLocationRuleArray(this.context.locationRuleArray);
@@ -150,7 +145,6 @@ export default class LocationIndex extends Component {
                                                     this.context.showAdvancedLocationComponent = false;
                                                     this.context.setShowBasicLocationComponent(this.context.showBasicLocationComponent);
                                                     this.context.setShowAdvancedLocationComponent(this.context.showAdvancedLocationComponent);
-                                                    // console.log("Display inside active", this.context.activeField);
                                                 }                                    
                                             }
                                 >
@@ -165,7 +159,6 @@ export default class LocationIndex extends Component {
                                                     this.context.showBasicLocationComponent = false;
                                                     this.context.setShowAdvancedLocationComponent(this.context.showAdvancedLocationComponent);
                                                     this.context.setShowBasicLocationComponent(this.context.showBasicLocationComponent);
-                                                    // console.log("Display inside active", this.context.activeField);
                                                 }                                                 
                                             }
                                 >
@@ -193,7 +186,6 @@ export default class LocationIndex extends Component {
                                             value={this.context.locationRuleArray[indexRuleArray].locationRule[indexTableArray]} 
                                             options={this.context.locationRuleArray[indexRuleArray].locationRuleOptions} 
                                             onChange={(event)=>{    
-                                                console.log(event); 
                                                 this.handleLocationRule(event.value, indexRuleArray, indexTableArray); 
                                                 this.context.locationRuleArray[indexRuleArray].locationRule[indexTableArray]=event; 
                                                 this.context.setLocationRuleArray(this.context.locationRuleArray);
@@ -206,7 +198,6 @@ export default class LocationIndex extends Component {
                                             value={this.context.locationRuleArray[indexRuleArray].equateRule[indexTableArray]} 
                                             options={this.context.locationRuleArray[indexRuleArray].equateOptions[indexTableArray].options} 
                                             onChange={(event) => {  
-                                                console.log(event); 
                                                 this.context.locationRuleArray[indexRuleArray].equateRule[indexTableArray]=event; 
                                                 this.context.setLocationRuleArray(this.context.locationRuleArray); 
                                             }}

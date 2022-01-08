@@ -57,7 +57,6 @@ export default class WysiwygComponent extends Component {
                     data: formData,
                     config: { headers: { 'Content-Type': 'multipart/form-data' } }
                 });
-                console.log("Delete Field Response", response);
             }        
             catch(e) {
                 console.log("Exception", e);
@@ -143,7 +142,6 @@ export default class WysiwygComponent extends Component {
                                 onChange={(event) => {
                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterWysiwygIndex]["wysiwygLabel"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -158,7 +156,6 @@ export default class WysiwygComponent extends Component {
                                 placeholder="Field Name"
                                 value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterWysiwygIndex]["wysiwygName"]}
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterWysiwygIndex]["wysiwygName"]);
                                     if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterWysiwygIndex]["wysiwygName"] === "" || this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterWysiwygIndex]["wysiwygName"] === undefined) {
                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterWysiwygIndex]["wysiwygName"] = this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterWysiwygIndex]["wysiwygLabel"].toLowerCase().replace(/ /g,"_");
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -167,7 +164,6 @@ export default class WysiwygComponent extends Component {
                                 onChange={(event) => {
                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterWysiwygIndex]["wysiwygName"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -183,7 +179,6 @@ export default class WysiwygComponent extends Component {
                                 onClick={(event)=>{ 
                                                     this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterWysiwygIndex]["wysiwygRequired"] = event.target.checked; 
                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                    console.log("Display Components", this.context.displayComponents);
                                                 }
                                         } 
                             /><br></br>
@@ -212,7 +207,6 @@ export default class WysiwygComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterWysiwygIndex]["wysiwygInstructions"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 /><br></br>
@@ -227,7 +221,6 @@ export default class WysiwygComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterWysiwygIndex]["wysiwygDefaultValue"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 /><br></br>
@@ -244,7 +237,6 @@ export default class WysiwygComponent extends Component {
                                             checked={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterWysiwygIndex]["wysiwygShowMediaUploadButtons"]}
                                             onClick={(event)=>{
                                                                 this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterWysiwygIndex]["wysiwygShowMediaUploadButtons"] = event.target.checked; 
-                                                                console.log("Display Components", this.context.displayComponents);
                                                                 if(event.target.checked) { 
                                                                     this.setState({toggleDisplay: "Yes"}); 
                                                                 } 

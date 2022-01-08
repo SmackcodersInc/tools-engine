@@ -51,7 +51,6 @@ wp.blocks.registerBlockType('tools-engine/notice-block', {
         return React.createElement("div", { style: {width: '100%',color: '#00a699',border: '2px solid #00a699',backgroundColor: '#fff',padding:'72px',fontSize:'126%',fontWeight:'bold',textTransform:'uppercase',textAlign: 'center'}},'No Tools-Engine Fields Found Please Add Some')
       }
 
-      console.log('Property Attributes',props.attributes);
 
       function updateCategory( event ){
         props.setAttributes({
@@ -74,7 +73,6 @@ wp.blocks.registerBlockType('tools-engine/notice-block', {
           }, props.attributes.categories.map(category => {
                 this.permission(category,props);
                 if ( category.post_parent === '0' && props.attributes.Permission == 'true' ){
-                  console.log('Permission Works Well')
                   return (React.createElement("optgroup", {
                     label: category.post_title,
                     key: category.ID,
@@ -110,7 +108,6 @@ wp.blocks.registerBlockType('tools-engine/notice-block', {
                   }))
                 }
                 else{
-                  console.log('Normal_Fields',category.post_content)
                   return React.createElement(wp.editor.RichText,{tagName: 'p',value:'[toolsengine field='+category.post_name+']'})
                 }
             }
@@ -129,11 +126,9 @@ function permission(category,props){
   if ( category.post_content.location ){
     category.post_content.location.map(content => {
       if ( content.postTypes ){
-        console.log('PostTypes',content.postTypes)
         content.postTypes.map(Permissions => {
           if (Permissions.label === 'All'){
             if(Permissions.selected === true){
-              console.log('From All Permission')
               props.setAttributes({
                 Permission : 'true',
               })
@@ -141,7 +136,6 @@ function permission(category,props){
           }
           else if (Permissions.label === 'Post'){
             if(Permissions.selected === true){
-              console.log('From Post Permission')
               props.setAttributes({
                 Permission : 'true',
               })
@@ -164,7 +158,6 @@ function fieldNameValues (category,props){
                 }
                 if(opj === 'name'){
                   field_value = tot_fields[opj];
-                  console.log('Group_Fields',field_value)
                   let Name = props.attributes.groupValue;
                   Name[index_pos] = field_value
                   props.setAttributes({

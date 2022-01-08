@@ -12,7 +12,6 @@ export default class UserComponent extends Component {
     }
 
     render() {
-        {console.log("Inside User Field", this.state.userFieldData.field_value)}
     
         return(
           (this.state.userFieldData.field_pagetype === "post") ?

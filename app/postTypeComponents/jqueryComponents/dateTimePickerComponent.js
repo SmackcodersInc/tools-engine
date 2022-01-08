@@ -28,8 +28,6 @@ export default class DateTimePickerComponent extends Component {
     }
 
     render() {
-        {console.log("Inside datetimepicker Field", this.state.dateTimeFieldData.field_value)}
-        {console.log("Inside datetimepicker display Field", this.state.dateTimeFieldData)}
        
         return(
             (this.state.dateTimeFieldData.field_pagetype === "post") ?

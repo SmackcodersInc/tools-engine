@@ -37,7 +37,6 @@ export default class FileComponent extends Component {
         })
 
         fileFrame.on('select', function() {
-            // console.log('custom uploader', frame.state().get('selection').toJSON());
             //attachment = frame.state().get('selection').first().toJSON();
             var attachment = fileFrame.state().get('selection').toJSON();
             test.state.fileFieldData.file_title = attachment[0].title;

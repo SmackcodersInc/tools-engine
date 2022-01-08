@@ -24,14 +24,12 @@ export default class TimePickerComponent extends Component {
     }
 
     onChange(time) {
-        console.log('time', time);
         //this.setState({ timeFieldValue: time });
         this.state.timeFieldData.field_value = time;
         this.setState({ timeFieldData: this.state.timeFieldData });
     }
 
     render() {
-        {console.log("Inside TimePicker Field", this.state.timeFieldData.field_value)}
         return(
             (this.state.timeFieldData.field_pagetype === "post") ?
             <div className="tools-engine mb-3" id="Timepicker">

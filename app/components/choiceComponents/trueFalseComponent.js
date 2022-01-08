@@ -38,7 +38,6 @@ export default class TrueFalseComponent extends Component {
                         data: formData,
                         config: { headers: { 'Content-Type': 'multipart/form-data' } }
                     });
-                    console.log("Delete Field Response", response);
                 }        
                 catch(e) {
                     console.log("Exception", e);
@@ -73,7 +72,6 @@ export default class TrueFalseComponent extends Component {
                     data: formData,
                     config: { headers: { 'Content-Type': 'multipart/form-data' } }
                 });
-                console.log("Delete Field Response", response);
             }        
             catch(e) {
                 console.log("Exception", e);
@@ -106,7 +104,6 @@ export default class TrueFalseComponent extends Component {
                     data: formData,
                     config: { headers: { 'Content-Type': 'multipart/form-data' } }
                 });
-                console.log("Delete Field Response", response);
             }        
             catch(e) {
                 console.log("Exception", e);
@@ -252,7 +249,6 @@ export default class TrueFalseComponent extends Component {
                                         onChange={(event) =>    {
                                                                     this.context.displayComponents[this.props.trueFalseIndex]["trueFalseLabel"] = event.target.value; 
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                                    console.log("Display Components", this.context.displayComponents); 
                                                                 }
                                                 }
                                 />
@@ -268,7 +264,6 @@ export default class TrueFalseComponent extends Component {
                                         name="truefalsename"
                                         value={ this.context.displayComponents[this.props.trueFalseIndex]["trueFalseName"] } 
                                         onClick = {(event) => {
-                                            console.log("Text Name", this.context.displayComponents[this.props.trueFalseIndex]["trueFalseName"]);
                                             if(this.context.displayComponents[this.props.trueFalseIndex]["trueFalseName"] === "" || this.context.displayComponents[this.props.trueFalseIndex]["trueFalseName"] === undefined) {
                                                 this.context.displayComponents[this.props.trueFalseIndex]["trueFalseName"] = this.context.displayComponents[this.props.trueFalseIndex]["trueFalseLabel"].toLowerCase().replace(/ /g,"_");
                                                 this.context.setDisplayComponents(this.context.displayComponents);
@@ -277,7 +272,6 @@ export default class TrueFalseComponent extends Component {
                                         onChange={(event) =>    {
                                                                     this.context.displayComponents[this.props.trueFalseIndex]["trueFalseName"] = event.target.value; 
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                                    console.log("Display Components", this.context.displayComponents); 
                                                                 }
                                                 }
                                 />
@@ -294,7 +288,6 @@ export default class TrueFalseComponent extends Component {
                                         onClick={(event)=>  { 
                                                                 this.context.displayComponents[this.props.trueFalseIndex]["trueFalseRequired"] = event.target.checked; 
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                 } 
                                 />
@@ -326,7 +319,6 @@ export default class TrueFalseComponent extends Component {
                                                 onChange={(event)=>  { 
                                                                         this.context.displayComponents[this.props.trueFalseIndex]["trueFalseInstructions"] = event.target.value; 
                                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                                        console.log("Display Components", this.context.displayComponents); 
                                                                     }
                                                         } 
                                     />
@@ -342,7 +334,6 @@ export default class TrueFalseComponent extends Component {
                                             onChange={(event) =>    {
                                                                         this.context.displayComponents[this.props.trueFalseIndex]["trueFalseMessage"] = event.target.value;
                                                                         this.context.setDisplayComponents(this.context.displayComponents); 
-                                                                        console.log("Display Components", this.context.displayComponents);
                                                                         
                                                                     }
                                                     }
@@ -360,7 +351,6 @@ export default class TrueFalseComponent extends Component {
                                         onClick={(event)=>{ 
                                                             this.context.displayComponents[this.props.trueFalseIndex]["trueFalseDefault"] = event.target.checked;
                                                             this.context.setDisplayComponents(this.context.displayComponents); 
-                                                            console.log("Display Components", this.context.displayComponents);
                                                             
                                                         } 
                                                 }
@@ -375,7 +365,6 @@ export default class TrueFalseComponent extends Component {
                                                 checked = { this.context.displayComponents[this.props.trueFalseIndex]["trueFalseStylisedUi"] }
                                                 onClick={(event)=>{
                                                                     this.context.displayComponents[this.props.trueFalseIndex]["trueFalseStylisedUi"] = event.target.checked;
-                                                                    console.log("Display Components", this.context.displayComponents); 
                                                                     if(event.target.checked){
                                                                         this.setState({stylisedUI: "yes"}); 
                                                                         
@@ -398,7 +387,6 @@ export default class TrueFalseComponent extends Component {
                                                 checked = { this.context.displayComponents[this.props.trueFalseIndex]["trueFalseConditionalLogic"] }
                                                 onClick={(event)=>{
                                                                     this.context.displayComponents[this.props.trueFalseIndex]["trueFalseConditionalLogic"] = event.target.checked;
-                                                                    console.log("Display Components", this.context.displayComponents);  
                                                                     if(event.target.checked){
                                                                         this.setState({conditionalLogic: "yes"});                                                                
                                                                     } else {
@@ -430,7 +418,6 @@ export default class TrueFalseComponent extends Component {
                                                                                 {"id": this.context.displayComponents[this.props.trueFalseIndex]["trueFalseWrapperAttributesId"]}
                                                                             ]
                                                                             this.context.setDisplayComponents(this.context.displayComponents); 
-                                                                            console.log("Display Components", this.context.displayComponents);
                                                                         }
                                                             }
                                                 />
@@ -452,7 +439,6 @@ export default class TrueFalseComponent extends Component {
                                                                                 {"id": this.context.displayComponents[this.props.trueFalseIndex]["trueFalseWrapperAttributesId"]}
                                                                             ]
                                                                             this.context.setDisplayComponents(this.context.displayComponents); 
-                                                                            console.log("Display Components", this.context.displayComponents);
                                                                         }
                                                             }
                                                 />
@@ -473,7 +459,6 @@ export default class TrueFalseComponent extends Component {
                                                                                 {"id": this.context.displayComponents[this.props.trueFalseIndex]["trueFalseWrapperAttributesId"]}
                                                                             ]
                                                                             this.context.setDisplayComponents(this.context.displayComponents); 
-                                                                            console.log("Display Components", this.context.displayComponents);
                                                                         }
                                                             }
                                                 />
@@ -601,7 +586,6 @@ export default class TrueFalseComponent extends Component {
                                         onChange={(event) =>    {
                                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex]["trueFalseLabel"] = event.target.value; 
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                                    console.log("Display Components", this.context.displayComponents); 
                                                                 }
                                                 }
                                 />
@@ -617,7 +601,6 @@ export default class TrueFalseComponent extends Component {
                                         name="truefalsename"
                                         value={ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex]["trueFalseName"] } 
                                         onClick = {(event) => {
-                                            console.log("Text Name", this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex]["trueFalseName"]);
                                             if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex]["trueFalseName"] === "" || this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex]["trueFalseName"] === undefined) {
                                                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex]["trueFalseName"] = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex]["trueFalseLabel"].toLowerCase().replace(/ /g,"_");
                                                 this.context.setDisplayComponents(this.context.displayComponents);
@@ -626,7 +609,6 @@ export default class TrueFalseComponent extends Component {
                                         onChange={(event) =>    {
                                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex]["trueFalseName"] = event.target.value; 
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                                    console.log("Display Components", this.context.displayComponents); 
                                                                 }
                                                 }
                                 />
@@ -643,7 +625,6 @@ export default class TrueFalseComponent extends Component {
                                         onClick={(event)=>  { 
                                                                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex]["trueFalseRequired"] = event.target.checked; 
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                 } 
                                 />
@@ -675,7 +656,6 @@ export default class TrueFalseComponent extends Component {
                                                 onChange={(event)=>  { 
                                                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex]["trueFalseInstructions"] = event.target.value; 
                                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                                        console.log("Display Components", this.context.displayComponents); 
                                                                     }
                                                         } 
                                     />
@@ -691,7 +671,6 @@ export default class TrueFalseComponent extends Component {
                                             onChange={(event) =>    {
                                                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex]["trueFalseMessage"] = event.target.value;
                                                                         this.context.setDisplayComponents(this.context.displayComponents); 
-                                                                        console.log("Display Components", this.context.displayComponents);
                                                                         
                                                                     }
                                                     }
@@ -709,7 +688,6 @@ export default class TrueFalseComponent extends Component {
                                         onClick={(event)=>{ 
                                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTrueFalseIndex]["trueFalseDefault"] = event.target.checked;
                                                             this.context.setDisplayComponents(this.context.displayComponents); 
-                                                            console.log("Display Components", this.context.displayComponents);
                                                             
                                                         } 
                                                 }
@@ -800,7 +778,6 @@ export default class TrueFalseComponent extends Component {
                                     onChange={(event) =>    {
                                                                 this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTrueFalseIndex]["trueFalseLabel"] = event.target.value; 
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
-                                                                console.log("Display Components", this.context.displayComponents); 
                                                             }
                                             }
                             />
@@ -816,7 +793,6 @@ export default class TrueFalseComponent extends Component {
                                     name="truefalsename"
                                     value={ this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTrueFalseIndex]["trueFalseName"] } 
                                     onClick = {(event) => {
-                                        console.log("Text Name", this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTrueFalseIndex]["trueFalseName"]);
                                         if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTrueFalseIndex]["trueFalseName"] === "" || this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTrueFalseIndex]["trueFalseName"] === undefined) {
                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTrueFalseIndex]["trueFalseName"] = this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTrueFalseIndex]["trueFalseLabel"].toLowerCase().replace(/ /g,"_");
                                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -825,7 +801,6 @@ export default class TrueFalseComponent extends Component {
                                     onChange={(event) =>    {
                                                                 this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTrueFalseIndex]["trueFalseName"] = event.target.value; 
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
-                                                                console.log("Display Components", this.context.displayComponents); 
                                                             }
                                             }
                             />
@@ -842,7 +817,6 @@ export default class TrueFalseComponent extends Component {
                                     onClick={(event)=>  { 
                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTrueFalseIndex]["trueFalseRequired"] = event.target.checked; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents);
                                                         }
                                             } 
                             />
@@ -874,7 +848,6 @@ export default class TrueFalseComponent extends Component {
                                             onChange={(event)=>  { 
                                                                     this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTrueFalseIndex]["trueFalseInstructions"] = event.target.value; 
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                                    console.log("Display Components", this.context.displayComponents); 
                                                                 }
                                                     } 
                                 />
@@ -890,7 +863,6 @@ export default class TrueFalseComponent extends Component {
                                         onChange={(event) =>    {
                                                                     this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTrueFalseIndex]["trueFalseMessage"] = event.target.value;
                                                                     this.context.setDisplayComponents(this.context.displayComponents); 
-                                                                    console.log("Display Components", this.context.displayComponents);
                                                                     
                                                                 }
                                                 }
@@ -908,7 +880,6 @@ export default class TrueFalseComponent extends Component {
                                     onClick={(event)=>{ 
                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTrueFalseIndex]["trueFalseDefault"] = event.target.checked;
                                                         this.context.setDisplayComponents(this.context.displayComponents); 
-                                                        console.log("Display Components", this.context.displayComponents);
                                                         
                                                     } 
                                             }

@@ -48,7 +48,6 @@ export default class TextAreaComponent extends Component {
                         data: formData,
                         config: { headers: { 'Content-Type': 'multipart/form-data' } }
                     });
-                   // console.log("Delete Field Response", response);
                 }        
                 catch(e) {
                     console.log("Exception", e);
@@ -82,7 +81,6 @@ export default class TextAreaComponent extends Component {
                     data: formData,
                     config: { headers: { 'Content-Type': 'multipart/form-data' } }
                 });
-                console.log("Delete Field Response", response);
             }        
             catch(e) {
                 console.log("Exception", e);
@@ -115,7 +113,6 @@ export default class TextAreaComponent extends Component {
                     data: formData,
                     config: { headers: { 'Content-Type': 'multipart/form-data' } }
                 });
-                console.log("Delete Field Response", response);
             }        
             catch(e) {
                 console.log("Exception", e);
@@ -138,7 +135,6 @@ export default class TextAreaComponent extends Component {
         return(
             (this.context.displayComponents[this.props.textAreaIndex] !== undefined) ?
             <div className="row border rounded mx-auto my-auto" id="text">
-                {console.log("Text Area")}
                 <div className="col-md-10 float-left nopadding"
                     style={{cursor: "pointer"}}
                     onClick={(event)=>{ 
@@ -448,7 +444,6 @@ export default class TextAreaComponent extends Component {
                                                     onChange={(event)=>{ 
                                                                         this.context.displayComponents[this.props.textAreaIndex]["textAreaWrapperAttributesWidth"] =event.target.value; 
                                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                                        console.log("Display Components", this.context.displayComponents);
                                                                     }
                                                             }
                                                 ></input>
@@ -465,7 +460,6 @@ export default class TextAreaComponent extends Component {
                                                 onChange={(event)=>{ 
                                                                     this.context.displayComponents[this.props.textAreaIndex]["textAreaWrapperAttributesClass"] = event.target.value; 
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                                    console.log("Display Components", this.context.displayComponents);
                                                                 }
                                                         }
                                             ></input><br></br>
@@ -481,7 +475,6 @@ export default class TextAreaComponent extends Component {
                                                 onChange={(event)=>{ 
                                                                     this.context.displayComponents[this.props.textAreaIndex]["textAreaWrapperAttributesId"] =event.target.value; 
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                                    console.log("Display Components", this.context.displayComponents);
                                                                 }
                                                         }
                                             ></input>
@@ -510,7 +503,6 @@ export default class TextAreaComponent extends Component {
             :
             (this.context.displayComponents[this.props.groupFieldIndex] !== undefined && this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"] !== undefined && this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].length > 0) ?
             <div className="row border rounded mx-auto my-auto" id="text">
-                {console.log("Text Area Repeater")}
             <div className="col-md-10 float-left nopadding"
                 style={{cursor: "pointer"}}
                 onClick={(event)=>{ 
@@ -613,7 +605,6 @@ export default class TextAreaComponent extends Component {
                                     onChange={(event) => {
                                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex]["textAreaLabel"] = event.target.value;
                                                             this.context.setDisplayComponents(this.context.displayComponents); 
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
                                 /><br></br>
@@ -628,7 +619,6 @@ export default class TextAreaComponent extends Component {
                                     name="textareaname" 
                                     value={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex]["textAreaName"]}
                                     onClick = {(event) => {
-                                        console.log("Text Name", this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex]["textAreaName"]);
                                         if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex]["textAreaName"] === "" || this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex]["textAreaName"] === undefined) {
                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex]["textAreaName"] = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex]["textAreaLabel"].toLowerCase().replace(/ /g,"_");
                                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -637,7 +627,6 @@ export default class TextAreaComponent extends Component {
                                     onChange={(event) => {
                                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex]["textAreaName"] = event.target.value;
                                                             this.context.setDisplayComponents(this.context.displayComponents); 
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
                                 /><br></br>
@@ -653,7 +642,6 @@ export default class TextAreaComponent extends Component {
                                     onClick={(event)=>{ 
                                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex]["textAreaRequired"] = event.target.checked;
                                                         this.context.setDisplayComponents(this.context.displayComponents); 
-                                                        console.log("Display Components", this.context.displayComponents);
                                                     }
                                             }
                                 /><br></br>
@@ -682,7 +670,6 @@ export default class TextAreaComponent extends Component {
                                         onChange={(event)=>{ 
                                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex]["textAreaInstructions"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents);
                                                         }
                                                 } 
                                     />
@@ -698,7 +685,6 @@ export default class TextAreaComponent extends Component {
                                         onChange={(event)=>{ 
                                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex]["textAreaDefaultValue"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                                 } 
                                     /><br></br>
@@ -713,7 +699,6 @@ export default class TextAreaComponent extends Component {
                                         onChange={(event)=>{   
                                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex]["textAreaPlaceholderText"] = event.target.value;
                                                             this.context.setDisplayComponents(this.context.displayComponents); 
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                                 } 
                                     />                                   
@@ -728,7 +713,6 @@ export default class TextAreaComponent extends Component {
                                         onChange={(event)=>{ 
                                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex]["textAreaCharacterLimit"] = event.target.value;
                                                             this.context.setDisplayComponents(this.context.displayComponents); 
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                                 } 
                                     />
@@ -744,7 +728,6 @@ export default class TextAreaComponent extends Component {
                                         onChange={(event)=>{ 
                                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex]["textAreaRows"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                                 } 
                                         id="rows"
@@ -772,7 +755,6 @@ export default class TextAreaComponent extends Component {
             : 
             (this.context.displayComponents[this.props.repeaterFieldIndex] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"] !== undefined && this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"].length > 0) ?
             <div className="row border rounded mx-auto my-auto" id="text">
-                {console.log("Repeater of Repeater")}
             <div className="col-md-10 float-left nopadding"
                 style={{cursor: "pointer"}}
                 onClick={(event)=>{ 
@@ -851,7 +833,6 @@ export default class TextAreaComponent extends Component {
                                     onChange={(event) => {
                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTextAreaIndex]["textAreaLabel"] = event.target.value;
                                                             this.context.setDisplayComponents(this.context.displayComponents); 
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
                                 /><br></br>
@@ -866,7 +847,6 @@ export default class TextAreaComponent extends Component {
                                     name="textareaname" 
                                     value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTextAreaIndex]["textAreaName"]}
                                     onClick = {(event) => {
-                                        console.log("Text Name", this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTextAreaIndex]["textAreaName"]);
                                         if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTextAreaIndex]["textAreaName"] === "" || this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTextAreaIndex]["textAreaName"] === undefined) {
                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTextAreaIndex]["textAreaName"] = this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTextAreaIndex]["textAreaLabel"].toLowerCase().replace(/ /g,"_");
                                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -875,7 +855,6 @@ export default class TextAreaComponent extends Component {
                                     onChange={(event) => {
                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTextAreaIndex]["textAreaName"] = event.target.value;
                                                             this.context.setDisplayComponents(this.context.displayComponents); 
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
                                 /><br></br>
@@ -891,7 +870,6 @@ export default class TextAreaComponent extends Component {
                                     onClick={(event)=>{ 
                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTextAreaIndex]["textAreaRequired"] = event.target.checked;
                                                         this.context.setDisplayComponents(this.context.displayComponents); 
-                                                        console.log("Display Components", this.context.displayComponents);
                                                     }
                                             }
                                 /><br></br>
@@ -920,7 +898,6 @@ export default class TextAreaComponent extends Component {
                                         onChange={(event)=>{ 
                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTextAreaIndex]["textAreaInstructions"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents);
                                                         }
                                                 } 
                                     />
@@ -936,7 +913,6 @@ export default class TextAreaComponent extends Component {
                                         onChange={(event)=>{ 
                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTextAreaIndex]["textAreaDefaultValue"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                                 } 
                                     /><br></br>
@@ -951,7 +927,6 @@ export default class TextAreaComponent extends Component {
                                         onChange={(event)=>{   
                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTextAreaIndex]["textAreaPlaceholderText"] = event.target.value;
                                                             this.context.setDisplayComponents(this.context.displayComponents); 
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                                 } 
                                     />                                   
@@ -966,7 +941,6 @@ export default class TextAreaComponent extends Component {
                                         onChange={(event)=>{ 
                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTextAreaIndex]["textAreaCharacterLimit"] = event.target.value;
                                                             this.context.setDisplayComponents(this.context.displayComponents); 
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                                 } 
                                     />
@@ -982,7 +956,6 @@ export default class TextAreaComponent extends Component {
                                         onChange={(event)=>{ 
                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTextAreaIndex]["textAreaRows"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                                 } 
                                         id="rows"

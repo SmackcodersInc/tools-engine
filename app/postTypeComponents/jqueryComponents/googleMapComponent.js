@@ -36,7 +36,6 @@ export default class GoogleMapComponent extends Component {
     }
     
     handleChangeZoom (newZoom){
-        console.log("Change Zoom")
         this.setState({zoom:newZoom})
         this.setState({mapValue: {"lat":this.state.location.lat,"lng":this.state.location.lng,"zoom":this.state.zoom}})
     }

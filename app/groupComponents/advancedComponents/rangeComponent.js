@@ -38,7 +38,6 @@ export default class RangeComponent extends Component {
                     data: formData,
                     config: { headers: { 'Content-Type': 'multipart/form-data' } }
                 });
-                console.log("Delete Field Response", response);
             }        
             catch(e) {
                 console.log("Exception", e);
@@ -145,7 +144,6 @@ export default class RangeComponent extends Component {
                                 onChange={(event) => { 
                                                     this.context.displayGroupComponents[this.props.rangeIndex]["rangeLabel"] = event.target.value; 
                                                     this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                    console.log("Display Components", this.context.displayGroupComponents); 
                                                 }
                                         }
                             /><br></br>
@@ -160,7 +158,6 @@ export default class RangeComponent extends Component {
                                 placeholder="Field Name" 
                                 value={this.context.displayGroupComponents[this.props.rangeIndex]["rangeName"]}
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayGroupComponents[this.props.rangeIndex]["rangeName"]);
                                     if(this.context.displayGroupComponents[this.props.rangeIndex]["rangeName"] === "" || this.context.displayGroupComponents[this.props.rangeIndex]["rangeName"] === undefined) {
                                         this.context.displayGroupComponents[this.props.rangeIndex]["rangeName"] = this.context.displayGroupComponents[this.props.rangeIndex]["rangeLabel"].toLowerCase().replace(/ /g,"_");
                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
@@ -169,7 +166,6 @@ export default class RangeComponent extends Component {
                                 onChange={(event) => { 
                                                     this.context.displayGroupComponents[this.props.rangeIndex]["rangeName"] = event.target.value; 
                                                     this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                    console.log("Display Components", this.context.displayGroupComponents); 
                                                 }
                                         }
                             /><br></br>
@@ -185,7 +181,6 @@ export default class RangeComponent extends Component {
                                 onClick={(event)=>{ 
                                                     this.context.displayGroupComponents[this.props.rangeIndex]["rangeRequired"] = event.target.checked;
                                                     this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                    console.log("Display Components", this.context.displayGroupComponents); 
                                                 }
                                         } 
                             /><br></br>
@@ -214,7 +209,6 @@ export default class RangeComponent extends Component {
                                     onChange={(event)=> { 
                                                         this.context.displayGroupComponents[this.props.rangeIndex]["rangeInstructions"] = event.target.value; 
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                             } 
                                 /><br></br>
@@ -229,7 +223,6 @@ export default class RangeComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayGroupComponents[this.props.rangeIndex]["rangeDefaultValue"] = event.target.value; 
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                             }
                                 ></input>
@@ -245,7 +238,6 @@ export default class RangeComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayGroupComponents[this.props.rangeIndex]["rangeMinimumValue"] = event.target.value; 
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                             } 
                                 />
@@ -261,7 +253,6 @@ export default class RangeComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayGroupComponents[this.props.rangeIndex]["rangeMaximumValue"] = event.target.value; 
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                             } 
                                 />                                    
@@ -277,7 +268,6 @@ export default class RangeComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayGroupComponents[this.props.rangeIndex]["rangeStepSize"] = event.target.value; 
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                             } 
                                 />
@@ -292,7 +282,6 @@ export default class RangeComponent extends Component {
                                     onChange={(event) => { 
                                                         this.context.displayGroupComponents[this.props.rangeIndex]["rangePrepend"] = event.target.value; 
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                        console.log("Display Components", this.context.displayGroupComponents);  
                                                     }
                                             } 
                                 />
@@ -307,7 +296,6 @@ export default class RangeComponent extends Component {
                                     onChange={(event) => { 
                                                         this.context.displayGroupComponents[this.props.rangeIndex]["rangeAppend"] = event.target.value; 
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                             } 
                                 />
@@ -323,7 +311,6 @@ export default class RangeComponent extends Component {
                                         onClick={(event)=>{
                                                             this.context.displayGroupComponents[this.props.rangeIndex]["rangeConditionalLogic"] = event.target.checked; 
                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                            console.log("Display Components", this.context.displayGroupComponents); 
                                                             if(event.target.checked) { 
                                                                 this.setState({toggleDisplay: "yes"}); 
                                                             }
@@ -351,7 +338,6 @@ export default class RangeComponent extends Component {
                                                 onChange={(event)=>{ 
                                                                     this.context.displayGroupComponents[this.props.rangeIndex]["rangeWrapperAttributesWidth"] =event.target.value; 
                                                                     this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                    console.log("Display Components", this.context.displayGroupComponents);
                                                                 }
                                                         }
                                             ></input>
@@ -368,7 +354,6 @@ export default class RangeComponent extends Component {
                                             onChange={(event)=>{ 
                                                                 this.context.displayGroupComponents[this.props.rangeIndex]["rangeWrapperAttributesClass"] = event.target.value; 
                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                console.log("Display Components", this.context.displayGroupComponents);
                                                             }
                                                     }
                                         ></input><br></br>
@@ -384,7 +369,6 @@ export default class RangeComponent extends Component {
                                             onChange={(event)=>{ 
                                                                 this.context.displayGroupComponents[this.props.rangeIndex]["rangeWrapperAttributesId"] =event.target.value;
                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                                                                console.log("Display Components", this.context.displayGroupComponents);
                                                             }
                                                     }
                                         ></input>

@@ -38,7 +38,6 @@ export default class RepeaterComponent extends Component {
                     data: formData,
                     config: { headers: { 'Content-Type': 'multipart/form-data' } }
                 });
-                console.log("Delete Field Response", response);
             }        
             catch(e) {
                 console.log("Exception", e);
@@ -125,7 +124,6 @@ export default class RepeaterComponent extends Component {
                                 onChange={(event) => { 
                                                         this.context.displayGroupComponents[this.props.repeaterFieldIndex]["repeaterLabel"] = event.target.value; 
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                         }
                             />
@@ -149,7 +147,6 @@ export default class RepeaterComponent extends Component {
                                 onChange={(event) => {                                                          
                                                         this.context.displayGroupComponents[this.props.repeaterFieldIndex]["repeaterName"] = event.target.value; 
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                         }
                             />
@@ -166,7 +163,6 @@ export default class RepeaterComponent extends Component {
                                 onClick={(event)=>{ 
                                                     this.context.displayGroupComponents[this.props.repeaterFieldIndex]["repeaterRequired"] = event.target.checked;
                                                     this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                                                    console.log("Display Components", this.context.displayGroupComponents); 
                                                 }
                                         } 
                             /><br></br>
@@ -195,7 +191,6 @@ export default class RepeaterComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayGroupComponents[this.props.repeaterFieldIndex]["repeaterInstructions"] = event.target.value;
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                             } 
                                 />                                    

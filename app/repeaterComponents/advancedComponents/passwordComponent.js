@@ -38,7 +38,6 @@ export default class PasswordComponent extends Component {
                     data: formData,
                     config: { headers: { 'Content-Type': 'multipart/form-data' } }
                 });
-                console.log("Delete Field Response", response);
             }        
             catch(e) {
                 console.log("Exception", e);
@@ -126,7 +125,6 @@ export default class PasswordComponent extends Component {
                                 onChange={(event) => { 
                                                     this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterPasswordIndex]["passwordLabel"] = event.target.value;
                                                     this.context.setDisplayComponents(this.context.displayComponents); 
-                                                    console.log("Display Components", this.context.displayComponents); 
                                                 }
                                         } 
                             /><br></br>
@@ -141,7 +139,6 @@ export default class PasswordComponent extends Component {
                                 placeholder="Field Name"
                                 value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterPasswordIndex]["passwordName"]}
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterPasswordIndex]["passwordName"]);
                                     if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterPasswordIndex]["passwordName"] === "" || this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterPasswordIndex]["passwordName"] === undefined) {
                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterPasswordIndex]["passwordName"] = this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterPasswordIndex]["passwordLabel"].toLowerCase().replace(/ /g,"_");
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -150,7 +147,6 @@ export default class PasswordComponent extends Component {
                                 onChange={(event) => { 
                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterPasswordIndex]["passwordName"] = event.target.value;
                                                         this.context.setDisplayComponents(this.context.displayComponents); 
-                                                        console.log("Display Components", this.context.displayComponents);
                                                     }
                                         }
                             /><br></br>
@@ -166,7 +162,6 @@ export default class PasswordComponent extends Component {
                                 onClick={(event)=>{ 
                                                     this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterPasswordIndex]["passwordRequired"] = event.target.checked;
                                                     this.context.setDisplayComponents(this.context.displayComponents); 
-                                                    console.log("Display Components", this.context.displayComponents); 
                                                 }
                                         } 
                             /><br></br>
@@ -195,7 +190,6 @@ export default class PasswordComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterPasswordIndex]["passwordInstructions"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 /><br></br>
@@ -210,7 +204,6 @@ export default class PasswordComponent extends Component {
                                     onChange={(event) => { 
                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterPasswordIndex]["passwordPlaceholderText"] = event.target.value;
                                                             this.context.setDisplayComponents(this.context.displayComponents); 
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             } 
                                 />
@@ -225,7 +218,6 @@ export default class PasswordComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterPasswordIndex]["passwordPrepend"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 />
@@ -240,7 +232,6 @@ export default class PasswordComponent extends Component {
                                     onChange={(event) => { 
                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterPasswordIndex]["passwordAppend"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents);  
                                                         }
                                             } 
                                 />

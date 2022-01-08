@@ -61,7 +61,6 @@ export default class GalleryComponent extends Component {
                         data: formData,
                         config: { headers: { 'Content-Type': 'multipart/form-data' } }
                     });
-                    console.log("Delete Field Response", response);
                 }        
                 catch(e) {
                     console.log("Exception", e);
@@ -96,7 +95,6 @@ export default class GalleryComponent extends Component {
                     data: formData,
                     config: { headers: { 'Content-Type': 'multipart/form-data' } }
                 });
-                console.log("Delete Field Response", response);
             }        
             catch(e) {
                 console.log("Exception", e);
@@ -129,7 +127,6 @@ export default class GalleryComponent extends Component {
                     data: formData,
                     config: { headers: { 'Content-Type': 'multipart/form-data' } }
                 });
-                console.log("Delete Field Response", response);
             }        
             catch(e) {
                 console.log("Exception", e);
@@ -322,7 +319,6 @@ export default class GalleryComponent extends Component {
                                 onChange={(event) => {
                                                         this.context.displayComponents[this.props.galleryIndex]["galleryLabel"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -337,7 +333,6 @@ export default class GalleryComponent extends Component {
                                 name="galleryname" 
                                 value={this.context.displayComponents[this.props.galleryIndex]["galleryName"] } 
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayComponents[this.props.galleryIndex]["galleryName"]);
                                     if(this.context.displayComponents[this.props.galleryIndex]["galleryName"] === "" || this.context.displayComponents[this.props.galleryIndex]["galleryName"] === undefined) {
                                         this.context.displayComponents[this.props.galleryIndex]["galleryName"] = this.context.displayComponents[this.props.galleryIndex]["galleryLabel"].toLowerCase().replace(/ /g,"_");
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -346,7 +341,6 @@ export default class GalleryComponent extends Component {
                                 onChange={(event) => {
                                                         this.context.displayComponents[this.props.galleryIndex]["galleryName"] = event.target.value;
                                                         this.context.setDisplayComponents(this.context.displayComponents); 
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -362,7 +356,6 @@ export default class GalleryComponent extends Component {
                                 onClick={(event)=>{ 
                                                     this.context.displayComponents[this.props.galleryIndex]["galleryRequired"] = event.target.checked; 
                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                    console.log("Display Components", this.context.displayComponents);
                                                 }
                                         } 
                             /><br></br>
@@ -391,7 +384,6 @@ export default class GalleryComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayComponents[this.props.galleryIndex]["galleryInstructions"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 /><br></br>
@@ -417,7 +409,6 @@ export default class GalleryComponent extends Component {
                                                                 ]
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                             }
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                                 }
                                     />
@@ -441,7 +432,6 @@ export default class GalleryComponent extends Component {
                                                                 ]
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                             }
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             } 
                                 />
@@ -465,7 +455,6 @@ export default class GalleryComponent extends Component {
                                                             ]
                                                             this.context.setDisplayComponents(this.context.displayComponents);
                                                         }
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 />
@@ -482,7 +471,7 @@ export default class GalleryComponent extends Component {
                                         onChange={(value) => { 
                                                             this.context.displayComponents[this.props.galleryIndex]["galleryPreviewSize"] = value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); }}>
+                                        }}>
                                     </Select>
                                 </div>
                             </div>
@@ -497,7 +486,6 @@ export default class GalleryComponent extends Component {
                                         onChange={(value) => { 
                                                             this.context.displayComponents[this.props.galleryIndex]["galleryFileType"] = value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                             }}>
                                     </Select>
                                 </div>
@@ -631,7 +619,6 @@ export default class GalleryComponent extends Component {
                                 onChange={(event) => {
                                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGalleryIndex]["galleryLabel"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -646,7 +633,6 @@ export default class GalleryComponent extends Component {
                                 name="galleryname" 
                                 value={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGalleryIndex]["galleryName"] } 
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGalleryIndex]["galleryName"]);
                                     if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGalleryIndex]["galleryName"] === "" || this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGalleryIndex]["galleryName"] === undefined) {
                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGalleryIndex]["galleryName"] = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGalleryIndex]["galleryLabel"].toLowerCase().replace(/ /g,"_");
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -655,7 +641,6 @@ export default class GalleryComponent extends Component {
                                 onChange={(event) => {
                                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGalleryIndex]["galleryName"] = event.target.value;
                                                         this.context.setDisplayComponents(this.context.displayComponents); 
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -671,7 +656,6 @@ export default class GalleryComponent extends Component {
                                 onClick={(event)=>{ 
                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGalleryIndex]["galleryRequired"] = event.target.checked; 
                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                    console.log("Display Components", this.context.displayComponents);
                                                 }
                                         } 
                             /><br></br>
@@ -700,7 +684,6 @@ export default class GalleryComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGalleryIndex]["galleryInstructions"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 /><br></br>
@@ -726,7 +709,6 @@ export default class GalleryComponent extends Component {
                                                                 ]
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                             }
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                                 }
                                     />
@@ -750,7 +732,6 @@ export default class GalleryComponent extends Component {
                                                                 ]
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                             }
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             } 
                                 />
@@ -774,7 +755,6 @@ export default class GalleryComponent extends Component {
                                                             ]
                                                             this.context.setDisplayComponents(this.context.displayComponents);
                                                         }
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 />
@@ -790,7 +770,7 @@ export default class GalleryComponent extends Component {
                                         onChange={(value) => { 
                                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGalleryIndex]["galleryPreviewSize"] = value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); }}>
+                                        }}>
                                     </Select>
                                 </div>
                             </div>
@@ -805,7 +785,6 @@ export default class GalleryComponent extends Component {
                                         onChange={(value) => { 
                                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGalleryIndex]["galleryFileType"] = value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                             }}>
                                     </Select>
                                 </div>
@@ -896,7 +875,6 @@ export default class GalleryComponent extends Component {
                                 onChange={(event) => {
                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterGalleryIndex]["galleryLabel"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -911,7 +889,6 @@ export default class GalleryComponent extends Component {
                                 name="galleryname" 
                                 value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterGalleryIndex]["galleryName"] } 
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterGalleryIndex]["galleryName"]);
                                     if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterGalleryIndex]["galleryName"] === "" || this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterGalleryIndex]["galleryName"] === undefined) {
                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterGalleryIndex]["galleryName"] = this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterGalleryIndex]["galleryLabel"].toLowerCase().replace(/ /g,"_");
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -920,7 +897,6 @@ export default class GalleryComponent extends Component {
                                 onChange={(event) => {
                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterGalleryIndex]["galleryName"] = event.target.value;
                                                         this.context.setDisplayComponents(this.context.displayComponents); 
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -936,7 +912,6 @@ export default class GalleryComponent extends Component {
                                 onClick={(event)=>{ 
                                                     this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterGalleryIndex]["galleryRequired"] = event.target.checked; 
                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                    console.log("Display Components", this.context.displayComponents);
                                                 }
                                         } 
                             /><br></br>
@@ -965,7 +940,6 @@ export default class GalleryComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterGalleryIndex]["galleryInstructions"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 /><br></br>
@@ -991,7 +965,6 @@ export default class GalleryComponent extends Component {
                                                                 ]
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                             }
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                                 }
                                     />
@@ -1015,7 +988,6 @@ export default class GalleryComponent extends Component {
                                                                 ]
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                             }
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             } 
                                 />
@@ -1039,7 +1011,6 @@ export default class GalleryComponent extends Component {
                                                             ]
                                                             this.context.setDisplayComponents(this.context.displayComponents);
                                                         }
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 />
@@ -1055,7 +1026,7 @@ export default class GalleryComponent extends Component {
                                         onChange={(value) => { 
                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterGalleryIndex]["galleryPreviewSize"] = value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); }}>
+                                                            }}>
                                     </Select>
                                 </div>
                             </div>
@@ -1070,7 +1041,6 @@ export default class GalleryComponent extends Component {
                                         onChange={(value) => { 
                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterGalleryIndex]["galleryFileType"] = value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                             }}>
                                     </Select>
                                 </div>

@@ -533,7 +533,6 @@ export default class Index extends Component {
     }
 
     copyThemeCode(themeCode){
-        //console.log("Clicked Copy Icon", themeCode); 
         navigator.clipboard.writeText(themeCode)
     }
 
@@ -3109,9 +3108,6 @@ export default class Index extends Component {
     }
     
     render() {
-        const _afterShow = () => {
-            console.log("after show");
-        };
         return(             
             <div className="body-container">
                 <div className="row d-flex mt-3" id="fieldgrouptitle">                    

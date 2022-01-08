@@ -28,7 +28,6 @@ export default class OembedComponent extends Component {
             });
 
             if(response.status === 200) {
-                console.log("oembed data", JSON.stringify(response.data.embedLink));
                 this.state.oembedFieldData.field_frame = response.data.embedLink;
                 this.setState({oembedFieldData: this.state.oembedFieldData});
             }

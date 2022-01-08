@@ -51,7 +51,6 @@ export default class DatePickerComponent extends Component {
                         data: formData,
                         config: { headers: { 'Content-Type': 'multipart/form-data' } }
                     });
-                    console.log("Delete Field Response", response);
                 }        
                 catch(e) {
                     console.log("Exception", e);
@@ -160,7 +159,6 @@ export default class DatePickerComponent extends Component {
                                 onChange={(event) => {
                                                         this.context.displayComponents[this.props.datePickerIndex]["datePickerLabel"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -175,7 +173,6 @@ export default class DatePickerComponent extends Component {
                                 name="datepickername" 
                                 value={this.context.displayComponents[this.props.datePickerIndex]["datePickerName"]}
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayComponents[this.props.datePickerIndex]["datePickerName"]);
                                     if(this.context.displayComponents[this.props.datePickerIndex]["datePickerName"] === "" || this.context.displayComponents[this.props.datePickerIndex]["datePickerName"] === undefined) {
                                         this.context.displayComponents[this.props.datePickerIndex]["datePickerName"] = this.context.displayComponents[this.props.datePickerIndex]["datePickerLabel"].toLowerCase().replace(/ /g,"_");
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -184,7 +181,6 @@ export default class DatePickerComponent extends Component {
                                 onChange={(event) => {
                                                         this.context.displayComponents[this.props.datePickerIndex]["datePickerName"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -200,7 +196,6 @@ export default class DatePickerComponent extends Component {
                                 onClick={(event)=>{ 
                                                     this.context.displayComponents[this.props.datePickerIndex]["datePickerRequired"] = event.target.checked; 
                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                    console.log("Display Components", this.context.displayComponents);
                                                 }
                                         } 
                             /><br></br>
@@ -229,7 +224,6 @@ export default class DatePickerComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayComponents[this.props.datePickerIndex]["datePickerInstructions"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 /><br></br>
@@ -253,7 +247,6 @@ export default class DatePickerComponent extends Component {
                                                                     this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedCustomDateMonthYearDisplayFormat"] = false; 
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
                                                                 }
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }               
                                                     }
                                         />
@@ -276,7 +269,6 @@ export default class DatePickerComponent extends Component {
                                                                     this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedCustomDateMonthYearDisplayFormat"] = false; 
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
                                                                 }
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
                                         />
@@ -299,7 +291,6 @@ export default class DatePickerComponent extends Component {
                                                                     this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedCustomDateMonthYearDisplayFormat"] = false; 
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
                                                                 }
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
                                         />
@@ -321,7 +312,6 @@ export default class DatePickerComponent extends Component {
                                                                     this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedFullMonthDayYearDisplayFormat"] = false; 
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
                                                                 }
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
                                         />
@@ -337,7 +327,6 @@ export default class DatePickerComponent extends Component {
                                                                         this.context.displayComponents[this.props.datePickerIndex]["datePickerDateMonthYearDisplayFormat"] = event.target.value; 
                                                                         this.context.setDisplayComponents(this.context.displayComponents);
                                                                     } 
-                                                                    console.log("Display Components", this.context.displayComponents);
                                                                 }
                                                     } 
                                             />
@@ -364,7 +353,6 @@ export default class DatePickerComponent extends Component {
                                                                     this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedCustomDateMonthYearReturnFormat"] = false; 
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
                                                                 }
-                                                                console.log("Display Components", this.context.displayComponents);
                                                         }   
                                                     }
                                         />
@@ -388,7 +376,6 @@ export default class DatePickerComponent extends Component {
                                                                     this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedCustomDateMonthYearReturnFormat"] = false; 
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
                                                                 }
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
                                         />
@@ -412,7 +399,6 @@ export default class DatePickerComponent extends Component {
                                                                     this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedCustomDateMonthYearReturnFormat"] = false; 
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
                                                                 }
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
                                         />
@@ -436,7 +422,6 @@ export default class DatePickerComponent extends Component {
                                                                     this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedCustomDateMonthYearReturnFormat"] = false; 
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
                                                                 }
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
                                         />
@@ -459,7 +444,6 @@ export default class DatePickerComponent extends Component {
                                                                     this.context.displayComponents[this.props.datePickerIndex]["datePickerCheckedYearMonthDateReturnFormat"] = false; 
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
                                                                 }
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
                                         />
@@ -475,7 +459,6 @@ export default class DatePickerComponent extends Component {
                                                                         this.context.displayComponents[this.props.datePickerIndex]["datePickerDateMonthYearReturnFormat"] = event.target.value; 
                                                                         this.context.setDisplayComponents(this.context.displayComponents);
                                                                     } 
-                                                                    console.log("Display Components", this.context.displayComponents);
                                                                 }
                                                     }
                                         />
@@ -491,7 +474,6 @@ export default class DatePickerComponent extends Component {
                                     onChange={ (value) => { 
                                                             this.context.displayComponents[this.props.datePickerIndex]["datePickerWeekStartsOn"] = value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents);
                                                         }
                                             }>
                                 </Select>   
@@ -507,7 +489,6 @@ export default class DatePickerComponent extends Component {
                                         value={this.context.displayComponents[this.props.datePickerIndex]["datePickerConditionalLogic"]}
                                         onClick={(event)=>{
                                                             this.context.displayComponents[this.props.datePickerIndex]["datePickerConditionalLogic"] = event.target.checked;  
-                                                            console.log("Display Components", this.context.displayComponents);
                                                             if(event.target.checked) { 
                                                                 this.setState({toggleDisplay: "yes"}); 
                                                             } 
@@ -540,7 +521,6 @@ export default class DatePickerComponent extends Component {
                                                                     {"id": this.context.displayComponents[this.props.datePickerIndex]["datePickerWrapperAttributesId"]}
                                                                 ]
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }>
                                         </input>
@@ -562,7 +542,6 @@ export default class DatePickerComponent extends Component {
                                                                     {"id": this.context.displayComponents[this.props.datePickerIndex]["datePickerWrapperAttributesId"]}
                                                                 ]
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
                                         >
@@ -584,7 +563,6 @@ export default class DatePickerComponent extends Component {
                                                                     {"id": this.context.displayComponents[this.props.datePickerIndex]["datePickerWrapperAttributesId"]}
                                                                 ]
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
                                         >

@@ -61,7 +61,6 @@ export default class ImageComponent extends Component {
                     data: formData,
                     config: { headers: { 'Content-Type': 'multipart/form-data' } }
                 });
-                console.log("Delete Field Response", response);
             }        
             catch(e) {
                 console.log("Exception", e);
@@ -179,7 +178,6 @@ export default class ImageComponent extends Component {
                                 onChange={(event) => {
                                                         this.context.displayGroupComponents[this.props.imageIndex]["imageLabel"] = event.target.value; 
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -194,7 +192,6 @@ export default class ImageComponent extends Component {
                                 name="imagename" 
                                 value={this.context.displayGroupComponents[this.props.imageIndex]["imageName"] } 
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayGroupComponents[this.props.imageIndex]["imageName"]);
                                     if(this.context.displayGroupComponents[this.props.imageIndex]["imageName"] === "" || this.context.displayGroupComponents[this.props.imageIndex]["imageName"] === undefined) {
                                         this.context.displayGroupComponents[this.props.imageIndex]["imageName"] = this.context.displayGroupComponents[this.props.imageIndex]["imageLabel"].toLowerCase().replace(/ /g,"_");
                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
@@ -203,7 +200,6 @@ export default class ImageComponent extends Component {
                                 onChange={(event) => {
                                                         this.context.displayGroupComponents[this.props.imageIndex]["imageName"] = event.target.value;
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -219,7 +215,6 @@ export default class ImageComponent extends Component {
                                 onClick={(event)=>{ 
                                                     this.context.displayGroupComponents[this.props.imageIndex]["imageRequired"] = event.target.checked; 
                                                     this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                    console.log("Display Components", this.context.displayGroupComponents);
                                                 }
                                         } 
                             /><br></br>
@@ -248,7 +243,6 @@ export default class ImageComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayGroupComponents[this.props.imageIndex]["imageInstructions"] = event.target.value; 
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                             } 
                                 /><br></br>
@@ -274,7 +268,6 @@ export default class ImageComponent extends Component {
                                                                 ]
                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                                                             }
-                                                            console.log("Display Components", this.context.displayGroupComponents); 
                                                         }
                                                 }
                                     />
@@ -298,7 +291,6 @@ export default class ImageComponent extends Component {
                                                                 ]
                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                                                             }
-                                                            console.log("Display Components", this.context.displayGroupComponents); 
                                                         }
                                             } 
                                 />
@@ -322,7 +314,6 @@ export default class ImageComponent extends Component {
                                                             ]
                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                                                         }
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                             } 
                                 />
@@ -338,7 +329,7 @@ export default class ImageComponent extends Component {
                                         onChange={(value) => { 
                                                             this.context.displayGroupComponents[this.props.imageIndex]["imagePreviewSize"] = value; 
                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                            console.log("Display Components", this.context.displayGroupComponents); }}>
+                                        }}>
                                     </Select>
                                 </div>
                             </div>
@@ -360,7 +351,6 @@ export default class ImageComponent extends Component {
                                                             ]
                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
                                                         } 
-                                                        console.log("Display Components", this.context.displayGroupComponents);  
                                                     }
                                             }
                                 />
@@ -382,7 +372,6 @@ export default class ImageComponent extends Component {
                                                             ]
                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
                                                         }
-                                                        console.log("Display Components", this.context.displayGroupComponents);  
                                                     }
                                             }
                                 />
@@ -408,7 +397,6 @@ export default class ImageComponent extends Component {
                                                                     {"filesize": this.context.displayGroupComponents[this.props.imageIndex]["imageMinimumFileSize"]}
                                                                 ]
                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                console.log("Display Components", this.context.displayGroupComponents);
                                                             }
                                                     }
                                         >
@@ -431,7 +419,6 @@ export default class ImageComponent extends Component {
                                                                     {"filesize": this.context.displayGroupComponents[this.props.imageIndex]["imageMinimumFileSize"]}
                                                                 ]
                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                console.log("Display Components", this.context.displayGroupComponents);
                                                             }
                                                     }
                                         >
@@ -454,7 +441,6 @@ export default class ImageComponent extends Component {
                                                                     {"filesize": this.context.displayGroupComponents[this.props.imageIndex]["imageMinimumFileSize"]}
                                                                 ]
                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                console.log("Display Components", this.context.displayGroupComponents);
                                                             }
                                                     }
                                         >
@@ -483,7 +469,6 @@ export default class ImageComponent extends Component {
                                                                     {"filesize": this.context.displayGroupComponents[this.props.imageIndex]["imageMinimumFileSize"]}
                                                                 ]
                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                console.log("Display Components", this.context.displayGroupComponents);
                                                             }
                                                     }
                                         >
@@ -506,7 +491,6 @@ export default class ImageComponent extends Component {
                                                                     {"filesize": this.context.displayGroupComponents[this.props.imageIndex]["imageMaximumFileSize"]}
                                                                 ] 
                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                console.log("Display Components", this.context.displayGroupComponents);
                                                             }
                                                     }
                                         >
@@ -529,7 +513,6 @@ export default class ImageComponent extends Component {
                                                                     {"filesize": this.context.displayGroupComponents[this.props.imageIndex]["imageMaximumFileSize"]}
                                                                 ]  
                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                console.log("Display Components", this.context.displayGroupComponents);
                                                             }
                                                     }
                                         >
@@ -550,7 +533,6 @@ export default class ImageComponent extends Component {
                                     onChange={(event) => {
                                                             this.context.displayGroupComponents[this.props.imageIndex]["imageFileType"] = event.target.value;
                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                            console.log("Display Components", this.context.displayGroupComponents); 
                                                         }
                                             }
                                 /> */}
@@ -563,7 +545,6 @@ export default class ImageComponent extends Component {
                                         onChange={(value) => { 
                                                             this.context.displayGroupComponents[this.props.imageIndex]["imageFileType"] = value; 
                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                            console.log("Display Components", this.context.displayGroupComponents); 
                                                             }}>
                                     </Select>
                                 </div>
@@ -581,7 +562,6 @@ export default class ImageComponent extends Component {
                                         value={this.context.displayGroupComponents[this.props.imageIndex]["imageConditionalLogic"] } 
                                         onClick={(event)=>{
                                                             this.context.displayGroupComponents[this.props.imageIndex]["imageConditionalLogic"] = event.target.checked;  
-                                                            console.log("Display Components", this.context.displayGroupComponents);
                                                             if(event.target.checked) { 
                                                                 this.setState({toggleDisplay: "yes"}); 
                                                             } 
@@ -614,7 +594,6 @@ export default class ImageComponent extends Component {
                                                                     { "id": this.context.displayGroupComponents[this.props.imageIndex]["imageWrapperAttributesId"] }
                                                                 ]
                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                console.log("Display Components", this.context.displayGroupComponents);
                                                             }
                                                     }
                                         >
@@ -637,7 +616,6 @@ export default class ImageComponent extends Component {
                                                                     { "id": this.context.displayGroupComponents[this.props.imageIndex]["imageWrapperAttributesId"] }
                                                                 ]
                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                console.log("Display Components", this.context.displayGroupComponents);
                                                             }
                                                     }
                                         >
@@ -659,7 +637,6 @@ export default class ImageComponent extends Component {
                                                                     { "id": this.context.displayGroupComponents[this.props.imageIndex]["imageWrapperAttributesId"] }
                                                                 ]
                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                console.log("Display Components", this.context.displayGroupComponents);
                                                             }
                                                     }
                                         >

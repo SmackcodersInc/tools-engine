@@ -108,7 +108,6 @@ export default class RelationshipComponent extends Component {
                     data: formData,
                     config: { headers: { 'Content-Type': 'multipart/form-data' } }
                 });
-                console.log("Delete Field Response", response);
             }        
             catch(e) {
                 console.log("Exception", e);
@@ -213,7 +212,6 @@ export default class RelationshipComponent extends Component {
                                 onChange={(event) => {
                                                         this.context.displayGroupComponents[this.props.relationshipIndex]["relationshipLabel"] = event.target.value; 
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -227,7 +225,6 @@ export default class RelationshipComponent extends Component {
                                 name="relationshipname" 
                                 value={this.context.displayGroupComponents[this.props.relationshipIndex]["relationshipName"]}
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayGroupComponents[this.props.relationshipIndex]["relationshipName"]);
                                     if(this.context.displayGroupComponents[this.props.relationshipIndex]["relationshipName"] === "" || this.context.displayGroupComponents[this.props.relationshipIndex]["relationshipName"] === undefined) {
                                         this.context.displayGroupComponents[this.props.relationshipIndex]["relationshipName"] = this.context.displayGroupComponents[this.props.relationshipIndex]["relationshipLabel"].toLowerCase().replace(/ /g,"_");
                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
@@ -236,7 +233,6 @@ export default class RelationshipComponent extends Component {
                                 onChange={(event) => {
                                                         this.context.displayGroupComponents[this.props.relationshipIndex]["relationshipName"] = event.target.value; 
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -252,7 +248,6 @@ export default class RelationshipComponent extends Component {
                                 onClick={(event)=>{ 
                                                     this.context.displayGroupComponents[this.props.relationshipIndex]["relationshipRequired"] = event.target.checked; 
                                                     this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                    console.log("Display Components", this.context.displayGroupComponents);
                                                 }
                                         } 
                             /><br></br>
@@ -281,7 +276,6 @@ export default class RelationshipComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayGroupComponents[this.props.relationshipIndex]["relationshipInstructions"] = event.target.value; 
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                             } 
                                 /><br></br>
@@ -299,7 +293,6 @@ export default class RelationshipComponent extends Component {
                                         onChange={(options) => { 
                                                                 this.context.displayGroupComponents[this.props.relationshipIndex]["relationshipFilterByPostType"] = options; 
                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                console.log("Display Components", this.context.displayGroupComponents); 
                                                             }
                                                 }
                                     />
@@ -318,7 +311,6 @@ export default class RelationshipComponent extends Component {
                                     onChange={(options) => {
                                                             this.context.displayGroupComponents[this.props.relationshipIndex]["relationshipFilterByTaxonomy"] = options; 
                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                            console.log("Display Components", this.context.displayGroupComponents);
                                                         }
                                             }
                                     />
@@ -345,7 +337,6 @@ export default class RelationshipComponent extends Component {
                                                                     {"posttype": this.context.displayGroupComponents[this.props.relationshipIndex]["relationshipPostType"]}, 
                                                                     {"taxonomy": this.context.displayGroupComponents[this.props.relationshipIndex]["relationshipTaxonomy"]} 
                                                                 ]; 
-                                                                console.log("Display Components", this.context.displayGroupComponents);
                                                             }
                                                 } 
                                     />
@@ -369,7 +360,6 @@ export default class RelationshipComponent extends Component {
                                                                     {"posttype": this.context.displayGroupComponents[this.props.relationshipIndex]["relationshipPostType"]}, 
                                                                     {"taxonomy": this.context.displayGroupComponents[this.props.relationshipIndex]["relationshipTaxonomy"]} 
                                                                 ]; 
-                                                                console.log("Display Components", this.context.displayGroupComponents);
                                                             }
                                                 } 
                                     />
@@ -393,7 +383,6 @@ export default class RelationshipComponent extends Component {
                                                                     {"posttype": this.context.displayGroupComponents[this.props.relationshipIndex]["relationshipPostType"]}, 
                                                                     {"taxonomy": this.context.displayGroupComponents[this.props.relationshipIndex]["relationshipTaxonomy"]} 
                                                                 ]; 
-                                                                console.log("Display Components", this.context.displayGroupComponents); 
                                                             }
                                                 } 
                                     />
@@ -415,7 +404,6 @@ export default class RelationshipComponent extends Component {
                                                             this.context.displayGroupComponents[this.props.relationshipIndex]["relationshipElements"] = [ 
                                                                 {"featuredimage": this.context.displayGroupComponents[this.props.relationshipIndex]["relationshipFeaturedImage"]} 
                                                             ]; 
-                                                            console.log("Display Components", this.context.displayGroupComponents);
                                                         }
                                             } 
                                 />
@@ -431,7 +419,6 @@ export default class RelationshipComponent extends Component {
                                     onChange={(event) => { 
                                                             this.context.displayGroupComponents[this.props.relationshipIndex]["relationshipMinimumPosts"] = event.target.value; 
                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                            console.log("Display Components", this.context.displayGroupComponents);
                                                         }
                                             } 
                                 > 
@@ -447,7 +434,6 @@ export default class RelationshipComponent extends Component {
                                     onChange={(event) => { 
                                                             this.context.displayGroupComponents[this.props.relationshipIndex]["relationshipMaximumPosts"] = event.target.value; 
                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                            console.log("Display Components", this.context.displayGroupComponents); 
                                                         }
                                             } 
                                 > 
@@ -472,7 +458,6 @@ export default class RelationshipComponent extends Component {
                                                                 ]  
                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                                                             }
-                                                            console.log("Display Components", this.context.displayGroupComponents);
                                                         }
                                             } 
                                 />
@@ -493,7 +478,6 @@ export default class RelationshipComponent extends Component {
                                                                 ]  
                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents);    
                                                             }  
-                                                            console.log("Display Components", this.context.displayGroupComponents);
                                                         }
                                             } 
                                 />
@@ -508,7 +492,6 @@ export default class RelationshipComponent extends Component {
                                             value={this.context.displayGroupComponents[this.props.relationshipIndex]["relationshipConditionalLogic"]}
                                             onClick={(event)=>{
                                                                 this.context.displayGroupComponents[this.props.relationshipIndex]["relationshipConditionalLogic"] = event.target.checked; 
-                                                                console.log("Display Components", this.context.displayGroupComponents);
                                                                 if(event.target.checked){
                                                                     this.setState({conditionalLogic: "yes"}); 
                                                                 } else {
@@ -540,7 +523,6 @@ export default class RelationshipComponent extends Component {
                                                                     {"id": this.context.displayGroupComponents[this.props.relationshipIndex]["relationshipAreaWrapperAttributesId"]}
                                                                 ] 
                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                console.log("Display Components", this.context.displayGroupComponents);
                                                             }
                                                     }
                                         >
@@ -563,7 +545,6 @@ export default class RelationshipComponent extends Component {
                                                                     {"id": this.context.displayGroupComponents[this.props.relationshipIndex]["relationshipAreaWrapperAttributesId"]}
                                                                 ]  
                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                console.log("Display Components", this.context.displayGroupComponents);
                                                             }
                                                     }
                                         >
@@ -585,7 +566,6 @@ export default class RelationshipComponent extends Component {
                                                                     {"id": this.context.displayGroupComponents[this.props.relationshipIndex]["relationshipAreaWrapperAttributesId"]}
                                                                 ] 
                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                console.log("Display Components", this.context.displayGroupComponents);
                                                             }
                                                     }
                                         >

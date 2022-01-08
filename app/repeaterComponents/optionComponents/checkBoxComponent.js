@@ -39,7 +39,6 @@ export default class CheckboxComponent extends Component {
                     data: formData,
                     config: { headers: { 'Content-Type': 'multipart/form-data' } }
                 });
-                console.log("Delete Field Response", response);
             }        
             catch(e) {
                 console.log("Exception", e);
@@ -141,7 +140,6 @@ export default class CheckboxComponent extends Component {
                                         onChange={(event) =>    {
                                                                     this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterCheckboxIndex]["checkboxLabel"] = event.target.value; 
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                                    console.log("Display Components", this.context.displayComponents); 
                                                                 }
                                                 }
                                 />
@@ -157,7 +155,6 @@ export default class CheckboxComponent extends Component {
                                         placeholder="Field Name"
                                         value={ this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterCheckboxIndex]["checkboxName"] } 
                                         onClick = {(event) => {
-                                            console.log("Text Name", this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterCheckboxIndex]["checkboxName"]);
                                             if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterCheckboxIndex]["checkboxName"] === "" || this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterCheckboxIndex]["checkboxName"] === undefined) {
                                                 this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterCheckboxIndex]["checkboxName"] = this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterCheckboxIndex]["checkboxLabel"].toLowerCase().replace(/ /g,"_");
                                                 this.context.setDisplayComponents(this.context.displayComponents);
@@ -166,7 +163,6 @@ export default class CheckboxComponent extends Component {
                                         onChange={(event) =>    {
                                                                     this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterCheckboxIndex]["checkboxName"] = event.target.value; 
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                                    console.log("Display Components", this.context.displayComponents); 
                                                                 }
                                                 }
                                 />
@@ -183,7 +179,6 @@ export default class CheckboxComponent extends Component {
                                         onClick={(event)=>  { 
                                                                 this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterCheckboxIndex]["checkboxRequired"] = event.target.checked; 
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                 } 
                                 />
@@ -215,7 +210,6 @@ export default class CheckboxComponent extends Component {
                                                 onChange={(event)=>  { 
                                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterCheckboxIndex]["checkboxInstructions"] = event.target.value;
                                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                                        console.log("Display Components", this.context.displayComponents); 
                                                                     }
                                                         } 
                                     />
@@ -232,7 +226,6 @@ export default class CheckboxComponent extends Component {
                                                 onChange={(event)=> {
                                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterCheckboxIndex]["checkboxChoices"] = event.target.value; 
                                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                                        console.log("Display Components", this.context.displayComponents);
                                                                     }
                                                         }
                                     />
@@ -247,7 +240,6 @@ export default class CheckboxComponent extends Component {
                                                 onChange={(event) =>    {
                                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterCheckboxIndex]["checkboxDefaultValue"] = event.target.value;
                                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                                            console.log("Display Components", this.context.displayComponents);
                                                                         }
                                                         }
                                     />
@@ -270,7 +262,6 @@ export default class CheckboxComponent extends Component {
                                                                                 {"horizontal": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterCheckboxIndex]["checkboxHorizontal"]},
                                                                             ]
                                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                                            console.log("Display Components", this.context.displayComponents);  
                                                                         } 
                                                                     }
                                                         }
@@ -290,7 +281,6 @@ export default class CheckboxComponent extends Component {
                                                                                 {"horizontal": this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterCheckboxIndex]["checkboxHorizontal"]},
                                                                             ]
                                                                             this.context.setDisplayComponents(this.context.displayComponents); 
-                                                                            console.log("Display Components", this.context.displayComponents); 
                                                                         } 
                                                                     }
                                                         }

@@ -58,10 +58,6 @@ const reorder = (list, startIndex, endIndex) => {
  * Moves an item from one list to another list.
  */
 const move = (source, destination, droppableSource, droppableDestination) => {
-    console.log("Source", source);
-    console.log("Destination", destination);
-    console.log("Droppable Source", droppableSource);
-    console.log("Droppable Destination", droppableDestination);
     const sourceClone = Array.from(source);
     const destClone = Array.from(destination);
     const [removed] = sourceClone.splice(droppableSource.index, 1);
@@ -248,7 +244,6 @@ export default class RepeaterUnderRepeaterComponent extends Component {
                     data: formData,
                     config: { headers: { 'Content-Type': 'multipart/form-data' } }
                 });
-                console.log("Delete Field Response", response);
             }        
             catch(e) {
                 console.log("Exception", e);
@@ -258,11 +253,6 @@ export default class RepeaterUnderRepeaterComponent extends Component {
     }
     onDragEnd = result => {
         const { source, destination, draggableId } = result;
-        console.log("Result", result);
-        console.log("Source Droppable Id", source.droppableId);
-        console.log("Destination Droppable Id", destination.droppableId);
-
-                  
 
         // dropped outside the list
         if (!destination) {
@@ -300,167 +290,134 @@ export default class RepeaterUnderRepeaterComponent extends Component {
                     if(result.draggableId === "Text") {
                         this.context.displayRepeaterComponents.push({"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}`});
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents);          
                     }
                     if(result.draggableId === "TextArea") {
                         this.context.displayRepeaterComponents.push({"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}`});
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents);
                     }
                     if(result.draggableId === "Number") {
                         this.context.displayRepeaterComponents.push({"field_name": "number", "field_index": `number-${this.makeid(5)}`});
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents);  
                     }
                     if(result.draggableId === "Range") {
                         this.context.displayRepeaterComponents.push({"field_name": "range", "field_index": `range-${this.makeid(5)}`});
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents); 
                     }
                     if(result.draggableId === "Email") {
                         this.context.displayRepeaterComponents.push({"field_name": "email", "field_index": `email-${this.makeid(5)}`});
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents); 
                     }
                     if(result.draggableId === "Url") {
                         this.context.displayRepeaterComponents.push({"field_name": "url", "field_index": `url-${this.makeid(5)}`});
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents);  
                     }
                     if(result.draggableId === "Password") {
                         this.context.displayRepeaterComponents.push({"field_name": "password", "field_index": `password-${this.makeid(5)}`});
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents); 
                     }
                     if(result.draggableId === "Image") {
                         this.context.displayRepeaterComponents.push({"field_name": "image", "field_index": `image-${this.makeid(5)}`});
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents); 
                     }
                     if(result.draggableId === "Gallery") {
                         this.context.displayRepeaterComponents.push({"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}`});
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents); 
                     }
                     if(result.draggableId === "File") {
                         this.context.displayRepeaterComponents.push({"field_name": "file", "field_index": `file-${this.makeid(5)}`});
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents); 
                     }
                     if(result.draggableId === "Wysiwyg") {
                         this.context.displayRepeaterComponents.push({"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`});
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents); 
                     }
                     if(result.draggableId === "oEmbed") {
                         this.context.displayRepeaterComponents.push({"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}`});
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents); 
                     }
                     if(result.draggableId === "Select") {
                         this.context.displayRepeaterComponents.push({"field_name": "select", "field_index": `select-${this.makeid(5)}`});
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents); 
                     }
                     if(result.draggableId === "Checkbox") {
                         this.context.displayRepeaterComponents.push({"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}`});
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents); 
                     }
                     if(result.draggableId === "Radio Button") {
                         this.context.displayRepeaterComponents.push({"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}`});
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents); 
                     }
                     if(result.draggableId === "Button Group") {
                         this.context.displayRepeaterComponents.push({"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}`});
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents); 
                     }
                     if(result.draggableId === "True/False") {
                         this.context.displayRepeaterComponents.push({"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}`});
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents); 
                     }
                     if(result.draggableId === "Link") {
                         this.context.displayRepeaterComponents.push({"field_name": "link", "field_index": `link-${this.makeid(5)}`});
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents); 
                     }
                     if(result.draggableId === "Post Object") {
                         this.context.displayRepeaterComponents.push({"field_name": "postobject", "field_index": `postobject-${this.makeid(5)}`});
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents); 
                     }
                     if(result.draggableId === "Page Link") {
                         this.context.displayRepeaterComponents.push({"field_name": "pagelink", "field_index": `pagelink-${this.makeid(5)}`});
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents); 
                     }
                     if(result.draggableId === "Relationship") {
                         this.context.displayRepeaterComponents.push({"field_name": "relationship", "field_index": `relationship-${this.makeid(5)}`});
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents); 
                     }
                     if(result.draggableId === "Taxonomy") {
                         this.context.displayRepeaterComponents.push({"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}`});
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents); 
                     }
                     if(result.draggableId === "User") {
                         this.context.displayRepeaterComponents.push({"field_name": "user", "field_index": `user-${this.makeid(5)}`});
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents); 
                     }
                     if(result.draggableId === "Google Map") {
                         this.context.displayRepeaterComponents.push({"field_name": "googlemap", "field_index": `googlemap-${this.makeid(5)}`});
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents); 
                     }
                     if(result.draggableId === "Date Picker") {
                         this.context.displayRepeaterComponents.push({"field_name": "datepicker", "field_index": `datepicker-${this.makeid(5)}`});
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents); 
                     }
                     if(result.draggableId === "DateTime Picker") {
                         this.context.displayRepeaterComponents.push({"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}`});
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents); 
                     }
                     if(result.draggableId === "Time Picker") {
                         this.context.displayRepeaterComponents.push({"field_name": "timepicker", "field_index": `timepicker-${this.makeid(5)}`});
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents); 
                     }
                     if(result.draggableId === "Color Picker") {
                         this.context.displayRepeaterComponents.push({"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}`});
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents); 
                     }
                     if(result.draggableId === "Message") {
                         this.context.displayRepeaterComponents.push({"field_name": "message", "field_index": `message-${this.makeid(5)}`});
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents); 
                     }
                     if(result.draggableId === "Accordion") {
                         this.context.displayRepeaterComponents.push({"field_name": "accordion", "field_index": `accordion-${this.makeid(5)}`});
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents); 
                     }
                     if(result.draggableId === "Tab") {
                         this.context.displayRepeaterComponents.push({"field_name": "tab", "field_index": `tab-${this.makeid(5)}`});
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents); 
                     }
                     if(result.draggableId === "Group") {
                         this.context.displayRepeaterComponents.push({"field_name": "group", "field_index": `group-${this.makeid(5)}`});
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents); 
                     }
                     if(result.draggableId === "Repeater") {
                         this.context.displayRepeaterComponents.push({"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`});
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents); 
                     }
                 }
 
@@ -468,172 +425,137 @@ export default class RepeaterUnderRepeaterComponent extends Component {
                     if(result.draggableId === "Text") {
                         this.context.displayRepeaterComponents.splice(destination.index, 0, {"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}` });
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents);           
                     }
                     if(result.draggableId === "TextArea") {
                         this.context.displayRepeaterComponents.splice(destination.index, 0, {"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}` });
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents);
                     }
                     if(result.draggableId === "Number") {
                         this.context.displayRepeaterComponents.splice(destination.index, 0, {"field_name": "number", "field_index": `number-${this.makeid(5)}` });
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents); 
                     }
                     if(result.draggableId === "Range") {
                         this.context.displayRepeaterComponents.splice(destination.index, 0, {"field_name": "range", "field_index": `range-${this.makeid(5)}` });
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents); 
                     }
                     if(result.draggableId === "Email") {
                         this.context.displayRepeaterComponents.splice(destination.index, 0, {"field_name": "email", "field_index": `email-${this.makeid(5)}`});
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);  
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents);
                     }
                     if(result.draggableId === "Url") {
                         this.context.displayRepeaterComponents.splice(destination.index, 0, {"field_name": "url", "field_index": `url-${this.makeid(5)}` });
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents); 
                     }
                     if(result.draggableId === "Password") {
                         this.context.displayRepeaterComponents.splice(destination.index, 0, {"field_name": "password", "field_index": `password-${this.makeid(5)}` });
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents);  
                     }
                     if(result.draggableId === "Image") {
                         this.context.displayRepeaterComponents.splice(destination.index, 0, {"field_name": "image", "field_index": `image-${this.makeid(5)}` });
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents);
                     }
                     if(result.draggableId === "Gallery") {
                         this.context.displayRepeaterComponents.splice(destination.index, 0, {"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}` });
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents);
                     }
                     if(result.draggableId === "File") {
                         this.context.displayRepeaterComponents.splice(destination.index, 0, {"field_name": "file", "field_index": `file-${this.makeid(5)}` });
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents);
                     }
                     if(result.draggableId === "Wysiwyg") {
                         this.context.displayRepeaterComponents.splice(destination.index, 0, {"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}` });
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents);
                     }
                     if(result.draggableId === "oEmbed") {
                         this.context.displayRepeaterComponents.splice(destination.index, 0, {"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}` });
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents);
                     }
                     if(result.draggableId === "Select") {
                         this.context.displayRepeaterComponents.splice(destination.index, 0, {"field_name": "select", "field_index": `select-${this.makeid(5)}` });
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents);
                     }
                     if(result.draggableId === "Checkbox") {
                         this.context.displayRepeaterComponents.splice(destination.index, 0, {"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}` });
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents);
                     }
                     if(result.draggableId === "Radio Button") {
                         this.context.displayRepeaterComponents.splice(destination.index, 0, {"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}` });
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents);
                     }
                     if(result.draggableId === "Button Group") {
                         this.context.displayRepeaterComponents.splice(destination.index, 0, {"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}` });
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents);
                     }
                     if(result.draggableId === "True/False") {
                         this.context.displayRepeaterComponents.splice(destination.index, 0, {"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}` });
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents);
                     }
                     if(result.draggableId === "Link") {
                         this.context.displayRepeaterComponents.splice(destination.index, 0, {"field_name": "link", "field_index": `link-${this.makeid(5)}` });
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents);
                     }
                     if(result.draggableId === "Post Object") {
                         this.context.displayRepeaterComponents.splice(destination.index, 0, {"field_name": "postobject", "field_index": `postobject-${this.makeid(5)}` });
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents);
                     }
                     if(result.draggableId === "Page Link") {
                         this.context.displayRepeaterComponents.splice(destination.index, 0, {"field_name": "pagelink", "field_index": `pagelink-${this.makeid(5)}` });
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents);
                     }
                     if(result.draggableId === "Relationship") {
                         this.context.displayRepeaterComponents.splice(destination.index, 0, {"field_name": "relationship", "field_index": `relationship-${this.makeid(5)}` });
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents);
                     }
                     if(result.draggableId === "Taxonomy") {
                         this.context.displayRepeaterComponents.splice(destination.index, 0, {"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}` });
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents);
                     }
                     if(result.draggableId === "User") {
                         this.context.displayRepeaterComponents.splice(destination.index, 0, {"field_name": "user", "field_index": `user-${this.makeid(5)}` });
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents);
                     }
                     if(result.draggableId === "Google Map") {
                         this.context.displayRepeaterComponents.splice(destination.index, 0, {"field_name": "googlemap", "field_index": `googlemap-${this.makeid(5)}` });
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents);
                     }
                     if(result.draggableId === "Date Picker") {
                         this.context.displayRepeaterComponents.splice(destination.index, 0, {"field_name": "datepicker", "field_index": `datepicker-${this.makeid(5)}` });
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents);
                     }
                     if(result.draggableId === "DateTime Picker") {
                         this.context.displayRepeaterComponents.splice(destination.index, 0, {"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}` });
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents);
                     }
                     if(result.draggableId === "Time Picker") {
                         this.context.displayRepeaterComponents.splice(destination.index, 0, {"field_name": "timepicker", "field_index": `timepicker-${this.makeid(5)}` });
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents);
                     }
                     if(result.draggableId === "Color Picker") {
                         this.context.displayRepeaterComponents.splice(destination.index, 0, {"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}` });
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents);
                     }
                     if(result.draggableId === "Message") {
                         this.context.displayRepeaterComponents.splice(destination.index, 0, {"field_name": "message", "field_index": `message-${this.makeid(5)}` });
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents);
                     }
                     if(result.draggableId === "Accordion") {
                         this.context.displayRepeaterComponents.splice(destination.index, 0, {"field_name": "accordion", "field_index": `accordion-${this.makeid(5)}` });
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents);
                     }
                     if(result.draggableId === "Tab") {
                         this.context.displayRepeaterComponents.splice(destination.index, 0, {"field_name": "tab", "field_index": `tab-${this.makeid(5)}` });
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents);
                     }
                     if(result.draggableId === "Group") {
                         this.context.displayRepeaterComponents.splice(destination.index, 0, {"field_name": "group", "field_index": `group-${this.makeid(5)}` });
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents);
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents);
                     }
                     if(result.draggableId === "Repeater") {
                         this.context.displayRepeaterComponents.push({"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`});
                         this.context.setDisplayRepeaterComponents(this.context.displayRepeaterComponents); 
-                        console.log("Context Display Repeater Components", this.context.displayRepeaterComponents); 
                     }
                     
                 }
-                console.log("Selected", this.state.selected, draggableId);
-                    
                     
                     this.setState({
                         items: result.droppable,
@@ -729,7 +651,6 @@ export default class RepeaterUnderRepeaterComponent extends Component {
                                 onChange={(event) => { 
                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterLabel"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             />
@@ -753,7 +674,6 @@ export default class RepeaterUnderRepeaterComponent extends Component {
                                 onChange={(event) => {                                                          
                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterName"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             />
@@ -770,7 +690,6 @@ export default class RepeaterUnderRepeaterComponent extends Component {
                                 onClick={(event)=>{ 
                                                     this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterRequired"] = event.target.checked;
                                                     this.context.setDisplayComponents(this.context.displayComponents); 
-                                                    console.log("Display Components", this.context.displayComponents); 
                                                 }
                                         } 
                             /><br></br>
@@ -799,7 +718,6 @@ export default class RepeaterUnderRepeaterComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterInstructions"] = event.target.value;
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 />                                    
@@ -819,12 +737,10 @@ export default class RepeaterUnderRepeaterComponent extends Component {
                                                 this.state.subRepeaterElements.push(value.value);
                                                 this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"] = this.state.subRepeaterElements;
                                                 this.context.setDisplayComponents(this.context.displayComponents);
-                                                console.log("Display Components", this.context.displayComponents);
                                             }
                                             else {
                                                 this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"].push(value.value)
                                                 this.context.setDisplayComponents(this.context.displayComponents);
-                                                console.log("Display Components", this.context.displayComponents);
                                             }
                                             for(var i = 0; i < this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"].length; i++) {
                                                 if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][i] === "textfield") {

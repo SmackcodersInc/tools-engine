@@ -38,7 +38,6 @@ export default class NumberComponent extends Component {
                     data: formData,
                     config: { headers: { 'Content-Type': 'multipart/form-data' } }
                 });
-                console.log("Delete Field Response", response);
             }        
             catch(e) {
                 console.log("Exception", e);
@@ -144,7 +143,6 @@ export default class NumberComponent extends Component {
                                 onChange={(event) => {
                                                         this.context.displayGroupComponents[this.props.numberIndex]["numberLabel"] = event.target.value; 
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -159,7 +157,6 @@ export default class NumberComponent extends Component {
                                 name="numberfieldname"
                                 value={ this.context.displayGroupComponents[this.props.numberIndex]["numberName"]} 
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayGroupComponents[this.props.numberIndex]["numberName"]);
                                     if(this.context.displayGroupComponents[this.props.numberIndex]["numberName"] === "" || this.context.displayGroupComponents[this.props.numberIndex]["numberName"] === undefined) {
                                         this.context.displayGroupComponents[this.props.numberIndex]["numberName"] = this.context.displayGroupComponents[this.props.numberIndex]["numberLabel"].toLowerCase().replace(/ /g,"_");
                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
@@ -168,7 +165,6 @@ export default class NumberComponent extends Component {
                                 onChange={(event) => {
                                                         this.context.displayGroupComponents[this.props.numberIndex]["numberName"] = event.target.value; 
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -184,7 +180,6 @@ export default class NumberComponent extends Component {
                                 onClick={(event)=>{ 
                                                     this.context.displayGroupComponents[this.props.numberIndex]["numberRequired"] = event.target.checked;
                                                     this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                                                    console.log("Display Components", this.context.displayGroupComponents);
                                                 }
                                         }
                             /><br></br>
@@ -213,7 +208,6 @@ export default class NumberComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayGroupComponents[this.props.numberIndex]["numberInstructions"] = event.target.value;
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                             } 
                                 />                                    
@@ -229,7 +223,6 @@ export default class NumberComponent extends Component {
                                     onChange={(event) => { 
                                                             this.context.displayGroupComponents[this.props.numberIndex]["numberDefaultValue"] = event.target.value;
                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                                                            console.log("Display Components", this.context.displayGroupComponents); 
                                                         }
                                             } 
                                 />
@@ -244,7 +237,6 @@ export default class NumberComponent extends Component {
                                     onChange={(event) => { 
                                                             this.context.displayGroupComponents[this.props.numberIndex]["numberPlaceholderText"] = event.target.value; 
                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                            console.log("Display Components", this.context.displayGroupComponents); 
                                                         }
                                             } 
                                 />
@@ -259,7 +251,6 @@ export default class NumberComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayGroupComponents[this.props.numberIndex]["numberPrepend"] = event.target.value; 
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                             }
                                 ></input>
@@ -274,7 +265,6 @@ export default class NumberComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayGroupComponents[this.props.numberIndex]["numberAppend"] = event.target.value;
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                             } 
                                 />
@@ -289,7 +279,6 @@ export default class NumberComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayGroupComponents[this.props.numberIndex]["numberMinimumValue"] = event.target.value; 
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                             } 
                                 />
@@ -304,7 +293,6 @@ export default class NumberComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayGroupComponents[this.props.numberIndex]["numberMaximumValue"] = event.target.value;
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                             } 
                                 />
@@ -319,7 +307,6 @@ export default class NumberComponent extends Component {
                                     onChange={(event) => { 
                                                             this.context.displayGroupComponents[this.props.numberIndex]["numberStepSize"] = event.target.value;
                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);  
-                                                            console.log("Display Components", this.context.displayGroupComponents); 
                                                         }
                                             } 
                                 />
@@ -335,7 +322,6 @@ export default class NumberComponent extends Component {
                                         onClick={(event)=>{
                                                             this.context.displayGroupComponents[this.props.numberIndex]["numberConditionalLogic"] = event.target.checked; 
                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                            console.log("Display Components", this.context.displayGroupComponents);  
                                                             if(event.target.checked) { 
                                                                 this.setState({toggleDisplay: "yes"}); 
                                                             }
@@ -363,7 +349,6 @@ export default class NumberComponent extends Component {
                                                 onChange={(event)=>{ 
                                                                     this.context.displayGroupComponents[this.props.numberIndex]["numberWrapperAttributesWidth"] =event.target.value;
                                                                     this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                                                                    console.log("Display Components", this.context.displayGroupComponents);
                                                                 }
                                                         }
                                             ></input>
@@ -380,7 +365,6 @@ export default class NumberComponent extends Component {
                                             onChange={(event)=>{ 
                                                                 this.context.displayGroupComponents[this.props.numberIndex]["numberWrapperAttributesClass"] = event.target.value; 
                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                console.log("Display Components", this.context.displayGroupComponents);
                                                             }
                                                     }
                                         ></input><br></br>
@@ -396,7 +380,6 @@ export default class NumberComponent extends Component {
                                             onChange={(event)=>{ 
                                                                 this.context.displayGroupComponents[this.props.numberIndex]["numberWrapperAttributesId"] = event.target.value;
                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                                                                console.log("Display Components", this.context.displayGroupComponents);
                                                             }
                                                     }
                                         ></input>

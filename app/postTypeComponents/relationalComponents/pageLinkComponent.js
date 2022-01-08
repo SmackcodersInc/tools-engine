@@ -17,7 +17,6 @@ export default class PageLinkComponent extends Component {
     }
 
     render() {
-        {console.log("Inside pagelink Field", this.state.selectedOption)}
     
         return(
             (this.state.pageLinkFieldPageType === "post") ?

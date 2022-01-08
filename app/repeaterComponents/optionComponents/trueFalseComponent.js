@@ -38,7 +38,6 @@ export default class TrueFalseComponent extends Component {
                     data: formData,
                     config: { headers: { 'Content-Type': 'multipart/form-data' } }
                 });
-                console.log("Delete Field Response", response);
             }        
             catch(e) {
                 console.log("Exception", e);
@@ -125,7 +124,6 @@ export default class TrueFalseComponent extends Component {
                                     onChange={(event) =>    {
                                                                 this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterTrueFalseIndex]["trueFalseLabel"] = event.target.value; 
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
-                                                                console.log("Display Components", this.context.displayComponents); 
                                                             }
                                             }
                             />
@@ -141,7 +139,6 @@ export default class TrueFalseComponent extends Component {
                                     name="truefalsename"
                                     value={ this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterTrueFalseIndex]["trueFalseName"] } 
                                     onClick = {(event) => {
-                                        console.log("Text Name", this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterTrueFalseIndex]["trueFalseName"]);
                                         if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterTrueFalseIndex]["trueFalseName"] === "" || this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterTrueFalseIndex]["trueFalseName"] === undefined) {
                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterTrueFalseIndex]["trueFalseName"] = this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterTrueFalseIndex]["trueFalseLabel"].toLowerCase().replace(/ /g,"_");
                                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -150,7 +147,6 @@ export default class TrueFalseComponent extends Component {
                                     onChange={(event) =>    {
                                                                 this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterTrueFalseIndex]["trueFalseName"] = event.target.value; 
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
-                                                                console.log("Display Components", this.context.displayComponents); 
                                                             }
                                             }
                             />
@@ -167,7 +163,6 @@ export default class TrueFalseComponent extends Component {
                                     onClick={(event)=>  { 
                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterTrueFalseIndex]["trueFalseRequired"] = event.target.checked; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents);
                                                         }
                                             } 
                             />
@@ -199,7 +194,6 @@ export default class TrueFalseComponent extends Component {
                                             onChange={(event)=>  { 
                                                                     this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterTrueFalseIndex]["trueFalseInstructions"] = event.target.value; 
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                                    console.log("Display Components", this.context.displayComponents); 
                                                                 }
                                                     } 
                                 />
@@ -215,7 +209,6 @@ export default class TrueFalseComponent extends Component {
                                         onChange={(event) =>    {
                                                                     this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterTrueFalseIndex]["trueFalseMessage"] = event.target.value;
                                                                     this.context.setDisplayComponents(this.context.displayComponents); 
-                                                                    console.log("Display Components", this.context.displayComponents);
                                                                     
                                                                 }
                                                 }
@@ -233,7 +226,6 @@ export default class TrueFalseComponent extends Component {
                                     onClick={(event)=>{ 
                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterTrueFalseIndex]["trueFalseDefault"] = event.target.checked;
                                                         this.context.setDisplayComponents(this.context.displayComponents); 
-                                                        console.log("Display Components", this.context.displayComponents);
                                                         
                                                     } 
                                             }

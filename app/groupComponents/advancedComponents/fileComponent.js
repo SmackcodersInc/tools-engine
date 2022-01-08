@@ -49,7 +49,6 @@ export default class FileComponent extends Component {
                     data: formData,
                     config: { headers: { 'Content-Type': 'multipart/form-data' } }
                 });
-                console.log("Delete Field Response", response);
             }        
             catch(e) {
                 console.log("Exception", e);
@@ -168,7 +167,6 @@ export default class FileComponent extends Component {
                                 onChange={(event) => {
                                                         this.context.displayGroupComponents[this.props.fileIndex]["fileLabel"] = event.target.value; 
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -183,7 +181,6 @@ export default class FileComponent extends Component {
                                 name="filename" 
                                 value={this.context.displayGroupComponents[this.props.fileIndex]["fileName"]}
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayGroupComponents[this.props.fileIndex]["fileName"]);
                                     if(this.context.displayGroupComponents[this.props.fileIndex]["fileName"] === "" || this.context.displayGroupComponents[this.props.fileIndex]["fileName"] === undefined) {
                                         this.context.displayGroupComponents[this.props.fileIndex]["fileName"] = this.context.displayGroupComponents[this.props.fileIndex]["fileLabel"].toLowerCase().replace(/ /g,"_");
                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
@@ -192,7 +189,6 @@ export default class FileComponent extends Component {
                                 onChange={(event) => {
                                                         this.context.displayGroupComponents[this.props.fileIndex]["fileName"] = event.target.value; 
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -208,7 +204,6 @@ export default class FileComponent extends Component {
                                 onClick={(event)=>{ 
                                                     this.context.displayGroupComponents[this.props.fileIndex]["fileRequired"] = event.target.checked; 
                                                     this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                    console.log("Display Components", this.context.displayGroupComponents);
                                                 }
                                         } 
                             /><br></br>
@@ -237,7 +232,6 @@ export default class FileComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayGroupComponents[this.props.fileIndex]["fileInstructions"] = event.target.value;
                                                         this.context.setDisplsetDisplayGroupComponentsayComponents(this.context.displayGroupComponents); 
-                                                        console.log("Display setDisplayGroupComponents", this.context.displayGroupComponents); 
                                                     }
                                             } 
                                 /><br></br>
@@ -263,7 +257,6 @@ export default class FileComponent extends Component {
                                                                 ]
                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                                                             }
-                                                            console.log("Display Components", this.context.displayGroupComponents); 
                                                         }
                                                 }
                                     />
@@ -287,7 +280,6 @@ export default class FileComponent extends Component {
                                                             ]
                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                                                         }
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                             } 
                                 />
@@ -311,7 +303,6 @@ export default class FileComponent extends Component {
                                                         ]
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
                                                         }
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                             } 
                                 />
@@ -331,7 +322,6 @@ export default class FileComponent extends Component {
                                                             this.context.displayGroupComponents[this.props.fileIndex]["libararyUploadtoPost"] = false; 
                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
                                                         }
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                             }
                                 />
@@ -349,7 +339,6 @@ export default class FileComponent extends Component {
                                                         this.context.displayGroupComponents[this.props.fileIndex]["libraryAll"] = false; 
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
                                                     }
-                                                    console.log("Display Components", this.context.displayGroupComponents); 
                                                 }
                                             }
                                 />
@@ -367,7 +356,6 @@ export default class FileComponent extends Component {
                                         onChange={(event)=>{ 
                                                             this.context.displayGroupComponents[this.props.fileIndex]["fileMinimumSize"] =event.target.value; 
                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                            console.log("Display Components", this.context.displayGroupComponents);
                                                         }
                                                 }
                                     >
@@ -386,7 +374,6 @@ export default class FileComponent extends Component {
                                         onChange={(event)=>{ 
                                                             this.context.displayGroupComponents[this.props.fileIndex]["fileMaximumSize"] =event.target.value; 
                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                            console.log("Display Components", this.context.displayGroupComponents);
                                                         }
                                                 }
                                     >
@@ -404,7 +391,6 @@ export default class FileComponent extends Component {
                                     onChange={(event) => {
                                                         this.context.displayGroupComponents[this.props.fileIndex]["fileFileType"] = event.target.value; 
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                        console.log("Display Components", this.context.displayGroupComponents);
                                                     }
                                             }
                                 /> */}
@@ -418,7 +404,6 @@ export default class FileComponent extends Component {
                                         onChange={(value) => { 
                                                             this.context.displayGroupComponents[this.props.fileIndex]["fileFileType"] = value; 
                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                            console.log("Display Components", this.context.displayGroupComponents); 
                                                             }}>
                                     </Select>
                                 </div>
@@ -435,7 +420,6 @@ export default class FileComponent extends Component {
                                         value={this.context.displayGroupComponents[this.props.fileIndex]["fileConditionalLogic"]}
                                         onClick={(event)=>{
                                                             this.context.displayGroupComponents[this.props.fileIndex]["fileConditionalLogic"] = event.target.checked;  
-                                                            console.log("Display Components", this.context.displayGroupComponents);
                                                             if(event.target.checked) { 
                                                                 this.setState({toggleDisplay: "yes"}); 
                                                             } 
@@ -463,7 +447,6 @@ export default class FileComponent extends Component {
                                             onChange={(event)=>{ 
                                                                 this.context.displayGroupComponents[this.props.fileIndex]["fileWrapperAttributesWidth"] =event.target.value; 
                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                console.log("Display Components", this.context.displayGroupComponents);
                                                             }
                                                     }
                                         >
@@ -481,7 +464,6 @@ export default class FileComponent extends Component {
                                             onChange={(event)=>{ 
                                                                 this.context.displayGroupComponents[this.props.fileIndex]["fileWrapperAttributesClass"] = event.target.value; 
                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                console.log("Display Components", this.context.displayGroupComponents);
                                                             }
                                                     }
                                         >
@@ -498,7 +480,6 @@ export default class FileComponent extends Component {
                                             onChange={(event)=>{ 
                                                                 this.context.displayGroupComponents[this.props.fileIndex]["fileWrapperAttributesId"] =event.target.value; 
                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                console.log("Display Components", this.context.displayGroupComponents);
                                                             }
                                                     }
                                         >

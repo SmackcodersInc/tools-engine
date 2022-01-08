@@ -79,7 +79,6 @@ export default class PostObjectComponent extends Component {
                 var postTaxonomyArray = [];
                 // var options = {};
                 // var optionsKey = "options"; 
-                // console.log("Response Taxonomy", response.data);              
                 // options[optionsKey] = response.data;
                 // postTaxonomyArray=response.data);
                 this.optionsFilterByTaxonomyPostObject = response.data;
@@ -112,7 +111,6 @@ export default class PostObjectComponent extends Component {
                     data: formData,
                     config: { headers: { 'Content-Type': 'multipart/form-data' } }
                 });
-                console.log("Delete Field Response", response);
             }        
             catch(e) {
                 console.log("Exception", e);
@@ -198,7 +196,6 @@ export default class PostObjectComponent extends Component {
                                     onChange={(event) => {
                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterPostObjectIndex]["postObjectLabel"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
                                 /><br></br>
@@ -212,7 +209,6 @@ export default class PostObjectComponent extends Component {
                                     name="postobjectname" 
                                     value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterPostObjectIndex]["postObjectName"]}
                                     onClick = {(event) => {
-                                        console.log("Text Name", this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterPostObjectIndex]["postObjectName"]);
                                         if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterPostObjectIndex]["postObjectName"] === "" || this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterPostObjectIndex]["postObjectName"] === undefined) {
                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterPostObjectIndex]["postObjectName"] = this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterPostObjectIndex]["postObjectLabel"].toLowerCase().replace(/ /g,"_");
                                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -221,7 +217,6 @@ export default class PostObjectComponent extends Component {
                                     onChange={(event) => {
                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterPostObjectIndex]["postObjectName"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             }
                                 /><br></br>
@@ -237,7 +232,6 @@ export default class PostObjectComponent extends Component {
                                     onClick={(event)=>{ 
                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterPostObjectIndex]["postObjectRequired"] = event.target.checked; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents);
                                                     }
                                             } 
                                 /><br></br>
@@ -266,7 +260,6 @@ export default class PostObjectComponent extends Component {
                                         onChange={(event)=>{ 
                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterPostObjectIndex]["postObjectInstructions"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                                 } 
                                 /><br></br>
@@ -285,7 +278,6 @@ export default class PostObjectComponent extends Component {
                                             onChange={(options) => { 
                                                                     this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterPostObjectIndex]["postObjectFilterByPostType"] = options; 
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                                    console.log("Display Components", this.context.displayComponents);
                                                                 }
                                                     }
                                         />
@@ -305,7 +297,6 @@ export default class PostObjectComponent extends Component {
                                             onChange={(options) => {
                                                                     this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterPostObjectIndex]["postObjectFilterByTaxonomy"] = options; 
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                                    console.log("Display Components", this.context.displayComponents);
                                                                 }
                                                     }
                                         />
@@ -330,7 +321,6 @@ export default class PostObjectComponent extends Component {
                                                                     ]
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
                                                                 } 
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                 } 
                                     />
@@ -351,7 +341,6 @@ export default class PostObjectComponent extends Component {
                                                                     ]
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
                                                                 }
-                                                                console.log("Display Components", this.context.displayComponents); 
                                                             }
                                                 } 
                                     />

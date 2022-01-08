@@ -50,7 +50,6 @@ export default class LinkComponent extends Component {
                     data: formData,
                     config: { headers: { 'Content-Type': 'multipart/form-data' } }
                 });
-                console.log("Delete Field Response", response);
             }        
             catch(e) {
                 console.log("Exception", e);
@@ -155,7 +154,6 @@ export default class LinkComponent extends Component {
                                 onChange={(event) => {
                                                         this.context.displayGroupComponents[this.props.linkIndex]["linkLabel"] = event.target.value; 
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -169,7 +167,6 @@ export default class LinkComponent extends Component {
                                 name="linkname" 
                                 value={this.context.displayGroupComponents[this.props.linkIndex]["linkName"]}
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayGroupComponents[this.props.linkIndex]["linkName"]);
                                     if(this.context.displayGroupComponents[this.props.linkIndex]["linkName"] === "" || this.context.displayGroupComponents[this.props.linkIndex]["linkName"] === undefined) {
                                         this.context.displayGroupComponents[this.props.linkIndex]["linkName"] = this.context.displayGroupComponents[this.props.linkIndex]["linkLabel"].toLowerCase().replace(/ /g,"_");
                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
@@ -178,7 +175,6 @@ export default class LinkComponent extends Component {
                                 onChange={(event) => {
                                                         this.context.displayGroupComponents[this.props.linkIndex]["linkName"] = event.target.value;
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -194,7 +190,6 @@ export default class LinkComponent extends Component {
                                 onClick={(event)=>{ 
                                                     this.context.displayGroupComponents[this.props.linkIndex]["linkRequired"] = event.target.checked; 
                                                     this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                    console.log("Display Components", this.context.displayGroupComponents);
                                                 }
                                         } 
                             /><br></br>
@@ -223,7 +218,6 @@ export default class LinkComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayGroupComponents[this.props.linkIndex]["linkInstructions"] = event.target.value; 
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                             } 
                                 /><br></br>
@@ -247,7 +241,6 @@ export default class LinkComponent extends Component {
                                                                         {"linkurl": this.context.displayGroupComponents[this.props.linkIndex]["linkLinkUrl"]} 
                                                                     ]; 
                                                                     this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                    console.log("Display Components", this.context.displayGroupComponents);
                                                                 } 
                                                             }
                                                 } 
@@ -270,7 +263,6 @@ export default class LinkComponent extends Component {
                                                                         {"linkurl": this.context.displayGroupComponents[this.props.linkIndex]["linkLinkUrl"]} 
                                                                     ]; 
                                                                     this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                    console.log("Display Components", this.context.displayGroupComponents);
                                                                 } 
                                                             }
                                                 } 
@@ -288,7 +280,6 @@ export default class LinkComponent extends Component {
                                                 checked = { this.context.displayGroupComponents[this.props.linkIndex]["linkConditionalLogic"] }
                                                 onClick={(event)=>{
                                                                     this.context.displayGroupComponents[this.props.linkIndex]["linkConditionalLogic"] = event.target.checked; 
-                                                                    console.log("Display Components", this.context.displayGroupComponents);
                                                                     if(event.target.checked){
                                                                         this.setState({conditionalLogic: "yes"});                                                                   
                                                                     } else {
@@ -320,7 +311,6 @@ export default class LinkComponent extends Component {
                                                                             {"id": this.context.displayGroupComponents[this.props.linkIndex]["linkWrapperAttributesId"]}
                                                                         ]
                                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                        console.log("Display Components", this.context.displayGroupComponents);
                                                                     }
                                                             }
                                                 ></input>
@@ -342,7 +332,6 @@ export default class LinkComponent extends Component {
                                                                             {"id": this.context.displayGroupComponents[this.props.linkIndex]["linkWrapperAttributesId"]}
                                                                         ]
                                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                        console.log("Display Components", this.context.displayGroupComponents);
                                                                     }
                                                             }
                                                 ></input><br></br>
@@ -363,7 +352,6 @@ export default class LinkComponent extends Component {
                                                                             {"id": this.context.displayGroupComponents[this.props.linkIndex]["linkWrapperAttributesId"]}
                                                                         ]
                                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                        console.log("Display Components", this.context.displayGroupComponents);
                                                                     }
                                                             }
                                                 ></input>

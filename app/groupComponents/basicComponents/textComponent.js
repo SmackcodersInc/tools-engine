@@ -38,7 +38,6 @@ export default class TextFieldComponent extends Component {
                     data: formData,
                     config: { headers: { 'Content-Type': 'multipart/form-data' } }
                 });
-                console.log("Delete Field Response", response);
             }        
             catch(e) {
                 console.log("Exception", e);
@@ -59,7 +58,6 @@ export default class TextFieldComponent extends Component {
 
 
     render() {
-        {console.log("Text Field Index", this.props.textFieldIndex, this.context.displayGroupComponents[this.props.textFieldIndex])}
         return(            
             <div className="row border rounded mx-auto my-auto nopadding" id="text">            
                 <div className="col-md-10 float-left nopadding"
@@ -157,7 +155,6 @@ export default class TextFieldComponent extends Component {
                                 onChange={(event) => { 
                                                         this.context.displayGroupComponents[this.props.textFieldIndex]["textLabel"] = event.target.value; 
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                        console.log("Display Group Components", this.context.displayGroupComponents); 
                                                     }
                                         }
                             />
@@ -173,7 +170,6 @@ export default class TextFieldComponent extends Component {
                                 placeholder="Field Name"                           
                                 value={ this.context.displayGroupComponents[this.props.textFieldIndex]["textName"] }
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayGroupComponents[this.props.textFieldIndex]["textName"]);
                                     if(this.context.displayGroupComponents[this.props.textFieldIndex]["textName"] === "" || this.context.displayGroupComponents[this.props.textFieldIndex]["textName"] === undefined) {
                                         this.context.displayGroupComponents[this.props.textFieldIndex]["textName"] = this.context.displayGroupComponents[this.props.textFieldIndex]["textLabel"].toLowerCase().replace(/ /g,"_");
                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
@@ -182,7 +178,6 @@ export default class TextFieldComponent extends Component {
                                 onChange={(event) => {                                                          
                                                         this.context.displayGroupComponents[this.props.textFieldIndex]["textName"] = event.target.value; 
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                        console.log("Display Group Components", this.context.displayGroupComponents); 
                                                     }
                                         }
                             />
@@ -199,7 +194,6 @@ export default class TextFieldComponent extends Component {
                                 onClick={(event)=>{ 
                                                     this.context.displayGroupComponents[this.props.textFieldIndex]["textRequired"] = event.target.checked;
                                                     this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                                                    console.log("Display Group Components", this.context.displayGroupComponents); 
                                                 }
                                         } 
                             /><br></br>
@@ -228,7 +222,6 @@ export default class TextFieldComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayGroupComponents[this.props.textFieldIndex]["textInstructions"] = event.target.value;
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                        console.log("Display Group Components", this.context.displayGroupComponents); 
                                                     }
                                             } 
                                 />                                    
@@ -245,7 +238,6 @@ export default class TextFieldComponent extends Component {
                                     onChange={(event) => { 
                                                             this.context.displayGroupComponents[this.props.textFieldIndex]["textDefaultValue"] = event.target.value; 
                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                            console.log("Display Group Components", this.context.displayGroupComponents); 
                                                         }
                                             }
                                 /><br></br>
@@ -261,7 +253,6 @@ export default class TextFieldComponent extends Component {
                                     onChange={(event) => { 
                                                             this.context.displayGroupComponents[this.props.textFieldIndex]["textPlaceholderText"] = event.target.value; 
                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                            console.log("Display Group Components", this.context.displayGroupComponents); 
                                                         }
                                             }
                                 /><br></br>
@@ -277,7 +268,6 @@ export default class TextFieldComponent extends Component {
                                     onChange={(event) => { 
                                                             this.context.displayGroupComponents[this.props.textFieldIndex]["textPrepend"] = event.target.value;
                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                            console.log("Display Group Components", this.context.displayGroupComponents); 
                                                         }
                                             }
                                 /><br></br>
@@ -293,7 +283,6 @@ export default class TextFieldComponent extends Component {
                                     onChange={(event) => { 
                                                             this.context.displayGroupComponents[this.props.textFieldIndex]["textAppend"] = event.target.value; 
                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                            console.log("Display Group Components", this.context.displayGroupComponents); 
                                                         }
                                             }
                                 /><br></br>

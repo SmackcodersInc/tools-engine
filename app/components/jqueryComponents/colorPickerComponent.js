@@ -38,7 +38,6 @@ export default class ColorPickerComponent extends Component {
                             data: formData,
                             config: { headers: { 'Content-Type': 'multipart/form-data' } }
                         });
-                        console.log("Delete Field Response", response);
                     }        
                     catch(e) {
                         console.log("Exception", e);
@@ -48,7 +47,6 @@ export default class ColorPickerComponent extends Component {
         }
 
         async deleteSubGroupCustomFields(deletedFieldIndex, fieldName, groupIndex) {
-            console.log("Inside Delete Color Picker")
             this.context.groupFields.map(
                 (fields, index) => {
                     if(fields.type === 'group' && groupIndex == index) {
@@ -74,7 +72,6 @@ export default class ColorPickerComponent extends Component {
                         data: formData,
                         config: { headers: { 'Content-Type': 'multipart/form-data' } }
                     });
-                    console.log("Delete Field Response", response);
                 }        
                 catch(e) {
                     console.log("Exception", e);
@@ -107,7 +104,6 @@ export default class ColorPickerComponent extends Component {
                         data: formData,
                         config: { headers: { 'Content-Type': 'multipart/form-data' } }
                     });
-                    console.log("Delete Field Response", response);
                 }        
                 catch(e) {
                     console.log("Exception", e);
@@ -252,7 +248,6 @@ export default class ColorPickerComponent extends Component {
                                 onChange={(event) => {
                                                         this.context.displayComponents[this.props.colorPickerIndex]["colorPickerLabel"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -267,7 +262,6 @@ export default class ColorPickerComponent extends Component {
                                 placeholder="Field Name"
                                 value={this.context.displayComponents[this.props.colorPickerIndex]["colorPickerName"]}
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayComponents[this.props.colorPickerIndex]["colorPickerName"]);
                                     if(this.context.displayComponents[this.props.colorPickerIndex]["colorPickerName"] === "" || this.context.displayComponents[this.props.colorPickerIndex]["colorPickerName"] === undefined) {
                                         this.context.displayComponents[this.props.colorPickerIndex]["colorPickerName"] = this.context.displayComponents[this.props.colorPickerIndex]["colorPickerLabel"].toLowerCase().replace(/ /g,"_");
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -276,7 +270,6 @@ export default class ColorPickerComponent extends Component {
                                 onChange={(event) => {
                                                         this.context.displayComponents[this.props.colorPickerIndex]["colorPickerName"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -292,7 +285,6 @@ export default class ColorPickerComponent extends Component {
                                 onClick={(event)=>{ 
                                                     this.context.displayComponents[this.props.colorPickerIndex]["colorPickerRequired"] = event.target.checked; 
                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                    console.log("Display Components", this.context.displayComponents);
                                                 }
                                         } 
                             /><br></br>
@@ -321,7 +313,6 @@ export default class ColorPickerComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayComponents[this.props.colorPickerIndex]["colorPickerInstructions"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 /><br></br>
@@ -338,7 +329,6 @@ export default class ColorPickerComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayComponents[this.props.colorPickerIndex]["colorPickerDefaultValue"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents);
                                                     }
                                             } 
                                 /><br></br>
@@ -354,7 +344,6 @@ export default class ColorPickerComponent extends Component {
                                         value={this.context.displayComponents[this.props.colorPickerIndex]["colorPickerConditional"]}
                                         onClick={(event)=>{
                                                             this.context.displayComponents[this.props.colorPickerIndex]["colorPickerConditional"] = event.target.checked; 
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                             if(event.target.checked) { 
                                                                 this.setState({toggleDisplay: "yes"}); 
                                                             } 
@@ -387,7 +376,6 @@ export default class ColorPickerComponent extends Component {
                                                                             {"id": this.context.displayComponents[this.props.colorPickerIndex]["colorPickerWrapperAttributesId"]}
                                                                         ]
                                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                                        console.log("Display Components", this.context.displayComponents);
                                                                     }
                                                             }
                                                 >
@@ -410,7 +398,6 @@ export default class ColorPickerComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayComponents[this.props.colorPickerIndex]["colorPickerInstructions"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 /><br></br>
@@ -424,7 +411,6 @@ export default class ColorPickerComponent extends Component {
                                                                             {"id": this.context.displayComponents[this.props.colorPickerIndex]["colorPickerWrapperAttributesId"]}
                                                                         ]
                                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                                        console.log("Display Components", this.context.displayComponents);
                                                                     }
                                                             }
                                                 >
@@ -446,7 +432,6 @@ export default class ColorPickerComponent extends Component {
                                                                             {"id": this.context.displayComponents[this.props.colorPickerIndex]["colorPickerWrapperAttributesId"]}
                                                                         ]
                                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                                        console.log("Display Components", this.context.displayComponents);
                                                                     }
                                                             }
                                                 >
@@ -573,7 +558,6 @@ export default class ColorPickerComponent extends Component {
                                 onChange={(event) => {
                                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupColorPickerIndex]["colorPickerLabel"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -588,7 +572,6 @@ export default class ColorPickerComponent extends Component {
                                 placeholder="Field Name"
                                 value={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupColorPickerIndex]["colorPickerName"]}
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupColorPickerIndex]["colorPickerName"]);
                                     if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupColorPickerIndex]["colorPickerName"] === "" || this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupColorPickerIndex]["colorPickerName"] === undefined) {
                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupColorPickerIndex]["colorPickerName"] = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupColorPickerIndex]["colorPickerLabel"].toLowerCase().replace(/ /g,"_");
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -597,7 +580,6 @@ export default class ColorPickerComponent extends Component {
                                 onChange={(event) => {
                                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupColorPickerIndex]["colorPickerName"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -613,7 +595,6 @@ export default class ColorPickerComponent extends Component {
                                 onClick={(event)=>{ 
                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupColorPickerIndex]["colorPickerRequired"] = event.target.checked; 
                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                    console.log("Display Components", this.context.displayComponents);
                                                 }
                                         } 
                             /><br></br>
@@ -642,7 +623,6 @@ export default class ColorPickerComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupColorPickerIndex]["colorPickerInstructions"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 /><br></br>
@@ -659,7 +639,6 @@ export default class ColorPickerComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupColorPickerIndex]["colorPickerDefaultValue"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents);
                                                     }
                                             } 
                                 /><br></br>
@@ -749,7 +728,6 @@ export default class ColorPickerComponent extends Component {
                                 onChange={(event) => {
                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterColorPickerIndex]["colorPickerLabel"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -764,7 +742,6 @@ export default class ColorPickerComponent extends Component {
                                 placeholder="Field Name"
                                 value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterColorPickerIndex]["colorPickerName"]}
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterColorPickerIndex]["colorPickerName"]);
                                     if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterColorPickerIndex]["colorPickerName"] === "" || this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterColorPickerIndex]["colorPickerName"] === undefined) {
                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterColorPickerIndex]["colorPickerName"] = this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterColorPickerIndex]["colorPickerLabel"].toLowerCase().replace(/ /g,"_");
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -773,7 +750,6 @@ export default class ColorPickerComponent extends Component {
                                 onChange={(event) => {
                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterColorPickerIndex]["colorPickerName"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -789,7 +765,6 @@ export default class ColorPickerComponent extends Component {
                                 onClick={(event)=>{ 
                                                     this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterColorPickerIndex]["colorPickerRequired"] = event.target.checked; 
                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                    console.log("Display Components", this.context.displayComponents);
                                                 }
                                         } 
                             /><br></br>
@@ -818,7 +793,6 @@ export default class ColorPickerComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterColorPickerIndex]["colorPickerInstructions"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 /><br></br>
@@ -835,7 +809,6 @@ export default class ColorPickerComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterColorPickerIndex]["colorPickerDefaultValue"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents);
                                                     }
                                             } 
                                 /><br></br>

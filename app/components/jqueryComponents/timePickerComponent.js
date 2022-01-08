@@ -38,7 +38,6 @@ export default class TimePickerComponent extends Component {
                         data: formData,
                         config: { headers: { 'Content-Type': 'multipart/form-data' } }
                     });
-                    console.log("Delete Field Response", response);
                 }        
                 catch(e) {
                     console.log("Exception", e);
@@ -146,7 +145,6 @@ export default class TimePickerComponent extends Component {
                                 onChange={(event) => {
                                                     this.context.displayComponents[this.props.timePickerIndex]["timePickerLabel"] = event.target.value; 
                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                    console.log("Display Components", this.context.displayComponents); 
                                                 }
                                         }
                             /><br></br>
@@ -161,7 +159,6 @@ export default class TimePickerComponent extends Component {
                                 name="timepickername" 
                                 value={this.context.displayComponents[this.props.timePickerIndex]["timePickerName"]}
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayComponents[this.props.timePickerIndex]["timePickerName"]);
                                     if(this.context.displayComponents[this.props.timePickerIndex]["timePickerName"] === "" || this.context.displayComponents[this.props.timePickerIndex]["timePickerName"] === undefined) {
                                         this.context.displayComponents[this.props.timePickerIndex]["timePickerName"] = this.context.displayComponents[this.props.timePickerIndex]["timePickerLabel"].toLowerCase().replace(/ /g,"_");
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -170,7 +167,6 @@ export default class TimePickerComponent extends Component {
                                 onChange={(event) => {
                                                         this.context.displayComponents[this.props.timePickerIndex]["timePickerName"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -186,7 +182,6 @@ export default class TimePickerComponent extends Component {
                                 onClick={(event)=>{ 
                                                     this.context.displayComponents[this.props.timePickerIndex]["timePickerRequired"] = event.target.checked; 
                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                    console.log("Display Components", this.context.displayComponents);
                                                 }
                                         } 
                             /><br></br>
@@ -215,7 +210,6 @@ export default class TimePickerComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayComponents[this.props.timePickerIndex]["timePickerInstructions"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 /><br></br>
@@ -238,7 +232,6 @@ export default class TimePickerComponent extends Component {
                                                                     this.context.displayComponents[this.props.timePickerIndex]["timePickerCheckedCustomHourMinuteDisplayFormat"] = false;
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
                                                                 }
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
                                         />
@@ -260,7 +253,6 @@ export default class TimePickerComponent extends Component {
                                                                     this.context.displayComponents[this.props.timePickerIndex]["timePickerCheckedCustomHourMinuteDisplayFormat"] = false;
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
                                                                 }
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
                                         />
@@ -281,7 +273,6 @@ export default class TimePickerComponent extends Component {
                                                                     this.context.displayComponents[this.props.timePickerIndex]["timePickerCheckedgiaDisplayFormat"] = false;
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
                                                                 }
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
                                         />
@@ -297,7 +288,6 @@ export default class TimePickerComponent extends Component {
                                                                     this.context.displayComponents[this.props.timePickerIndex]["timePickerHourMinuteDisplayFormat"] = event.target.value; 
                                                                     this.context.setDisplayComponents(this.context.displayComponents); 
                                                                 } 
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                 } 
                                         />
@@ -322,7 +312,6 @@ export default class TimePickerComponent extends Component {
                                                                     this.context.displayComponents[this.props.timePickerIndex]["timePickerCheckedCustomHourMinuteReturnFormat"] = false;
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
                                                                 }
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
                                         />
@@ -344,7 +333,6 @@ export default class TimePickerComponent extends Component {
                                                                     this.context.displayComponents[this.props.timePickerIndex]["timePickerCheckedCustomHourMinuteReturnFormat"] = false;
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
                                                                 }
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
                                         />
@@ -365,7 +353,6 @@ export default class TimePickerComponent extends Component {
                                                                     this.context.displayComponents[this.props.timePickerIndex]["timePickerCheckedgiaReturnFormat"] = false;
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
                                                                 }
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
                                         />
@@ -381,7 +368,6 @@ export default class TimePickerComponent extends Component {
                                                                     this.context.displayComponents[this.props.timePickerIndex]["timePickerHourMinuteReturnFormat"] = event.target.value; 
                                                                     this.context.setDisplayComponents(this.context.displayComponents); 
                                                                 } 
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                 } 
                                         />
@@ -399,7 +385,6 @@ export default class TimePickerComponent extends Component {
                                         value={this.context.displayComponents[this.props.timePickerIndex]["timePickerConditionalLogic"]}
                                         onClick={(event)=>{
                                                             this.context.displayComponents[this.props.timePickerIndex]["timePickerConditionalLogic"] = event.target.checked; 
-                                                            console.log("Display Components", this.context.displayComponents);
                                                             if(event.target.checked) { 
                                                                 this.setState({toggleDisplay: "yes"}); 
                                                             } 
@@ -432,7 +417,6 @@ export default class TimePickerComponent extends Component {
                                                                     {"id": this.context.displayComponents[this.props.timePickerIndex]["timePickerWrapperAttributesId"]}
                                                                 ]
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
                                         >
@@ -455,7 +439,6 @@ export default class TimePickerComponent extends Component {
                                                                     {"id": this.context.displayComponents[this.props.timePickerIndex]["timePickerWrapperAttributesId"]}
                                                                 ]
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
                                         >
@@ -477,7 +460,6 @@ export default class TimePickerComponent extends Component {
                                                                     {"id": this.context.displayComponents[this.props.timePickerIndex]["timePickerWrapperAttributesId"]}
                                                                 ]
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
                                         >

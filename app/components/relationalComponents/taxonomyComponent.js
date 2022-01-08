@@ -138,7 +138,6 @@ export default class TaxonomyComponent extends Component {
                         data: formData,
                         config: { headers: { 'Content-Type': 'multipart/form-data' } }
                     });
-                    console.log("Delete Field Response", response);
                 }        
                 catch(e) {
                     console.log("Exception", e);
@@ -173,7 +172,6 @@ export default class TaxonomyComponent extends Component {
                     data: formData,
                     config: { headers: { 'Content-Type': 'multipart/form-data' } }
                 });
-                console.log("Delete Field Response", response);
             }        
             catch(e) {
                 console.log("Exception", e);
@@ -206,7 +204,6 @@ export default class TaxonomyComponent extends Component {
                     data: formData,
                     config: { headers: { 'Content-Type': 'multipart/form-data' } }
                 });
-                console.log("Delete Field Response", response);
             }        
             catch(e) {
                 console.log("Exception", e);
@@ -367,7 +364,6 @@ export default class TaxonomyComponent extends Component {
                                     onChange={(event) => {
                                                             this.context.displayComponents[this.props.taxonomyIndex]["taxonomyLabel"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
                                 /><br></br>  
@@ -381,7 +377,6 @@ export default class TaxonomyComponent extends Component {
                                     name="taxonomyname" 
                                     value={this.context.displayComponents[this.props.taxonomyIndex]["taxonomyName"]}
                                     onClick = {(event) => {
-                                        console.log("Text Name", this.context.displayComponents[this.props.taxonomyIndex]["taxonomyName"]);
                                         if(this.context.displayComponents[this.props.taxonomyIndex]["taxonomyName"] === "" || this.context.displayComponents[this.props.taxonomyIndex]["taxonomyName"] === undefined) {
                                             this.context.displayComponents[this.props.taxonomyIndex]["taxonomyName"] = this.context.displayComponents[this.props.taxonomyIndex]["taxonomyLabel"].toLowerCase().replace(/ /g,"_");
                                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -390,7 +385,6 @@ export default class TaxonomyComponent extends Component {
                                     onChange={(event) => {
                                                             this.context.displayComponents[this.props.taxonomyIndex]["taxonomyName"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
                                 /><br></br>
@@ -406,7 +400,6 @@ export default class TaxonomyComponent extends Component {
                                     onClick={(event)=>{ 
                                                         this.context.displayComponents[this.props.taxonomyIndex]["taxonomyRequired"] = event.target.checked; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents);
                                                     }
                                             } 
                                 /><br></br>
@@ -435,7 +428,6 @@ export default class TaxonomyComponent extends Component {
                                         onChange={(event)=>{ 
                                                             this.context.displayComponents[this.props.taxonomyIndex]["taxonomyInstructions"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                                 } 
                                     /><br></br>
@@ -450,7 +442,6 @@ export default class TaxonomyComponent extends Component {
                                         onChange={(value) => {
                                                                 this.context.displayComponents[this.props.taxonomyIndex]["taxonomyTaxonomy"] = value; 
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                 }
                                         >
@@ -502,7 +493,6 @@ export default class TaxonomyComponent extends Component {
                                                 value={this.context.displayComponents[this.props.taxonomyIndex]["taxonomySaveTerms"]}
                                                 onClick={(event)=>{
                                                                     this.context.displayComponents[this.props.taxonomyIndex]["taxonomySaveTerms"] = event.target.checked; 
-                                                                    console.log("Display Components", this.context.displayComponents);
                                                                     if(event.target.checked){
                                                                         this.setState({saveTermsRelation: "yes"}); 
                                                                     } else {
@@ -524,7 +514,6 @@ export default class TaxonomyComponent extends Component {
                                                 value={this.context.displayComponents[this.props.taxonomyIndex]["taxonomyLoadTerms"]}
                                                 onClick={(event)=>{
                                                                     this.context.displayComponents[this.props.taxonomyIndex]["taxonomyLoadTerms"] = event.target.checked;
-                                                                    console.log("Display Components", this.context.displayComponents);
                                                                     if(event.target.checked){
                                                                         this.setState({loadTermsRelation: "yes"}); 
                                                                     } else {
@@ -556,7 +545,6 @@ export default class TaxonomyComponent extends Component {
                                                                     ];
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
                                                                 } 
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                 }
                                     />
@@ -577,7 +565,6 @@ export default class TaxonomyComponent extends Component {
                                                                     ];
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
                                                                 } 
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                 }
                                     />
@@ -592,7 +579,6 @@ export default class TaxonomyComponent extends Component {
                                                 value={this.context.displayComponents[this.props.taxonomyIndex]["taxonomyConditionalLogic"]}
                                                 onClick={(event)=>{
                                                                     this.context.displayComponents[this.props.taxonomyIndex]["taxonomyConditionalLogic"] = event.target.checked;
-                                                                    console.log("Display Components", this.context.displayComponents); 
                                                                     if(event.target.checked){
                                                                         this.setState({conditionalLogic: "yes"}); 
                                                                     } else {
@@ -624,7 +610,6 @@ export default class TaxonomyComponent extends Component {
                                                                         {"id": this.context.displayComponents[this.props.taxonomyIndex]["taxonomyAreaWrapperAttributesId"]}
                                                                     ]
                                                                     this.context.setDisplayComponents(this.context.displayComponents); 
-                                                                    console.log("Display Components", this.context.displayComponents);
                                                                 }
                                                         }
                                             >
@@ -647,7 +632,6 @@ export default class TaxonomyComponent extends Component {
                                                                         {"id": this.context.displayComponents[this.props.taxonomyIndex]["taxonomyAreaWrapperAttributesId"]}
                                                                     ] 
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                                    console.log("Display Components", this.context.displayComponents);
                                                                 }
                                                         }
                                             >
@@ -669,7 +653,6 @@ export default class TaxonomyComponent extends Component {
                                                                         {"id": this.context.displayComponents[this.props.taxonomyIndex]["taxonomyAreaWrapperAttributesId"]}
                                                                     ]
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                                    console.log("Display Components", this.context.displayComponents);
                                                                 }
                                                         }
                                             >
@@ -800,7 +783,6 @@ export default class TaxonomyComponent extends Component {
                                     onChange={(event) => {
                                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTaxonomyIndex]["taxonomyLabel"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
                                 /><br></br>  
@@ -814,7 +796,6 @@ export default class TaxonomyComponent extends Component {
                                     name="taxonomyname" 
                                     value={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTaxonomyIndex]["taxonomyName"]}
                                     onClick = {(event) => {
-                                        console.log("Text Name", this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTaxonomyIndex]["taxonomyName"]);
                                         if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTaxonomyIndex]["taxonomyName"] === "" || this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTaxonomyIndex]["taxonomyName"] === undefined) {
                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTaxonomyIndex]["taxonomyName"] = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTaxonomyIndex]["taxonomyLabel"].toLowerCase().replace(/ /g,"_");
                                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -823,7 +804,6 @@ export default class TaxonomyComponent extends Component {
                                     onChange={(event) => {
                                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTaxonomyIndex]["taxonomyName"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
                                 /><br></br>
@@ -839,7 +819,6 @@ export default class TaxonomyComponent extends Component {
                                     onClick={(event)=>{ 
                                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTaxonomyIndex]["taxonomyRequired"] = event.target.checked; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents);
                                                     }
                                             } 
                                 /><br></br>
@@ -868,7 +847,6 @@ export default class TaxonomyComponent extends Component {
                                         onChange={(event)=>{ 
                                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTaxonomyIndex]["taxonomyInstructions"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                                 } 
                                     /><br></br>
@@ -883,7 +861,6 @@ export default class TaxonomyComponent extends Component {
                                         onChange={(value) => {
                                                                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTaxonomyIndex]["taxonomyTaxonomy"] = value; 
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                 }
                                         >
@@ -922,7 +899,6 @@ export default class TaxonomyComponent extends Component {
                                                                     ];
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
                                                                 } 
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                 }
                                     />
@@ -943,7 +919,6 @@ export default class TaxonomyComponent extends Component {
                                                                     ];
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
                                                                 } 
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                 }
                                     />
@@ -1034,7 +1009,6 @@ export default class TaxonomyComponent extends Component {
                                     onChange={(event) => {
                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTaxonomyIndex]["taxonomyLabel"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
                                 /><br></br>  
@@ -1048,7 +1022,6 @@ export default class TaxonomyComponent extends Component {
                                     name="taxonomyname" 
                                     value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTaxonomyIndex]["taxonomyName"]}
                                     onClick = {(event) => {
-                                        console.log("Text Name", this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTaxonomyIndex]["taxonomyName"]);
                                         if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTaxonomyIndex]["taxonomyName"] === "" || this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTaxonomyIndex]["taxonomyName"] === undefined) {
                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTaxonomyIndex]["taxonomyName"] = this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTaxonomyIndex]["taxonomyLabel"].toLowerCase().replace(/ /g,"_");
                                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -1057,7 +1030,6 @@ export default class TaxonomyComponent extends Component {
                                     onChange={(event) => {
                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTaxonomyIndex]["taxonomyName"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
                                 /><br></br>
@@ -1073,7 +1045,6 @@ export default class TaxonomyComponent extends Component {
                                     onClick={(event)=>{ 
                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTaxonomyIndex]["taxonomyRequired"] = event.target.checked; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents);
                                                     }
                                             } 
                                 /><br></br>
@@ -1102,7 +1073,6 @@ export default class TaxonomyComponent extends Component {
                                         onChange={(event)=>{ 
                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTaxonomyIndex]["taxonomyInstructions"] = event.target.value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                                 } 
                                     /><br></br>
@@ -1117,7 +1087,6 @@ export default class TaxonomyComponent extends Component {
                                         onChange={(value) => {
                                                                 this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTaxonomyIndex]["taxonomyTaxonomy"] = value; 
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                 }
                                         >
@@ -1156,7 +1125,6 @@ export default class TaxonomyComponent extends Component {
                                                                     ];
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
                                                                 } 
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                 }
                                     />
@@ -1177,7 +1145,6 @@ export default class TaxonomyComponent extends Component {
                                                                     ];
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
                                                                 } 
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                 }
                                     />

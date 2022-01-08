@@ -36,7 +36,6 @@ export default class UrlComponent extends Component {
                     data: formData,
                     config: { headers: { 'Content-Type': 'multipart/form-data' } }
                 });
-                console.log("Delete Field Response", response);
             }        
             catch(e) {
                 console.log("Exception", e);
@@ -142,7 +141,6 @@ export default class UrlComponent extends Component {
                                 onChange={(event) => { 
                                                         this.context.displayGroupComponents[this.props.urlIndex]["urlLabel"] = event.target.value; 
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -157,7 +155,6 @@ export default class UrlComponent extends Component {
                                 placeholder="Field Name"
                                 value={this.context.displayGroupComponents[this.props.urlIndex]["urlName"]}
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayGroupComponents[this.props.urlIndex]["urlName"]);
                                     if(this.context.displayGroupComponents[this.props.urlIndex]["urlName"] === "" || this.context.displayGroupComponents[this.props.urlIndex]["urlName"] === undefined) {
                                         this.context.displayGroupComponents[this.props.urlIndex]["urlName"] = this.context.displayGroupComponents[this.props.urlIndex]["urlLabel"].toLowerCase().replace(/ /g,"_");
                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
@@ -166,7 +163,6 @@ export default class UrlComponent extends Component {
                                 onChange={(event) => { 
                                                         this.context.displayGroupComponents[this.props.urlIndex]["urlName"] = event.target.value;
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -182,7 +178,6 @@ export default class UrlComponent extends Component {
                                 onClick={(event)=>{ 
                                                     this.context.displayGroupComponents[this.props.urlIndex]["urlRequired"] = event.target.checked; 
                                                     this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                    console.log("Display Components", this.context.displayGroupComponents); 
                                                 }
                                         } 
                             /><br></br>
@@ -211,7 +206,6 @@ export default class UrlComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayGroupComponents[this.props.urlIndex]["urlInstructions"] = event.target.value; 
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                             } 
                                 /><br></br>
@@ -226,7 +220,6 @@ export default class UrlComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayGroupComponents[this.props.urlIndex]["urlDDefaultValue"] = event.target.value;
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                             } 
                                 />
@@ -241,7 +234,6 @@ export default class UrlComponent extends Component {
                                     onChange={(event) => { 
                                                             this.context.displayGroupComponents[this.props.urlIndex]["urlPlaceholderText"] = event.target.value; 
                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                            console.log("Display Components", this.context.displayGroupComponents); 
                                                         }
                                             } 
                                 />
@@ -285,7 +277,6 @@ export default class UrlComponent extends Component {
                                                 onChange={(event)=>{ 
                                                                     this.context.displayGroupComponents[this.props.urlIndex]["urlWrapperAttributesWidth"] =event.target.value; 
                                                                     this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                    console.log("Display Components", this.context.displayGroupComponents);
                                                                 }
                                                         }
                                             ></input>
@@ -302,7 +293,6 @@ export default class UrlComponent extends Component {
                                             onChange={(event)=>{ 
                                                                 this.context.displayGroupComponents[this.props.urlIndex]["urlWrapperAttributesClass"] = event.target.value; 
                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                console.log("Display Components", this.context.displayGroupComponents);
                                                             }
                                                     }
                                         ></input><br></br>
@@ -318,7 +308,6 @@ export default class UrlComponent extends Component {
                                             onChange={(event)=>{ 
                                                                 this.context.displayGroupComponents[this.props.urlIndex]["urlWrapperAttributesId"] = event.target.value;
                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                                                                console.log("Display Components", this.context.displayGroupComponents);
                                                             }
                                                     }
                                         ></input>

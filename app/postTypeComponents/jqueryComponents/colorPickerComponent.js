@@ -29,7 +29,6 @@ export default class ColorPickerComponent extends Component {
     }
 
     render() {
-        {console.log("Inside colorPicker Field")}
         return(
             (this.state.colorFieldData.field_pagetype === "post") ?
             <div className="tools-engine mb-3" id="colorpicker">
@@ -43,7 +42,6 @@ export default class ColorPickerComponent extends Component {
 
                     { (this.state.showColorPicker) ? 
                         <>
-                         {console.log('finally', this.state.colorFieldData)}
                             <input className="colorpicker-text ml-2" type="text" name={this.state.colorFieldData.field_name} value={this.state.colorFieldData.field_value}/><br></br>
                             <SketchPicker
                                 id="colorpicker"

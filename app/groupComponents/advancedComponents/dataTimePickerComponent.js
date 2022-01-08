@@ -51,7 +51,6 @@ export default class DateTimePickerComponent extends Component {
                     data: formData,
                     config: { headers: { 'Content-Type': 'multipart/form-data' } }
                 });
-                console.log("Delete Field Response", response);
             }        
             catch(e) {
                 console.log("Exception", e);
@@ -171,7 +170,6 @@ export default class DateTimePickerComponent extends Component {
                                 onChange={(event) => {
                                                         this.context.displayGroupComponents[this.props.dateTimePickerIndex]["dateTimePickerLabel"] = event.target.value; 
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -186,7 +184,6 @@ export default class DateTimePickerComponent extends Component {
                                 placeholder="Field Name"
                                 value={this.context.displayGroupComponents[this.props.dateTimePickerIndex]["dateTimePickerName"]}
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayGroupComponents[this.props.dateTimePickerIndex]["dateTimePickerName"]);
                                     if(this.context.displayGroupComponents[this.props.dateTimePickerIndex]["dateTimePickerName"] === "" || this.context.displayGroupComponents[this.props.dateTimePickerIndex]["dateTimePickerName"] === undefined) {
                                         this.context.displayGroupComponents[this.props.dateTimePickerIndex]["dateTimePickerName"] = this.context.displayGroupComponents[this.props.dateTimePickerIndex]["dateTimePickerLabel"].toLowerCase().replace(/ /g,"_");
                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
@@ -195,7 +192,6 @@ export default class DateTimePickerComponent extends Component {
                                 onChange={(event) => {
                                                         this.context.displayGroupComponents[this.props.dateTimePickerIndex]["dateTimePickerName"] = event.target.value; 
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -211,7 +207,6 @@ export default class DateTimePickerComponent extends Component {
                                 onClick={(event)=>{ 
                                                     this.context.displayGroupComponents[this.props.dateTimePickerIndex]["dateTimePickerRequired"] = event.target.checked; 
                                                     this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                    console.log("Display Components", this.context.displayGroupComponents);
                                                 }
                                         } 
                             /><br></br>
@@ -240,7 +235,6 @@ export default class DateTimePickerComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayGroupComponents[this.props.dateTimePickerIndex]["dateTimePickerInstructions"] = event.target.value; 
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                             } 
                                 /><br></br>
@@ -359,7 +353,6 @@ export default class DateTimePickerComponent extends Component {
                                                                         this.context.displayGroupComponents[this.props.dateTimePickerIndex]["dateTimePickerCheckedCustomDateMonthYearDisplayFormat"] = false;
                                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                                                                     }
-                                                                    console.log("Display Components", this.context.displayGroupComponents);
                                                                 }
                                                         }
                                             />
@@ -384,7 +377,6 @@ export default class DateTimePickerComponent extends Component {
                                                                             this.context.displayGroupComponents[this.props.dateTimePickerIndex]["dateTimePickerCheckedCustomDateMonthYearDisplayFormat"] = false;
                                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                                                                     }
-                                                                    console.log("Display Components", this.context.displayGroupComponents);
                                                                 }
                                                         }
                                             />
@@ -409,7 +401,6 @@ export default class DateTimePickerComponent extends Component {
                                                                             this.context.displayGroupComponents[this.props.dateTimePickerIndex]["dateTimePickerCheckedCustomDateMonthYearDisplayFormat"] = false;
                                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                                                                     }
-                                                                    console.log("Display Components", this.context.displayGroupComponents);
                                                                 }
                                                         }
                                             />
@@ -434,7 +425,6 @@ export default class DateTimePickerComponent extends Component {
                                                                         this.context.displayGroupComponents[this.props.dateTimePickerIndex]["dateTimePickerCheckedCustomDateMonthYearDisplayFormat"] = false;
                                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                                                                     }
-                                                                    console.log("Display Components", this.context.displayGroupComponents);
                                                                 }
                                                         }
                                             />
@@ -457,7 +447,6 @@ export default class DateTimePickerComponent extends Component {
                                                                         this.context.displayGroupComponents[this.props.dateTimePickerIndex]["dateTimePickerCheckedFullMonthDayYearDisplayFormat"] = false;
                                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                                                                     }
-                                                                    console.log("Display Components", this.context.displayGroupComponents);
                                                                 }
                                                         }
                                             />
@@ -473,7 +462,6 @@ export default class DateTimePickerComponent extends Component {
                                                                         this.context.displayGroupComponents[this.props.dateTimePickerIndex]["dateTimePickerDateMonthYearDisplayFormat"] = event.target.value; 
                                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
                                                                     } 
-                                                                    console.log("Display Components", this.context.displayGroupComponents);
                                                                 }
                                                     } 
                                             />
@@ -500,7 +488,6 @@ export default class DateTimePickerComponent extends Component {
                                                                             this.context.displayGroupComponents[this.props.dateTimePickerIndex]["datePickerCheckedCustomDateMonthYearDisplayFormat"] = false; 
                                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                                                                         }
-                                                                        console.log("Display Components", this.context.displayGroupComponents);
                                                                     }               
                                                             }
                                                 />
@@ -524,7 +511,6 @@ export default class DateTimePickerComponent extends Component {
                                                                             this.context.displayGroupComponents[this.props.dateTimePickerIndex]["datePickerCheckedCustomDateMonthYearDisplayFormat"] = false; 
                                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                                                                         }
-                                                                        console.log("Display Components", this.context.displayGroupComponents);
                                                                     }
                                                             }
                                                 />
@@ -548,7 +534,6 @@ export default class DateTimePickerComponent extends Component {
                                                                             this.context.displayGroupComponents[this.props.dateTimePickerIndex]["datePickerCheckedCustomDateMonthYearDisplayFormat"] = false; 
                                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                                                                         }
-                                                                        console.log("Display Components", this.context.displayGroupComponents);
                                                                     }
                                                             }
                                                 />
@@ -570,7 +555,6 @@ export default class DateTimePickerComponent extends Component {
                                                                             this.context.displayGroupComponents[this.props.dateTimePickerIndex]["datePickerCheckedFullMonthDayYearDisplayFormat"] = false; 
                                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                                                                         }
-                                                                        console.log("Display Components", this.context.displayGroupComponents);
                                                                     }
                                                             }
                                                 />
@@ -586,7 +570,6 @@ export default class DateTimePickerComponent extends Component {
                                                                                 this.context.displayGroupComponents[this.props.dateTimePickerIndex]["datePickerDateMonthYearDisplayFormat"] = event.target.value; 
                                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                                                                             } 
-                                                                            console.log("Display Components", this.context.displayGroupComponents);
                                                                         }
                                                             } 
                                                     />
@@ -612,7 +595,6 @@ export default class DateTimePickerComponent extends Component {
                                                                             this.context.displayGroupComponents[this.props.dateTimePickerIndex]["timePickerCheckedCustomHourMinuteDisplayFormat"] = false;
                                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                                                                         }
-                                                                        console.log("Display Components", this.context.displayGroupComponents);
                                                                     }
                                                             }
                                                 />
@@ -635,7 +617,6 @@ export default class DateTimePickerComponent extends Component {
                                                                             this.context.displayGroupComponents[this.props.dateTimePickerIndex]["timePickerCheckedCustomHourMinuteDisplayFormat"] = false;
                                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                                                                         }
-                                                                        console.log("Display Components", this.context.displayGroupComponents);
                                                                     }
                                                             }
                                                 />
@@ -656,7 +637,6 @@ export default class DateTimePickerComponent extends Component {
                                                                             this.context.displayGroupComponents[this.props.dateTimePickerIndex]["timePickerCheckedgiaDisplayFormat"] = false;
                                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                                                                         }
-                                                                        console.log("Display Components", this.context.displayGroupComponents);
                                                                     }
                                                             }
                                                 />
@@ -672,7 +652,6 @@ export default class DateTimePickerComponent extends Component {
                                                                             this.context.displayGroupComponents[this.props.dateTimePickerIndex]["timePickerHourMinuteDisplayFormat"] = event.target.value; 
                                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
                                                                         } 
-                                                                        console.log("Display Components", this.context.displayGroupComponents);
                                                                     }
                                                         } 
                                                 />
@@ -706,7 +685,6 @@ export default class DateTimePickerComponent extends Component {
                                                                             this.context.displayGroupComponents[this.props.dateTimePickerIndex]["dateTimePickerCheckedCustomDateMonthYearReturnFormat"] = false;
                                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                                                                         }
-                                                                        console.log("Display Components", this.context.displayGroupComponents);
                                                                     }
                                                             }
                                                 />
@@ -731,7 +709,6 @@ export default class DateTimePickerComponent extends Component {
                                                                                 this.context.displayGroupComponents[this.props.dateTimePickerIndex]["dateTimePickerCheckedCustomDateMonthYearReturnFormat"] = false;
                                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                                                                         }
-                                                                        console.log("Display Components", this.context.displayGroupComponents);
                                                                     }
                                                             }
                                                 />
@@ -756,7 +733,6 @@ export default class DateTimePickerComponent extends Component {
                                                                                 this.context.displayGroupComponents[this.props.dateTimePickerIndex]["dateTimePickerCheckedCustomDateMonthYearReturnFormat"] = false;
                                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                                                                         }
-                                                                        console.log("Display Components", this.context.displayGroupComponents);
                                                                     }
                                                             }
                                                 />
@@ -781,7 +757,6 @@ export default class DateTimePickerComponent extends Component {
                                                                             this.context.displayGroupComponents[this.props.dateTimePickerIndex]["dateTimePickerCheckedCustomDateMonthYearReturnFormat"] = false;
                                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                                                                         }
-                                                                        console.log("Display Components", this.context.displayGroupComponents);
                                                                     }
                                                             }
                                                 />
@@ -804,7 +779,6 @@ export default class DateTimePickerComponent extends Component {
                                                                             this.context.displayGroupComponents[this.props.dateTimePickerIndex]["dateTimePickerCheckedFullMonthDayYearReturnFormat"] = false;
                                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                                                                         }
-                                                                        console.log("Display Components", this.context.displayGroupComponents);
                                                                     }
                                                             }
                                                 />
@@ -820,7 +794,6 @@ export default class DateTimePickerComponent extends Component {
                                                                             this.context.displayGroupComponents[this.props.dateTimePickerIndex]["dateTimePickerDateMonthYearReturnFormat"] = event.target.value; 
                                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
                                                                         } 
-                                                                        console.log("Display Components", this.context.displayGroupComponents);
                                                                     }
                                                         } 
                                                 />
@@ -847,7 +820,6 @@ export default class DateTimePickerComponent extends Component {
                                                                             this.context.displayGroupComponents[this.props.dateTimePickerIndex]["datePickerCheckedCustomDateMonthYearReturnFormat"] = false; 
                                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                                                                         }
-                                                                        console.log("Display Components", this.context.displayGroupComponents);
                                                                 }   
                                                             }
                                                 />
@@ -872,7 +844,6 @@ export default class DateTimePickerComponent extends Component {
                                                                             this.context.displayGroupComponents[this.props.dateTimePickerIndex]["datePickerCheckedCustomDateMonthYearReturnFormat"] = false; 
                                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                                                                         }
-                                                                        console.log("Display Components", this.context.displayGroupComponents);
                                                                     }
                                                             }
                                                 />
@@ -897,7 +868,6 @@ export default class DateTimePickerComponent extends Component {
                                                                             this.context.displayGroupComponents[this.props.dateTimePickerIndex]["datePickerCheckedCustomDateMonthYearReturnFormat"] = false; 
                                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                                                                         }
-                                                                        console.log("Display Components", this.context.displayGroupComponents);
                                                                     }
                                                             }
                                                 />
@@ -922,7 +892,6 @@ export default class DateTimePickerComponent extends Component {
                                                                             this.context.displayGroupComponents[this.props.dateTimePickerIndex]["datePickerCheckedCustomDateMonthYearReturnFormat"] = false; 
                                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                                                                         }
-                                                                        console.log("Display Components", this.context.displayGroupComponents);
                                                                     }
                                                             }
                                                 />
@@ -945,7 +914,6 @@ export default class DateTimePickerComponent extends Component {
                                                                             this.context.displayGroupComponents[this.props.dateTimePickerIndex]["datePickerCheckedYearMonthDateReturnFormat"] = false; 
                                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                                                                         }
-                                                                        console.log("Display Components", this.context.displayGroupComponents);
                                                                     }
                                                             }
                                                 />
@@ -961,7 +929,6 @@ export default class DateTimePickerComponent extends Component {
                                                                                 this.context.displayGroupComponents[this.props.dateTimePickerIndex]["datePickerDateMonthYearReturnFormat"] = event.target.value; 
                                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                                                                             } 
-                                                                            console.log("Display Components", this.context.displayGroupComponents);
                                                                         }
                                                             }
                                                 />
@@ -988,7 +955,6 @@ export default class DateTimePickerComponent extends Component {
                                                                             this.context.displayGroupComponents[this.props.dateTimePickerIndex]["timePickerCheckedCustomHourMinuteReturnFormat"] = false;
                                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                                                                         }
-                                                                        console.log("Display Components", this.context.displayGroupComponents);
                                                                     }
                                                             }
                                                 />
@@ -1011,7 +977,6 @@ export default class DateTimePickerComponent extends Component {
                                                                             this.context.displayGroupComponents[this.props.dateTimePickerIndex]["timePickerCheckedCustomHourMinuteReturnFormat"] = false;
                                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                                                                         }
-                                                                        console.log("Display Components", this.context.displayGroupComponents);
                                                                     }
                                                             }
                                                 />
@@ -1032,7 +997,6 @@ export default class DateTimePickerComponent extends Component {
                                                                             this.context.displayGroupComponents[this.props.dateTimePickerIndex]["timePickerCheckedgiaReturnFormat"] = false;
                                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                                                                         }
-                                                                        console.log("Display Components", this.context.displayGroupComponents);
                                                                     }
                                                             }
                                                 />
@@ -1048,7 +1012,6 @@ export default class DateTimePickerComponent extends Component {
                                                                             this.context.displayGroupComponents[this.props.dateTimePickerIndex]["timePickerHourMinuteReturnFormat"] = event.target.value; 
                                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
                                                                         } 
-                                                                        console.log("Display Components", this.context.displayGroupComponents);
                                                                     }
                                                         } 
                                                 />
@@ -1068,7 +1031,6 @@ export default class DateTimePickerComponent extends Component {
                                     onChange={ (value) => { 
                                                             this.context.displayGroupComponents[this.props.dateTimePickerIndex]["dateTimePickerWeekStartsOn"] = value; 
                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                            console.log("Display Components", this.context.displayGroupComponents);
                                                         }
                                             }>
                                 </Select>   
@@ -1084,7 +1046,6 @@ export default class DateTimePickerComponent extends Component {
                                         value={this.context.displayGroupComponents[this.props.dateTimePickerIndex]["dateTimePickerConditionalLogic"]}
                                         onClick={(event)=>{
                                                             this.context.displayGroupComponents[this.props.dateTimePickerIndex]["dateTimePickerConditionalLogic"] = event.target.checked;  
-                                                            console.log("Display Components", this.context.displayGroupComponents);
                                                             if(event.target.checked) { 
                                                                 this.setState({toggleDisplay: "yes"}); 
                                                             } 
@@ -1117,7 +1078,6 @@ export default class DateTimePickerComponent extends Component {
                                                                     {"id": this.context.displayGroupComponents[this.props.dateTimePickerIndex]["dateTimePickerWrapperAttributesId"]}
                                                                 ]
                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                console.log("Display Components", this.context.displayGroupComponents);
                                                             }
                                                     }
                                         >
@@ -1140,7 +1100,6 @@ export default class DateTimePickerComponent extends Component {
                                                                     {"id": this.context.displayGroupComponents[this.props.dateTimePickerIndex]["dateTimePickerWrapperAttributesId"]}
                                                                 ]
                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                console.log("Display Components", this.context.displayGroupComponents);
                                                             }
                                                     }
                                         >
@@ -1162,7 +1121,6 @@ export default class DateTimePickerComponent extends Component {
                                                                     {"id": this.context.displayGroupComponents[this.props.dateTimePickerIndex]["dateTimePickerWrapperAttributesId"]}
                                                                 ]
                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                console.log("Display Components", this.context.displayGroupComponents);
                                                             }
                                                     }
                                         >

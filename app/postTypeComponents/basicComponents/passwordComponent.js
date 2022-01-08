@@ -36,7 +36,6 @@ export default class PasswordComponent extends Component {
     }
 
     render() {
-        {console.log("Inside Password Field")}
         return(
             (this.state.passwordFieldData.field_pagetype === "post") ?
             <div className="tools-engine mb-3" id="password">

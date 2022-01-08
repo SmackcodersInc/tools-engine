@@ -198,7 +198,6 @@ export default class CloneComponent extends Component {
                                 placeholder="Field Name"
                                 value={this.context.displayComponents[this.props.cloneFieldIndex]["cloneName"]}
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayComponents[this.props.cloneFieldIndex]["cloneName"]);
                                     if(this.context.displayComponents[this.props.cloneFieldIndex]["cloneName"] === "" || this.context.displayComponents[this.props.cloneFieldIndex]["cloneName"] === undefined) {
                                         this.context.displayComponents[this.props.cloneFieldIndex]["cloneName"] = this.context.displayComponents[this.props.cloneFieldIndex]["cloneLabel"].toLowerCase().replace(/ /g,"_");
                                         this.context.setDisplayComponents(this.context.displayComponents);

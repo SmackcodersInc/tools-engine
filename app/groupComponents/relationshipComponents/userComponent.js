@@ -66,7 +66,6 @@ export default class UserComponent extends Component {
                     data: formData,
                     config: { headers: { 'Content-Type': 'multipart/form-data' } }
                 });
-                console.log("Delete Field Response", response);
             }        
             catch(e) {
                 console.log("Exception", e);
@@ -171,7 +170,6 @@ export default class UserComponent extends Component {
                                 onChange={(event) => {
                                                     this.context.displayGroupComponents[this.props.userIndex]["userLabel"] = event.target.value; 
                                                     this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                    console.log("Display Components", this.context.displayGroupComponents); 
                                                 }
                                         }
                             /><br></br>
@@ -185,7 +183,6 @@ export default class UserComponent extends Component {
                                 name="username" 
                                 value={this.context.displayGroupComponents[this.props.userIndex]["userName"]}
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayGroupComponents[this.props.userIndex]["userName"]);
                                     if(this.context.displayGroupComponents[this.props.userIndex]["userName"] === "" || this.context.displayGroupComponents[this.props.userIndex]["userName"] === undefined) {
                                         this.context.displayGroupComponents[this.props.userIndex]["userName"] = this.context.displayGroupComponents[this.props.userIndex]["userLabel"].toLowerCase().replace(/ /g,"_");
                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
@@ -194,7 +191,6 @@ export default class UserComponent extends Component {
                                 onChange={(event) => {
                                                         this.context.displayGroupComponents[this.props.userIndex]["userName"] = event.target.value; 
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -210,7 +206,6 @@ export default class UserComponent extends Component {
                                 onChange={(event) => {
                                                         this.context.displayGroupComponents[this.props.userIndex]["userRequired"] = event.target.value; 
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -239,7 +234,6 @@ export default class UserComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayGroupComponents[this.props.userIndex]["userInstructions"] = event.target.value; 
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                             } 
                                 /><br></br>
@@ -255,7 +249,6 @@ export default class UserComponent extends Component {
                                     onChange={(value) => { 
                                                             this.context.displayGroupComponents[this.props.userIndex]["userAreaNewLines"] = value; 
                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                            console.log("Display Components", this.context.displayGroupComponents); 
                                                         }
                                             }
                                     >
@@ -271,7 +264,6 @@ export default class UserComponent extends Component {
                                         value={this.context.displayGroupComponents[this.props.userIndex]["userAllowNull"]} 
                                         onClick={(event)=>{
                                                             this.context.displayGroupComponents[this.props.userIndex]["userAllowNull"] = event.target.checked; 
-                                                            console.log("Display Components", this.context.displayGroupComponents);
                                                             if(event.target.checked){
                                                                 this.setState({conditionalLogic: "yes"}); 
                                                             }else{
@@ -293,7 +285,6 @@ export default class UserComponent extends Component {
                                         value={this.context.displayGroupComponents[this.props.userIndex]["userSelectMultipleValues"]}
                                         onClick={(event)=>{
                                                             this.context.displayGroupComponents[this.props.userIndex]["userSelectMultipleValues"] = event.target.checked; 
-                                                            console.log("Display Components", this.context.displayGroupComponents);
                                                             if(event.target.checked){   
                                                                 this.setState({conditionalLogic: "yes"}); 
                                                             }else{
@@ -328,7 +319,6 @@ export default class UserComponent extends Component {
                                                                 ];  
                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                                                             }
-                                                            console.log("Display Components", this.context.displayGroupComponents); 
                                                         }
                                             }
                                 />
@@ -352,7 +342,6 @@ export default class UserComponent extends Component {
                                                                 ]; 
                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                                                             } 
-                                                            console.log("Display Components", this.context.displayGroupComponents); 
                                                         }
                                             } 
                                 />
@@ -376,7 +365,6 @@ export default class UserComponent extends Component {
                                                                 ]; 
                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
                                                             }
-                                                            console.log("Display Components", this.context.displayGroupComponents); 
                                                         }
                                             } 
                                 />
@@ -394,7 +382,6 @@ export default class UserComponent extends Component {
                                         value={this.context.displayGroupComponents[this.props.userIndex]["userAreaConditionalLogic"]}
                                         onClick={(event)=>{
                                                             this.context.displayGroupComponents[this.props.userIndex]["userAreaConditionalLogic"] = event.target.checked;  
-                                                            console.log("Display Components", this.context.displayGroupComponents);
                                                             if(event.target.checked) { 
                                                                 this.setState({toggleDisplay: "yes"}); 
                                                             } 
@@ -427,7 +414,6 @@ export default class UserComponent extends Component {
                                                                         {"id": this.context.displayGroupComponents[this.props.userIndex]["userAreaWrapperAttributesId"]}
                                                                     ] 
                                                                     this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                    console.log("Display Components", this.context.displayGroupComponents);
                                                                 }
                                                         }
                                             >
@@ -450,7 +436,6 @@ export default class UserComponent extends Component {
                                                                         {"id": this.context.displayGroupComponents[this.props.userIndex]["userAreaWrapperAttributesId"]}
                                                                     ] 
                                                                     this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                    console.log("Display Components", this.context.displayGroupComponents);
                                                                 }
                                                         }
                                             >
@@ -472,7 +457,6 @@ export default class UserComponent extends Component {
                                                                         {"id": this.context.displayGroupComponents[this.props.userIndex]["userAreaWrapperAttributesId"]}
                                                                     ] 
                                                                     this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                    console.log("Display Components", this.context.displayGroupComponents);
                                                                 }
                                                         }
                                             >

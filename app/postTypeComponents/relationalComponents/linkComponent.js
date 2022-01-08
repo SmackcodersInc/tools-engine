@@ -118,7 +118,7 @@ export default class LinkComponent extends Component {
                     <p>Or link to existing content</p>
 
                     <Select
-                        onChange={(value) => {console.log('valueee', value.label); 
+                        onChange={(value) => {
                                             //  this.setState({selectedOption: value});  
                                                 this.setState({linkUrl: value.value}); 
                                                 this.setState({linkText: value.label});
@@ -198,7 +198,7 @@ export default class LinkComponent extends Component {
                             <p>Or link to existing content</p>
 
                             <Select
-                                onChange={(value) => {console.log('valueee', value.label); 
+                                onChange={(value) => {
                                                     //  this.setState({selectedOption: value});  
                                                         this.setState({linkUrl: value.value}); 
                                                         this.setState({linkText: value.label});
@@ -278,7 +278,7 @@ export default class LinkComponent extends Component {
                     <p>Or link to existing content</p>
 
                     <Select
-                        onChange={(value) => {console.log('valueee', value.label); 
+                        onChange={(value) => {
                                             //  this.setState({selectedOption: value});  
                                                 this.setState({linkUrl: value.value}); 
                                                 this.setState({linkText: value.label});
@@ -358,7 +358,7 @@ export default class LinkComponent extends Component {
                             <p>Or link to existing content</p>
 
                             <Select
-                                onChange={(value) => {console.log('valueee', value.label); 
+                                onChange={(value) => {
                                                     //  this.setState({selectedOption: value});  
                                                         this.setState({linkUrl: value.value}); 
                                                         this.setState({linkText: value.label});

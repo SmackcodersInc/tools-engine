@@ -120,8 +120,6 @@ export default class GroupComponent extends Component {
     }
 
     render() {
-        {console.log("Inside groupp Field")}
-        {console.log("fieldlabel",this.state)}
         return(
             (this.state.groupFieldPageType === "post") ?
             <div className="tools-engine mb-3" id="text">

@@ -145,7 +145,6 @@ class SmackFieldImage1
 						},
 					});
 					custom_uploader.on('select', function() {
-						console.log('custom uploader', custom_uploader.state().get('selection').toJSON());
 						attachment = custom_uploader.state().get('selection').first().toJSON();
 						
 						$('#'+updateImageId+' ').show();

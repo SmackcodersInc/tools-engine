@@ -51,7 +51,6 @@ export default class DateTimePickerComponent extends Component {
                     data: formData,
                     config: { headers: { 'Content-Type': 'multipart/form-data' } }
                 });
-                console.log("Delete Field Response", response);
             }        
             catch(e) {
                 console.log("Exception", e);
@@ -154,7 +153,6 @@ export default class DateTimePickerComponent extends Component {
                                 onChange={(event) => {
                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterDateTimePickerIndex]["dateTimePickerLabel"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -169,7 +167,6 @@ export default class DateTimePickerComponent extends Component {
                                 placeholder="Field Name"
                                 value={this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterDateTimePickerIndex]["dateTimePickerName"]}
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterDateTimePickerIndex]["dateTimePickerName"]);
                                     if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterDateTimePickerIndex]["dateTimePickerName"] === "" || this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterDateTimePickerIndex]["dateTimePickerName"] === undefined) {
                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterDateTimePickerIndex]["dateTimePickerName"] = this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterDateTimePickerIndex]["dateTimePickerLabel"].toLowerCase().replace(/ /g,"_");
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -178,7 +175,6 @@ export default class DateTimePickerComponent extends Component {
                                 onChange={(event) => {
                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterDateTimePickerIndex]["dateTimePickerName"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -194,7 +190,6 @@ export default class DateTimePickerComponent extends Component {
                                 onClick={(event)=>{ 
                                                     this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterDateTimePickerIndex]["dateTimePickerRequired"] = event.target.checked; 
                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                    console.log("Display Components", this.context.displayComponents);
                                                 }
                                         } 
                             /><br></br>
@@ -223,7 +218,6 @@ export default class DateTimePickerComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterDateTimePickerIndex]["dateTimePickerInstructions"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 /><br></br>
@@ -342,7 +336,6 @@ export default class DateTimePickerComponent extends Component {
                                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterDateTimePickerIndex]["dateTimePickerCheckedCustomDateMonthYearDisplayFormat"] = false;
                                                                         this.context.setDisplayComponents(this.context.displayComponents);
                                                                     }
-                                                                    console.log("Display Components", this.context.displayComponents);
                                                                 }
                                                         }
                                             />
@@ -367,7 +360,6 @@ export default class DateTimePickerComponent extends Component {
                                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterDateTimePickerIndex]["dateTimePickerCheckedCustomDateMonthYearDisplayFormat"] = false;
                                                                             this.context.setDisplayComponents(this.context.displayComponents);
                                                                     }
-                                                                    console.log("Display Components", this.context.displayComponents);
                                                                 }
                                                         }
                                             />
@@ -392,7 +384,6 @@ export default class DateTimePickerComponent extends Component {
                                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterDateTimePickerIndex]["dateTimePickerCheckedCustomDateMonthYearDisplayFormat"] = false;
                                                                             this.context.setDisplayComponents(this.context.displayComponents);
                                                                     }
-                                                                    console.log("Display Components", this.context.displayComponents);
                                                                 }
                                                         }
                                             />
@@ -417,7 +408,6 @@ export default class DateTimePickerComponent extends Component {
                                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterDateTimePickerIndex]["dateTimePickerCheckedCustomDateMonthYearDisplayFormat"] = false;
                                                                         this.context.setDisplayComponents(this.context.displayComponents);
                                                                     }
-                                                                    console.log("Display Components", this.context.displayComponents);
                                                                 }
                                                         }
                                             />
@@ -446,7 +436,6 @@ export default class DateTimePickerComponent extends Component {
                                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterDateTimePickerIndex]["datePickerCheckedCustomDateMonthYearDisplayFormat"] = false; 
                                                                             this.context.setDisplayComponents(this.context.displayComponents);
                                                                         }
-                                                                        console.log("Display Components", this.context.displayComponents);
                                                                     }               
                                                             }
                                                 />
@@ -470,7 +459,6 @@ export default class DateTimePickerComponent extends Component {
                                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterDateTimePickerIndex]["datePickerCheckedCustomDateMonthYearDisplayFormat"] = false; 
                                                                             this.context.setDisplayComponents(this.context.displayComponents);
                                                                         }
-                                                                        console.log("Display Components", this.context.displayComponents);
                                                                     }
                                                             }
                                                 />
@@ -494,7 +482,6 @@ export default class DateTimePickerComponent extends Component {
                                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterRepeaterIndex]["repeaterSubFields"][this.props.repeaterRepeaterDateTimePickerIndex]["datePickerCheckedCustomDateMonthYearDisplayFormat"] = false; 
                                                                             this.context.setDisplayComponents(this.context.displayComponents);
                                                                         }
-                                                                        console.log("Display Components", this.context.displayComponents);
                                                                     }
                                                             }
                                                 />

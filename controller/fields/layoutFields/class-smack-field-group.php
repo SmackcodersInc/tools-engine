@@ -75,6 +75,7 @@ class SmackFieldGroup
 		$temp = 1;
 		$index = 0;
 		foreach($sub_fields as $sub_field){
+			$field_value = [];
 			$field_name = "wp-smack-groupField--". $extract_group_name[1] ."--". $sub_field['name'];
 			$field_meta_key =  "wp-smack-". $extract_group_name[1]  . "_" .  $sub_field['name'];
 			if($screen == 'user'){

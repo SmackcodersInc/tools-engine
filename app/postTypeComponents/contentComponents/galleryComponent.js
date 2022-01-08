@@ -95,53 +95,37 @@ export default class GalleryComponent extends Component {
             this.imageDiv.append(this.imageSpan);
             document.getElementById(this.state.galleryFieldData.field_upload_id).append(this.imageDiv);
             this.imageSpan.addEventListener('click', e => {
-                console.log("Event", e.target.id);
                 var imageTagId = 'img'+parseInt(e.target.id);
                 var galleryDivId = 'gallery'+parseInt(e.target.id);
                 var gallery_x = document.getElementById(galleryDivId);
                 var image_x = document.getElementById(imageTagId);
                 var image_span = document.getElementById(parseInt(e.target.id));
                 for(var j=0; j<this.state.galleryFieldData.field_value.length; j++) { 
-                    console.log("Gallery Field", this.state.galleryFieldData.field_value[j], j);
-                    console.log("Image Span Id", parseInt(e.target.id));                   
                     if(this.state.galleryFieldData.field_value[j] == parseInt(e.target.id)) {
-                        console.log("Gallery Field Check", this.state.galleryFieldData.field_value[j], parseInt(e.target.id))
                         this.state.galleryFieldData.field_value.splice(j,1);
                         this.setState({galleryFieldData: this.state.galleryFieldData});
-                        console.log("Text Gallery Field Data", this.state.galleryFieldData.field_value);
-                        console.log("WP Media", wp.media);
                     }
                 }
-                console.log("Gallery Image Span Div", gallery_x, image_x, image_span);                  
                 gallery_x.removeChild(image_x);
                 gallery_x.removeChild(image_span);
                 gallery_x.parentNode.removeChild(gallery_x);
-                // console.log("Gallery Frame", galleryFrame);                   
             })
             
-            // console.log("Image Span", imageSpan);
-            // console.log("Image Div", imageDiv); 
         }       
     }
 
 
     galleryRunUploader(event, test) {
         
-        // console.log('Gallery Field Data', test.state.galleryFieldData);
-        console.log('value', test.state.galleryFieldData.field_value);
-        console.log('allowed file types', test.state.galleryFieldData.file_types);
         var attachmentIds = test.state.galleryFieldData.field_value !== undefined ? test.state.galleryFieldData.field_value : [];
         var attachmentUrl = test.state.galleryFieldData.field_value !== undefined ? test.state.galleryFieldData.field_value : [];
         var postNotInArray = (test.state.galleryFieldData.field_value.length > 0) ? test.state.galleryFieldData.field_value : [];
         // var imageType = ["image/jpg", "image/png"];
         var imageTypes = test.state.galleryFieldData.file_types.split(',');
-        console.log("Image Type", imageTypes);
-        console.log("Post Not In Array", postNotInArray);
         event.preventDefault()
 
         // If the media frame already exists, reopen it.
         if (test.state.galleryFrame) {
-            console.log("Gallery Opening");
             test.state.galleryFrame.dispose()
             test.state.wpMediaOptions =
             {
@@ -169,7 +153,6 @@ export default class GalleryComponent extends Component {
             return
         }
         
-        console.log("Data", test.state.galleryFieldData.field_value);
         // Create a new media frame
         // galleryFrame = wp.media.frames.file_frame = wp.media({
         // test.state.galleryFrame.close()
@@ -192,15 +175,11 @@ export default class GalleryComponent extends Component {
                     type: imageTypes.map((imageType) => { return imageType}),
                 }
             }
-        console.log("WP Media Options", test.state.wpMediaOptions);
         test.setState({wpMediaOptions: test.state.wpMediaOptions, galleryFrame: test.state.galleryFrame});
         test.state.galleryFrame = wp.media(test.state.wpMediaOptions);
         var galleryFrame = test.state.galleryFrame;
-        // console.log("WP Frame", wp.media.frames.items);
         test.state.galleryFrame.on('select', function() {
-            // console.log('custom uploader', frame.state().get('selection').toJSON());
             //attachment = frame.state().get('selection').first().toJSON();
-            console.log("Gallery Frame Start", test.state.galleryFrame);
             var attachments = galleryFrame.state().get('selection').map( 
                 function( attachment ) {	
                     attachment.toJSON();
@@ -210,14 +189,11 @@ export default class GalleryComponent extends Component {
             );
                
             
-            console.log('attachments', attachments);
-            console.log("Data Inside Gallery Frame", test.state.galleryFieldData.field_value);
             // if(test.state.galleryFieldData.field_value.length > 0){
             //     var arr = document.querySelectorAll('li');
             //     arr.forEach((a) => {
             //         for(i=0;i<test.state.galleryFieldData.field_value.length;i++){
             //             if(a.getAttribute('data-id') == parseInt(test.state.galleryFieldData.field_value[i])){
-            //                 console.log("list element", a);
             //                 a.style.display = "none";
             //             }
             //         }
@@ -225,13 +201,11 @@ export default class GalleryComponent extends Component {
             // }
             
             for (var i=0; i<attachments.length; i++) {
-                console.log("Index", i);
 				
                 var galleryHeight = test.state.galleryFieldData.field_height;
                 var galleryWidth = test.state.galleryFieldData.field_width;
                 
                 this.imageElement = document.createElement("img");
-                // console.log('elem', elem);
                 this.imageElement.setAttribute("src", attachments[i].attributes.url);
                 this.imageElement.setAttribute('id','img'+ attachments[i].attributes.id);
                 this.imageElement.setAttribute('class','smackImg');
@@ -255,28 +229,18 @@ export default class GalleryComponent extends Component {
                 this.imageSpan.innerHTML = "×";
                 this.imageDiv.append(this.imageSpan);
                 document.getElementById(test.state.galleryFieldData.field_upload_id).append(this.imageDiv);
-                console.log("Image Div This", this.imageElement);
-                console.log("Gallery Div This", this.imageDiv);
-                console.log("Span Div This", this.imageSpan);
                 this.imageSpan.addEventListener('click', e => {
-                    console.log("Event", e.target.id);
                     var imageTagId = 'img'+parseInt(e.target.id);
                     var galleryDivId = 'gallery'+parseInt(e.target.id);
                     var gallery_x = document.getElementById(galleryDivId);
                     var image_x = document.getElementById(imageTagId);
                     var image_span = document.getElementById(parseInt(e.target.id));
                     for(var j=0; j<test.state.galleryFieldData.field_value.length; j++) { 
-                        console.log("Gallery Field", test.state.galleryFieldData.field_value[j], j);
-                        console.log("Image Span Id", parseInt(e.target.id));                   
                         if(test.state.galleryFieldData.field_value[j] == parseInt(e.target.id)) {
-                            console.log("Gallery Field Check", test.state.galleryFieldData.field_value[j], parseInt(e.target.id))
                             test.state.galleryFieldData.field_value.splice(j,1);
                             test.setState({galleryFieldData: test.state.galleryFieldData});
-                            console.log("Text Gallery Field Data", test.state.galleryFieldData.field_value);
-                            console.log("WP Media", wp.media);
                         }
                     }
-                    console.log("Gallery Image Span Div", gallery_x, image_x, image_span);                  
                     gallery_x.removeChild(image_x);
                     gallery_x.removeChild(image_span);
                     gallery_x.parentNode.removeChild(gallery_x);
@@ -294,7 +258,6 @@ export default class GalleryComponent extends Component {
                             },
                         }
                     test.setState({wpMediaOptions: test.state.wpMediaOptions});
-                    // console.log("Gallery Frame", galleryFrame);                   
                 })
                 
                 
@@ -304,7 +267,6 @@ export default class GalleryComponent extends Component {
                 
                 //   this.imageSpan.addEventListener('click',this.deleteSelectedImage())
                 // this.imageSpan.onclick = function() {doSomething(
-                //     console.log('chandini')
                 // );}; // for IE
 
                // this.imageSpan.setAttribute('onclick', "deleteFunction()");
@@ -315,7 +277,6 @@ export default class GalleryComponent extends Component {
 
                 attachmentIds.push(attachments[i].attributes.id);
 
-                // console.log('attachmentIds before',attachmentIds );
             }
 
 
@@ -342,7 +303,6 @@ export default class GalleryComponent extends Component {
             // for(var j = 0; j < deleteElements.length; j++ ){
                 
             //     document.getElementById(deleteElements[j].id).onclick = function(){
-            //         console.log('deleteElements',deleteElements[j].id);
 
             //         attachmentIds.map(
             //             (value, index) => {
@@ -353,7 +313,6 @@ export default class GalleryComponent extends Component {
             //         )
             //     }
             // }
-            // console.log('attachmentIds after', attachmentIds);
 
 
             // document.getElementsByClassName("delete")[i].onclick = function(deleteElements){
@@ -375,7 +334,6 @@ export default class GalleryComponent extends Component {
             //     )
 
 
-            //     console.log('attachmentIds after',attachmentIds );
             
             //     var arr = document.querySelectorAll('li');
             //     arr.forEach((a) => {
@@ -401,13 +359,11 @@ export default class GalleryComponent extends Component {
             // deleteElement.addEventListener("click", displayDate());
 
             // function deleteFunction() {
-            //     console.log('chandini');
 
             // }
 
 
             // document.getElementsByClassName("delete").click(function() {
-            //     console.log('chandini');
             // });
 
            // document.getElementById(test.state.galleryFieldData.field_hidden_id).val(attachmentIds);
@@ -423,16 +379,14 @@ export default class GalleryComponent extends Component {
 
     
     handleSpanDelete = e => {
-        console.log("Handle Span Delete");
         this.deleteSpan();
     }            
     
-    deleteFunction(){
-        console.log('inside delete function');
-    }
+    // deleteFunction(){
+    //     console.log('inside delete function');
+    // }
 
     render() {
-        {console.log("Gallery Field Values Render", this.state.galleryFieldData)}
         return(
             (this.state.galleryFieldData.field_pagetype ==="post") ?
                 <div className="tools-engine mb-3" id="image">

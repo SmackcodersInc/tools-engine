@@ -57,7 +57,6 @@ export default class WysiwygComponent extends Component {
                     data: formData,
                     config: { headers: { 'Content-Type': 'multipart/form-data' } }
                 });
-                console.log("Delete Field Response", response);
             }        
             catch(e) {
                 console.log("Exception", e);
@@ -162,7 +161,6 @@ export default class WysiwygComponent extends Component {
                                 onChange={(event) => {
                                                         this.context.displayGroupComponents[this.props.wysiwygIndex]["wysiwygLabel"] = event.target.value; 
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -177,7 +175,6 @@ export default class WysiwygComponent extends Component {
                                 placeholder="Field Name"
                                 value={this.context.displayGroupComponents[this.props.wysiwygIndex]["wysiwygName"]}
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayGroupComponents[this.props.wysiwygIndex]["wysiwygName"]);
                                     if(this.context.displayGroupComponents[this.props.wysiwygIndex]["wysiwygName"] === "" || this.context.displayGroupComponents[this.props.wysiwygIndex]["wysiwygName"] === undefined) {
                                         this.context.displayGroupComponents[this.props.wysiwygIndex]["wysiwygName"] = this.context.displayGroupComponents[this.props.wysiwygIndex]["wysiwygLabel"].toLowerCase().replace(/ /g,"_");
                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
@@ -186,7 +183,6 @@ export default class WysiwygComponent extends Component {
                                 onChange={(event) => {
                                                         this.context.displayGroupComponents[this.props.wysiwygIndex]["wysiwygName"] = event.target.value; 
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -202,7 +198,6 @@ export default class WysiwygComponent extends Component {
                                 onClick={(event)=>{ 
                                                     this.context.displayGroupComponents[this.props.wysiwygIndex]["wysiwygRequired"] = event.target.checked; 
                                                     this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                    console.log("Display Components", this.context.displayGroupComponents);
                                                 }
                                         } 
                             /><br></br>
@@ -231,7 +226,6 @@ export default class WysiwygComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayGroupComponents[this.props.wysiwygIndex]["wysiwygInstructions"] = event.target.value; 
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                             } 
                                 /><br></br>
@@ -246,7 +240,6 @@ export default class WysiwygComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayGroupComponents[this.props.wysiwygIndex]["wysiwygDefaultValue"] = event.target.value; 
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                             } 
                                 /><br></br>
@@ -260,7 +253,6 @@ export default class WysiwygComponent extends Component {
                                     onChange={(value) => { 
                                                             this.context.displayGroupComponents[this.props.wysiwygIndex]["wysiwygToolbar"] = value; 
                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                            console.log("Display Components", this.context.displayGroupComponents);
                                                         }
                                             }
                                 >
@@ -275,7 +267,6 @@ export default class WysiwygComponent extends Component {
                                     onChange={(value) => { 
                                                             this.context.displayGroupComponents[this.props.wysiwygIndex]["wysiwygTabs"] = value; 
                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                            console.log("Display Components", this.context.displayGroupComponents); 
                                                         }
                                             }
                                 >
@@ -293,7 +284,6 @@ export default class WysiwygComponent extends Component {
                                             checked={this.context.displayGroupComponents[this.props.wysiwygIndex]["wysiwygShowMediaUploadButtons"]}
                                             onClick={(event)=>{
                                                                 this.context.displayGroupComponents[this.props.wysiwygIndex]["wysiwygShowMediaUploadButtons"] = event.target.checked; 
-                                                                console.log("Display Components", this.context.displayGroupComponents);
                                                                 if(event.target.checked) { 
                                                                     this.setState({toggleDisplay: "Yes"}); 
                                                                 } 
@@ -318,7 +308,6 @@ export default class WysiwygComponent extends Component {
                                             value={this.context.displayGroupComponents[this.props.wysiwygIndex]["wysiwygDelayInitialization"]}
                                             onClick={(event)=>{
                                                                 this.context.displayGroupComponents[this.props.wysiwygIndex]["wysiwygDelayInitialization"] = event.target.checked; 
-                                                                console.log("Display Components", this.context.displayGroupComponents);
                                                                 if(event.target.checked) { 
                                                                     this.setState({toggleDisplay: "yes"}); 
                                                                 } 
@@ -343,7 +332,6 @@ export default class WysiwygComponent extends Component {
                                         value={this.context.displayGroupComponents[this.props.wysiwygIndex]["wysiwygConditionalLogic"]}
                                         onClick={(event)=>{
                                                             this.context.displayGroupComponents[this.props.wysiwygIndex]["wysiwygConditionalLogic"] = event.target.checked;
-                                                            console.log("Display Components", this.context.displayGroupComponents);  
                                                             if(event.target.checked) { 
                                                                 this.setState({toggleDisplay: "yes"}); 
                                                             } 
@@ -371,7 +359,6 @@ export default class WysiwygComponent extends Component {
                                             onChange={(event)=>{ 
                                                                 this.context.displayGroupComponents[this.props.wysiwygIndex]["wysiwygWrapperAttributesWidth"] =event.target.value; 
                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                console.log("Display Components", this.context.displayGroupComponents);
                                                             }
                                                     }
                                         >
@@ -389,7 +376,6 @@ export default class WysiwygComponent extends Component {
                                             onChange={(event)=>{ 
                                                                 this.context.displayGroupComponents[this.props.wysiwygIndex]["wysiwygWrapperAttributesClass"] = event.target.value; 
                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                console.log("Display Components", this.context.displayGroupComponents);
                                                             }
                                                     }
                                         >
@@ -406,7 +392,6 @@ export default class WysiwygComponent extends Component {
                                             onChange={(event)=>{ 
                                                                 this.context.displayGroupComponents[this.props.wysiwygIndex]["wysiwygWrapperAttributesId"] =event.target.value; 
                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                console.log("Display Components", this.context.displayGroupComponents);
                                                             }
                                                     }
                                         >

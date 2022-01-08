@@ -12,7 +12,6 @@ export default class UrlComponent extends Component {
             alert : false,
             warnMessage : ""
         }   
-        console.log("URL",this.state); 
     }
 
     static getDerivedStateFromProps(props,state){
@@ -46,7 +45,6 @@ export default class UrlComponent extends Component {
     }
 
     render() {
-        {console.log("Inside URL Field")}
         return(
             (this.state.urlFieldData.field_pagetype === "post") ?
             <div className="tools-engine mb-3" id="url">

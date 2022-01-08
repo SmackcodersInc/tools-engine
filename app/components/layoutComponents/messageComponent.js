@@ -50,7 +50,6 @@ export default class MessageComponent extends Component {
                         data: formData,
                         config: { headers: { 'Content-Type': 'multipart/form-data' } }
                     });
-                    console.log("Delete Field Response", response);
                 }        
                 catch(e) {
                     console.log("Exception", e);
@@ -85,7 +84,6 @@ export default class MessageComponent extends Component {
                     data: formData,
                     config: { headers: { 'Content-Type': 'multipart/form-data' } }
                 });
-                console.log("Delete Field Response", response);
             }        
             catch(e) {
                 console.log("Exception", e);
@@ -262,7 +260,6 @@ export default class MessageComponent extends Component {
                                 onChange={(event) => { 
                                                         this.context.displayComponents[this.props.messageIndex]["messageLabel"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -278,7 +275,6 @@ export default class MessageComponent extends Component {
                                 onChange={(event) => { 
                                                         this.context.displayComponents[this.props.messageIndex]["messageName"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -294,7 +290,6 @@ export default class MessageComponent extends Component {
                                 onClick={(event)=>{ 
                                                     this.context.displayComponents[this.props.messageIndex]["messageRequired"] = event.target.checked; 
                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                    console.log("Display Components", this.context.displayComponents); 
                                                 }
                                         } 
                             /><br></br>
@@ -337,7 +332,6 @@ export default class MessageComponent extends Component {
                                     onChange={(value) => { 
                                                             this.context.displayComponents[this.props.messageIndex]["messageNewLines"] = value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
                                     >
@@ -355,7 +349,6 @@ export default class MessageComponent extends Component {
                                         checked={ this.context.displayComponents[this.props.messageIndex]["messageAreaEscapeHtml"] }
                                         onClick={(event)=>{
                                                             this.context.displayComponents[this.props.messageIndex]["messageAreaEscapeHtml"] = event.target.checked;  
-                                                            console.log("Display Components", this.context.displayComponents);
                                                             if(event.target.checked) { 
                                                                 this.setState({toggleDisplay: "Yes"});
                                                             } 
@@ -391,7 +384,6 @@ export default class MessageComponent extends Component {
                                         value={ this.context.displayComponents[this.props.messageIndex]["messageAreaConditionalLogic"] }
                                         onClick={(event)=>{
                                                             this.context.displayComponents[this.props.messageIndex]["messageAreaConditionalLogic"] = event.target.checked;  
-                                                            console.log("Display Components", this.context.displayComponents);
                                                             if(event.target.checked) { 
                                                                 this.setState({toggleDisplay: "yes"}); 
                                                             } 
@@ -424,7 +416,6 @@ export default class MessageComponent extends Component {
                                                                         {"id": this.context.displayComponents[this.props.messageIndex]["messageAreaWrapperAttributesId"]}
                                                                     ]
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                                    console.log("Display Components", this.context.displayComponents);
                                                                 }
                                                         }
                                             >                
@@ -447,7 +438,6 @@ export default class MessageComponent extends Component {
                                                                         {"id": this.context.displayComponents[this.props.messageIndex]["messageAreaWrapperAttributesId"]}
                                                                     ]
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                                    console.log("Display Components", this.context.displayComponents);
                                                                 }
                                                         }
                                             >
@@ -469,7 +459,6 @@ export default class MessageComponent extends Component {
                                                                         {"id": this.context.displayComponents[this.props.messageIndex]["messageAreaWrapperAttributesId"]}
                                                                     ]
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                                    console.log("Display Components", this.context.displayComponents);
                                                                 }
                                                         }
                                             >
@@ -596,7 +585,6 @@ export default class MessageComponent extends Component {
                                 onChange={(event) => { 
                                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupMessageIndex]["messageLabel"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -611,7 +599,6 @@ export default class MessageComponent extends Component {
                                 onChange={(event)=>{ 
                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupMessageIndex]["messageArea"] = event.target.value; 
                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                    console.log("Display Components", this.context.displayComponents); 
                                                 }
                                         } 
                             /><br></br>
@@ -640,7 +627,6 @@ export default class MessageComponent extends Component {
                                     onChange={(value) => { 
                                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupMessageIndex]["messageNewLines"] = value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
                                     >
@@ -658,7 +644,6 @@ export default class MessageComponent extends Component {
                                         checked={ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupMessageIndex]["messageAreaEscapeHtml"] }
                                         onClick={(event)=>{
                                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupMessageIndex]["messageAreaEscapeHtml"] = event.target.checked;  
-                                                            console.log("Display Components", this.context.displayComponents);
                                                             if(event.target.checked) { 
                                                                 this.setState({toggleDisplay: "Yes"});
                                                             } 
@@ -757,7 +742,6 @@ export default class MessageComponent extends Component {
                                 onChange={(event) => { 
                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterMessageIndex]["messageLabel"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -772,7 +756,6 @@ export default class MessageComponent extends Component {
                                 onChange={(event)=>{ 
                                                     this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterMessageIndex]["messageArea"] = event.target.value; 
                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                    console.log("Display Components", this.context.displayComponents); 
                                                 }
                                         } 
                             /><br></br>
@@ -801,7 +784,6 @@ export default class MessageComponent extends Component {
                                     onChange={(value) => { 
                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterMessageIndex]["messageNewLines"] = value; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                             }
                                     >
@@ -819,7 +801,6 @@ export default class MessageComponent extends Component {
                                         checked={ this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterMessageIndex]["messageAreaEscapeHtml"] }
                                         onClick={(event)=>{
                                                             this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterMessageIndex]["messageAreaEscapeHtml"] = event.target.checked;  
-                                                            console.log("Display Components", this.context.displayComponents);
                                                             if(event.target.checked) { 
                                                                 this.setState({toggleDisplay: "Yes"});
                                                             } 

@@ -44,10 +44,8 @@ import DateTimePickerComponent from '../jqueryComponents/dateTimePickerComponent
 //import TimePickerComponent from '../jqueryComponents/timePickerComponent.js';
 import ColorPickerComponent from '../jqueryComponents/colorPickerComponent.js';
 import MessageComponent from '../layoutComponents/messageComponent.js';
-import RepeaterComponent from '../layoutComponents/repeaterComponent.js';
 //import AccordionComponent from '../layoutComponents/accordionComponent.js';
 //import TabComponent from '../layoutComponents/tabComponent.js';
-import GroupUnderGroupComponent from '../layoutComponents/groupComponent.js';
 // import LocationIndex from '../location/locationIndex.js';
 // import SettingsIndex from '../settings/settingsIndex.js';
 
@@ -72,10 +70,6 @@ const reorder = (list, startIndex, endIndex) => {
  * Moves an item from one list to another list.
  */
 const move = (source, destination, droppableSource, droppableDestination) => {
-    console.log("Source", source);
-    console.log("Destination", destination);
-    console.log("Droppable Source", droppableSource);
-    console.log("Droppable Destination", droppableDestination);
     const sourceClone = Array.from(source);
     const destClone = Array.from(destination);
     const [removed] = sourceClone.splice(droppableSource.index, 1);
@@ -220,8 +214,6 @@ export default class GroupComponent extends Component {
                     label : "Layout",
                     options : [
                         { label: "Message", value: "Message" },
-                        { label: "Group", value: "Group" },
-                        { label: "Repeater", value: "Repeater" },
                     ]
                 },
             ]
@@ -261,7 +253,6 @@ export default class GroupComponent extends Component {
                         data: formData,
                         config: { headers: { 'Content-Type': 'multipart/form-data' } }
                     });
-                    console.log("Delete Field Response", response);
                 }        
                 catch(e) {
                     console.log("Exception", e);
@@ -272,11 +263,6 @@ export default class GroupComponent extends Component {
 
     onDragEnd = result => {
         const { source, destination, draggableId } = result;
-        console.log("Result", result);
-        console.log("Source Droppable Id", source.droppableId);
-        console.log("Destination Droppable Id", destination.droppableId);
-
-                  
 
         // dropped outside the list
         if (!destination) {
@@ -314,167 +300,126 @@ export default class GroupComponent extends Component {
                     if(result.draggableId === "Text") {
                         this.context.displayGroupComponents.push({"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                        console.log("Context Display Group Components", this.context.displayGroupComponents);          
                     }
                     if(result.draggableId === "TextArea") {
                         this.context.displayGroupComponents.push({"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Number") {
                         this.context.displayGroupComponents.push({"field_name": "number", "field_index": `number-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                        console.log("Context Display Group Components", this.context.displayGroupComponents);  
                     }
                     if(result.draggableId === "Range") {
                         this.context.displayGroupComponents.push({"field_name": "range", "field_index": `range-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Email") {
                         this.context.displayGroupComponents.push({"field_name": "email", "field_index": `email-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Url") {
                         this.context.displayGroupComponents.push({"field_name": "url", "field_index": `url-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                        console.log("Context Display Group Components", this.context.displayGroupComponents);  
                     }
                     if(result.draggableId === "Password") {
                         this.context.displayGroupComponents.push({"field_name": "password", "field_index": `password-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Image") {
                         this.context.displayGroupComponents.push({"field_name": "image", "field_index": `image-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Gallery") {
                         this.context.displayGroupComponents.push({"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "File") {
                         this.context.displayGroupComponents.push({"field_name": "file", "field_index": `file-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Wysiwyg") {
                         this.context.displayGroupComponents.push({"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "oEmbed") {
                         this.context.displayGroupComponents.push({"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Select") {
                         this.context.displayGroupComponents.push({"field_name": "select", "field_index": `select-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Checkbox") {
                         this.context.displayGroupComponents.push({"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Radio Button") {
                         this.context.displayGroupComponents.push({"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Button Group") {
                         this.context.displayGroupComponents.push({"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "True/False") {
                         this.context.displayGroupComponents.push({"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Link") {
                         this.context.displayGroupComponents.push({"field_name": "link", "field_index": `link-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Post Object") {
                         this.context.displayGroupComponents.push({"field_name": "postobject", "field_index": `postobject-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Page Link") {
                         this.context.displayGroupComponents.push({"field_name": "pagelink", "field_index": `pagelink-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Relationship") {
                         this.context.displayGroupComponents.push({"field_name": "relationship", "field_index": `relationship-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Taxonomy") {
                         this.context.displayGroupComponents.push({"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "User") {
                         this.context.displayGroupComponents.push({"field_name": "user", "field_index": `user-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Google Map") {
                         this.context.displayGroupComponents.push({"field_name": "googlemap", "field_index": `googlemap-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Date Picker") {
                         this.context.displayGroupComponents.push({"field_name": "datepicker", "field_index": `datepicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "DateTime Picker") {
                         this.context.displayGroupComponents.push({"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Time Picker") {
                         this.context.displayGroupComponents.push({"field_name": "timepicker", "field_index": `timepicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Color Picker") {
                         this.context.displayGroupComponents.push({"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Message") {
                         this.context.displayGroupComponents.push({"field_name": "message", "field_index": `message-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Accordion") {
                         this.context.displayGroupComponents.push({"field_name": "accordion", "field_index": `accordion-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Tab") {
                         this.context.displayGroupComponents.push({"field_name": "tab", "field_index": `tab-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
-                    }
-                    if(result.draggableId === "Group") {
-                        this.context.displayGroupComponents.push({"field_name": "group", "field_index": `group-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
-                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
-                    }
-                    if(result.draggableId === "Repeater") {
-                        this.context.displayGroupComponents.push({"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
-                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                 }
 
@@ -483,173 +428,129 @@ export default class GroupComponent extends Component {
                     if(result.draggableId === "Text") {
                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(destination.index, 0, {"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents);           
                     }
                     if(result.draggableId === "TextArea") {
                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(destination.index, 0, {"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
                     }
                     if(result.draggableId === "Number") {
                         this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "number", "field_index": `number-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Range") {
                         this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "range", "field_index": `range-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Email") {
                         this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "email", "field_index": `email-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);  
-                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Url") {
                         this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "url", "field_index": `url-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                        console.log("Context Display Group Components", this.context.displayGroupComponents); 
                     }
                     if(result.draggableId === "Password") {
                         this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "password", "field_index": `password-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                        console.log("Context Display Group Components", this.context.displayGroupComponents);  
                     }
                     if(result.draggableId === "Image") {
                         this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "image", "field_index": `image-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Gallery") {
                         this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "File") {
                         this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "file", "field_index": `file-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Wysiwyg") {
                         this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "oEmbed") {
                         this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Select") {
                         this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "select", "field_index": `select-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Checkbox") {
                         this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Radio Button") {
                         this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Button Group") {
                         this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "True/False") {
                         this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Link") {
                         this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "link", "field_index": `link-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Post Object") {
                         this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "postobject", "field_index": `postobject-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Page Link") {
                         this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "pagelink", "field_index": `pagelink-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Relationship") {
                         this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "relationship", "field_index": `relationship-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Taxonomy") {
                         this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "User") {
                         this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "user", "field_index": `user-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Google Map") {
                         this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "googlemap", "field_index": `googlemap-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Date Picker") {
                         this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "datepicker", "field_index": `datepicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "DateTime Picker") {
                         this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Time Picker") {
                         this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "timepicker", "field_index": `timepicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Color Picker") {
                         this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Message") {
                         this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "message", "field_index": `message-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Accordion") {
                         this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "accordion", "field_index": `accordion-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                        console.log("Context Display Group Components", this.context.displayGroupComponents);
                     }
                     if(result.draggableId === "Tab") {
                         this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "tab", "field_index": `tab-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                        console.log("Context Display Group Components", this.context.displayGroupComponents);
-                    }
-                    if(result.draggableId === "Group") {
-                        this.context.displayGroupComponents.splice(destination.index, 0, {"field_name": "group", "field_index": `group-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false });
-                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                        console.log("Context Display Group Components", this.context.displayGroupComponents);
-                    }
-                    if(result.draggableId === "Repeater") {
-                        this.context.displayGroupComponents.push({"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false});
-                        this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                        console.log("Context Display Components", this.context.displayGroupComponents); 
                     }
                     
-                }
-                console.log("Selected", this.state.selected, draggableId);
-                    
-                    
+                }                       
                     this.setState({
                         items: result.droppable,
                         // selected: result.droppable2
@@ -665,8 +566,6 @@ export default class GroupComponent extends Component {
 
     render() {
         return(
-            (this.props.groupGroupIndex === undefined && this.props.groupRepeaterIndex === undefined)
-            ?
             <div className="row border rounded mx-auto my-auto" id="text">
                 <div className="col-md-10 float-left nopadding"
                     style={{cursor: "pointer"}}
@@ -734,7 +633,6 @@ export default class GroupComponent extends Component {
                     onClick={(event) => {
                                             this.context.displayComponents.splice(this.props.groupFieldIndex, 0, {"field_name": "group"}); 
                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                            console.log('group',this.context.displayComponents);
                                         }
                             }
                     ></i>
@@ -770,7 +668,6 @@ export default class GroupComponent extends Component {
                                 onChange={(event) => { 
                                                         this.context.displayComponents[this.props.groupFieldIndex]["groupLabel"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -785,7 +682,6 @@ export default class GroupComponent extends Component {
                                 name="groupname" 
                                 value={this.context.displayComponents[this.props.groupFieldIndex]["groupName"]}
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayComponents[this.props.groupFieldIndex]["groupName"]);
                                     if(this.context.displayComponents[this.props.groupFieldIndex]["groupName"] === "" || this.context.displayComponents[this.props.groupFieldIndex]["groupName"] === undefined) {
                                         this.context.displayComponents[this.props.groupFieldIndex]["groupName"] = this.context.displayComponents[this.props.groupFieldIndex]["groupLabel"].toLowerCase().replace(/ /g,"_");
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -794,7 +690,6 @@ export default class GroupComponent extends Component {
                                 onChange={(event) => { 
                                                         this.context.displayComponents[this.props.groupFieldIndex]["groupName"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -810,7 +705,6 @@ export default class GroupComponent extends Component {
                                 onClick={(event)=>{ 
                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupRequired"] = event.target.checked;
                                                     this.context.setDisplayComponents(this.context.displayComponents); 
-                                                    console.log("Display Components", this.context.displayComponents); 
                                                 }
                                         } 
                             /><br></br>
@@ -839,7 +733,6 @@ export default class GroupComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayComponents[this.props.groupFieldIndex]["groupInstructions"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 /><br></br>
@@ -861,12 +754,10 @@ export default class GroupComponent extends Component {
                                                     this.state.subGroupElements.push(value.value);
                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"] = this.state.subGroupElements;
                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                    console.log("Display Components", this.context.displayComponents);
                                                 }
                                                 else {
                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].push(value.value)
                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                    console.log("Display Components", this.context.displayComponents);
                                                 }
                                                 for(var i = 0; i < this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].length; i++) {
                                                     if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "textfield") {
@@ -944,12 +835,6 @@ export default class GroupComponent extends Component {
                                                     if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Message") {
                                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "message", "field_index": `message-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
                                                     }  
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Repeater") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    }
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Group") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "group", "field_index": `group-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    }
                                                     if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Google Map") {
                                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "googlemap", "field_index": `googlemap-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
                                                     }
@@ -974,12 +859,10 @@ export default class GroupComponent extends Component {
                                                     this.state.subGroupElements.push(value.value);
                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"] = this.state.subGroupElements;
                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                    console.log("Display Components", this.context.displayComponents);
                                                 }
                                                 else {
                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].push(value.value)
                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                    console.log("Display Components", this.context.displayComponents);
                                                 }
                                                 for(var i = 0; i < this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].length; i++) {
                                                     if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "textfield") {
@@ -1057,9 +940,6 @@ export default class GroupComponent extends Component {
                                                     if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Message") {
                                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "message", "field_index": `message-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
                                                     } 
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Repeater") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    }
                                                     if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] === "Google Map") {
                                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "googlemap", "field_index": `googlemap-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
                                                     } 
@@ -1131,8 +1011,6 @@ export default class GroupComponent extends Component {
                                                                                 (subGroupElement.field_name === "message") ? <MessageComponent groupMessageIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
                                                                                 (subGroupElement.field_name === "accordion") ? <AccordionComponent accordionIndex={index} pageType={this.props.pageType}/> :
                                                                                 (subGroupElement.field_name === "tab") ? <TabComponent tabIndex={index} pageType={this.props.pageType}/> : 
-                                                                                (subGroupElement.field_name === "repeater") ? <RepeaterComponent groupRepeaterIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> :
-                                                                                (subGroupElement.field_name === "group") ? <GroupUnderGroupComponent groupGroupIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> :  
                                                                                 "" }
 
                                                                             </div>
@@ -1148,9 +1026,6 @@ export default class GroupComponent extends Component {
                                             </div>                                           
                                         </DragDropContext> 
                                 : "" }
-                                    
-                                                         
-                            
                             <br></br>
                         </div>           
                         
@@ -1160,992 +1035,7 @@ export default class GroupComponent extends Component {
                                
                 : "" } 
             </div>
-            : 
-            (this.props.groupGroupIndex != undefined)
-            ?
-            <div className="row border rounded mx-auto my-auto" id="text">
-                <div className="col-md-10 float-left nopadding"
-                    style={{cursor: "pointer"}}
-                    onClick={(event)=>{ 
-                        if(this.state.showSmartView) {
-                            this.setState({showSmartView: false})
-                            this.setState({showAdvancedView: false})
-                        }
-                        else {
-                            this.setState({showSmartView: true})
-                        }
-                    }
-                }>
-                    <b><label className="nopadding" for="group"><i className="fa fa-users float-left ml-3 mr-3" aria-hidden="true"></i> Group: {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupLabel"] !== undefined) ? this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupLabel"] : ""}</label></b><br></br>
-                </div>
-                <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
-                    {(!this.state.showSmartView) ?
-                        <i class="fa fa-caret-down px-2"
-                            aria-hidden="true" 
-                            style={{cursor: "pointer"}}
-                            onClick={(event) => {
-                                                    this.setState({showSmartView: true});
-                                                }
-                                    }
-                        ></i> :
-                        (this.state.showSmartView) ?
-                        <i class="fa fa-caret-up px-2"
-                            aria-hidden="true" 
-                            style={{cursor: "pointer"}}
-                            onClick={(event) => {
-                                                this.setState({showSmartView: false, showAdvancedView: false});
-                                                }
-                                    }
-                        ></i>
-                    : "" }
-                    <i className="fa fa-times-circle px-2"   
-                        aria-hidden="true" 
-                        style={{cursor: "pointer"}}
-                        onClick={(event) => {
-                                                this.deleteCustomFields(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex].field_index, this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex].groupName);
-                                                this.context.displayComponents.splice(this.props.groupFieldIndex, 1); 
-                                                this.context.setDisplayComponents(this.context.displayComponents);
-                                            }
-                                }
-                    ></i>
-                    {/* <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1" 
-                        aria-hidden="true" 
-                        onClick={(event) => { 
-                                            if(this.state.showCloseField) { 
-                                                this.setState({showCloseField: false}); 
-                                            } 
-                                            else { 
-                                                this.setState({showCloseField: true}); 
-                                            } 
-                                            (this.state.showGroupComponentFields) ? 
-                                                this.setState({showGroupComponentFields: false}) : 
-                                                this.setState({showGroupComponentFields: true})
-                                        }
-                                } 
-                    ></i> */}
-                    { !(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["fromModal"]) 
-                    ? 
-                    <i className="fa fa-clone px-2" 
-                    style={{cursor: "pointer"}}
-                    onClick={(event) => {
-                                            this.context.displayComponents.splice(this.props.groupFieldIndex, 0, {"field_name": "group"}); 
-                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                        }
-                            }
-                    ></i>
-                    : ""
-                    }
-                    <i class="fa fa-arrows px-2" 
-                        style={{cursor:"pointer"}}
-                        aria-hidden="true"
-                    ></i>
-                </div>
-                <br></br>
-                {/* <input 
-                    className="form-control" 
-                    type="text" 
-                    id="group" 
-                    name="group" 
-                    style={{display: (this.state.showGroupComponentFields) ? "none" : "block"}} 
-                />
-                
-                {(this.state.showGroupComponentFields) ? */}
-                {(this.state.showSmartView) ?
-                <div className="container bg-light justify-content-md-center mt-3 pt-3">
-                    <div className="text-center ">
-                        <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto group_label" for="grouplabel">Field Label</label>
-                            <input 
-                                className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
-                                type="text" 
-                                id="grouplabel" 
-                                name="grouplabel"
-                                placeholder="Field Label"
-                                value={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupLabel"]} 
-                                onChange={(event) => { 
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupLabel"] = event.target.value; 
-                                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
-                                                    }
-                                        }
-                            /><br></br>
-                        </div>
-                        <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto group_label" for="groupname">Field Name</label>
-                            <input 
-                                className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
-                                type="text" 
-                                id="groupname" 
-                                placeholder="Field Name"
-                                name="groupname" 
-                                value={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupName"]}
-                                onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupName"]);
-                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupName"] === "" || this.context.displayComponents[this.props.groupFieldIndex]["groupName"] === undefined) {
-                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupName"] = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupLabel"].toLowerCase().replace(/ /g,"_");
-                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                    }
-                                }}
-                                onChange={(event) => { 
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupName"] = event.target.value; 
-                                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
-                                                    }
-                                        }
-                            /><br></br>
-                        </div>
-                        <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto group_label" for="grouprequired">Mandatory</label>
-                            <input 
-                                className="form-control" 
-                                type="checkbox" 
-                                id="grouprequired" 
-                                name="grouprequired"
-                                checked={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupRequired"]}
-                                onClick={(event)=>{ 
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupRequired"] = event.target.checked;
-                                                    this.context.setDisplayComponents(this.context.displayComponents); 
-                                                    console.log("Display Components", this.context.displayComponents); 
-                                                }
-                                        } 
-                            /><br></br>
-                        </div>
-                        <span>  
-                            {(!this.state.showAdvancedView) ?
-                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>&nbsp;<i className="fa fa-caret-down fa-lg my-1 pb-3"></i> &nbsp;&nbsp;&nbsp;Advanced</span>
-                            : (this.state.showAdvancedView) ?
-                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>&nbsp;<i className="fa fa-caret-up fa-lg my-1 pb-3"></i> &nbsp;&nbsp;&nbsp;Advanced</span>
-                            : ""}
-                            </span>
-                    </div>
-                </div>
-                : "" }
-                {(this.state.showAdvancedView) ? 
-                <div className="container bg-light">
-                    <div className="row justify-content-md-center">
-                        <div className="col-md-12 text-center">
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label for="groupinstructions" className="col-md-4 text-left ml-3 my-auto">Instructions</label>
-                                <textarea 
-                                    className="form-control text-center" 
-                                    id="groupinstructions" 
-                                    name="groupinstructions" rows="4" cols="25"
-                                    value={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupInstructions"]}
-                                    onChange={(event)=>{ 
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupInstructions"] = event.target.value; 
-                                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
-                                                    }
-                                            } 
-                                /><br></br>
-                            </div> 
-                        </div> 
-                        <div className="form-group col-md-12  pl-0">
-                            { (this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["fromModal"] === true) 
-                            ? 
-                            <div className="form-group col-md-12 d-flex pl-3 ">
-                                <label for="groupsubgroup" className="col-md-4 text-left ml-3 my-auto">Sub Group</label>
-                                <div className="col-md-8 nopadding">
-                                    <Select
-                                        className="text-align-left select"
-                                        isClearable={true}
-                                        options={this.state.options}
-                                        onChange={(value) => {
-                                            if (value != null){
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"] == undefined)  {
-                                                    this.state.subGroupElements.push(value.value);
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"] = this.state.subGroupElements;
-                                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                                    console.log("Display Components", this.context.displayComponents);
-                                                }
-                                                else {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"].push(value.value)
-                                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                                    console.log("Display Components", this.context.displayComponents);
-                                                }
-                                                for(var i = 0; i < this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"].length; i++) {
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "textfield") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    }
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "TextArea") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    }
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Number") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "number", "field_index": `number-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    }
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Wysiwyg") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    }  
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Select") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "select", "field_index": `select-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    }  
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Button Group") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    }  
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Radio Button") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    }  
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Checkbox") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    }  
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "True/False") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    }                                     
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Image") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "image", "field_index": `image-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    } 
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Gallery") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    } 
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "File") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "file", "field_index": `file-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    }  
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Email") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "email", "field_index": `email-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    }  
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "oEmbed") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    } 
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Color Picker") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    }
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "DateTime Picker") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    }   
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Range") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "range", "field_index": `range-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    }  
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Password") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "password", "field_index": `password-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    }                                                      
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Link") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "link", "field_index": `link-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    }
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Post Object") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "postobject", "field_index": `postobject-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    } 
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Url") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "url", "field_index": `url-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    } 
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Relationship") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "relationship", "field_index": `relationship-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    } 
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Taxonomy") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    } 
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "User") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "user", "field_index": `user-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    }  
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Message") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "message", "field_index": `message-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    }  
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Repeater") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    }
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Group") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "group", "field_index": `group-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    }
-                                                }
-                                            }
-                                        }}
-                                    >
-                                    </Select>
-                                </div>
-                            </div>
-                            :
-                            <div className="form-group col-md-12 d-flex pl-3 ">
-                                <label for="groupsubgroup" className="col-md-4 text-left ml-3 my-auto">Sub Group</label>
-                                <div className="col-md-8 nopadding">
-                                    <Select
-                                        className="text-align-left select"
-                                        isClearable={true}
-                                        options={this.state.options}
-                                        onChange={(value) => {
-                                            if (value != null){
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"] == undefined)  {
-                                                    this.state.subGroupElements.push(value.value);
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"] = this.state.subGroupElements;
-                                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                                    console.log("Display Components", this.context.displayComponents);
-                                                }
-                                                else {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"].push(value.value)
-                                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                                    console.log("Display Components", this.context.displayComponents);
-                                                }
-                                                for(var i = 0; i < this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"].length; i++) {
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "textfield") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    }
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "TextArea") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    }
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Number") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "number", "field_index": `number-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    }
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Wysiwyg") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    }  
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Select") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "select", "field_index": `select-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    }  
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Button Group") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    }  
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Radio Button") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    }  
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Checkbox") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    }  
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "True/False") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    }                                     
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Image") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "image", "field_index": `image-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    } 
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Gallery") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    } 
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "File") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "file", "field_index": `file-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    }  
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Email") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "email", "field_index": `email-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    }  
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "oEmbed") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    } 
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Color Picker") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    }
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "DateTime Picker") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    }   
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Range") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "range", "field_index": `range-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    }  
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Password") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "password", "field_index": `password-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    }                                                      
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Link") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "link", "field_index": `link-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    }
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Post Object") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "postobject", "field_index": `postobject-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    } 
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Url") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "url", "field_index": `url-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    } 
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Relationship") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "relationship", "field_index": `relationship-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    } 
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Taxonomy") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    } 
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "User") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "user", "field_index": `user-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    }  
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Message") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "message", "field_index": `message-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    } 
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Repeater") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    }
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] === "Group") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"][i] = {"field_name": "group", "field_index": `group-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    } 
-                                                }
-                                            }
-                                        }}
-                                    >
-                                    </Select>
-                                </div>
-                            </div>}
-                            <br></br>
-                            
-                                { (this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"] !== undefined) && 
-                                    (this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"].length > 0) ? 
-                                                     
-                                        <DragDropContext onDragEnd={this.onDragEnd}>
-                                            <div className="col-md-12 nopadding d-flex">
-                                                <div className="col-md-12 nopadding">
-                                                    <Droppable droppableId="groupdroppable">
-                                                        {(provided, snapshot) => (
-                                                            <div
-                                                                className="col-md-12 w-100 h-100"
-                                                                ref={provided.innerRef}
-                                                                style={getListStyle1(snapshot.isDraggingOver)}>
-                                                                   
-                                                                    {this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGroupIndex]["groupSubGroups"].map((subGroupElement, index) => {
-                                                                    return(
-                                                                    <Draggable
-                                                                        key={subGroupElement.field_index}
-                                                                        draggableId={subGroupElement.field_index}
-                                                                        index={index}>
-                                                                        {(provided, snapshot) => (
-                                                                            <div
-                                                                                ref={provided.innerRef}
-                                                                                {...provided.draggableProps}
-                                                                                {...provided.dragHandleProps}
-                                                                                style={getItemStyle1(
-                                                                                    snapshot.isDragging,
-                                                                                    provided.draggableProps.style
-                                                                                )}>
-                                                                                {(subGroupElement.field_name === "textfield") ? <TextFieldComponent groupTextFieldIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType} /> : 
-                                                                                (subGroupElement.field_name === "textarea") ? <TextAreaComponent groupTextAreaIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType} /> : 
-                                                                                (subGroupElement.field_name === "number") ? <NumberComponent groupNumberIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType} /> : 
-                                                                                (subGroupElement.field_name === "range") ? <RangeComponent groupRangeIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType} /> :
-                                                                                (subGroupElement.field_name === "email") ? <EmailComponent groupEmailIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType} /> :
-                                                                                (subGroupElement.field_name === "url") ? <UrlComponent groupUrlIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType} /> :
-                                                                                (subGroupElement.field_name === "password") ? <PasswordComponent groupPasswordIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType} /> : 
-                                                                                (subGroupElement.field_name === "image") ? <ImageComponent groupImageIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
-                                                                                (subGroupElement.field_name === "gallery") ? <GalleryComponent groupGalleryIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType} /> :
-                                                                                (subGroupElement.field_name === "file") ? <FileComponent groupFileIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
-                                                                                (subGroupElement.field_name === "wysiwyg") ? <WysiwygComponent groupWysiwygIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
-                                                                                (subGroupElement.field_name === "oEmbed") ? <OembedComponent groupoEmbedIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
-                                                                                (subGroupElement.field_name === "select") ? <SelectComponent groupSelectIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
-                                                                                (subGroupElement.field_name === "checkbox") ? <CheckboxComponent groupCheckboxIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
-                                                                                (subGroupElement.field_name === "radiobutton") ? <RadioButtonComponent groupRadioButtonIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
-                                                                                (subGroupElement.field_name === "buttongroup") ? <ButtonGroupComponent groupButtonGroupIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
-                                                                                (subGroupElement.field_name === "truefalse") ? <TrueFalseComponent groupTrueFalseIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> :
-                                                                                (subGroupElement.field_name === "link") ? <LinkComponent groupLinkIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
-                                                                                (subGroupElement.field_name === "postobject") ? <PostObjectComponent groupPostObjectIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
-                                                                                (subGroupElement.field_name === "pagelink") ? <PageLinkComponent pageLinkIndex={index} pageType={this.props.pageType}/> : 
-                                                                                (subGroupElement.field_name === "relationship") ? <RelationshipComponent groupRelationshipIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
-                                                                                (subGroupElement.field_name === "taxonomy") ? <TaxonomyComponent groupTaxonomyIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
-                                                                                (subGroupElement.field_name === "user") ? <UserComponent groupUserIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
-                                                                                (subGroupElement.field_name === "googlemap") ? <GoogleMapComponent groupgoogleMapIndex={index} groupFieldIndex={this.props.groupFieldIndex}  pageType={this.props.pageType}/> :
-                                                                                (subGroupElement.field_name === "datepicker") ? <DatePickerComponent datePickerIndex={index} pageType={this.props.pageType}/> : 
-                                                                                (subGroupElement.field_name === "datetimepicker") ? <DateTimePickerComponent groupDateTimePickerIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> :
-                                                                                (subGroupElement.field_name === "timepicker") ? <TimePickerComponent timePickerIndex={index} pageType={this.props.pageType}/> :
-                                                                                (subGroupElement.field_name === "colorpicker") ? <ColorPickerComponent groupColorPickerIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
-                                                                                (subGroupElement.field_name === "message") ? <MessageComponent groupMessageIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
-                                                                                (subGroupElement.field_name === "accordion") ? <AccordionComponent accordionIndex={index} pageType={this.props.pageType}/> :
-                                                                                (subGroupElement.field_name === "tab") ? <TabComponent tabIndex={index} pageType={this.props.pageType}/> : 
-                                                                                (subGroupElement.field_name === "repeater") ? <RepeaterComponent groupRepeaterIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> :
-                                                                                (subGroupElement.field_name === "group") ? <GroupUnderGroupComponent groupGroupIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> :  
-                                                                                "" }
-
-                                                                            </div>
-                                                                        )}
-                                                                    </Draggable>
-                                                                    
-                                                                    ) } ) } 
-                                                                {provided.placeholder}
-                                                            </div>
-                                                        )}
-                                                    </Droppable> 
-                                                </div>
-                                            </div>                                           
-                                        </DragDropContext> 
-                                : "" }
-                                    
-                                                         
-                            
-                            <br></br>
-                        </div>           
-                        
-                    </div>
-                    
-                </div>
-                               
-                : "" } 
-            </div>
-            : 
-            (this.props.groupRepeaterIndex != undefined)
-            ?
-            <div className="row border rounded mx-auto my-auto" id="text">
-                <div className="col-md-10 float-left nopadding"
-                    style={{cursor: "pointer"}}
-                    onClick={(event)=>{ 
-                        if(this.state.showSmartView) {
-                            this.setState({showSmartView: false})
-                            this.setState({showAdvancedView: false})
-                        }
-                        else {
-                            this.setState({showSmartView: true})
-                        }
-                    }
-                }>
-                    <b><label className="nopadding" for="group"><i className="fa fa-users float-left ml-3 mr-3" aria-hidden="true"></i> Group: {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupLabel"] !== undefined) ? this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupLabel"] : ""}</label></b><br></br>
-                </div>
-                <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
-                    {(!this.state.showSmartView) ?
-                        <i class="fa fa-caret-down px-2"
-                            aria-hidden="true" 
-                            style={{cursor: "pointer"}}
-                            onClick={(event) => {
-                                                    this.setState({showSmartView: true});
-                                                }
-                                    }
-                        ></i> :
-                        (this.state.showSmartView) ?
-                        <i class="fa fa-caret-up px-2"
-                            aria-hidden="true" 
-                            style={{cursor: "pointer"}}
-                            onClick={(event) => {
-                                                this.setState({showSmartView: false, showAdvancedView: false});
-                                                }
-                                    }
-                        ></i>
-                    : "" }
-                    <i className="fa fa-times-circle px-2"   
-                        aria-hidden="true" 
-                        style={{cursor: "pointer"}}
-                        onClick={(event) => {
-                                                this.deleteCustomFields(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex].field_index, this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex].groupName);
-                                                this.context.displayComponents.splice(this.props.groupFieldIndex, 1); 
-                                                this.context.setDisplayComponents(this.context.displayComponents);
-                                            }
-                                }
-                    ></i>
-                    {/* <i className="fa fa-pencil-square fa-lg float-right px-2 py-2 mx-1 my-1" 
-                        aria-hidden="true" 
-                        onClick={(event) => { 
-                                            if(this.state.showCloseField) { 
-                                                this.setState({showCloseField: false}); 
-                                            } 
-                                            else { 
-                                                this.setState({showCloseField: true}); 
-                                            } 
-                                            (this.state.showGroupComponentFields) ? 
-                                                this.setState({showGroupComponentFields: false}) : 
-                                                this.setState({showGroupComponentFields: true})
-                                        }
-                                } 
-                    ></i> */}
-                    { !(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["fromModal"]) 
-                    ? 
-                    <i className="fa fa-clone px-2" 
-                    style={{cursor: "pointer"}}
-                    onClick={(event) => {
-                                            this.context.displayComponents.splice(this.props.groupFieldIndex, 0, {"field_name": "group"}); 
-                                            this.context.setDisplayComponents(this.context.displayComponents);
-                                        }
-                            }
-                    ></i>
-                    : ""
-                    }
-                    <i class="fa fa-arrows px-2" 
-                        style={{cursor:"pointer"}}
-                        aria-hidden="true"
-                    ></i>
-                </div>
-                <br></br>
-                {/* <input 
-                    className="form-control" 
-                    type="text" 
-                    id="group" 
-                    name="group" 
-                    style={{display: (this.state.showGroupComponentFields) ? "none" : "block"}} 
-                />
-                
-                {(this.state.showGroupComponentFields) ? */}
-                {(this.state.showSmartView) ?
-                <div className="container bg-light justify-content-md-center mt-3 pt-3">
-                    <div className="text-center ">
-                        <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto group_label" for="grouplabel">Field Label</label>
-                            <input 
-                                className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
-                                type="text" 
-                                id="grouplabel" 
-                                name="grouplabel"
-                                placeholder="Field Label"
-                                value={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupLabel"]} 
-                                onChange={(event) => { 
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupLabel"] = event.target.value; 
-                                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
-                                                    }
-                                        }
-                            /><br></br>
-                        </div>
-                        <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto group_label" for="groupname">Field Name</label>
-                            <input 
-                                className="form-control col-md-8 border-top-0 border-left-0 border-right-0"
-                                type="text" 
-                                id="groupname" 
-                                placeholder="Field Name"
-                                name="groupname" 
-                                value={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupName"]}
-                                onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupName"]);
-                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupName"] === "" || this.context.displayComponents[this.props.groupFieldIndex]["groupName"] === undefined) {
-                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupName"] = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupLabel"].toLowerCase().replace(/ /g,"_");
-                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                    }
-                                }}
-                                onChange={(event) => { 
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupName"] = event.target.value; 
-                                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
-                                                    }
-                                        }
-                            /><br></br>
-                        </div>
-                        <div className="form-group col-md-12 d-flex pl-0">
-                            <label className="col-md-4 text-left ml-3 my-auto group_label" for="grouprequired">Mandatory</label>
-                            <input 
-                                className="form-control" 
-                                type="checkbox" 
-                                id="grouprequired" 
-                                name="grouprequired"
-                                checked={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupRequired"]}
-                                onClick={(event)=>{ 
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupRequired"] = event.target.checked;
-                                                    this.context.setDisplayComponents(this.context.displayComponents); 
-                                                    console.log("Display Components", this.context.displayComponents); 
-                                                }
-                                        } 
-                            /><br></br>
-                        </div>
-                        <span>  
-                            {(!this.state.showAdvancedView) ?
-                                <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: true}); }}>&nbsp;<i className="fa fa-caret-down fa-lg my-1 pb-3"></i> &nbsp;&nbsp;&nbsp;Advanced</span>
-                            : (this.state.showAdvancedView) ?
-                            <span className="Advance_expand" onClick={(event)=>{ this.setState({showAdvancedView: false}); }}>&nbsp;<i className="fa fa-caret-up fa-lg my-1 pb-3"></i> &nbsp;&nbsp;&nbsp;Advanced</span>
-                            : ""}
-                            </span>
-                    </div>
-                </div>
-                : "" }
-                {(this.state.showAdvancedView) ? 
-                <div className="container bg-light">
-                    <div className="row justify-content-md-center">
-                        <div className="col-md-12 text-center">
-                            <div className="form-group col-md-12 d-flex pl-0">
-                                <label for="groupinstructions" className="col-md-4 text-left ml-3 my-auto">Instructions</label>
-                                <textarea 
-                                    className="form-control text-center" 
-                                    id="groupinstructions" 
-                                    name="groupinstructions" rows="4" cols="25"
-                                    value={this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupInstructions"]}
-                                    onChange={(event)=>{ 
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupInstructions"] = event.target.value; 
-                                                        this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
-                                                    }
-                                            } 
-                                /><br></br>
-                            </div> 
-                        </div> 
-                        <div className="form-group col-md-12  pl-0">
-                            { (this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["fromModal"] === true) 
-                            ? 
-                            <div className="form-group col-md-12 d-flex pl-3 ">
-                                <label for="groupsubgroup" className="col-md-4 text-left ml-3 my-auto">Sub Group</label>
-                                <div className="col-md-8 nopadding">
-                                    <Select
-                                        className="text-align-left select"
-                                        isClearable={true}
-                                        options={this.state.options}
-                                        onChange={(value) => {
-                                            if (value != null){
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"] == undefined)  {
-                                                    this.state.subGroupElements.push(value.value);
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"] = this.state.subGroupElements;
-                                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                                    console.log("Display Components", this.context.displayComponents);
-                                                }
-                                                else {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"].push(value.value)
-                                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                                    console.log("Display Components", this.context.displayComponents);
-                                                }
-                                                for(var i = 0; i < this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"].length; i++) {
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "textfield") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    }
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "TextArea") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    }
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Number") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][i] = {"field_name": "number", "field_index": `number-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    }
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Wysiwyg") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    }  
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Select") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "select", "field_index": `select-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    }  
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Button Group") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    }  
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Radio Button") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    }  
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Checkbox") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    }  
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "True/False") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    }                                     
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Image") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "image", "field_index": `image-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    } 
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Gallery") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    } 
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "File") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "file", "field_index": `file-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    }  
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Email") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "email", "field_index": `email-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    }  
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "oEmbed") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    } 
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Color Picker") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    }
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "DateTime Picker") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    }   
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Range") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "range", "field_index": `range-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    }  
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Password") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "password", "field_index": `password-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    }                                                      
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Link") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "link", "field_index": `link-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    }
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Post Object") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "postobject", "field_index": `postobject-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    } 
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Url") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "url", "field_index": `url-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    } 
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Relationship") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "relationship", "field_index": `relationship-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    } 
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Taxonomy") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    } 
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "User") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "user", "field_index": `user-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    }  
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Message") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "message", "field_index": `message-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    }  
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Repeater") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    }
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Group") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "group", "field_index": `group-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": true}
-                                                    }
-                                                }
-                                            }
-                                        }}
-                                    >
-                                    </Select>
-                                </div>
-                            </div>
-                            :
-                            <div className="form-group col-md-12 d-flex pl-3 ">
-                                <label for="groupsubgroup" className="col-md-4 text-left ml-3 my-auto">Sub Group</label>
-                                <div className="col-md-8 nopadding">
-                                    <Select
-                                        className="text-align-left select"
-                                        isClearable={true}
-                                        options={this.state.options}
-                                        onChange={(value) => {
-                                            if (value != null){
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"] == undefined)  {
-                                                    this.state.subGroupElements.push(value.value);
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"] = this.state.subGroupElements;
-                                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                                    console.log("Display Components", this.context.displayComponents);
-                                                }
-                                                else {
-                                                    this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"].push(value.value)
-                                                    this.context.setDisplayComponents(this.context.displayComponents);
-                                                    console.log("Display Components", this.context.displayComponents);
-                                                }
-                                                for(var i = 0; i < this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"].length; i++) {
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "textfield") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    }
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "TextArea") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    }
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Number") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "number", "field_index": `number-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    }
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Wysiwyg") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    }  
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Select") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "select", "field_index": `select-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    }  
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Button Group") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    }  
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Radio Button") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    }  
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Checkbox") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    }  
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "True/False") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    }                                     
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Image") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "image", "field_index": `image-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    } 
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Gallery") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    } 
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "File") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "file", "field_index": `file-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    }  
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Email") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "email", "field_index": `email-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    }  
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "oEmbed") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    } 
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Color Picker") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    }
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "DateTime Picker") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    }   
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Range") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "range", "field_index": `range-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    }  
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Password") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "password", "field_index": `password-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    }                                                      
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Link") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "link", "field_index": `link-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    }
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Post Object") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "postobject", "field_index": `postobject-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    } 
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Url") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "url", "field_index": `url-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    } 
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Relationship") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "relationship", "field_index": `relationship-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    } 
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Taxonomy") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    } 
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "User") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "user", "field_index": `user-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    }  
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Message") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "message", "field_index": `message-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    } 
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Repeater") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    }
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] === "Group") {
-                                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"][i] = {"field_name": "group", "field_index": `group-${this.makeid(5)}`,"cloneIndex": 0,"flagclone": false}
-                                                    } 
-                                                }
-                                            }
-                                        }}
-                                    >
-                                    </Select>
-                                </div>
-                            </div>}
-                            <br></br>
-                            
-                                { (this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"] !== undefined) && 
-                                    (this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"].length > 0) ? 
-                                                     
-                                        <DragDropContext onDragEnd={this.onDragEnd}>
-                                            <div className="col-md-12 nopadding d-flex">
-                                                <div className="col-md-12 nopadding">
-                                                    <Droppable droppableId="groupdroppable">
-                                                        {(provided, snapshot) => (
-                                                            <div
-                                                                className="col-md-12 w-100 h-100"
-                                                                ref={provided.innerRef}
-                                                                style={getListStyle1(snapshot.isDraggingOver)}>
-                                                                   
-                                                                    {this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRepeaterIndex]["groupSubGroups"].map((subGroupElement, index) => {
-                                                                    return(
-                                                                    <Draggable
-                                                                        key={subGroupElement.field_index}
-                                                                        draggableId={subGroupElement.field_index}
-                                                                        index={index}>
-                                                                        {(provided, snapshot) => (
-                                                                            <div
-                                                                                ref={provided.innerRef}
-                                                                                {...provided.draggableProps}
-                                                                                {...provided.dragHandleProps}
-                                                                                style={getItemStyle1(
-                                                                                    snapshot.isDragging,
-                                                                                    provided.draggableProps.style
-                                                                                )}>
-                                                                                {(subGroupElement.field_name === "textfield") ? <TextFieldComponent groupTextFieldIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType} /> : 
-                                                                                (subGroupElement.field_name === "textarea") ? <TextAreaComponent groupTextAreaIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType} /> : 
-                                                                                (subGroupElement.field_name === "number") ? <NumberComponent groupNumberIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType} /> : 
-                                                                                (subGroupElement.field_name === "range") ? <RangeComponent groupRangeIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType} /> :
-                                                                                (subGroupElement.field_name === "email") ? <EmailComponent groupEmailIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType} /> :
-                                                                                (subGroupElement.field_name === "url") ? <UrlComponent groupUrlIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType} /> :
-                                                                                (subGroupElement.field_name === "password") ? <PasswordComponent groupPasswordIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType} /> : 
-                                                                                (subGroupElement.field_name === "image") ? <ImageComponent groupImageIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
-                                                                                (subGroupElement.field_name === "gallery") ? <GalleryComponent groupGalleryIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType} /> :
-                                                                                (subGroupElement.field_name === "file") ? <FileComponent groupFileIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
-                                                                                (subGroupElement.field_name === "wysiwyg") ? <WysiwygComponent groupWysiwygIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
-                                                                                (subGroupElement.field_name === "oEmbed") ? <OembedComponent groupoEmbedIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
-                                                                                (subGroupElement.field_name === "select") ? <SelectComponent groupSelectIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
-                                                                                (subGroupElement.field_name === "checkbox") ? <CheckboxComponent groupCheckboxIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
-                                                                                (subGroupElement.field_name === "radiobutton") ? <RadioButtonComponent groupRadioButtonIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
-                                                                                (subGroupElement.field_name === "buttongroup") ? <ButtonGroupComponent groupButtonGroupIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
-                                                                                (subGroupElement.field_name === "truefalse") ? <TrueFalseComponent groupTrueFalseIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> :
-                                                                                (subGroupElement.field_name === "link") ? <LinkComponent groupLinkIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
-                                                                                (subGroupElement.field_name === "postobject") ? <PostObjectComponent groupPostObjectIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
-                                                                                (subGroupElement.field_name === "pagelink") ? <PageLinkComponent pageLinkIndex={index} pageType={this.props.pageType}/> : 
-                                                                                (subGroupElement.field_name === "relationship") ? <RelationshipComponent groupRelationshipIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
-                                                                                (subGroupElement.field_name === "taxonomy") ? <TaxonomyComponent groupTaxonomyIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
-                                                                                (subGroupElement.field_name === "user") ? <UserComponent groupUserIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
-                                                                                (subGroupElement.field_name === "googlemap") ? <GoogleMapComponent groupgoogleMapIndex={index} groupFieldIndex={this.props.groupFieldIndex}  pageType={this.props.pageType}/> :
-                                                                                (subGroupElement.field_name === "datepicker") ? <DatePickerComponent datePickerIndex={index} pageType={this.props.pageType}/> : 
-                                                                                (subGroupElement.field_name === "datetimepicker") ? <DateTimePickerComponent groupDateTimePickerIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> :
-                                                                                (subGroupElement.field_name === "timepicker") ? <TimePickerComponent timePickerIndex={index} pageType={this.props.pageType}/> :
-                                                                                (subGroupElement.field_name === "colorpicker") ? <ColorPickerComponent groupColorPickerIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
-                                                                                (subGroupElement.field_name === "message") ? <MessageComponent groupMessageIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> : 
-                                                                                (subGroupElement.field_name === "accordion") ? <AccordionComponent accordionIndex={index} pageType={this.props.pageType}/> :
-                                                                                (subGroupElement.field_name === "tab") ? <TabComponent tabIndex={index} pageType={this.props.pageType}/> : 
-                                                                                (subGroupElement.field_name === "repeater") ? <RepeaterComponent groupRepeaterIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> :
-                                                                                (subGroupElement.field_name === "group") ? <GroupUnderGroupComponent groupGroupIndex={index} groupFieldIndex={this.props.groupFieldIndex} pageType={this.props.pageType}/> :  
-                                                                                "" }
-
-                                                                            </div>
-                                                                        )}
-                                                                    </Draggable>
-                                                                    
-                                                                    ) } ) } 
-                                                                {provided.placeholder}
-                                                            </div>
-                                                        )}
-                                                    </Droppable> 
-                                                </div>
-                                            </div>                                           
-                                        </DragDropContext> 
-                                : "" }
-                                    
-                                                         
-                            
-                            <br></br>
-                        </div>           
-                        
-                    </div>
-                    
-                </div>
-                               
-                : "" } 
-            </div>
-            : ""
-        );
+        )
     }
 }
                             {/* <div className="form-group col-md-12 d-flex pl-0">
@@ -2164,7 +1054,6 @@ export default class GroupComponent extends Component {
                                                                 this.context.displayComponents[this.props.groupFieldIndex]["radiobuttonLayoutRow"] = false; 
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                                             }
-                                                            console.log("Display Components", this.context.displayComponents); 
                                                         }
                                                 }
                                     />
@@ -2183,7 +1072,6 @@ export default class GroupComponent extends Component {
                                                             this.context.displayComponents[this.props.groupFieldIndex]["radiobuttonGroupBlock"] = false; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
                                                         }
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 />
@@ -2202,7 +1090,6 @@ export default class GroupComponent extends Component {
                                                             this.context.displayComponents[this.props.groupFieldIndex]["radiobuttonGroupTable"] = false; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
                                                         }
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 />
@@ -2233,7 +1120,6 @@ export default class GroupComponent extends Component {
                                         value={this.context.displayComponents[this.props.groupFieldIndex]["groupConditionalLogic"]}
                                         onClick={(event)=>{
                                                             this.context.displayComponents[this.props.groupFieldIndex]["groupConditionalLogic"] = event.target.checked;  
-                                                            console.log("Display Components", this.context.displayComponents);
                                                             if(event.target.checked) { 
                                                                 this.setState({toggleDisplay: "yes"}); 
                                                             } 
@@ -2266,7 +1152,6 @@ export default class GroupComponent extends Component {
                                                                     {"id": this.context.displayComponents[this.props.groupFieldIndex]["groupWrapperAttributesId"]}
                                                                 ]
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
                                         >
@@ -2289,7 +1174,6 @@ export default class GroupComponent extends Component {
                                                                     {"id": this.context.displayComponents[this.props.groupFieldIndex]["groupWrapperAttributesId"]}
                                                                 ]
                                                                 this.context.setDisplayComponents(this.context.displayComponents); 
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
                                         >
@@ -2311,7 +1195,6 @@ export default class GroupComponent extends Component {
                                                                     {"id": this.context.displayComponents[this.props.groupFieldIndex]["groupWrapperAttributesId"]}
                                                                 ]
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                     }
                                         >
@@ -2471,7 +1354,6 @@ export default class GroupComponent extends Component {
                                                                         (component.field_name === "message") ? <MessageComponent messageIndex={index}/> : 
                                                                         (component.field_name === "accordion") ? <AccordionComponent accordionIndex={index}/> :
                                                                         (component.field_name === "tab") ? <TabComponent tabIndex={index}/> : 
-                                                                        (component.field_name === "repeater") ? <RepeaterComponent repeaterFieldIndex={index}/> : 
                                                                         "" }
 
                                                                     </div>

@@ -98,7 +98,6 @@ export default class SelectComponent extends Component {
                         data: formData,
                         config: { headers: { 'Content-Type': 'multipart/form-data' } }
                     });
-                    console.log("Delete Field Response", response);
                 }        
                 catch(e) {
                     console.log("Exception", e);
@@ -133,7 +132,6 @@ export default class SelectComponent extends Component {
                     data: formData,
                     config: { headers: { 'Content-Type': 'multipart/form-data' } }
                 });
-                console.log("Delete Field Response", response);
             }        
             catch(e) {
                 console.log("Exception", e);
@@ -166,7 +164,6 @@ export default class SelectComponent extends Component {
                     data: formData,
                     config: { headers: { 'Content-Type': 'multipart/form-data' } }
                 });
-                console.log("Delete Field Response", response);
             }        
             catch(e) {
                 console.log("Exception", e);
@@ -314,7 +311,6 @@ export default class SelectComponent extends Component {
                                         onChange={(event) =>    {
                                                                     this.context.displayComponents[this.props.selectIndex]["selectLabel"] = event.target.value;
                                                                     this.context.setDisplayComponents(this.context.displayComponents); 
-                                                                    console.log("Display Components", this.context.displayComponents); 
                                                                 }
                                                 }
                                 />
@@ -330,7 +326,6 @@ export default class SelectComponent extends Component {
                                         placeholder="Field Name"
                                         value={ this.context.displayComponents[this.props.selectIndex]["selectName"] } 
                                         onClick = {(event) => {
-                                            console.log("Text Name", this.context.displayComponents[this.props.selectIndex]["selectName"]);
                                             if(this.context.displayComponents[this.props.selectIndex]["selectName"] === "" || this.context.displayComponents[this.props.selectIndex]["selectName"] === undefined) {
                                                 this.context.displayComponents[this.props.selectIndex]["selectName"] = this.context.displayComponents[this.props.selectIndex]["selectLabel"].toLowerCase().replace(/ /g,"_");
                                                 this.context.setDisplayComponents(this.context.displayComponents);
@@ -339,7 +334,6 @@ export default class SelectComponent extends Component {
                                         onChange={(event) =>    {
                                                                     this.context.displayComponents[this.props.selectIndex]["selectName"] = event.target.value;
                                                                     this.context.setDisplayComponents(this.context.displayComponents);  
-                                                                    console.log("Display Components", this.context.displayComponents); 
                                                                 }
                                                 }
                                 />
@@ -356,7 +350,6 @@ export default class SelectComponent extends Component {
                                         onClick={(event)=>  { 
                                                                 this.context.displayComponents[this.props.selectIndex]["selectRequired"] = event.target.checked;
                                                                 this.context.setDisplayComponents(this.context.displayComponents); 
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                 } 
                                 />
@@ -388,7 +381,6 @@ export default class SelectComponent extends Component {
                                                 onChange={(event)=>  { 
                                                                         this.context.displayComponents[this.props.selectIndex]["selectInstructions"] = event.target.value;
                                                                         this.context.setDisplayComponents(this.context.displayComponents); 
-                                                                        console.log("Display Components", this.context.displayComponents); 
                                                                     }
                                                         } 
                                     />
@@ -405,7 +397,6 @@ export default class SelectComponent extends Component {
                                                 onChange={(event)=> {   
                                                                         this.context.displayComponents[this.props.selectIndex]["selectChoices"] = event.target.value
                                                                         this.context.setDisplayComponents(this.context.displayComponents); 
-                                                                        console.log("Display Components", this.context.displayComponents);
                                                                     }
                                                         }
                                     />
@@ -420,7 +411,6 @@ export default class SelectComponent extends Component {
                                                 onChange={(event)=> {
                                                                         this.context.displayComponents[this.props.selectIndex]["selectDefaultValue"] = event.target.value; 
                                                                         this.context.setDisplayComponents(this.context.displayComponents); 
-                                                                        console.log("Display Components", this.context.displayComponents);                                                                    
                                                                     }
                                                         }
                                     />
@@ -475,7 +465,6 @@ export default class SelectComponent extends Component {
                                                     checked={ this.context.displayComponents[this.props.selectIndex]["selectStylisedUI"] } 
                                                     onClick={(event)=>  {
                                                                             this.context.displayComponents[this.props.selectIndex]["selectStylisedUI"] = event.target.checked;
-                                                                            console.log("Display Components", this.context.displayComponents); 
                                                                             if(event.target.checked) {
                                                                                 this.setState({stylisedUI: "yes"});                                                                         
                                                                             } 
@@ -606,7 +595,6 @@ export default class SelectComponent extends Component {
                                                                                 {"id": this.context.displayComponents[this.props.selectIndex]["selectWrapperAttributesId"]}
                                                                             ]
                                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                                            console.log("Display Components", this.context.displayComponents);
                                                                         }
                                                             }
                                                 />
@@ -628,7 +616,6 @@ export default class SelectComponent extends Component {
                                                                                 {"id": this.context.displayComponents[this.props.selectIndex]["selectWrapperAttributesId"]}
                                                                             ]
                                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                                            console.log("Display Components", this.context.displayComponents);
                                                                         }
                                                             }
                                                 />
@@ -649,7 +636,6 @@ export default class SelectComponent extends Component {
                                                                                 {"id": this.context.displayComponents[this.props.selectIndex]["selectWrapperAttributesId"]}
                                                                             ]
                                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                                            console.log("Display Components", this.context.displayComponents);
                                                                         }
                                                             }
                                                 />
@@ -781,7 +767,6 @@ export default class SelectComponent extends Component {
                                         onChange={(event) =>    {
                                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectLabel"] = event.target.value;
                                                                     this.context.setDisplayComponents(this.context.displayComponents); 
-                                                                    console.log("Display Components", this.context.displayComponents); 
                                                                 }
                                                 }
                                 />
@@ -797,7 +782,6 @@ export default class SelectComponent extends Component {
                                         placeholder="Field Name"
                                         value={ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectName"] } 
                                         onClick = {(event) => {
-                                            console.log("Text Name", this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectName"]);
                                             if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectName"] === "" || this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectName"] === undefined) {
                                                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectName"] = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectLabel"].toLowerCase().replace(/ /g,"_");
                                                 this.context.setDisplayComponents(this.context.displayComponents);
@@ -806,7 +790,6 @@ export default class SelectComponent extends Component {
                                         onChange={(event) =>    {
                                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectName"] = event.target.value;
                                                                     this.context.setDisplayComponents(this.context.displayComponents);  
-                                                                    console.log("Display Components", this.context.displayComponents); 
                                                                 }
                                                 }
                                 />
@@ -823,7 +806,6 @@ export default class SelectComponent extends Component {
                                         onClick={(event)=>  { 
                                                                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectRequired"] = event.target.checked;
                                                                 this.context.setDisplayComponents(this.context.displayComponents); 
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                 } 
                                 />
@@ -855,7 +837,6 @@ export default class SelectComponent extends Component {
                                                 onChange={(event)=>  { 
                                                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectInstructions"] = event.target.value;
                                                                         this.context.setDisplayComponents(this.context.displayComponents); 
-                                                                        console.log("Display Components", this.context.displayComponents); 
                                                                     }
                                                         } 
                                     />
@@ -886,7 +867,6 @@ export default class SelectComponent extends Component {
                                                 onChange={(event)=> {
                                                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex]["selectDefaultValue"] = event.target.value; 
                                                                         this.context.setDisplayComponents(this.context.displayComponents); 
-                                                                        console.log("Display Components", this.context.displayComponents);                                                                    
                                                                     }
                                                         }
                                     />
@@ -1099,7 +1079,6 @@ export default class SelectComponent extends Component {
                                         onChange={(event) =>    {
                                                                     this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterSelectIndex]["selectLabel"] = event.target.value;
                                                                     this.context.setDisplayComponents(this.context.displayComponents); 
-                                                                    console.log("Display Components", this.context.displayComponents); 
                                                                 }
                                                 }
                                 />
@@ -1115,7 +1094,6 @@ export default class SelectComponent extends Component {
                                         placeholder="Field Name"
                                         value={ this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterSelectIndex]["selectName"] } 
                                         onClick = {(event) => {
-                                            console.log("Text Name", this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterSelectIndex]["selectName"]);
                                             if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterSelectIndex]["selectName"] === "" || this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterSelectIndex]["selectName"] === undefined) {
                                                 this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterSelectIndex]["selectName"] = this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterSelectIndex]["selectLabel"].toLowerCase().replace(/ /g,"_");
                                                 this.context.setDisplayComponents(this.context.displayComponents);
@@ -1124,7 +1102,6 @@ export default class SelectComponent extends Component {
                                         onChange={(event) =>    {
                                                                     this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterSelectIndex]["selectName"] = event.target.value;
                                                                     this.context.setDisplayComponents(this.context.displayComponents);  
-                                                                    console.log("Display Components", this.context.displayComponents); 
                                                                 }
                                                 }
                                 />
@@ -1141,7 +1118,6 @@ export default class SelectComponent extends Component {
                                         onClick={(event)=>  { 
                                                                 this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterSelectIndex]["selectRequired"] = event.target.checked;
                                                                 this.context.setDisplayComponents(this.context.displayComponents); 
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                 } 
                                 />
@@ -1173,7 +1149,6 @@ export default class SelectComponent extends Component {
                                                 onChange={(event)=>  { 
                                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterSelectIndex]["selectInstructions"] = event.target.value;
                                                                         this.context.setDisplayComponents(this.context.displayComponents); 
-                                                                        console.log("Display Components", this.context.displayComponents); 
                                                                     }
                                                         } 
                                     />
@@ -1190,7 +1165,6 @@ export default class SelectComponent extends Component {
                                                 onChange={(event)=> {   
                                                                         this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterSelectIndex]["selectChoices"] = event.target.value
                                                                         this.context.setDisplayComponents(this.context.displayComponents); 
-                                                                        console.log("Display Components", this.context.displayComponents);
                                                                     }
                                                         }
                                     />

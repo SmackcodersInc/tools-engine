@@ -19,7 +19,6 @@ export default class TrueFalseComponent extends Component {
     }
 
     render() {
-        {console.log("Inside true/false Field")}
 
         return(
             (this.state.trueFalseFieldData.field_pagetype === "post") ?

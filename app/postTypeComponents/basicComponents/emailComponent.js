@@ -36,8 +36,6 @@ export default class EmailComponent extends Component {
     }
 
     render() {
-        {console.log("Inside Email Field");
-        console.log(this.state.emailFieldData);}
         return(
             (this.state.emailFieldData.field_pagetype === "post") ?
             <div className="tools-engine mb-3" id="email">

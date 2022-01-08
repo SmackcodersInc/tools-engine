@@ -38,7 +38,6 @@ export default class OembedComponent extends Component {
                     data: formData,
                     config: { headers: { 'Content-Type': 'multipart/form-data' } }
                 });
-                console.log("Delete Field Response", response);
             }        
             catch(e) {
                 console.log("Exception", e);
@@ -144,7 +143,6 @@ export default class OembedComponent extends Component {
                                 onChange={(event) => {
                                                         this.context.displayGroupComponents[this.props.oEmbedIndex]["oEmbedLabel"] = event.target.value; 
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -159,7 +157,6 @@ export default class OembedComponent extends Component {
                                 placeholder="Field Name"
                                 value={this.context.displayGroupComponents[this.props.oEmbedIndex]["oEmbedName"]}
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayGroupComponents[this.props.oEmbedIndex]["oEmbedName"]);
                                     if(this.context.displayGroupComponents[this.props.oEmbedIndex]["oEmbedName"] === "" || this.context.displayGroupComponents[this.props.oEmbedIndex]["oEmbedName"] === undefined) {
                                         this.context.displayGroupComponents[this.props.oEmbedIndex]["oEmbedName"] = this.context.displayGroupComponents[this.props.oEmbedIndex]["oEmbedLabel"].toLowerCase().replace(/ /g,"_");
                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
@@ -168,7 +165,6 @@ export default class OembedComponent extends Component {
                                 onChange={(event) => {
                                                         this.context.displayGroupComponents[this.props.oEmbedIndex]["oEmbedName"] = event.target.value; 
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                        console.log("Display Components", this.context.displayGroupComponents);
                                                     }
                                         }
                             /><br></br>
@@ -184,7 +180,6 @@ export default class OembedComponent extends Component {
                                 onClick={(event)=>{ 
                                                     this.context.displayGroupComponents[this.props.oEmbedIndex]["oEmbedRequired"] = event.target.checked; 
                                                     this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                    console.log("Display Components", this.context.displayGroupComponents); 
                                                 }
                                         } 
                             /><br></br>
@@ -213,7 +208,6 @@ export default class OembedComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayGroupComponents[this.props.oEmbedIndex]["oembedInstructions"] = event.target.value; 
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                             } 
                                 /><br></br>
@@ -236,7 +230,6 @@ export default class OembedComponent extends Component {
                                                                     {"height": this.context.displayGroupComponents[this.props.oEmbedIndex]["embedHeight"]},
                                                                 ]
                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                                                                console.log("Display Components", this.context.displayGroupComponents);
                                                             }
                                                     }
                                         >
@@ -258,7 +251,6 @@ export default class OembedComponent extends Component {
                                                                     {"height": this.context.displayGroupComponents[this.props.oEmbedIndex]["embedHeight"]},
                                                                 ]
                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                console.log("Display Components", this.context.displayGroupComponents);
                                                             }
                                                     }
                                         >
@@ -278,7 +270,6 @@ export default class OembedComponent extends Component {
                                         value={this.context.displayGroupComponents[this.props.oEmbedIndex]["oembedConditionalLogic"]}
                                         onClick={(event)=>{
                                                             this.context.displayGroupComponents[this.props.oEmbedIndex]["oembedConditionalLogic"] = event.target.checked;  
-                                                            console.log("Display Components", this.context.displayGroupComponents);
                                                             if(event.target.checked) { 
                                                                 this.setState({toggleDisplay: "yes"}); 
                                                             } 
@@ -306,7 +297,6 @@ export default class OembedComponent extends Component {
                                             onChange={(event)=>{ 
                                                                 this.context.displayGroupComponents[this.props.oEmbedIndex]["oembedWrapperAttributesWidth"] =event.target.value; 
                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                console.log("Display Components", this.context.displayGroupComponents);
                                                             }
                                                     }
                                         >
@@ -324,7 +314,6 @@ export default class OembedComponent extends Component {
                                             onChange={(event)=>{ 
                                                                 this.context.displayGroupComponents[this.props.oEmbedIndex]["oembedWrapperAttributesClass"] = event.target.value; 
                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                console.log("Display Components", this.context.displayGroupComponents);
                                                             }
                                                     }
                                         >
@@ -341,7 +330,6 @@ export default class OembedComponent extends Component {
                                             onChange={(event)=>{ 
                                                                 this.context.displayGroupComponents[this.props.oEmbedIndex]["oembedWrapperAttributesId"] =event.target.value; 
                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                console.log("Display Components", this.context.displayGroupComponents);
                                                             }
                                                     }
                                         >

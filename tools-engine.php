@@ -176,7 +176,6 @@ function remove_row_actions( $actions, $post )
 				
 				function theFunction(postIds){
 					jQuery(document).ready(function($){
-						//console.log('id', postIds);
 	
 						$.ajax({
 							type: "POST",

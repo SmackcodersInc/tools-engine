@@ -170,7 +170,6 @@ class SmackFieldFile1
 						},
 					});
 					custom_uploader.on('select', function() {
-						console.log(custom_uploader.state().get('selection').toJSON());
 						attachment = custom_uploader.state().get('selection').first().toJSON();
 						
 						$('#'+fileTitleId+' ').text(attachment.title);

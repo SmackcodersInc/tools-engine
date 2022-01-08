@@ -38,7 +38,6 @@ export default class AccordionComponent extends Component {
                         data: formData,
                         config: { headers: { 'Content-Type': 'multipart/form-data' } }
                     });
-                    console.log("Delete Field Response", response);
                 }        
                 catch(e) {
                     console.log("Exception", e);
@@ -147,7 +146,6 @@ export default class AccordionComponent extends Component {
                                 onChange={(event) => { 
                                                         this.context.displayComponents[this.props.accordionIndex]["accordionLabel"] = event.target.value;
                                                         this.context.setDisplayComponents(this.context.displayComponents); 
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -162,7 +160,6 @@ export default class AccordionComponent extends Component {
                                 name="accordionname" 
                                 value={this.context.displayComponents[this.props.accordionIndex]["accordionName"]}
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayComponents[this.props.accordionIndex]["accordionName"]);
                                     if(this.context.displayComponents[this.props.accordionIndex]["accordionName"] === "" || this.context.displayComponents[this.props.accordionIndex]["accordionName"] === undefined) {
                                         this.context.displayComponents[this.props.accordionIndex]["accordionName"] = this.context.displayComponents[this.props.accordionIndex]["accordionLabel"].toLowerCase().replace(/ /g,"_");
                                         this.context.setDisplayComponents(this.context.displayComponents);
@@ -171,7 +168,6 @@ export default class AccordionComponent extends Component {
                                 onChange={(event) => { 
                                                         this.context.displayComponents[this.props.accordionIndex]["accordionName"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -187,7 +183,6 @@ export default class AccordionComponent extends Component {
                                 onClick={(event)=>{ 
                                                     this.context.displayComponents[this.props.accordionIndex]["accordionRequired"] = event.target.checked; 
                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                    console.log("Display Components", this.context.displayComponents); 
                                                 }
                                         } 
                             /><br></br>
@@ -216,7 +211,6 @@ export default class AccordionComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayComponents[this.props.accordionIndex]["accordionInstructions"] = event.target.value; 
                                                         this.context.setDisplayComponents(this.context.displayComponents);
-                                                        console.log("Display Components", this.context.displayComponents); 
                                                     }
                                             } 
                                 /><br></br>
@@ -232,7 +226,6 @@ export default class AccordionComponent extends Component {
                                             value={this.context.displayComponents[this.props.accordionIndex]["accordionOpen"]}
                                             onClick={(event)=>{
                                                                 this.context.displayComponents[this.props.accordionIndex]["accordionOpen"] = event.target.checked;  
-                                                                console.log("Display Components", this.context.displayComponents);
                                                                 if(event.target.checked) { 
                                                                     this.setState({toggleDisplay: "Yes"}); 
                                                                 } 
@@ -257,7 +250,6 @@ export default class AccordionComponent extends Component {
                                             value={this.context.displayComponents[this.props.accordionIndex]["accordionMultiExpand"]}
                                             onClick={(event)=>{
                                                                 this.context.displayComponents[this.props.accordionIndex]["accordionMultiExpand"] = event.target.checked;  
-                                                                console.log("Display Components", this.context.displayComponents);
                                                                 if(event.target.checked) { 
                                                                     this.setState({toggleDisplay: "Yes"}); 
                                                                 } 
@@ -282,7 +274,6 @@ export default class AccordionComponent extends Component {
                                             value={this.context.displayComponents[this.props.accordionIndex]["accordionEndPoint"]}
                                             onClick={(event)=>{
                                                                 this.context.displayComponents[this.props.accordionIndex]["accordionEndPoint"] = event.target.checked;  
-                                                                console.log("Display Components", this.context.displayComponents);
                                                                 if(event.target.checked) { 
                                                                     this.setState({toggleDisplay: "Yes"});
                                                                 } 
@@ -307,7 +298,6 @@ export default class AccordionComponent extends Component {
                                             value={this.context.displayComponents[this.props.accordionIndex]["accordionConditionalLogic"]}
                                             onClick={(event)=>{
                                                                 this.context.displayComponents[this.props.accordionIndex]["accordionConditionalLogic"] = event.target.checked;  
-                                                                console.log("Display Components", this.context.displayComponents);
                                                                 if(event.target.checked) { 
                                                                     this.setState({toggleDisplay: "yes"});
                                                                 } 

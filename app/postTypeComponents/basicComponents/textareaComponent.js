@@ -19,7 +19,6 @@ export default class TextAreaComponent extends Component {
     }
 
     render() {
-        {console.log("Inside Textarea Field", this.state.textareaFieldData)}
         return(
             (this.state.textareaFieldData.field_pagetype ==="post") ?
             <div className="tools-engine mb-3" id="textarea">

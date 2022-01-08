@@ -66,10 +66,6 @@ const reorder = (list, startIndex, endIndex) => {
  * Moves an item from one list to another list.
  */
 const move = (source, destination, droppableSource, droppableDestination) => {
-    console.log("Source", source);
-    console.log("Destination", destination);
-    console.log("Droppable Source", droppableSource);
-    console.log("Droppable Destination", droppableDestination);
     const sourceClone = Array.from(source);
     const destClone = Array.from(destination);
     const [removed] = sourceClone.splice(droppableSource.index, 1);
@@ -143,10 +139,6 @@ export default class ModalComponent extends Component {
             this.handleCloseModal = this.handleCloseModal.bind(this);
     }
 
-    componentDidMount() {
-        console.log("Group ID", this.state.groupId);
-    }
-
     id2List = {
         droppable: 'items',
         droppable2: 'selected'
@@ -166,11 +158,6 @@ export default class ModalComponent extends Component {
 
     onDragEnd = result => {
         const { source, destination, draggableId } = result;
-        console.log("Result", result);
-        console.log("Source Droppable Id", source.droppableId);
-        console.log("Destination Droppable Id", destination.droppableId);
-
-                  
 
         // dropped outside the list
         if (!destination) {
@@ -208,63 +195,51 @@ export default class ModalComponent extends Component {
                     if(result.draggableId === "Text") {
                         this.context.displayComponents.push({"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}`});
                         this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents);          
                     }
                     if(result.draggableId === "TextArea") {
                         this.context.displayComponents.push({"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}`});
                         this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
                     }
                     if(result.draggableId === "Number") {
                         this.context.displayComponents.push({"field_name": "number", "field_index": `number-${this.makeid(5)}`});
                         this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);  
                     }
                     if(result.draggableId === "Range") {
                         this.context.displayComponents.push({"field_name": "range", "field_index": `range-${this.makeid(5)}`});
                         this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
                     }
                     if(result.draggableId === "Email") {
                         this.context.displayComponents.push({"field_name": "email", "field_index": `email-${this.makeid(5)}`});
                         this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
                     }
                     if(result.draggableId === "Url") {
                         this.context.displayComponents.push({"field_name": "url", "field_index": `url-${this.makeid(5)}`});
                         this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);  
                     }
                     if(result.draggableId === "Password") {
                         this.context.displayComponents.push({"field_name": "password", "field_index": `password-${this.makeid(5)}`});
                         this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
                     }
                     if(result.draggableId === "Image") {
                         this.context.displayComponents.push({"field_name": "image", "field_index": `image-${this.makeid(5)}`});
                         this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
                     }
                     if(result.draggableId === "Gallery") {
                         this.context.displayComponents.push({"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}`});
                         this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
                     }
                     if(result.draggableId === "File") {
                         this.context.displayComponents.push({"field_name": "file", "field_index": `file-${this.makeid(5)}`});
                         this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
                     }
                     // if(result.draggableId === "Wysiwyg Editor") {
                     if(result.draggableId === "Wysiwyg") {
                         this.context.displayComponents.push({"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`});
                         this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
                     }
                     if(result.draggableId === "oEmbed") {
                         this.context.displayComponents.push({"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}`});
                         this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
                     }
                     if(result.draggableId === "Select") {
                         this.context.displayComponents.push({"field_name": "select", "field_index": `select-${this.makeid(5)}`});
@@ -273,12 +248,10 @@ export default class ModalComponent extends Component {
                     if(result.draggableId === "Checkbox") {
                         this.context.displayComponents.push({"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}`});
                         this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
                     }
                     if(result.draggableId === "Radio Button") {
                         this.context.displayComponents.push({"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}`});
                         this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
                     }
                     if(result.draggableId === "Button Group") {
                         this.context.displayComponents.push({"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}`});
@@ -287,32 +260,26 @@ export default class ModalComponent extends Component {
                     if(result.draggableId === "True/False") {
                         this.context.displayComponents.push({"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}`});
                         this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
                     }
                     if(result.draggableId === "Link") {
                         this.context.displayComponents.push({"field_name": "link", "field_index": `link-${this.makeid(5)}`});
                         this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
                     }
                     if(result.draggableId === "Post Object") {
                         this.context.displayComponents.push({"field_name": "postobject", "field_index": `postobject-${this.makeid(5)}`});
                         this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
                     }
                     if(result.draggableId === "Page Link") {
                         this.context.displayComponents.push({"field_name": "pagelink", "field_index": `pagelink-${this.makeid(5)}`});
                         this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
                     }
                     if(result.draggableId === "Relationship") {
                         this.context.displayComponents.push({"field_name": "relationship", "field_index": `relationship-${this.makeid(5)}`});
                         this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
                     }
                     if(result.draggableId === "Taxonomy") {
                         this.context.displayComponents.push({"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}`});
                         this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
                     }
                     if(result.draggableId === "User") {
                         this.context.displayComponents.push({"field_name": "user", "field_index": `user-${this.makeid(5)}`});
@@ -321,52 +288,42 @@ export default class ModalComponent extends Component {
                     if(result.draggableId === "Google Map") {
                         this.context.displayComponents.push({"field_name": "googlemap", "field_index": `googlemap-${this.makeid(5)}`});
                         this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
                     }
                     if(result.draggableId === "Date Picker") {
                         this.context.displayComponents.push({"field_name": "datepicker", "field_index": `datepicker-${this.makeid(5)}`});
                         this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
                     }
                     if(result.draggableId === "DateTime Picker") {
                         this.context.displayComponents.push({"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}`});
                         this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
                     }
                     if(result.draggableId === "Time Picker") {
                         this.context.displayComponents.push({"field_name": "timepicker", "field_index": `timepicker-${this.makeid(5)}`});
                         this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
                     }
                     if(result.draggableId === "Color Picker") {
                         this.context.displayComponents.push({"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}`});
                         this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
                     }
                     if(result.draggableId === "Message") {
                         this.context.displayComponents.push({"field_name": "message", "field_index": `message-${this.makeid(5)}`});
                         this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
                     }
                     if(result.draggableId === "Accordion") {
                         this.context.displayComponents.push({"field_name": "accordion", "field_index": `accordion-${this.makeid(5)}`});
                         this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
                     }
                     if(result.draggableId === "Tab") {
                         this.context.displayComponents.push({"field_name": "tab", "field_index": `tab-${this.makeid(5)}`});
                         this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
                     }
                     if(result.draggableId === "Group") {
                         this.context.displayComponents.push({"field_name": "group", "field_index": `group-${this.makeid(5)}`,"fromModal" : true});
                         this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
                     }
                     if(result.draggableId === "Repeater") {
                         this.context.displayComponents.push({"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`,"fromModal" : true});
                         this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
                     }
                     if(result.draggableId === "clone") {
                         this.context.displayComponents.push({"field_name": "clone", "field_index": `clone-${this.makeid(5)}`});
@@ -379,52 +336,42 @@ export default class ModalComponent extends Component {
                     if(result.draggableId === "Text") {
                         this.context.displayComponents.splice(destination.index, 0, {"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}` });
                         this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents);           
                     }
                     if(result.draggableId === "TextArea") {
                         this.context.displayComponents.splice(destination.index, 0, {"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}` });
                         this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
                     }
                     if(result.draggableId === "Number") {
                         this.context.displayComponents.splice(destination.index, 0, {"field_name": "number", "field_index": `number-${this.makeid(5)}` });
                         this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
                     }
                     if(result.draggableId === "Range") {
                         this.context.displayComponents.splice(destination.index, 0, {"field_name": "range", "field_index": `range-${this.makeid(5)}` });
                         this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
                     }
                     if(result.draggableId === "Email") {
                         this.context.displayComponents.splice(destination.index, 0, {"field_name": "email", "field_index": `email-${this.makeid(5)}`});
                         this.context.setDisplayComponents(this.context.displayComponents);  
-                        console.log("Context Display Components", this.context.displayComponents);
                     }
                     if(result.draggableId === "Url") {
                         this.context.displayComponents.splice(destination.index, 0, {"field_name": "url", "field_index": `url-${this.makeid(5)}` });
                         this.context.setDisplayComponents(this.context.displayComponents); 
-                        console.log("Context Display Components", this.context.displayComponents); 
                     }
                     if(result.draggableId === "Password") {
                         this.context.displayComponents.splice(destination.index, 0, {"field_name": "password", "field_index": `password-${this.makeid(5)}` });
                         this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);  
                     }
                     if(result.draggableId === "Image") {
                         this.context.displayComponents.splice(destination.index, 0, {"field_name": "image", "field_index": `image-${this.makeid(5)}` });
                         this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
                     }
                     if(result.draggableId === "Gallery") {
                         this.context.displayComponents.splice(destination.index, 0, {"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}` });
                         this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
                     }
                     if(result.draggableId === "File") {
                         this.context.displayComponents.splice(destination.index, 0, {"field_name": "file", "field_index": `file-${this.makeid(5)}` });
                         this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
                     }
                     // if(result.draggableId === "Wysiwyg Editor") {
                     if(result.draggableId === "Wysiwyg") {
@@ -490,42 +437,34 @@ export default class ModalComponent extends Component {
                     if(result.draggableId === "Date Time Picker") {
                         this.context.displayComponents.splice(destination.index, 0, {"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}` });
                         this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
                     }
                     if(result.draggableId === "Time Picker") {
                         this.context.displayComponents.splice(destination.index, 0, {"field_name": "timepicker", "field_index": `timepicker-${this.makeid(5)}` });
                         this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
                     }
                     if(result.draggableId === "Color Picker") {
                         this.context.displayComponents.splice(destination.index, 0, {"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}` });
                         this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
                     }
                     if(result.draggableId === "Message") {
                         this.context.displayComponents.splice(destination.index, 0, {"field_name": "message", "field_index": `message-${this.makeid(5)}` });
                         this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
                     }
                     if(result.draggableId === "Accordion") {
                         this.context.displayComponents.splice(destination.index, 0, {"field_name": "accordion", "field_index": `accordion-${this.makeid(5)}` });
                         this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
                     }
                     if(result.draggableId === "Tab") {
                         this.context.displayComponents.splice(destination.index, 0, {"field_name": "tab", "field_index": `tab-${this.makeid(5)}` });
                         this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
                     }
                     if(result.draggableId === "Group") {
                         this.context.displayComponents.splice(destination.index, 0, {"field_name": "group", "field_index": `group-${this.makeid(5)}`,"fromModal" : true });
                         this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
                     }
                     if(result.draggableId === "Repeater") {
                         this.context.displayComponents.splice(destination.index, 0, {"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`,"fromModal" : true });
                         this.context.setDisplayComponents(this.context.displayComponents);
-                        console.log("Context Display Components", this.context.displayComponents);
                     }
                     if(result.draggableId === "Clone") {
                         this.context.displayComponents.splice(destination.index, 0, {"field_name": "clone", "field_index": `clone-${this.makeid(5)}` });
@@ -533,10 +472,6 @@ export default class ModalComponent extends Component {
                     }
                 }
       
-    
-                console.log("Selected", this.state.selected, draggableId);
-                
-                
                 this.setState({
                     items: result.droppable,
                     // selected: result.droppable2
@@ -558,7 +493,6 @@ export default class ModalComponent extends Component {
     }
 
     async getGroupCustomFields(groupID) {
-        console.log("GroupID", groupID)
         var formData = new FormData();
         formData.set('action', 'smack_group_add_fields');
         formData.set('group_id', groupID);
@@ -572,7 +506,6 @@ export default class ModalComponent extends Component {
             });
 
             if(response.status === 200) {
-                console.log("Context Display Components", this.context.displayComponents);
                 this.context.setFieldGroupFields(response.data.fields);
                 this.context.addNewFieldGroupName = this.state.groupName;
                 this.context.addNewFieldGroupPostName = this.state.groupPostName;
@@ -580,7 +513,6 @@ export default class ModalComponent extends Component {
                 this.context.setAddNewFieldGroupPostName(this.context.addNewFieldGroupPostName);
                 if(this.context.displayComponents.length  == 0) {
                     for(var i=0; i<response.data.fields.length; i++) {
-                        console.log('data type', response.data.fields[i].type);
                         if(response.data.fields[i].type === "textfield") {
                             this.context.displayComponents.push({"ID": response.data.fields[i].ID});
                             this.context.displayComponents[i]["field_index"] = response.data.fields[i].field_index;
@@ -599,7 +531,6 @@ export default class ModalComponent extends Component {
                             // this.context.displayComponents[i]["textConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["textWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                             this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Inside Settings Display components", this.context.displayComponents);
                             // this.setState({isPageRefresh: true});
                             // document.getElementById("textfield").click();
                         }
@@ -646,7 +577,6 @@ export default class ModalComponent extends Component {
                             // this.context.displayComponents[i]["numberConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["numberWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                             this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Inside Settings Display components", this.context.displayComponents);
                             // this.setState({isPageRefresh: true});
                             // document.getElementById("number").click();
                         }
@@ -669,7 +599,6 @@ export default class ModalComponent extends Component {
                             // this.context.displayComponents[i]["rangeConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["rangeWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                             this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Inside Settings Display components", this.context.displayComponents);
                             // this.setState({isPageRefresh: true});
                             // document.getElementById("range").click();
                         }
@@ -690,7 +619,6 @@ export default class ModalComponent extends Component {
                             // this.context.displayComponents[i]["emailConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["emailWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                             this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Inside Settings Display components", this.context.displayComponents);
                             // this.setState({isPageRefresh: true});
                             // document.getElementById("email").click();
                         }
@@ -709,7 +637,6 @@ export default class ModalComponent extends Component {
                             // this.context.displayComponents[i]["urlConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["urlWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                             this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Inside Settings Display components", this.context.displayComponents);
                             // this.setState({isPageRefresh: true});
                             // document.getElementById("url").click();
                         }
@@ -729,7 +656,6 @@ export default class ModalComponent extends Component {
                             // this.context.displayComponents[i]["passwwordConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["passwordWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                             this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Inside Settings Display components", this.context.displayComponents);
                             // this.setState({isPageRefresh: true});
                             // document.getElementById("password").click();
                         }
@@ -757,7 +683,6 @@ export default class ModalComponent extends Component {
                             // this.context.displayComponents[i]["imageConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["imageWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                             this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Inside Settings Display components", this.context.displayComponents);
                             // this.setState({isPageRefresh: true});
                             // document.getElementById("image").click();
                         }
@@ -783,7 +708,6 @@ export default class ModalComponent extends Component {
                             // this.context.displayComponents[i]["galleryMinimum"] = response.data.fields[i].minimum;
                             // this.context.displayComponents[i]["galleryMaximum"] = response.data.fields[i].maximum;
                             this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Inside Settings Display components", this.context.displayComponents);
                             // this.setState({isPageRefresh: true});
                             // document.getElementById("image").click();
                         }
@@ -811,7 +735,6 @@ export default class ModalComponent extends Component {
                             // this.context.displayComponents[i]["imageConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["imageWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                             this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Inside Settings Display components", this.context.displayComponents);
                             // this.setState({isPageRefresh: true});
                             // document.getElementById("file").click();
                         }
@@ -829,7 +752,6 @@ export default class ModalComponent extends Component {
                             // this.context.displayComponents[i]["oembedConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["imageWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                             this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Inside Settings Display components", this.context.displayComponents);
                             // this.setState({isPageRefresh: true});
                             // document.getElementById("oEmbed").click();
                         }
@@ -852,7 +774,6 @@ export default class ModalComponent extends Component {
                             // this.context.displayComponents[i]["wysiwygConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["imageWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                             this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Inside Settings Display components", this.context.displayComponents);
                             // this.setState({isPageRefresh: true});
                             // document.getElementById("wysiwyg").click();
                         }
@@ -968,7 +889,6 @@ export default class ModalComponent extends Component {
                             // this.context.displayComponents[i]["trueFalseConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["trueFalseWrapperAttributes"] = response.data.fields[i].wrapper;
                             this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Inside Settings Display components", this.context.displayComponents);
                             // this.setState({isPageRefresh: true});
                             // document.getElementById("truefalse").click();
                         }
@@ -1036,7 +956,6 @@ export default class ModalComponent extends Component {
                             // this.context.displayComponents[i]["pageLinkConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["pageLinkareaWrapperAttributes"] = response.data.fields[i].wrapper;
                             this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Inside Settings Display components", this.context.displayComponents);
                             // this.setState({isPageRefresh: true});
                             // document.getElementById("pagelink").click();
                         }
@@ -1064,7 +983,6 @@ export default class ModalComponent extends Component {
                             // this.context.displayComponents[i]["relationshipConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["relationshipAreaWrapperAttributes"] = response.data.fields[i].wrapper;
                             this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Inside Settings Display components", this.context.displayComponents);
                             // this.setState({isPageRefresh: true});
                             // document.getElementById("relationship").click();
                         }
@@ -1214,7 +1132,6 @@ export default class ModalComponent extends Component {
                             // this.context.displayComponents[i]["colorPickerConditional"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["colorPickerWrapperAttributes"] = response.data.fields[i].wrapper;
                             this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Inside Settings Display components", this.context.displayComponents);
                             // this.setState({isPageRefresh: true});
                             // document.getElementById("colorpicker").click();
                         }
@@ -1233,7 +1150,6 @@ export default class ModalComponent extends Component {
                             // this.context.displayComponents[i]["messageAreaConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["messageAreaWrapperAttributes"] = response.data.fields[i].wrapper;
                             this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Inside Settings Display components", this.context.displayComponents);
                             // this.setState({isPageRefresh: true});
                             // document.getElementById("message").click();
                         }
@@ -1252,7 +1168,6 @@ export default class ModalComponent extends Component {
                             //this.context.displayComponents[i]["accordionConditionalLogic"] = response.data.fields[i].conditional_logic;
                             this.context.displayComponents[i]["accordionEndPoint"] = response.data.fields[i].endpoint;
                             this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Inside Settings Display components", this.context.displayComponents);
                             // this.setState({isPageRefresh: true});
                             // document.getElementById("accordion").click();
                         }
@@ -1269,7 +1184,6 @@ export default class ModalComponent extends Component {
                             this.context.displayComponents[i]["tabEndPoint"] = response.data.fields[i].endpoint;
                             //this.context.displayComponents[i]["tabConditionalLogic"] = response.data.fields[i].conditional_logic;
                             this.context.setDisplayComponents(this.context.displayComponents);
-                            console.log("Inside Settings Display components", this.context.displayComponents);
                             // this.setState({isPageRefresh: true});
                             // document.getElementById("tab").click();
                         }
@@ -1303,14 +1217,12 @@ export default class ModalComponent extends Component {
     }
 
     async publishModalCustomFields() {
-        console.log("Group Name", this.state.groupName);
         var formData = new FormData();
         formData.set('action', 'ultimate_group_field');
         formData.set('field_group_name', this.state.groupName);
 
         for(var i=0; i<this.context.displayComponents.length; i++) {
             if(this.context.displayComponents[i].field_name === "textfield") {
-                console.log("Display Components during publish", this.context.displayComponents.textName);
                 var val = [
                     {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
                     {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
@@ -1329,8 +1241,6 @@ export default class ModalComponent extends Component {
                     // {"wrapper": (typeof this.context.displayComponents[i].textWrapperAttributes !== "undefined") ? this.context.displayComponents[i].textWrapperAttributes : ""}
                 ] 
 
-                console.log("Value Inside in Publish", val);
-                                
                 var obj = {};
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
@@ -2022,7 +1932,6 @@ export default class ModalComponent extends Component {
             });
             
             if(response.status === 200 && response.data.success) {
-                console.log("Response of Modal Publish", response);
                 this.setState({showModal: false});
                 window.location.reload();
             }
@@ -2047,7 +1956,6 @@ export default class ModalComponent extends Component {
                 data: formData,
                 config: { headers: { 'Content-Type': 'multipart/form-data' } }
             });
-            console.log("Add New Group Response", response);
             if(response.status === 200 && response.data.success) {
                 window.open(response.data.url,"_self");
             }
@@ -2060,7 +1968,6 @@ export default class ModalComponent extends Component {
     
 
     render() {
-        {console.log("Inside modal Field")}
         
         return(
             

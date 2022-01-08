@@ -58,8 +58,6 @@ export default class RelationalComponent extends Component {
 
     async selectedPostType(postType) {
         if (postType != null){
-            console.log("postType", postType.value);
-            console.log("taxoType", this.state.relationalFieldTaxoValue.value);
             var formData = new FormData();
             formData.set('action', 'smack_posttype_based_filter');
             formData.set('post_type', postType.value);
@@ -74,7 +72,6 @@ export default class RelationalComponent extends Component {
                 });
                 
                 if(response.status === 200) {
-                    console.log("Ajax Response", response.data.post_fields); 
                     this.setState({relationalFieldFilters: response.data.post_fields});             
                 }
             }
@@ -100,7 +97,6 @@ export default class RelationalComponent extends Component {
                 });
                 
                 if(response.status === 200) {
-                    console.log("Ajax Response", response.data.taxo_fields); 
                     this.setState({relationalFieldFilters: response.data.taxo_fields});             
                 }
             }

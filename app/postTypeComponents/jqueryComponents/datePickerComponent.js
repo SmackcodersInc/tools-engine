@@ -22,7 +22,6 @@ export default class DatePickerComponent extends Component {
     }
 
     handleDateChange(selectedDate) {
-        console.log('selectedDate', selectedDate);
         this.setState({ selectedDate: selectedDate });
         //this.setState({ dateFieldValue: selectedDate });
         this.state.dateFieldData.field_value = selectedDate;
@@ -30,7 +29,6 @@ export default class DatePickerComponent extends Component {
     }
 
     render() {
-        {console.log("Inside datepicker Field", this.state.dateFieldData.field_value)}
        
         return(
             (this.state.dateFieldData.field_pagetype === "post") ?

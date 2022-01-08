@@ -39,7 +39,6 @@ export default class RadioButtonComponent extends Component {
                     data: formData,
                     config: { headers: { 'Content-Type': 'multipart/form-data' } }
                 });
-                console.log("Delete Field Response", response);
             }        
             catch(e) {
                 console.log("Exception", e);
@@ -154,7 +153,6 @@ export default class RadioButtonComponent extends Component {
                                     onChange={(event) =>    {
                                                                 this.context.displayGroupComponents[this.props.radioButtonIndex]["radiobuttonLabel"] = event.target.value;
                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                console.log("Display Components", this.context.displayGroupComponents); 
                                                             }
                                             }
                             />
@@ -170,7 +168,6 @@ export default class RadioButtonComponent extends Component {
                                     name="radiobuttonname"
                                     value={ this.context.displayGroupComponents[this.props.radioButtonIndex]["radiobuttonName"] } 
                                     onClick = {(event) => {
-                                        console.log("Text Name", this.context.displayGroupComponents[this.props.radioButtonIndex]["radiobuttonName"]);
                                         if(this.context.displayGroupComponents[this.props.radioButtonIndex]["radiobuttonName"] === "" || this.context.displayGroupComponents[this.props.radioButtonIndex]["radiobuttonName"] === undefined) {
                                             this.context.displayGroupComponents[this.props.radioButtonIndex]["radiobuttonName"] = this.context.displayGroupComponents[this.props.radioButtonIndex]["radiobuttonLabel"].toLowerCase().replace(/ /g,"_");
                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
@@ -179,7 +176,6 @@ export default class RadioButtonComponent extends Component {
                                     onChange={(event) =>    {
                                                                 this.context.displayGroupComponents[this.props.radioButtonIndex]["radiobuttonName"] = event.target.value; 
                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                console.log("Display Components", this.context.displayGroupComponents); 
                                                             }
                                             }
                             />
@@ -196,7 +192,6 @@ export default class RadioButtonComponent extends Component {
                                     onClick={(event)=>  { 
                                                             this.context.displayGroupComponents[this.props.radioButtonIndex]["radiobuttonRequired"] = event.target.checked; 
                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                            console.log("Display Components", this.context.displayGroupComponents);
                                                         }
                                             } 
                             />
@@ -227,7 +222,6 @@ export default class RadioButtonComponent extends Component {
                                             onChange={(event)=>  { 
                                                                     this.context.displayGroupComponents[this.props.radioButtonIndex]["radiobuttonInstructions"] = event.target.value;
                                                                     this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                    console.log("Display Components", this.context.displayGroupComponents); 
                                                                 }} 
                                 />
                                 <br></br>
@@ -243,7 +237,6 @@ export default class RadioButtonComponent extends Component {
                                             onChange={(event)=> {
                                                                     this.context.displayGroupComponents[this.props.radioButtonIndex]["radiobuttonChoices"] = event.target.value;
                                                                     this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                                                                    console.log("Display Components", this.context.displayGroupComponents);
                                                                 }
                                                     }
                                 />
@@ -256,7 +249,6 @@ export default class RadioButtonComponent extends Component {
                                                 type="checkbox" 
                                                 onClick={(event)=>  {
                                                                         this.context.displayGroupComponents[this.props.radioButtonIndex]["radiobuttonAllownull"] = event.target.checked; 
-                                                                        console.log("Display Components", this.context.displayGroupComponents);
                                                                         if(event.target.checked){
                                                                             this.setState({allowNullRadioButton: "yes"}); 
                                                                         }
@@ -278,7 +270,6 @@ export default class RadioButtonComponent extends Component {
                                                 checked = { this.context.displayGroupComponents[this.props.radioButtonIndex]["radiobuttonOther"] } 
                                                 onClick={(event)=>  {
                                                                         this.context.displayGroupComponents[this.props.radioButtonIndex]["radiobuttonOther"] = event.target.checked; 
-                                                                        console.log("Display Components", this.context.displayGroupComponents);
                                                                         if(event.target.checked){
                                                                             this.setState({other: "yes"}); 
                                                                         }
@@ -303,7 +294,6 @@ export default class RadioButtonComponent extends Component {
                                         onChange={(event) =>    {
                                                                     this.context.displayGroupComponents[this.props.radioButtonIndex]["radiobuttonDefault"] = event.target.value; 
                                                                     this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                    console.log("Display Components", this.context.displayGroupComponents);
                                                                 }
                                                 }
                                 />
@@ -326,7 +316,6 @@ export default class RadioButtonComponent extends Component {
                                                                         {"horizontal": this.context.displayGroupComponents[this.props.radioButtonIndex]["radiobuttonHorizontal"]},
                                                                     ]
                                                                     this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                    console.log("Display Components", this.context.displayGroupComponents);
                                                                     // this.context.displayGroupComponents[this.props.radioButtonIndex]["radiobuttonlayout"] = [ {"vertical": this.context.displayGroupComponents[this.props.radioButtonIndex]["radiobuttonvertical"]}, {"horizontal": this.context.displayGroupComponents[this.props.radioButtonIndex]["radiobuttonhorizontal"]} ]; 
                                                                 } 
                                                             }
@@ -348,7 +337,6 @@ export default class RadioButtonComponent extends Component {
                                                                             {"horizontal": this.context.displayGroupComponents[this.props.radioButtonIndex]["radiobuttonHorizontal"]},
                                                                         ]
                                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                        console.log("Display Components", this.context.displayGroupComponents);
                                                                         // this.context.displayGroupComponents[this.props.radioButtonIndex]["radiobuttonlayout"] = [ {"vertical": this.context.displayGroupComponents[this.props.radioButtonIndex]["radiobuttonvertical"]}, {"horizontal": this.context.displayGroupComponents[this.props.radioButtonIndex]["radiobuttonhorizontal"]} ]; this.context.setLayoutRadioButtonArray(this.context.displayGroupComponents[this.props.radioButtonIndex]["radiobuttonlayout"]); 
                                                                     } 
                                                                 }
@@ -375,7 +363,6 @@ export default class RadioButtonComponent extends Component {
                                                                         {"bothArray": this.context.displayGroupComponents[this.props.radioButtonIndex]["radiobuttonBoth"]}
                                                                     ]
                                                                     this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                    console.log("Display Components", this.context.displayGroupComponents);
                                                                     // this.context.displayGroupComponents[this.props.radioButtonIndex]["radiobuttonreturnvalue"] = [{"value" : this.context.displayGroupComponents[this.props.radioButtonIndex]["radiobuttonvalue"]}, {"label": this.context.displayGroupComponents[this.props.radioButtonIndex]["radiobuttonlabel"]}, {"bothArray": this.context.displayGroupComponents[this.props.radioButtonIndex]["radiobuttonboth"]} ]; 
                                                                 } 
                                                             }
@@ -399,7 +386,6 @@ export default class RadioButtonComponent extends Component {
                                                                         {"bothArray": this.context.displayGroupComponents[this.props.radioButtonIndex]["radiobuttonBoth"]}
                                                                     ]
                                                                     this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                    console.log("Display Components", this.context.displayGroupComponents);
                                                                     // this.context.displayGroupComponents[this.props.radioButtonIndex]["radiobuttonreturnvalue"] = [{"value" : this.context.displayGroupComponents[this.props.radioButtonIndex]["radiobuttonvalue"]}, {"label": this.context.displayGroupComponents[this.props.radioButtonIndex]["radiobuttonlabel"]}, {"bothArray": this.context.displayGroupComponents[this.props.radioButtonIndex]["radiobuttonboth"]} ]; 
                                                                 }                                                             
                                                             }
@@ -423,7 +409,6 @@ export default class RadioButtonComponent extends Component {
                                                                         {"bothArray": this.context.displayGroupComponents[this.props.radioButtonIndex]["radiobuttonBoth"]}
                                                                     ]
                                                                     this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                    console.log("Display Components", this.context.displayGroupComponents);
                                                                 } 
                                                             }
                                                 } 
@@ -438,7 +423,6 @@ export default class RadioButtonComponent extends Component {
                                             checked={ this.context.displayGroupComponents[this.props.radioButtonIndex]["radiobuttonConditionalLogic"] }
                                             onClick={(event)=>  {
                                                                     this.context.displayGroupComponents[this.props.radioButtonIndex]["radiobuttonConditionalLogic"] = event.target.checked;
-                                                                    console.log("Display Components", this.context.displayGroupComponents);  
                                                                     if(event.target.checked){
                                                                         this.setState({conditionalLogic: "yes"});                                                                     
                                                                     } else { 
@@ -469,7 +453,6 @@ export default class RadioButtonComponent extends Component {
                                                                                 {"id": this.context.displayGroupComponents[this.props.radioButtonIndex]["radiobuttonWrapperAttributesId"]}
                                                                             ]
                                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                            console.log("Display Components", this.context.displayGroupComponents);
                                                                         }
                                                             }
                                             />
@@ -490,7 +473,6 @@ export default class RadioButtonComponent extends Component {
                                                                                 {"id": this.context.displayGroupComponents[this.props.radioButtonIndex]["radiobuttonWrapperAttributesId"]}
                                                                             ]
                                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                            console.log("Display Components", this.context.displayGroupComponents);
                                                                         }
                                                             }
                                             />
@@ -511,7 +493,6 @@ export default class RadioButtonComponent extends Component {
                                                                                 {"id": this.context.displayGroupComponents[this.props.radioButtonIndex]["radiobuttonWrapperAttributesId"]}
                                                                             ]
                                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                            console.log("Display Components", this.context.displayGroupComponents);
                                                                         }
                                                             }
                                             />

@@ -127,9 +127,7 @@ export default class SettingsIndex extends Component {
         if(this.context.displayComponents[i]["groupSubGroups"] !== undefined) {
             for(var j=0; j<this.context.displayComponents[i]["groupSubGroups"].length; j++) {
                 this.state.subGroupData.push(0);
-                console.log("Count", this.context.displayComponents[i]["groupSubGroups"].length)
                 if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "textfield") {
-                    // // console.log("Display Components during publish", this.context.displayGroupComponents.textName);
                     var val = [
                         {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
                         {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
@@ -150,8 +148,6 @@ export default class SettingsIndex extends Component {
                         // {"wrapper": (typeof this.context.displayComponents[i]["groupSubGroups"][j].textWrapperAttributes !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].textWrapperAttributes : ""}
                     ] 
             
-                    console.log("Value Inside in Publish", val);
-                                    
                     var obj = {};
                     var createdID = this.makeid(5);
                     obj[createdID] = val;
@@ -211,7 +207,6 @@ export default class SettingsIndex extends Component {
                         this.state.subGroupData[j] = obj;        
                 }            
                 if(this.context.displayComponents[i]["groupSubGroups"][j].field_name === "range") {
-                    console.log("Range", this.context.displayComponents[i]["groupSubGroups"][j])
                     var val = [
                         {"ID": (typeof this.context.displayComponents[i]["groupSubGroups"][j].ID !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].ID : i},
                         {"field_index": (typeof this.context.displayComponents[i]["groupSubGroups"][j].field_index !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].field_index : "" },
@@ -925,8 +920,6 @@ export default class SettingsIndex extends Component {
                     obj[createdID] = val;
                     this.state.subGroupData[j] = obj;
                 }
-                console.log("Count Text Area")
-                
             }
         }              
         return this.state.subGroupData;
@@ -937,9 +930,7 @@ export default class SettingsIndex extends Component {
         if(this.context.displayComponents[i]["repeaterSubFields"] !== undefined) {
             for(var j=0; j<this.context.displayComponents[i]["repeaterSubFields"].length; j++) {
                 this.state.subRepeaterData.push(0);
-                console.log("Count", this.context.displayComponents[i]["repeaterSubFields"].length)
                 if(this.context.displayComponents[i]["repeaterSubFields"][j].field_name === "textfield") {
-                    // // console.log("Display Components during publish", this.context.displayGroupComponents.textName);
                     var val = [
                         {"ID": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].ID !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].ID : i},
                         {"field_index": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].field_index !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].field_index : "" },
@@ -958,8 +949,6 @@ export default class SettingsIndex extends Component {
                         // {"wrapper": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].textWrapperAttributes !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].textWrapperAttributes : ""}
                     ] 
             
-                    console.log("Value Inside in Publish", val);
-                                    
                     var obj = {};
                     var createdID = this.makeid(5);
                     obj[createdID] = val;
@@ -1668,8 +1657,6 @@ export default class SettingsIndex extends Component {
                     obj[createdID] = val;
                     this.state.subRepeaterData[j] = obj;
                 }
-                console.log("Count Text Area")
-                
             }
         }              
         return this.state.subRepeaterData;
@@ -1681,12 +1668,6 @@ export default class SettingsIndex extends Component {
         var ref = window.location.href;        
         
        // var page = this.parseQueryString("?", ref);
-       // console.log("Reference1", ref);
-      //  console.log("Reference1", page.action);
-    //    console.log("Location Rule Array", this.context.locationRuleArray);
-        // console.log(this.context.addedFieldsComponentArray);
-        
-        // console.log(this.makeid(5));
         this.hideOnScreen = [
             {"toggleAll" : this.context.toggleAllField}, 
             {"permalink": this.context.permalinkField}, 
@@ -1715,7 +1696,6 @@ export default class SettingsIndex extends Component {
             for(var i=0; i<this.context.locationRuleArray.length; i++) {
                 this.groupKey = "group_"+i;
                 for(var j=0; j<this.context.locationRuleArray[i].locationTableArray.length; j++) {
-                    console.log("index j", j)
                     var val =[
                         {"param": this.context.locationRuleArray[i].locationRule[j].value},
                         {"operator": this.context.locationRuleArray[i].equateRule[j].value},
@@ -1730,7 +1710,6 @@ export default class SettingsIndex extends Component {
                 this.ruleObj={};
             } 
         }      
-        console.log("Basic Rule", this.basicRule);
         var val=[];
         val.push(this.groupObj);
         this.locationObj[this.locationKey] = val;
@@ -1742,7 +1721,6 @@ export default class SettingsIndex extends Component {
         this.state.firstData = [];
         for(var i=0; i<this.context.displayRepeaterComponents.length; i++) {            
             if(this.context.displayRepeaterComponents[i].field_name === "textfield") {
-                // // console.log("Display Components during publish", this.context.displayRepeaterComponents.textName);
                 var val = [
                     {"ID": (typeof this.context.displayRepeaterComponents[i].ID !== "undefined") ? this.context.displayRepeaterComponents[i].ID : i},
                     {"field_index": (typeof this.context.displayRepeaterComponents[i].field_index !== "undefined") ? this.context.displayRepeaterComponents[i].field_index : "" },
@@ -1761,8 +1739,6 @@ export default class SettingsIndex extends Component {
                     // {"wrapper": (typeof this.context.displayRepeaterComponents[i].textWrapperAttributes !== "undefined") ? this.context.displayRepeaterComponents[i].textWrapperAttributes : ""}
                 ] 
         
-                console.log("Value Inside in Publish", val);
-                                
                 var obj = {};
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
@@ -2475,7 +2451,6 @@ export default class SettingsIndex extends Component {
         }
         for(var i=0; i<this.context.displayComponents.length; i++) {   
             if(this.context.displayComponents[i].field_name === "textfield") {
-                // // console.log("Display Components during publish", this.context.displayComponents.textName);
                 var val = [
                     {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
                     {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
@@ -2496,8 +2471,6 @@ export default class SettingsIndex extends Component {
                     // {"wrapper": (typeof this.context.displayComponents[i].textWrapperAttributes !== "undefined") ? this.context.displayComponents[i].textWrapperAttributes : ""}
                 ] 
 
-                console.log("Value Inside in Publish", val);
-                                
                 var obj = {};
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
@@ -3226,7 +3199,6 @@ export default class SettingsIndex extends Component {
             }
 
             if(this.context.displayComponents[i].field_name === "group") {
-                console.log("Inside Sub Groups");
                 var val = [
                     {"ID":(typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
                     {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
@@ -3314,7 +3286,6 @@ export default class SettingsIndex extends Component {
                 this.context.setUrl(this.context.url);
                 window.open(this.context.url,"_self");
                 // if(!this.context.fieldGroupNameStatus) {
-                //     console.log("Inside Url Opening");
                 //     window.open(this.context.url,"_self");
                 // }
                 ((this.context.fieldGroupNameStatus) ? toast.info("Field Group Updated") : toast.info("Field Group Published"))
@@ -3379,7 +3350,6 @@ export default class SettingsIndex extends Component {
                     onChange={(value)=>{
                                         this.context.activeField = value;
                                         this.context.setActiveField(this.context.activeField);
-                                        console.log("Display inside active", this.context.activeField);
                                     } 
                             }
                 >
@@ -3392,7 +3362,6 @@ export default class SettingsIndex extends Component {
                         value={ this.context.activeField }
                         onClick={(event)=>{
                                         this.context.setActiveField(true);
-                                        console.log("Display inside active", this.context.activeField);
                                     }                                    
                                 }
                     >
@@ -3404,7 +3373,6 @@ export default class SettingsIndex extends Component {
                         style={{backgroundColor: (!this.context.activeField) ? "rgb(185, 15, 15)" : "lightgray", color: "white"}}
                         onClick={(event)=>{
                                         this.context.setActiveField(false);
-                                        console.log("Display inside active", this.context.activeField);
                                     } 
                                     
                                 }
@@ -3585,7 +3553,6 @@ export default class SettingsIndex extends Component {
         //                     this.setState({active: "no"}); 
         //                     this.context.activeField = 0; 
         //                     this.context.setActiveField(this.context.activeField);
-        //                     console.log("Display inside active", this.context.activeField);
         //                 } 
                         
         //             } 
@@ -3600,7 +3567,6 @@ export default class SettingsIndex extends Component {
         //                         this.setState({active: "yes"}); 
         //                         this.context.activeField = 1; 
         //                         this.context.setActiveField(this.context.activeField);
-        //                         console.log("Display inside active", this.context.activeField);
         //                     } 
                             
         //                 }

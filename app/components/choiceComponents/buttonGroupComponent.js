@@ -114,7 +114,6 @@ export default class ButtonGroupComponent extends Component {
                         data: formData,
                         config: { headers: { 'Content-Type': 'multipart/form-data' } }
                     });
-                    console.log("Delete Field Response", response);
                 }        
                 catch(e) {
                     console.log("Exception", e);
@@ -149,7 +148,6 @@ export default class ButtonGroupComponent extends Component {
                     data: formData,
                     config: { headers: { 'Content-Type': 'multipart/form-data' } }
                 });
-                console.log("Delete Field Response", response);
             }        
             catch(e) {
                 console.log("Exception", e);
@@ -182,7 +180,6 @@ export default class ButtonGroupComponent extends Component {
                     data: formData,
                     config: { headers: { 'Content-Type': 'multipart/form-data' } }
                 });
-                console.log("Delete Field Response", response);
             }        
             catch(e) {
                 console.log("Exception", e);
@@ -333,7 +330,6 @@ export default class ButtonGroupComponent extends Component {
                                     onChange={(event) =>    { 
                                                                 this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupLabel"] = event.target.value;
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
-                                                                console.log("Display Components", this.context.displayComponents); 
                                                             }
                                             }
                                 />
@@ -349,7 +345,6 @@ export default class ButtonGroupComponent extends Component {
                                     placeholder="Field Name"
                                     value={ this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupName"] } 
                                     onClick = {(event) => {
-                                        console.log("Text Name", this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupName"]);
                                         if(this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupName"] === "" || this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupName"] === undefined) {
                                             this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupName"] = this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupLabel"].toLowerCase().replace(/ /g,"_");
                                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -358,7 +353,6 @@ export default class ButtonGroupComponent extends Component {
                                     onChange={(event) =>    {
                                                                 this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupName"] = event.target.value; 
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
-                                                                console.log("Display Components", this.context.displayComponents); 
                                                             }
                                             }
                                 />
@@ -375,7 +369,6 @@ export default class ButtonGroupComponent extends Component {
                                     onClick={(event)=>  { 
                                                             this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupRequired"] = event.target.checked; 
                                                             this.context.setDisplayComponents(this.context.displayComponents);
-                                                            console.log("Display Components", this.context.displayComponents);
                                                         }
                                             } 
                                 />
@@ -407,7 +400,6 @@ export default class ButtonGroupComponent extends Component {
                                         onChange={(event)=>  { 
                                                                 this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupInstructions"] = event.target.value; 
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
-                                                                console.log("Display Components", this.context.displayComponents); 
                                                             }
                                                 } 
                                     />
@@ -424,7 +416,6 @@ export default class ButtonGroupComponent extends Component {
                                         onChange={(event)=>{ 
                                                                 this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupChoices"] = event.target.value;
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                 }
                                     />                           
@@ -462,7 +453,6 @@ export default class ButtonGroupComponent extends Component {
                                         onChange={(event) => {
                                                                 this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupDefaultValue"] = event.target.value; 
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                 }
                                 />                                   
@@ -636,7 +626,6 @@ export default class ButtonGroupComponent extends Component {
                                                                                         {"id": this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupWrapperAttributesId"]}
                                                                                     ]
                                                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                                                    console.log("Display Components", this.context.displayComponents);
                                                                                 }
                                                                     }
                                                     />
@@ -657,7 +646,6 @@ export default class ButtonGroupComponent extends Component {
                                                                                         {"id": this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupWrapperAttributesId"]}
                                                                                     ]
                                                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                                                    console.log("Display Components", this.context.displayComponents);                                                                                    
                                                                                 }
                                                                     }
                                                     />
@@ -678,7 +666,6 @@ export default class ButtonGroupComponent extends Component {
                                                                                         {"id": this.context.displayComponents[this.props.buttonGroupIndex]["buttonGroupWrapperAttributesId"]}
                                                                                     ]
                                                                                     this.context.setDisplayComponents(this.context.displayComponents); 
-                                                                                    console.log("Display Components", this.context.displayComponents);
                                                                                 }
                                                                     }
                                                     />
@@ -813,7 +800,6 @@ export default class ButtonGroupComponent extends Component {
                                         onChange={(event) =>    { 
                                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupLabel"] = event.target.value;
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                                    console.log("Display Components", this.context.displayComponents); 
                                                                 }
                                                 }
                                     />
@@ -829,7 +815,6 @@ export default class ButtonGroupComponent extends Component {
                                         placeholder="Field Name"
                                         value={ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupName"] } 
                                         onClick = {(event) => {
-                                            console.log("Text Name", this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupName"]);
                                             if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupName"] === "" || this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupName"] === undefined) {
                                                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupName"] = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupLabel"].toLowerCase().replace(/ /g,"_");
                                                 this.context.setDisplayComponents(this.context.displayComponents);
@@ -838,7 +823,6 @@ export default class ButtonGroupComponent extends Component {
                                         onChange={(event) =>    {
                                                                     this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupName"] = event.target.value; 
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                                    console.log("Display Components", this.context.displayComponents); 
                                                                 }
                                                 }
                                     />
@@ -855,7 +839,6 @@ export default class ButtonGroupComponent extends Component {
                                         onClick={(event)=>  { 
                                                                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupRequired"] = event.target.checked; 
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                 } 
                                     />
@@ -887,7 +870,6 @@ export default class ButtonGroupComponent extends Component {
                                         onChange={(event)=>  { 
                                                                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupInstructions"] = event.target.value; 
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
-                                                                console.log("Display Components", this.context.displayComponents); 
                                                             }
                                                 } 
                                     />
@@ -940,7 +922,6 @@ export default class ButtonGroupComponent extends Component {
                                         onChange={(event) => {
                                                                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]["buttonGroupDefaultValue"] = event.target.value; 
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                 }
                                 />                                   
@@ -1164,7 +1145,6 @@ export default class ButtonGroupComponent extends Component {
                                         onChange={(event) =>    { 
                                                                     this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupLabel"] = event.target.value;
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                                    console.log("Display Components", this.context.displayComponents); 
                                                                 }
                                                 }
                                     />
@@ -1180,7 +1160,6 @@ export default class ButtonGroupComponent extends Component {
                                         placeholder="Field Name"
                                         value={ this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupName"] } 
                                         onClick = {(event) => {
-                                            console.log("Text Name", this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupName"]);
                                             if(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupName"] === "" || this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupName"] === undefined) {
                                                 this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupName"] = this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupLabel"].toLowerCase().replace(/ /g,"_");
                                                 this.context.setDisplayComponents(this.context.displayComponents);
@@ -1189,7 +1168,6 @@ export default class ButtonGroupComponent extends Component {
                                         onChange={(event) =>    {
                                                                     this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupName"] = event.target.value; 
                                                                     this.context.setDisplayComponents(this.context.displayComponents);
-                                                                    console.log("Display Components", this.context.displayComponents); 
                                                                 }
                                                 }
                                     />
@@ -1206,7 +1184,6 @@ export default class ButtonGroupComponent extends Component {
                                         onClick={(event)=>  { 
                                                                 this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupRequired"] = event.target.checked; 
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                 } 
                                     />
@@ -1238,7 +1215,6 @@ export default class ButtonGroupComponent extends Component {
                                         onChange={(event)=>  { 
                                                                 this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupInstructions"] = event.target.value; 
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
-                                                                console.log("Display Components", this.context.displayComponents); 
                                                             }
                                                 } 
                                     />
@@ -1255,7 +1231,6 @@ export default class ButtonGroupComponent extends Component {
                                         onChange={(event)=>{ 
                                                                 this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupChoices"] = event.target.value;
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                 }
                                     />                           
@@ -1292,7 +1267,6 @@ export default class ButtonGroupComponent extends Component {
                                         onChange={(event) => {
                                                                 this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterButtonGroupIndex]["buttonGroupDefaultValue"] = event.target.value; 
                                                                 this.context.setDisplayComponents(this.context.displayComponents);
-                                                                console.log("Display Components", this.context.displayComponents);
                                                             }
                                                 }
                                 />                                   

@@ -38,7 +38,6 @@ export default class EmailComponent extends Component {
                     data: formData,
                     config: { headers: { 'Content-Type': 'multipart/form-data' } }
                 });
-                console.log("Delete Field Response", response);
             }        
             catch(e) {
                 console.log("Exception", e);
@@ -145,7 +144,6 @@ export default class EmailComponent extends Component {
                                 onChange={(event) => { 
                                                         this.context.displayGroupComponents[this.props.emailIndex]["emailLabel"] = event.target.value; 
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -160,7 +158,6 @@ export default class EmailComponent extends Component {
                                 name="emailname" 
                                 value={this.context.displayGroupComponents[this.props.emailIndex]["emailName"]}
                                 onClick = {(event) => {
-                                    console.log("Text Name", this.context.displayGroupComponents[this.props.emailIndex]["emailName"]);
                                     if(this.context.displayGroupComponents[this.props.emailIndex]["emailName"] === "" || this.context.displayGroupComponents[this.props.emailIndex]["emailName"] === undefined) {
                                         this.context.displayGroupComponents[this.props.emailIndex]["emailName"] = this.context.displayGroupComponents[this.props.emailIndex]["emailLabel"].toLowerCase().replace(/ /g,"_");
                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
@@ -169,7 +166,6 @@ export default class EmailComponent extends Component {
                                 onChange={(event) => { 
                                                         this.context.displayGroupComponents[this.props.emailIndex]["emailName"] = event.target.value;
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                         }
                             /><br></br>
@@ -185,7 +181,6 @@ export default class EmailComponent extends Component {
                                 onClick={(event)=>{ 
                                                     this.context.displayGroupComponents[this.props.emailIndex]["emailRequired"] = event.target.checked;
                                                     this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                                                    console.log("Display Components", this.context.displayGroupComponents); 
                                                 }
                                         } 
                             /><br></br>
@@ -214,7 +209,6 @@ export default class EmailComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayGroupComponents[this.props.emailIndex]["emailInstructions"] = event.target.value; 
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                             } 
                                 /><br></br>
@@ -229,7 +223,6 @@ export default class EmailComponent extends Component {
                                     onChange={(event)=> { 
                                                             this.context.displayGroupComponents[this.props.emailIndex]["emailDefaultValue"] = event.target.value;
                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                                                            console.log("Display Components", this.context.displayGroupComponents); 
                                                         }
                                             } 
                                 />
@@ -244,7 +237,6 @@ export default class EmailComponent extends Component {
                                     onChange={(event)=>{ 
                                                         this.context.displayGroupComponents[this.props.emailIndex]["emailPlaceholderText"] = event.target.value;
                                                         this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                                                        console.log("Display Components", this.context.displayGroupComponents); 
                                                     }
                                             } 
                                 />
@@ -259,7 +251,6 @@ export default class EmailComponent extends Component {
                                     onChange={(event) => { 
                                                             this.context.displayGroupComponents[this.props.emailIndex]["emailPrepend"] = event.target.value;
                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                                                            console.log("Display Components", this.context.displayGroupComponents); 
                                                         }
                                             } 
                                 />
@@ -274,7 +265,6 @@ export default class EmailComponent extends Component {
                                     onChange={(event) => { 
                                                             this.context.displayGroupComponents[this.props.emailIndex]["emailAppend"] = event.target.value;
                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                                                            console.log("Display Components", this.context.displayGroupComponents); 
                                                         }
                                             }
                                 ></input>
@@ -291,7 +281,6 @@ export default class EmailComponent extends Component {
                                         onClick={(event)=>{
                                                             this.context.displayGroupComponents[this.props.emailIndex]["emailConditionalLogic"] = event.target.checked;
                                                             this.context.setDisplayGroupComponents(this.context.displayGroupComponents); 
-                                                            console.log("Display Components", this.context.displayGroupComponents);  
                                                             if(event.target.checked) { 
                                                                 this.setState({toggleDisplay: "yes"}); 
                                                             } 
@@ -319,7 +308,6 @@ export default class EmailComponent extends Component {
                                                 onChange={(event)=>{ 
                                                                     this.context.displayGroupComponents[this.props.emailIndex]["emailWrapperAttributesWidth"] =event.target.value; 
                                                                     this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                    console.log("Display Components", this.context.displayGroupComponents);
                                                                 }
                                                         }
                                             ></input>
@@ -336,7 +324,6 @@ export default class EmailComponent extends Component {
                                             onChange={(event)=>{ 
                                                                 this.context.displayGroupComponents[this.props.emailIndex]["emailWrapperAttributesClass"] = event.target.value; 
                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                console.log("Display Components", this.context.displayGroupComponents);
                                                             }
                                                     }
                                         ></input><br></br>
@@ -352,7 +339,6 @@ export default class EmailComponent extends Component {
                                             onChange={(event)=>{ 
                                                                 this.context.displayGroupComponents[this.props.emailIndex]["emailWrapperAttributesId"] =event.target.value; 
                                                                 this.context.setDisplayGroupComponents(this.context.displayGroupComponents);
-                                                                console.log("Display Components", this.context.displayGroupComponents);
                                                             }
                                                     }
                                         ></input>
