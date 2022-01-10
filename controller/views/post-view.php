@@ -59,6 +59,11 @@ class PostView
 		add_action('load-post.php',		array(self::$instance, 'startView'));
 		add_action('load-post-new.php',	array(self::$instance, 'startView'));
 		add_action( 'save_post', array(self::$instance,'save_field_data'), 10, 2);
+		add_action( 'untrash_post', array(self::$instance, 'smack_restore_subfield') );
+	}
+
+	public static function smack_restore_subfield($post_id = ''){
+		wp_update_post(array('post_status' => 'publish'));
 	}
 
 	public static function startView(){ 

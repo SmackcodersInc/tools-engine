@@ -480,7 +480,7 @@ class UltimateFields
 			'update_post_meta_cache'	=> false,
 			'update_post_term_cache'	=> false,
 			'post_parent'               => $id,
-			'post_status'				=> array('publish', 'trash'),
+			'post_status'				=> array('publish', 'trash','draft'),
 		));
 		
 		
