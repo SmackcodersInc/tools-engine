@@ -425,7 +425,7 @@ class TEFunctions {
                         $user_arr[$temp]['user_nicename'] = $user_details[0]['user_nicename'];
                         $user_arr[$temp]['user_email'] = $user_details[0]['user_email'];
                         $user_arr[$temp]['display_name'] = $user_details[0]['display_name'];
-                        $user_arr[$temp]['id'] = $user_details[0]['ID'];
+                        $user_arr[$temp]['ID'] = $user_details[0]['ID'];
                         $temp++;
                     }
                     $get_value = $user_arr;
