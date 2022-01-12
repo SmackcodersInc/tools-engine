@@ -470,14 +470,28 @@ class TEFunctions {
                 }
             }
         }
-        elseif($get_type == 'taxonomy'){
+        elseif($get_type == 'taxonomy'){                 
             if(!empty($get_content['return_value'])){
                 if($get_content['return_value'][0]['termobject']){
                     $term_arr = [];
-                    foreach($get_value as $term_id){
-                        $term_arr[] = get_term($term_id);
-                    }
-                    $get_value = $term_arr;
+                    if(is_array($get_value)){
+                        //Appearance select                        
+                        if(array_key_exists('value',$get_value)){
+                            $term_arr[] = get_term($get_value['value']);
+                        }
+                        else {
+                            //Appearance checkbox and multiselect
+                            foreach($get_value as $term_id){
+                            $term_arr[] = get_term($term_id);
+                           }
+                        }                                                
+                }
+                else {
+                    //Appearance radio                    
+                    $id = $wpdb->get_var("SELECT term_id FROM {$wpdb->prefix}terms WHERE name = '$get_value'");
+                    $term_arr[] = get_term($id);                    
+                }   
+                $get_value = $term_arr;                                 
                 }
                 elseif($get_content['return_value'][1]['termid']){
                     $get_value = $get_value;
