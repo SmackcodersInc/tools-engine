@@ -43,18 +43,24 @@ class SmackFieldRelationship
 		}
 
 		$index = 0;
-		$post_value = array();
+		$post_value = array();		
+		if(is_array($smack_field_value)){
 		foreach($smack_field_value as $post_values){
+			if(array_key_exists(0,$post_values) && is_array($post_values[0]) && !empty($post_values[0]))
 			$post_value[$index] = $post_values[0][0];
 			$index++;
 		}
+	}
 
 		$index_1 = 0;
 		$taxo_value = array();
+		if(is_array($smack_field_value)){
 		foreach($smack_field_value as $taxo_values){
+			if(array_key_exists(1,$taxo_values) && is_array($taxo_values[1]) && !empty($taxo_values[0]))
 			$taxo_value[$index_1] = $taxo_values[1][0];
 			$index_1++;
 		}
+	}
 
 		$index_2 = 0;
 		$temps_2 = 0;
@@ -62,6 +68,7 @@ class SmackFieldRelationship
 		$sorted_filter = array();
 		foreach($smack_field_value as $fields_value){
 			global $wpdb;
+			if(array_key_exists(2,$fields_value) && is_array($fields_value[2])){
 			foreach($fields_value[2] as $values){
 				$index_2 = 0;
 				foreach ($values as $vals){
@@ -76,6 +83,7 @@ class SmackFieldRelationship
 					$filter_value = [];
 				}
 			}
+		}
 		}
 
 		$smack_relationship_maximum_posts = 0;
@@ -108,7 +116,7 @@ class SmackFieldRelationship
 			'field_maximum_posts' => $smack_relationship_maximum_posts,
 			'field_page_type' => $page_type,
 			'field_options' => json_encode($post_types),
-		);
+		);		
 
 		if($source == 'via_group'){
 			return $relational_field_array;
