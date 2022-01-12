@@ -25,6 +25,13 @@ class SmackFieldRange
 	public function render_range_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $smack_field_prepend, $smack_field_append, $smack_field_min, $smack_field_max, $smack_field_stepsize, $page_type, $source){
 		$range_id = "tools-engine-" . $field['field_index'];
 
+		if (!empty($field['default_value'])){
+			$default_value = $field['default_value'];
+		}
+		else{
+			$default_value = "";
+		}
+
 		if (!empty($field["default_value"]) && empty($smack_field_value)){
 			$smack_field_value = $field["default_value"];
 		} 
@@ -40,6 +47,7 @@ class SmackFieldRange
 			'field_name' => $smack_field_name,
 			'field_label' => $smack_field_label,
 			'field_value' => $smack_field_value,
+			'default_value' => $default_value,
 			'field_required' => $field['required'],
 			'field_required_alert' => $required_message,
 			'field_instructions' => $smack_field_instructions,

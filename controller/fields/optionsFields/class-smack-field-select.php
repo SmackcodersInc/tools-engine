@@ -50,7 +50,19 @@ class SmackFieldSelect
 					$inc++;
 				}
 			}
-		}		
+		}
+
+		if (!empty($field['default_value'])){
+			$default_array = $default_array;
+		}
+		elseif (!empty($field['allow_null'])){
+			$default_array = "";
+		}
+		else{
+			$default_array[0]['label'] = $get_choices[0];
+			$default_array[0]['value'] = $get_choices[0];
+		}
+		
 		if(!empty($field['default_value']) && empty($smack_field_value)){
 			$smack_field_value = explode("\n", $field['default_value']);
 		}

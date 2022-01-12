@@ -39,6 +39,7 @@ class SmackFieldButtonGroup
 		}
 		$get_choice_arr = [];
 		$temp = 0;
+		$inc = 0;
 
 		if($field['layout'][1]['horizontal']){
 			$smack_field_layout = "true";
@@ -105,6 +106,33 @@ class SmackFieldButtonGroup
 			}
 		}
 
+		$field_default = $field['default_value'];
+
+		if (!empty($field['default_value'])){
+			foreach($get_choices as $get_choice){
+				$default_value[$inc]['label'] = $get_choice;
+				if($field['default_value'] == $get_choice){
+					$default_value[$inc]['selected'] = true;
+				}else{
+					$default_value[$inc]['selected'] = false;
+				}
+				$inc++;
+			}
+		}
+		elseif (!empty($field['allow_null'])){
+			foreach($get_choices as $get_choice){
+				$default_value[$inc]['label'] = $get_choice;
+				$default_value[$inc]['selected'] = false;
+				$inc++;
+			}
+			$field_default = "";
+		}
+		else{
+			$get_choice_arr[0]['selected'] = true;
+			$default_value = $get_choice_arr;
+			$field_default = $get_choice_arr[0]['label'];
+		}
+
 		if ($field['required'] === true && empty($smack_field_value)){
 			$required_message = true;
 		}
@@ -116,6 +144,8 @@ class SmackFieldButtonGroup
 			'field_name' => $smack_field_name,
 			'field_label' => $smack_field_label,
 			'field_value' => $smack_field_value,
+			'default_params' => $default_value,
+			'default_value' => $field_default,
 			'field_required' => $field['required'],
 			'field_required_alert' => $required_message,
 			'field_instructions' => $smack_field_instructions,

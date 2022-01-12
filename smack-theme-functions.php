@@ -197,7 +197,7 @@ class TEFunctions {
         $get_postcontent = $wpdb->get_var("SELECT post_content FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_name = '$field' ");
         $get_content = unserialize($get_postcontent);
         $get_type = $get_content['type'];
-        
+
         if($get_type == 'textarea') {
 
             switch($get_content['textAreaNewLines']['label']) {
@@ -221,6 +221,10 @@ class TEFunctions {
         }
         if($get_type == 'image'){
             if(!empty($get_content['return_format'])){
+                // Testing Additions
+                if (is_array($get_value)){
+                    $get_value = $get_value[0];
+                }
                 if($get_content['return_format'][0]['imageArray']){
                     $image_arr['url'] = $wpdb->get_var("SELECT guid FROM {$wpdb->prefix}posts WHERE ID = $get_value AND post_type = 'attachment' ");
                     $image_arr['alt'] = get_post_meta($get_value, '_wp_attachment_image_alt', true);
@@ -396,6 +400,10 @@ class TEFunctions {
             }
         }
         elseif($get_type == 'file'){
+            //For Repeater SubFields Whose Values are placed in an array
+            if (is_array($get_value)){
+                $get_value = $get_value[0];
+            }
             if(!empty($get_content['return_format'])){
                 if($get_content['return_format'][0]['fileArray']){
                     $file_arr['url'] = $wpdb->get_var("SELECT guid FROM {$wpdb->prefix}posts WHERE ID = $get_value AND post_type = 'attachment' ");
@@ -415,6 +423,10 @@ class TEFunctions {
             }
         }
         elseif($get_type == 'user'){
+            //For Repeater SubFields Whose Values are placed in an array
+            if (is_array($get_value[0])){
+                $get_value = $get_value[0];
+            }
             if(!empty($get_content['return_format'])){
                 if($get_content['return_format'][0]['userarray']){
                     $temp = 0;
@@ -474,10 +486,12 @@ class TEFunctions {
             if(!empty($get_content['return_value'])){
                 if($get_content['return_value'][0]['termobject']){
                     $term_arr = [];
-                    foreach($get_value as $term_id){
-                        $term_arr[] = get_term($term_id);
+                    if (!empty($get_value[0])){
+                        foreach($get_value as $term_id){
+                            $term_arr[] = get_term($term_id);
+                        }
+                        $get_value = $term_arr;
                     }
-                    $get_value = $term_arr;
                 }
                 elseif($get_content['return_value'][1]['termid']){
                     $get_value = $get_value;
@@ -486,9 +500,12 @@ class TEFunctions {
         }
         elseif($get_type == 'gallery'){
             if(!empty($get_content['return_format'])){
-                if($get_content['return_format'][0]['galleryArray']){ 
+                if($get_content['return_format'][0]['galleryArray']){
+                    //For Repeater SubFields Whose Values are placed in an array
+                    if (is_array($get_value)){
+                        $get_value = $get_value[0];
+                    } 
                     $get_gallery_ids = explode(',', $get_value);
-
                     $temp = 0;
                     foreach($get_gallery_ids as $gallery_id){
                         $gallery_arr[$temp]['url'] = $wpdb->get_var("SELECT guid FROM {$wpdb->prefix}posts WHERE ID = $gallery_id AND post_type = 'attachment' ");
@@ -516,13 +533,24 @@ class TEFunctions {
                 }
             }
         }
+        elseif ($get_type == 'oEmbed'){
+            if (!is_array($get_value)){
+                $array_value[0] = $get_value;
+                $get_value = $array_value;
+            }
+        }
         else{
+            //For Repeater SubFields Whose Values are placed in an array
+            if(is_array($get_value[0])){
+                $get_value = $get_value[0];
+            }
             if(is_array($get_value)){
                 if($return_type == 'string'){
                     $get_value = implode(', ', $get_value);
                 }
             }
-        }  
+        } 
+         
         return $get_value;
         
     }
@@ -557,14 +585,17 @@ class TEFunctions {
       
         $result = self::$instance->returnFieldValues($post_id, $field_name, 'array', 'repeater', $post_type);  
 
+        // Testing Additions
+        foreach ($result as $res){
+            if (is_array($res) && $res['url']){
+                return $result;
+            }
+        }
+        
         if ((is_array($result) && $result['url'])){
             return $result;
         }
         
-        if(is_array($result)){
-            $result = implode(', ', $result);            
-        }
-
         return $result;
             
     }

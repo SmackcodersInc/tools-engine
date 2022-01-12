@@ -96,7 +96,7 @@ export default class RadioButtonComponent extends Component {
                <label style={{fontWeight: "bold"}} for="radioButton">{this.state.radioButtonFieldData.field_label}{(this.state.radioButtonFieldData.field_required) === true ? <span style={{color: "red"}}> *</span> : ""}</label><br></br>         
                {(this.state.radioButtonFieldData.field_required_alert) === true ? <div style={{borderLeft: '6px solid red',padding: '10px',backgroundColor: '#FDEDEC', /* Red */color: 'red',marginBottom: '15px',}}>{this.state.radioButtonFieldData.field_label} value is required</div> : ""}              
                 {(this.state.radioButtonFieldData.field_instructions) !== "" ? <p style={{color: "gray"}}>{this.state.radioButtonFieldData.field_instructions}</p> : ""}
-                <div className={`${(this.state.radioButtonFieldData.field_layout) == "true" ? "d-flex" : "radiobutton-layout"}`}>
+                <div className={`${(this.state.radioButtonFieldData.field_layout) == "true" ? "d-flex" : "radiobutton-layout"}`} style={(this.state.radioButtonFieldData.field_layout) == "true" ? {height: '45px'} : {}}>
                     {this.state.radioButtonFieldData.field_params.map(
                         (field, index) => {
                             return (

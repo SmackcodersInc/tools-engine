@@ -31,6 +31,16 @@ class SmackFieldRadioButton
 			$get_choices = explode("\n", $field['choices']);
 		}
 
+		if (!empty($field['default_value'])){
+			$default_value = $field['default_value'];
+		}
+		elseif (!empty($field['allow_null'])){
+			$default_value = '';
+		}
+		else{
+			$default_value = $get_choices[0];
+		}
+
 		if(!empty($field['default_value']) && empty($smack_field_value)){
 			$smack_field_value = $field['default_value'];
 		}
@@ -52,6 +62,7 @@ class SmackFieldRadioButton
 			'field_name' => $smack_field_name,
 			'field_label' => $smack_field_label,
 			'field_value' => $smack_field_value,
+			'default_value' => $default_value,
 			'field_required' => $field['required'],
 			'field_required_alert' => $required_message,
 			'field_instructions' => $smack_field_instructions,

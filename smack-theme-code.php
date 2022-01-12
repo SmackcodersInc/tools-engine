@@ -55,15 +55,19 @@ class SmackThemeCode {
                 $oEmbed_code = '';
                 if ($get_content_details['embed_size'] && $get_content_details['embed_size'][0]['width']!= null && $get_content_details['embed_size'][1]['height'] != null){
                     $oEmbed_code .= "<?php $".$get_field['post_excerpt']." = \Smackcoders\TOOLSENGINE\TEFunctions::".$get_function_name."( '" . $get_field['post_name'] . "' ); ?>\n";
-                    $oEmbed_code .= "<?php if ($".$get_field['post_excerpt'].") : ?>\n";
-                    $oEmbed_code .= "<?php  echo wp_oembed_get($".$get_field['post_name'].", array('width' =>".$get_content_details['embed_size'][0]['width'].",'height' => ".$get_content_details['embed_size'][1]['height'].")); ?>\n";
-                    $oEmbed_code .= "<?php endif; ?>";
+                    $oEmbed_code .= "<?php foreach($".$get_field['post_excerpt']." as $".$get_field['post_excerpt']."_value) : ?>\n";
+                    $oEmbed_code .= "<?php if ($".$get_field['post_excerpt']."_value) : ?>\n";
+                    $oEmbed_code .= "<?php  echo wp_oembed_get($".$get_field['post_name']."_value, array('width' =>".$get_content_details['embed_size'][0]['width'].",'height' => ".$get_content_details['embed_size'][1]['height'].")); ?>\n";
+                    $oEmbed_code .= "<?php endif; ?>\n";
+                    $oEmbed_code .= "<?php endforeach; ?>";
                 }
                 else {
                     $oEmbed_code .= "<?php $".$get_field['post_excerpt']." = \Smackcoders\TOOLSENGINE\TEFunctions::".$get_function_name."( '" . $get_field['post_name'] . "' ); ?>\n";
-                    $oEmbed_code .= "<?php if ($".$get_field['post_excerpt'].") : ?>\n";
-                    $oEmbed_code .= "<?php  echo wp_oembed_get($".$get_field['post_name']."); ?>\n";
-                    $oEmbed_code .= "<?php endif; ?>";
+                    $oEmbed_code .= "<?php foreach($".$get_field['post_excerpt']." as $".$get_field['post_excerpt']."_value) : ?>\n";
+                    $oEmbed_code .= "<?php if ($".$get_field['post_excerpt']."_value) : ?>\n";
+                    $oEmbed_code .= "<?php  echo wp_oembed_get($".$get_field['post_name']."_value); ?>\n";
+                    $oEmbed_code .= "<?php endif; ?>\n";
+                    $oEmbed_code .= "<?php endforeach; ?>";
                 }
                 $field_code[$i]['theme_code_name'] = $get_field['post_excerpt'];
                 $field_code[$i]['theme_code'] =  $oEmbed_code;
@@ -71,7 +75,7 @@ class SmackThemeCode {
 
             if($get_content_details['type'] == 'password'){
                 $field_code[$i]['theme_code_name'] = $get_field['post_excerpt'];
-                $field_code[$i]['theme_code'] = "<?php $" . $get_field['post_excerpt'] . " = \Smackcoders\TOOLSENGINE\TEFunctions::".$get_function_name."( '" . $get_field['post_name'] . "' ); ?>";
+                $field_code[$i]['theme_code'] = "<?php $" . $get_field['post_excerpt'] . " = \Smackcoders\TOOLSENGINE\TEFunctions::".$the_function_name."( '" . $get_field['post_name'] . "' ); ?>";
             }
 
             if($get_content_details['type'] == 'image'){
@@ -150,19 +154,6 @@ class SmackThemeCode {
                 $truefalse_code .= "    <?php echo 'true'; ?>\n";
                 $truefalse_code .= "<?php else : ?>\n";
                 $truefalse_code .= "    <?php echo 'false'; ?>\n"; 
-                $truefalse_code .= "<?php endif; ?>";
-
-                // $field_code[$get_field['post_name']] = $truefalse_code;
-                $field_code[$i]['theme_code_name'] = $get_field['post_excerpt'];
-                $field_code[$i]['theme_code'] = $truefalse_code;
-            }
-
-            if($get_content_details['type'] == 'truefalse'){
-                $truefalse_code = '';
-                $truefalse_code .= "<?php if ( \Smackcoders\TOOLSENGINE\TEFunctions::".$get_function_name." ( '" . $get_field['post_name'] . "' ) == 1 ) : ?>\n";
-                $truefalse_code .= "    <?php // echo 'true'; ?>\n";
-                $truefalse_code .= "<?php else : ?>\n";
-                $truefalse_code .= "    <?php // echo 'false'; ?>\n"; 
                 $truefalse_code .= "<?php endif; ?>";
 
                 // $field_code[$get_field['post_name']] = $truefalse_code;
