@@ -183,11 +183,19 @@ class SmackThemeCode {
         }
 
         if($get_content_details['type'] == 'link'){
-            $link_code = '';
+            $link_code = '';            
+            if($get_content_details['return_value'][0]['linkarray']){
             $link_code .= "<?php $" . $get_field['post_excerpt'] . " = \Smackcoders\TOOLSENGINE\TEFunctions::".$get_function_name."( '" . $get_field['post_name'] . "' ); ?>\n";
             $link_code .= "<?php if ( $".$get_field['post_excerpt']." ) : ?>\n";
             $link_code .= "     <a href=\"<?php echo esc_url($". $get_field['post_name'] ."['url'] ); ?>\" target=\"<?php echo esc_attr( $". $get_field['post_name'] ."['target'] ); ?>\"><?php echo esc_html( $". $get_field['post_name'] ."['title'] ); ?></a>\n";
             $link_code .= "<?php endif; ?>";
+            }
+            if($get_content_details['return_value'][1]['linkurl']){
+                $link_code .= "<?php $" . $get_field['post_excerpt'] . " = \Smackcoders\TOOLSENGINE\TEFunctions::".$get_function_name."( '" . $get_field['post_name'] . "' ); ?>\n";
+                $link_code .= "<?php if ( $".$get_field['post_excerpt']." ) : ?>\n";
+                $link_code .= "     <a href=\"<?php echo esc_url($". $get_field['post_name'] ."); ?>\"><?php echo esc_html( $". $get_field['post_name'] ."); ?></a>\n";
+                $link_code .= "<?php endif; ?>";
+            }
 
             // $field_code[$get_field['post_name']] = $link_code;
             $field_code['theme_code_name'] = $get_field['post_excerpt'];
