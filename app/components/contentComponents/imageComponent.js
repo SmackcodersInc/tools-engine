@@ -278,6 +278,7 @@ export default class ImageComponent extends Component {
                                     } 
                         ></i> */}
                         {(this.props.pageType === "Home") ?
+                        (this.context.displayComponents[this.props.imageIndex].flagclone === false)  ?
                     <i className="fa fa-clone float-right px-2"
                         style={{cursor: "pointer"}} 
                         onClick={(event) => {
@@ -320,7 +321,7 @@ export default class ImageComponent extends Component {
                                             }
                                 }
                     ></i>
-                    :
+                    :"":
                         ""}
                         <i class="fa fa-arrows px-2" 
                             style={{cursor:"pointer"}}
@@ -899,6 +900,7 @@ export default class ImageComponent extends Component {
                                     }
                         ></i>
                         {(this.props.pageType === "Home") ?
+                        (this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].flagclone === false)  ?
                         <i className="fa fa-clone px-2" 
                             style={{cursor: "pointer"}}
                             onClick={(event) => {
@@ -933,7 +935,7 @@ export default class ImageComponent extends Component {
                                             }
                                     }
                         ></i>
-                        :
+                        :"":
                         ""}
                         <i class="fa fa-arrows px-2" 
                             style={{cursor:"pointer"}}

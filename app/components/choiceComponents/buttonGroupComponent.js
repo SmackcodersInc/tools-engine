@@ -262,6 +262,7 @@ export default class ButtonGroupComponent extends Component {
                                     } 
                         /> */}
                         {(this.props.pageType === "Home") ?
+                        (this.context.displayComponents[this.props.buttonGroupIndex].flagclone === false)  ?
                     <i className="fa fa-clone float-right px-2"
                         style={{cursor: "pointer"}} 
                         onClick={(event) => {
@@ -290,7 +291,7 @@ export default class ButtonGroupComponent extends Component {
                                                 "buttonGroupChoices" : this.context.displayComponents[this.props.buttonGroupIndex].buttonGroupChoices,
                                                 "buttonGroupAllowNull" : this.context.displayComponents[this.props.buttonGroupIndex].buttonGroupAllowNull,
                                                 "buttonGroupDefaultValue" : this.context.displayComponents[this.props.buttonGroupIndex].buttonGroupDefaultValue,
-                                                "buttonGroupLayout": this.allowNullButtonGroupcontext.displayComponents[this.props.buttonGroupIndex].buttonGroupLayout,
+                                                "buttonGroupLayout": this.context.displayComponents[this.props.buttonGroupIndex].buttonGroupLayout,
                                                 "buttonGroupReturnFormat": this.context.displayComponents[this.props.buttonGroupIndex].buttonGroupReturnFormat,
                                                 "buttonGroupHorizontal" : this.context.displayComponents[this.props.buttonGroupIndex].buttonGroupHorizontal,
                                                 "buttonGroupVertical" : this.context.displayComponents[this.props.buttonGroupIndex].buttonGroupVertical,
@@ -300,6 +301,7 @@ export default class ButtonGroupComponent extends Component {
                                             }
                                 }
                     ></i>
+                    : ""
                     :
                         ""}
                         <i class="fa fa-arrows px-2" 
@@ -740,6 +742,7 @@ export default class ButtonGroupComponent extends Component {
                                     }
                         />
                         {(this.props.pageType === "Home") ?
+                        (this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].flagclone === false)  ?
                         <i className="fa fa-clone px-2" 
                             style={{cursor: "pointer"}}
                             onClick={(event) => {
@@ -776,7 +779,7 @@ export default class ButtonGroupComponent extends Component {
                                                 }
                                     }
                         />
-                        :
+                        :"":
                         ""}
                         <i class="fa fa-arrows px-2" 
                             style={{cursor:"pointer"}}

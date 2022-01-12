@@ -250,6 +250,7 @@ export default class GalleryComponent extends Component {
                                 } 
                     ></i> */}
                     {(this.props.pageType === "Home") ?
+                    (this.context.displayComponents[this.props.galleryIndex].flagclone === false)  ?
                     <i className="fa fa-clone float-right px-2"
                         style={{cursor: "pointer"}} 
                         onClick={(event) => {
@@ -288,7 +289,7 @@ export default class GalleryComponent extends Component {
                                             }
                                 }
                     ></i>
-                    :
+                    :"":
                         ""}
                     <i class="fa fa-arrows px-2" 
                         style={{cursor:"pointer"}}
@@ -558,6 +559,7 @@ export default class GalleryComponent extends Component {
                                 }
                     ></i>
                     {(this.props.pageType === "Home") ?
+                    (this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGalleryIndex].flagclone === false)  ?
                     <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
@@ -596,7 +598,7 @@ export default class GalleryComponent extends Component {
                                         }
                                 }
                     ></i>
-                    :
+                    :"":
                     ""}
                     <i class="fa fa-arrows px-2" 
                         style={{cursor:"pointer"}}
