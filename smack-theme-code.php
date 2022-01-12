@@ -377,7 +377,7 @@ class SmackThemeCode {
         
             $rep_code .= "<?php endif; ?>";
             // $field_code[$get_field['post_name']] = $group_code;
-            $field_cod['theme_code_name'] = $get_field['post_excerpt'];
+            $field_code['theme_code_name'] = $get_field['post_excerpt'];
             $field_code['theme_code'] = $rep_code;
         }
 
@@ -436,7 +436,7 @@ class SmackThemeCode {
                 $field_code['theme_code'] .=  "  ".$data['theme_code']."\n";
             }
                         
-        }
+        }        
         return $field_code;
     }
 }
