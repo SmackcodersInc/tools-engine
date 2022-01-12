@@ -562,12 +562,12 @@ export default class RangeComponent extends Component {
                             var setlabelname = false;
                             var alterlabel;
                             if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex].rangeLabel !== undefined){
-                                // if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex].rangeLabel != ""){
-                                //     setlabelname = this.context.displayComponents[this.props.groupRangeIndex]["groupSubGroups"][this.props.groupRangeIndex].rangeLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex].cloneIndex;
-                                // }
-                                // else{
-                                //     setlabelname = this.context.displayComponents[this.props.groupRangeIndex]["groupSubGroups"][this.props.groupRangeIndex].rangeLabel;
-                                // }
+                                 if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex].rangeLabel != ""){
+                                     setlabelname = this.context.displayComponents[this.props.groupRangeIndex]["groupSubGroups"][this.props.groupRangeIndex].rangeLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRangeIndex].cloneIndex;
+                                 }
+                                 else{
+                                     setlabelname = this.context.displayComponents[this.props.groupRangeIndex]["groupSubGroups"][this.props.groupRangeIndex].rangeLabel;
+                                 }
                                 
                             }
                                                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupRangeIndex + 1 , 0, {"field_name": "range",

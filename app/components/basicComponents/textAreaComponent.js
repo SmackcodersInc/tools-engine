@@ -545,7 +545,7 @@ export default class TextAreaComponent extends Component {
                     style={{cursor: "pointer"}} 
                     onClick={(event)=>{
                                         this. deleteSubGroupCustomFields(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].field_index, this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].textAreaName, this.props.groupFieldIndex);
-                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupFieldIndex, 1); 
+                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupTextAreaIndex, 1); 
                                         this.context.setDisplayComponents(this.context.displayComponents); 
                                     }
                             }

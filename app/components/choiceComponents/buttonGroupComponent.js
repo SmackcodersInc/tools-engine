@@ -269,7 +269,7 @@ export default class ButtonGroupComponent extends Component {
                                                 var setlabelname = false;
                                                 var alterlabel;
                                                 var labelbuttongroup = this.context.displayComponents[this.props.buttonGroupIndex].buttonGroupLabel;
-                                                if(this.context.displayComponents[this.props.buttonGroupIndex].buttonGrouptLabel !== undefined){
+                                                if(this.context.displayComponents[this.props.buttonGroupIndex].buttonGroupLabel !== undefined){
                                                     if(this.context.displayComponents[this.props.buttonGroupIndex].buttonGroupLabel.indexOf('copy') != -1){
                                                         setlabelname = true;
                                                         alterlabel = labelbuttongroup.replace(labelbuttongroup.slice(labelbuttongroup.indexOf('copy'),labelbuttongroup.length),'');
@@ -748,12 +748,12 @@ export default class ButtonGroupComponent extends Component {
                             onClick={(event) => {
                                 var setlabelname = false;
                                                 var alterlabel;
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].buttonGrouptLabel !== undefined){
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].buttonGrouptLabel != ""){
-                                                        setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].buttonGrouptLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].cloneIndex;
+                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].buttonGroupLabel !== undefined){
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].buttonGroupLabel != ""){
+                                                        setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].buttonGroupLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].cloneIndex;
                                                     }
                                                     else{
-                                                        setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].buttonGrouptLabel;
+                                                        setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].buttonGroupLabel;
                                                     }
 
                                                 }
@@ -761,7 +761,7 @@ export default class ButtonGroupComponent extends Component {
                                                     "field_index" : `buttongroup${this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex]+1}-${this.makeid(5)}`,
                                                 "cloneIndex" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].cloneIndex + 1 ,
                                                 "flagclone" : true,
-                                                "buttonGroupLabel" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].buttonGrouptLabel === undefined ?
+                                                "buttonGroupLabel" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].buttonGroupLabel === undefined ?
                                                 alterlabel : setlabelname,
                                                 "buttonGroupName" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].buttonGroupName,
                                                 "buttonGroupInstructions": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupButtonGroupIndex].buttonGroupInstructions,

@@ -265,7 +265,7 @@ export default class CheckboxComponent extends Component {
                                                 var setlabelname = false;
                                                 var alterlabel;
                                                 var labelcheckbox = this.context.displayComponents[this.props.checkboxIndex].checkboxLabel;
-                                                if(this.context.displayComponents[this.props.checkboxIndex].checkboxtLabel !== undefined){
+                                                if(this.context.displayComponents[this.props.checkboxIndex].checkboxLabel !== undefined){
                                                     if(this.context.displayComponents[this.props.checkboxIndex].checkboxLabel.indexOf('copy') != -1){
                                                         setlabelname = true;
                                                         alterlabel = labelcheckbox.replace(labelcheckbox.slice(labelcheckbox.indexOf('copy'),labelcheckbox.length),'');
@@ -770,12 +770,12 @@ export default class CheckboxComponent extends Component {
                                 var setlabelname = false;
                                 var alterlabel;
                                 var labelcheckbox = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex].checkboxLabel;
-                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex].checkboxtLabel !== undefined){
-                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex].checkboxtLabel != ""){
-                                        setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex].checkboxtLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex].cloneIndex;
+                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex].checkboxLabel !== undefined){
+                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex].checkboxLabel != ""){
+                                        setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex].checkboxLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex].cloneIndex;
                                     }
                                     else{
-                                        setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex].checkboxtLabel;
+                                        setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex].checkboxLabel;
                                     }
 
                                 }
@@ -783,7 +783,7 @@ export default class CheckboxComponent extends Component {
                                                     "field_index" : `checkbox${this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex]+1}-${this.makeid(5)}`,
                                                     "cloneIndex" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex].cloneIndex + 1 ,
                                                     "flagclone" : true,
-                                                    "checkboxLabel" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex].checkboxtLabel === undefined ?
+                                                    "checkboxLabel" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex].checkboxLabel === undefined ?
                                                     alterlabel : setlabelname,
                                                     "checkboxName" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex].checkboxName,
                                                     "checkboxInstructions": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupCheckboxIndex].checkboxInstructions,

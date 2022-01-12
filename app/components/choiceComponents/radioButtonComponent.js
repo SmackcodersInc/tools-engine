@@ -266,7 +266,7 @@ export default class RadioButtonComponent extends Component {
                                                 var setlabelname = false;
                                                 var alterlabel;
                                                 var labeltext = this.context.displayComponents[this.props.radioButtonIndex].radiobuttonLabel;
-                                                if(this.context.displayComponents[this.props.radioButtonIndex].radiobuttontLabel !== undefined){
+                                                if(this.context.displayComponents[this.props.radioButtonIndex].radiobuttonLabel !== undefined){
                                                     if(this.context.displayComponents[this.props.radioButtonIndex].radiobuttonLabel.indexOf('copy') != -1){
                                                         setlabelname = true;
                                                         alterlabel = labeltext.replace(labeltext.slice(labeltext.indexOf('copy'),labeltext.length),'');
@@ -764,19 +764,19 @@ export default class RadioButtonComponent extends Component {
                         onClick={(event) => {
                             var setlabelname = false;
                             var alterlabel;
-                            if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex].radiobuttontLabel !== undefined){
-                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex].radiobuttontLabel != ""){
-                                    setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex].radiobuttontLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex].cloneIndex;
+                            if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex].radiobuttonLabel !== undefined){
+                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex].radiobuttonLabel != ""){
+                                    setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex].radiobuttonLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex].cloneIndex;
                                 }
                                 else{
-                                    setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex].radiobuttontLabel;
+                                    setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex].radiobuttonLabel;
                                 }
                             }
                                                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupRadioButtonIndex + 1 , 0, {"field_name": "radiobutton",
                                                 "field_index" : `radiobutton${this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex]+1}-${this.makeid(5)}`,
                                                 "cloneIndex" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex].cloneIndex + 1 ,
                                                 "flagclone" : true,
-                                                "radiobuttonLabel" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex].radiobuttontLabel === undefined ?
+                                                "radiobuttonLabel" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex].radiobuttonLabel === undefined ?
                                                 alterlabel : setlabelname,
                                                 "radiobuttonName" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex].radiobuttonName,
                                                 "radiobuttonInstructions": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupRadioButtonIndex].radiobuttonInstructions,

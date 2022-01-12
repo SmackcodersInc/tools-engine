@@ -591,7 +591,10 @@ export default class GalleryComponent extends Component {
                                                 "galleryInstructions": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGalleryIndex].galleryInstructions,
                                                 "galleryReturnFormat" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGalleryIndex].galleryReturnFormat,
                                                 "galleryPreviewSize" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGalleryIndex].galleryPreviewSize,
-                                                "galleryFileType" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGalleryIndex].galleryFileType
+                                                "galleryFileType" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGalleryIndex].galleryFileType,
+                                                "radiobuttonGalleryArray": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGalleryIndex].radiobuttonGalleryArray,
+                                                "radiobuttonGalleryUrl" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGalleryIndex].radiobuttonGalleryUrl,
+                                                "radiobuttonGalleryId" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGalleryIndex].radiobuttonGalleryId
                         }); 
                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGalleryIndex].cloneIndex++ ;
                                             this.context.setDisplayComponents(this.context.displayComponents);
