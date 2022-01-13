@@ -28,6 +28,7 @@ export default class UrlComponent extends Component {
             formData.set('action', 'smack_delete_field');
             formData.set('group_name', this.context.addNewFieldGroupPostName);
             formData.set('field_name', fieldName);
+            formData.set("securekey", window.smack_tools_engine_object.nonce);
             try {
                 const response = await axios({
                     method: 'post',
@@ -61,6 +62,8 @@ export default class UrlComponent extends Component {
             formData.set('parent_group_name', this.context.addNewFieldGroupName);
             formData.set('group_name', this.context.groupFields[groupIndex].name);
             formData.set('field_name', fieldName);
+            formData.set("securekey", window.smack_tools_engine_object.nonce);
+
             try {
                 const response = await axios({
                     method: 'post',
@@ -93,6 +96,8 @@ export default class UrlComponent extends Component {
             formData.set('parent_group_name', this.context.addNewFieldGroupName);
             formData.set('group_name', this.context.groupFields[repeaterIndex].name);
             formData.set('field_name', fieldName);
+            formData.set("securekey", window.smack_tools_engine_object.nonce);
+            
             try {
                 const response = await axios({
                     method: 'post',

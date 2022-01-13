@@ -537,9 +537,11 @@ export default class Index extends Component {
     }
 
     async getPostTypes() {
+        console.log('yeah', window.smack_tools_engine_object);
         var formData = new FormData();        
         formData.set("action", "basicRulePosttype");
         formData.set("group_name", this.context.addNewFieldGroupName);
+        formData.set("securekey", window.smack_tools_engine_object.nonce);
 
         try {
             const response = await axios({
@@ -562,6 +564,7 @@ export default class Index extends Component {
         var formData = new FormData();        
         formData.set("action", "basicRuleUser");
         formData.set("group_name", this.context.addNewFieldGroupName);
+        formData.set("securekey", window.smack_tools_engine_object.nonce);
 
         try {
             const response = await axios({
@@ -584,6 +587,7 @@ export default class Index extends Component {
         var formData = new FormData();        
         formData.set("action", "basicRuleTaxonomy");
         formData.set("group_name", this.context.addNewFieldGroupName);
+        formData.set("securekey", window.smack_tools_engine_object.nonce);
 
         try {
             const response = await axios({
@@ -631,6 +635,7 @@ export default class Index extends Component {
         formData.set('action', 'sendIdAction');
         formData.set('post_id', post);
         formData.set('action_type', action);
+        formData.set("securekey", window.smack_tools_engine_object.nonce);
         try {
             const response = await axios({
                 method: 'post',
@@ -3087,6 +3092,8 @@ export default class Index extends Component {
         (selectedOption === 'Comment') ? 'getComment' : 
         (selectedOption === 'Menu Item') ? 'getMenuItem' : "");
              
+        formData.set("securekey", window.smack_tools_engine_object.nonce);
+
         try {
             const response = await axios({
                 method: 'post',

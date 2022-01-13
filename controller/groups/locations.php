@@ -127,7 +127,6 @@ class LocationRule
 	}
      
 	public static function getPostTypeRule(){
-
 		$postTypes = get_post_types();
 	
 		$result = array_diff_key($postTypes,  
@@ -143,6 +142,7 @@ class LocationRule
 	}
 	
 	public static function getPostTemplateRule(){
+		check_ajax_referer('smack-tools-engine-key', 'securekey');
         $choices = array(
 			'Default Template' => apply_filters( 'default_page_template_title',  __('Default Template', 'tools-engine') )
 		);
@@ -156,7 +156,7 @@ class LocationRule
 	}
 
 	public static function getPostStatusRule() {
-
+		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		global $wp_post_statuses;
 		
 		if( !empty($wp_post_statuses) ) {
@@ -176,6 +176,7 @@ class LocationRule
 	}
 
 	public static function getPostFormatRule() {
+		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		$formatChoices = get_post_format_strings();	
 		$postFormat = self::$instance->labelNameFormat($formatChoices);
 		echo wp_json_encode($postFormat);
@@ -183,6 +184,7 @@ class LocationRule
 	}
 
 	public static function getPostCategoryRule(){
+		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		$postCategory = get_categories('hide_empty=0');
 		$i = 0;
 
@@ -198,6 +200,7 @@ class LocationRule
 	}
 
 	public static function getPageTemplate(){
+		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		$choices = array(
 			'Default Template' => apply_filters( 'default_page_template_title',  __('Default Template', 'tools-engine') )
 		);
@@ -245,6 +248,7 @@ class LocationRule
 	}
 
     public static function getPages(){
+		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		$args=array('post_type'=>'page',
 		'post_status' => 'publish');
      	$page_titles = wp_list_pluck( get_pages(), 'post_title' );
@@ -255,6 +259,7 @@ class LocationRule
 	}
 
 	public static function getparentPages(){
+		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		$arg=array('post_parent'=>0,'post_type'=>'page');
 		$parentpage=get_posts($arg);
 		
@@ -266,6 +271,7 @@ class LocationRule
 	}
 
     public static function getallPosts(){
+		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		$args=array('post_type'=>'post');
 		$posts=get_posts($args);
 		$post=wp_list_pluck( $posts, 'post_title' );
@@ -276,6 +282,7 @@ class LocationRule
 	}
 	
 	public static function getPageTypeRule($post_type){
+		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		$pageType=array(
 			'Front Page'=>'front_page',
 			'Posts Page'=>'posts_page',
@@ -289,6 +296,7 @@ class LocationRule
 	}
 
 	public static function getCurrentUserRole( ) {
+		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		global $wp_roles;
 		$currentUser = $wp_roles->get_names();
 		$currentUserRole = self::$instance->labelNameFormat($currentUser);		
@@ -297,6 +305,7 @@ class LocationRule
 	}
 
 	public static function getUserRole( ) {
+		check_ajax_referer('smack-tools-engine-key', 'securekey');
 	    global $wp_roles;
 		$currentUser = $wp_roles->get_names();
 		$array=array("All"=>'all');
@@ -307,7 +316,7 @@ class LocationRule
 	}
 	
 	public static function getCurrentUsers( $post_type ) {
-
+		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		$currentUser = array(
 			'Logged in' => 'logged_in',
 			'Viewing front end' => 'viewing_front',
@@ -320,7 +329,7 @@ class LocationRule
 	}
 
 	public static function getUserForm() {
-		
+		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		$userForm = array(
 			'All' => 'all',
 			'Add' => 'add',
@@ -334,6 +343,7 @@ class LocationRule
 	}
 
 	public static function getPostTaxonomy(){
+		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		$helperInstance = SmackFieldHelper::getInstance();
 		$postTaxonomyList = $helperInstance->smack_get_taxonomies();
 		echo wp_json_encode($postTaxonomyList);
@@ -341,6 +351,7 @@ class LocationRule
 	}
 
     public static function getTaxonomy(){
+		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		$taxonomies = self::$instance->getTaxonomies();
 		$taxonomylabel = self::$instance->labelNameFormat($taxonomies);
 		echo wp_json_encode($taxonomylabel);
@@ -366,6 +377,7 @@ class LocationRule
 	}
 
 	public static function getWidget() {
+		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		global $wp_widget_factory;
 		$choices = array('all' => 'All');
 		if( !empty( $wp_widget_factory->widgets ) ) {
@@ -381,7 +393,7 @@ class LocationRule
 	}
 
 	public static function getMenu() {
-
+		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		$choices = array(
 			'all' => 'All',
 		);
@@ -422,6 +434,7 @@ class LocationRule
 	}
 
     public static function getMenuItem(){
+		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		$choices = array(
 			'all' => 'All',
 		);
@@ -452,6 +465,7 @@ class LocationRule
 	}
 
 	public static function getAttachmentRules(){
+		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		$mimes = get_allowed_mime_types();
 		$choices = array(
 			'all' => 'All'
@@ -468,6 +482,7 @@ class LocationRule
 	}
 
     public static function getComment($args=array()){
+		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		$comments=array('All'=>'all');
 		$exclude = self::$fieldGrpInstance->extractVar( $args, 'exclude', array() );
 		$exclude[] = 'smack-field';
@@ -488,6 +503,7 @@ class LocationRule
 	}
 
 	public static function getPostTypes( $args = array() ) {
+		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		$posttypelabel = self::$instance->getAllPostTypes($args);
 		$posttypelist=self::$instance->labelNameFormat($posttypelabel);
 		echo wp_json_encode($posttypelist);
@@ -542,6 +558,7 @@ class LocationRule
 	}
 
 	public function basicRulePosttype($args = array()){
+		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		$posttypelabel = self::$instance->getAllPostTypes($args);
 		foreach($posttypelabel as $sKey => $sValue){
 			if($sValue == 'Post'){
@@ -558,6 +575,7 @@ class LocationRule
 	}
 
 	public function basicRuleUser(){	
+		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		global $wp_roles;
 		$currentUser = $wp_roles->get_names();
 		foreach($currentUser as $sKey => $sValue){
@@ -570,6 +588,7 @@ class LocationRule
 	}
 
 	public function basicRuleTaxonomy(){
+		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		$taxonomies = self::$instance->getTaxonomies();
 		foreach($taxonomies as $sKey => $sValue){
 			$taxonomylabel[] = array('label' => $sValue,

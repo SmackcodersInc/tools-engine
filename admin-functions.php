@@ -352,5 +352,12 @@ class Admin
 			// wp_localize_script(self::$plugin->getPluginSlug().'admin-script', 'wpr_object', array( 'file' => 'assets/images'));
 			
         }
+
+		/* Create Nonce */
+		$secure_uniquekey_tools = array(
+			'url' => admin_url('admin-ajax.php') ,
+			'nonce' => wp_create_nonce('smack-tools-engine-key')
+		);
+		wp_localize_script(self::$plugin->getPluginSlug() . 'smack_react_script', 'smack_tools_engine_object', $secure_uniquekey_tools);
 	}
 }

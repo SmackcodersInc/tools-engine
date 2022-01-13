@@ -23,6 +23,7 @@ export default class CloneComponent extends Component {
     async getclonefields(){
         var formData = new FormData();
         formData.set('action', 'smack_clone_field');
+        formData.set("securekey", window.smack_tools_engine_object.nonce);
         try {
             const response = await axios({
                 method: 'post',
@@ -56,6 +57,7 @@ export default class CloneComponent extends Component {
                 formData.set('action', 'smack_delete_field');
                 formData.set('group_name', this.context.addNewFieldGroupPostName);
                 formData.set('field_name', fieldName);
+                formData.set("securekey", window.smack_tools_engine_object.nonce);
                 try {
                     const response = await axios({
                         method: 'post',

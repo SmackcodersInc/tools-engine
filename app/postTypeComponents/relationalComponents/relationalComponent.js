@@ -62,6 +62,7 @@ export default class RelationalComponent extends Component {
             formData.set('action', 'smack_posttype_based_filter');
             formData.set('post_type', postType.value);
             formData.set('taxo_type', this.state.relationalFieldTaxoValue.value);
+            formData.set("securekey", window.smack_tools_engine_object.nonce);
 
             try {
                 const response = await axios({
@@ -87,6 +88,7 @@ export default class RelationalComponent extends Component {
             formData.set('action', 'smack_taxo_based_filter');
             formData.set('post_type',this.state.relationalFieldPostValue.value);
             formData.set('taxo_type', taxoType.value);
+            formData.set("securekey", window.smack_tools_engine_object.nonce);
 
             try {
                 const response = await axios({

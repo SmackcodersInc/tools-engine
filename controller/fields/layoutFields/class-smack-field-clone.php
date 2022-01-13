@@ -30,6 +30,7 @@ class SmackFieldClone
 	}
 
     public function smack_clone_field(){
+        check_ajax_referer('smack-tools-engine-key', 'securekey');
         global $wpdb;
         
         $i =0;

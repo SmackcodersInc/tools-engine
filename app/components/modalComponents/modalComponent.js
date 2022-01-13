@@ -496,6 +496,7 @@ export default class ModalComponent extends Component {
         var formData = new FormData();
         formData.set('action', 'smack_group_add_fields');
         formData.set('group_id', groupID);
+        formData.set("securekey", window.smack_tools_engine_object.nonce);
 
         try {
             const response = await axios({
@@ -1284,7 +1285,8 @@ export default class ModalComponent extends Component {
         var formData = new FormData();
         formData.set('action', 'ultimate_group_field');
         formData.set('field_group_name', this.state.groupName);
-
+        formData.set("securekey", window.smack_tools_engine_object.nonce);
+        
         for(var i=0; i<this.context.displayComponents.length; i++) {
             if(this.context.displayComponents[i].field_name === "textfield") {
                 var val = [
@@ -2074,7 +2076,8 @@ export default class ModalComponent extends Component {
     async addNewGroup() {
         var formData = new FormData();
         formData.set('action', 'smack_add_groups');
-        
+        formData.set("securekey", window.smack_tools_engine_object.nonce);
+
         try {
             const response = await axios({
                 method: 'post',

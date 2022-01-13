@@ -63,6 +63,8 @@ export default class RepeaterComponent extends Component {
         var formData = new FormData();   
         formData.set("action", "removeFieldValue");
         formData.set("index",rowIndex);
+        formData.set("securekey", window.smack_tools_engine_object.nonce);
+        
         this.state.showRowArray.splice(rowIndex, 1);
         this.state.repeatFieldFields.map(async (fieldLabel, fieldIndex) => {
             if(fieldLabel.id !== undefined)

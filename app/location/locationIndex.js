@@ -54,6 +54,8 @@ export default class LocationIndex extends Component {
         var indexTableArray = 0;
         var formData = new FormData();
         formData.set('action','getPostTypeRule');
+        formData.set("securekey", window.smack_tools_engine_object.nonce);
+        
         try {
             const response = await axios({
                 method: 'post',
@@ -104,6 +106,8 @@ export default class LocationIndex extends Component {
         (this.selectedOption === 'Comment') ? 'getComment' : 
         (this.selectedOption === 'Menu Item') ? 'getMenuItem' : "");
              
+        formData.set("securekey", window.smack_tools_engine_object.nonce);
+
         try {
             const response = await axios({
                 method: 'post',

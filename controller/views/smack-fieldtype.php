@@ -91,6 +91,7 @@ class SmackFieldtype{
     }
 
     public function getPostTaxonomies(){
+        check_ajax_referer('smack-tools-engine-key', 'securekey');
         $taxo = get_taxonomies();
         //Removed post_format option under taxonomy filter type ( from taxonomy property)
         $unset_tax = array('nav_menu', 'link_category','wp_theme','post_format');

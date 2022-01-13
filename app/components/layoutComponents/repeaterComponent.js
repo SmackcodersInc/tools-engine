@@ -230,6 +230,7 @@ export default class RepeaterComponent extends Component {
                 formData.set('group_name', this.context.addNewFieldGroupPostName);
                 formData.set('field_name', fieldName);
                 formData.set('field_type','repeater');
+                formData.set("securekey", window.smack_tools_engine_object.nonce);
                 try {
                     const response = await axios({
                         method: 'post',
