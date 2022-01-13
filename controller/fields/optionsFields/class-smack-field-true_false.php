@@ -32,10 +32,18 @@ class SmackFieldTrueFalse
 
 		$smack_check_value = false;
 
+		if ($field['default'] == true || $field['default'] == 1){
+			$default_value = $field['default'];
+		}
+		else{
+			$default_value = false;
+		}
+
 		//For repeater
 		if(is_array($smack_field_value)){
 			foreach($smack_field_value as $value){
-				if($value == 1 || $value == true){
+
+				if($value == "1" || $value == "true"){
 					$smack_check_value[] = true;
 				}
 				else {
@@ -61,6 +69,7 @@ class SmackFieldTrueFalse
 			'field_name' => $smack_field_name,
 			'field_label' => $smack_field_label,
 			'field_value' => $smack_field_value,
+			'default_value' => $default_value,
 			'field_required' => $field['required'],
 			'field_required_alert' => $required_message,
 			'field_instructions' => $smack_field_instructions,
@@ -68,6 +77,7 @@ class SmackFieldTrueFalse
 			'field_check' => $smack_check_value,
 			'field_pagetype' => $page_type
 		);
+
 		if($source == 'via_group'){
 			return $truefalse_field_array;
 		}

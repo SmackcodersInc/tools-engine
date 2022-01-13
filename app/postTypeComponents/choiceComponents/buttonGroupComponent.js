@@ -9,7 +9,7 @@ export default class ButtonGroupComponent extends Component {
         super(props);
         this.state = {
             buttonGroupFieldData: JSON.parse(this.props.buttonGroupFieldParams),         
-        }   
+        }
     }
 
     componentDidUpdate(prevProps){

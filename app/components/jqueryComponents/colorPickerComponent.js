@@ -185,7 +185,6 @@ export default class ColorPickerComponent extends Component {
                                 } 
                     ></i> */}
                     {(this.props.pageType === "Home") ?
-                    (this.context.displayComponents[this.props.colorPickerIndex].flagclone === false)  ?
                     <i className="fa fa-clone float-right px-2"
                         style={{cursor: "pointer"}} 
                         onClick={(event) => {
@@ -218,8 +217,7 @@ export default class ColorPickerComponent extends Component {
                                             }
                                 }
                     ></i>
-                    :"":
-                        ""}
+                    :""}
                     <i class="fa fa-arrows px-2" 
                         style={{cursor:"pointer"}}
                         aria-hidden="true"
@@ -507,7 +505,6 @@ export default class ColorPickerComponent extends Component {
                                 }
                     ></i>
                     {(this.props.pageType === "Home") ?
-                    (this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupColorPickerIndex].flagclone === false)  ?
                     <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
@@ -537,8 +534,7 @@ export default class ColorPickerComponent extends Component {
                                         }
                                 }
                     ></i>
-                    :"":
-                    ""}
+                    :""}
                     <i class="fa fa-arrows px-2" 
                         style={{cursor:"pointer"}}
                         aria-hidden="true"
@@ -697,7 +693,7 @@ export default class ColorPickerComponent extends Component {
                                             }
                                 }
                     ></i>
-                    {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterColorPickerIndex]["flagclone"] === false)
+                    {(this.props.pageType === "Home")
                     ?
                     <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}

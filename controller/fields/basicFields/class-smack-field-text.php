@@ -27,6 +27,13 @@ class SmackFieldText
 		$text_id = "tools-engine-" . $field['field_index'];
 		$character_limit = $field['maxlength'];
 
+		if (!empty($field['default_value'])){
+			$default_value = $field['default_value'];
+		}
+		else{
+			$default_value = "";
+		}
+
 		if ($is_required === true && empty($smack_field_value)){
 			$required_message = true;
 		}
@@ -38,6 +45,7 @@ class SmackFieldText
 			'field_name' => $smack_field_name,
 			'field_label' => $smack_field_label,
 			'field_value' => $smack_field_value,
+			'default_value' => $default_value,
 			'field_instructions' => $smack_field_instructions,
 			'field_required' => $is_required,
 			'field_required_alert' => $required_message,
