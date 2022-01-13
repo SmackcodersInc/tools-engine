@@ -1482,7 +1482,7 @@ export default class Index extends Component {
                             this.context.displayComponents[i]["type"] = response.data.fields[i].type;
                             this.context.displayComponents[i]["groupRequired"] = response.data.fields[i].required; 
                             this.context.setDisplayComponents(this.context.displayComponents);
-                            if(response.data.fields[i].sub_fields.length > 0) {
+                            if(response.data.fields[i].sub_fields != null && response.data.fields[i].sub_fields.length > 0) {
                                 this.context.displayComponents[i]["groupSubGroups"] = [];
                                 for(var j=0; j<response.data.fields[i].sub_fields.length; j++) {
                                     if(response.data.fields[i].sub_fields[j].type === "textfield") {
