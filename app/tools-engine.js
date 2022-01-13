@@ -490,7 +490,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         relationalFieldFilters={document.getElementById(divTagNames[i].id).getAttribute('data-filters')}
                         relationalFieldInstructions={document.getElementById(divTagNames[i].id).getAttribute('data-instructions')}
                         relationalFieldMaximumPosts={document.getElementById(divTagNames[i].id).getAttribute('data-maximum')}
-                        //relationalFieldMinimumPosts={document.getElementById(divTagNames[i].id).getAttribute('data-minimum')}
+                        relationalFieldMinimumPosts={document.getElementById(divTagNames[i].id).getAttribute('data-minimum')}
                         relationalFieldPageType={document.getElementById(divTagNames[i].id).getAttribute('data-page-type')}
                         />
                     </AppProvider>

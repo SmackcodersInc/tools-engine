@@ -116,6 +116,7 @@ export default class CloneComponent extends Component {
                 relationalFieldFilters={cloneFields.field_filters}
                 relationalFieldInstructions={cloneFields.field_instructions}
                 relationalFieldMaximumPosts={cloneFields.field_maximum_posts}
+                relationalFieldMinimumPosts={cloneFields.field_minimum_posts}
                 relationalFieldPageType={cloneFields.field_page_type}
             />
         )

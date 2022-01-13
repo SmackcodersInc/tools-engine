@@ -421,13 +421,12 @@ class UltimateFields
 			return false;
 		}
 		
-		$field = (array) maybe_unserialize( $post->post_content );
-
+		$field = (array) maybe_unserialize( $post->post_content );		
 		//added
 		if(isset($field['choices']) && !empty($field['choices'])){
 			$field['choices'] = str_replace('<br />', "\n", $field['choices']);
 		}
-		if(isset($field['select_multiple_values']) && $field['select_multiple_values'] == 1){
+		if((isset($field['select_multiple_values'])) && ($field['select_multiple_values'] == 1) && (isset($field['default_value']))){
 			$field['default_value'] = str_replace('<br />', "\n", $field['default_value']);
 		}
 

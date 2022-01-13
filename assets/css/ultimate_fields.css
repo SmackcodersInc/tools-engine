@@ -756,9 +756,10 @@ max-width: 100%;
 .row-title,.wp-list-table.widefat.fixed.striped.table-view-list.posts > #the-list > tr > td > strong > a.row-title,.post-state,.widefat a, .widefat button.button-link{
   font-weight: 400 !important;
 }
+
 #radioButton > .d-flex, #checkbox > .d-flex::-webkit-scrollbar, .form-table > tr > td > .d-flex::-webkit-scrollbar{
   width: 0px !important;
-  height: 0px !important;
+  height: 0px ;
 }
  
   /* .form-table.rep_table.user_repeater > .rep_tbody > .rep_tr > .border.rep_td > .form-table > tr > .d-flex > input#text{

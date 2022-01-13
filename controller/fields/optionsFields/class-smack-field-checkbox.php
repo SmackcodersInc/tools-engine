@@ -30,6 +30,13 @@ class SmackFieldCheckbox
 			$smack_field_value = [];
 		}
 
+		if (!empty($field['default_value'])){
+			$default_value = explode("\n", $field['default_value']);
+		}
+		else{
+			$default_value = [];
+		}
+
 		if(!is_array($smack_field_value)){
 			$smack_field_value = str_replace(array('[','"',']'),'',$smack_field_value);
 			$smack_field_value = explode(",",$smack_field_value);
@@ -71,6 +78,7 @@ class SmackFieldCheckbox
 			'field_name' => $smack_field_name,
 			'field_label' => $smack_field_label,
 			'field_value' => $smack_field_value,
+			'default_value' => $default_value,
 			'field_required' => $field['required'],
 			'field_required_alert' => $required_message,
 			'field_instructions' => $smack_field_instructions,

@@ -65,25 +65,29 @@ class SmackThemeCode {
         if ($get_content_details['type'] == 'oEmbed'){
 
             $oEmbed_code = '';
-            if ($get_content_details['embed_size'] && $get_content_details['embed_size'][0]['width']!= null && $get_content_details['embed_size'][1]['height'] != null){
-                $oEmbed_code .= "<?php $".$get_field['post_excerpt']." = \Smackcoders\TOOLSENGINE\TEFunctions::".$get_function_name."( '" . $get_field['post_name'] . "' ); ?>\n";
-                $oEmbed_code .= "<?php if ($".$get_field['post_excerpt'].") : ?>\n";
-                $oEmbed_code .= "<?php  echo wp_oembed_get($".$get_field['post_name'].", array('width' =>".$get_content_details['embed_size'][0]['width'].",'height' => ".$get_content_details['embed_size'][1]['height'].")); ?>\n";
-                $oEmbed_code .= "<?php endif; ?>";
-            }
-            else {
-                $oEmbed_code .= "<?php $".$get_field['post_excerpt']." = \Smackcoders\TOOLSENGINE\TEFunctions::".$get_function_name."( '" . $get_field['post_name'] . "' ); ?>\n";
-                $oEmbed_code .= "<?php if ($".$get_field['post_excerpt'].") : ?>\n";
-                $oEmbed_code .= "<?php  echo wp_oembed_get($".$get_field['post_name']."); ?>\n";
-                $oEmbed_code .= "<?php endif; ?>";
-            }
+                if ($get_content_details['embed_size'] && $get_content_details['embed_size'][0]['width']!= null && $get_content_details['embed_size'][1]['height'] != null){
+                    $oEmbed_code .= "<?php $".$get_field['post_excerpt']." = \Smackcoders\TOOLSENGINE\TEFunctions::".$get_function_name."( '" . $get_field['post_name'] . "' ); ?>\n";
+                    $oEmbed_code .= "<?php foreach($".$get_field['post_excerpt']." as $".$get_field['post_excerpt']."_value) : ?>\n";
+                    $oEmbed_code .= "<?php if ($".$get_field['post_excerpt']."_value) : ?>\n";
+                    $oEmbed_code .= "<?php  echo wp_oembed_get($".$get_field['post_name']."_value, array('width' =>".$get_content_details['embed_size'][0]['width'].",'height' => ".$get_content_details['embed_size'][1]['height'].")); ?>\n";
+                    $oEmbed_code .= "<?php endif; ?>\n";
+                    $oEmbed_code .= "<?php endforeach; ?>";
+                }
+                else {
+                    $oEmbed_code .= "<?php $".$get_field['post_excerpt']." = \Smackcoders\TOOLSENGINE\TEFunctions::".$get_function_name."( '" . $get_field['post_name'] . "' ); ?>\n";
+                    $oEmbed_code .= "<?php foreach($".$get_field['post_excerpt']." as $".$get_field['post_excerpt']."_value) : ?>\n";
+                    $oEmbed_code .= "<?php if ($".$get_field['post_excerpt']."_value) : ?>\n";
+                    $oEmbed_code .= "<?php  echo wp_oembed_get($".$get_field['post_name']."_value); ?>\n";
+                    $oEmbed_code .= "<?php endif; ?>\n";
+                    $oEmbed_code .= "<?php endforeach; ?>";
+                }
             $field_code['theme_code_name'] = $get_field['post_excerpt'];
             $field_code['theme_code'] =  $oEmbed_code;
         }
 
         if($get_content_details['type'] == 'password'){
             $field_code['theme_code_name'] = $get_field['post_excerpt'];
-            $field_code['theme_code'] = "<?php $" . $get_field['post_excerpt'] . " = \Smackcoders\TOOLSENGINE\TEFunctions::".$get_function_name."( '" . $get_field['post_name'] . "' ); ?>";
+            $field_code['theme_code'] = "<?php $" . $get_field['post_excerpt'] . " = \Smackcoders\TOOLSENGINE\TEFunctions::".$the_function_name."( '" . $get_field['post_name'] . "' ); ?>";
         }
 
         if($get_content_details['type'] == 'image'){
@@ -169,25 +173,20 @@ class SmackThemeCode {
             $field_code['theme_code'] = $truefalse_code;
         }
 
-        if($get_content_details['type'] == 'truefalse'){
-            $truefalse_code = '';
-            $truefalse_code .= "<?php if ( \Smackcoders\TOOLSENGINE\TEFunctions::".$get_function_name." ( '" . $get_field['post_name'] . "' ) == 1 ) : ?>\n";
-            $truefalse_code .= "    <?php // echo 'true'; ?>\n";
-            $truefalse_code .= "<?php else : ?>\n";
-            $truefalse_code .= "    <?php // echo 'false'; ?>\n"; 
-            $truefalse_code .= "<?php endif; ?>";
-
-            // $field_code[$get_field['post_name']] = $truefalse_code;
-            $field_code['theme_code_name'] = $get_field['post_excerpt'];
-            $field_code['theme_code'] = $truefalse_code;
-        }
-
         if($get_content_details['type'] == 'link'){
-            $link_code = '';
+            $link_code = '';            
+            if($get_content_details['return_value'][0]['linkarray']){
             $link_code .= "<?php $" . $get_field['post_excerpt'] . " = \Smackcoders\TOOLSENGINE\TEFunctions::".$get_function_name."( '" . $get_field['post_name'] . "' ); ?>\n";
             $link_code .= "<?php if ( $".$get_field['post_excerpt']." ) : ?>\n";
             $link_code .= "     <a href=\"<?php echo esc_url($". $get_field['post_name'] ."['url'] ); ?>\" target=\"<?php echo esc_attr( $". $get_field['post_name'] ."['target'] ); ?>\"><?php echo esc_html( $". $get_field['post_name'] ."['title'] ); ?></a>\n";
             $link_code .= "<?php endif; ?>";
+            }
+            if($get_content_details['return_value'][1]['linkurl']){
+                $link_code .= "<?php $" . $get_field['post_excerpt'] . " = \Smackcoders\TOOLSENGINE\TEFunctions::".$get_function_name."( '" . $get_field['post_name'] . "' ); ?>\n";
+                $link_code .= "<?php if ( $".$get_field['post_excerpt']." ) : ?>\n";
+                $link_code .= "     <a href=\"<?php echo esc_url($". $get_field['post_name'] ."); ?>\"><?php echo esc_html( $". $get_field['post_name'] ."); ?></a>\n";
+                $link_code .= "<?php endif; ?>";
+            }
 
             // $field_code[$get_field['post_name']] = $link_code;
             $field_code['theme_code_name'] = $get_field['post_excerpt'];

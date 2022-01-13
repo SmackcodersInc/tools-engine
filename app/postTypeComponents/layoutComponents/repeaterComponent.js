@@ -150,7 +150,8 @@ export default class RepeaterComponent extends Component {
         testarray = JSON.parse(this.props.repeatFieldFields)[repeaterIndex].data_params;
         testarray.field_name = testarray.field_name + "__" + repeaterArrayIndex;
         var value = JSON.parse(this.props.repeatFieldFields)[repeaterIndex].data_params.field_value;
-        var default_value = JSON.parse(this.props.repeatFieldFields)[repeaterIndex].data_params.default_value
+        var default_value = JSON.parse(this.props.repeatFieldFields)[repeaterIndex].data_params.default_value;
+        var default_params = JSON.parse(this.props.repeatFieldFields)[repeaterIndex].data_params.default_params;
         var id = this.state.repeatFieldFields[repeaterIndex].id;
         var getfieldtype = id.split('-');
         var innerfield = getfieldtype[3];
@@ -214,7 +215,7 @@ export default class RepeaterComponent extends Component {
                         testarray.field_value = value[repeaterArrayIndex];
                     }
                 }
-                else {                    
+                else {     
                     if(repeaterData.field_null !== undefined && repeaterData.field_null == ''){
                         if(innerfield == 'postobject' || innerfield == 'user') {
                             if(repeaterData.field_params[0]['options'] !== undefined ) {
@@ -227,8 +228,18 @@ export default class RepeaterComponent extends Component {
                     }
                     else {
                         //Set default value for repeater inner fields
-                        if (default_value !== undefined){
-                            testarray.field_value = default_value;
+                        if (default_value !== undefined || default_params !== undefined){
+                        if (innerfield == 'buttongroup'){
+                                testarray.field_params = default_params;
+                                testarray.field_value = default_value;
+                            }
+                            else if (innerfield == "truefalse"){
+                                testarray.field_value = default_value;
+                                testarray.field_check = default_value;
+                            }
+                            else{
+                                testarray.field_value = default_value;
+                            }
                         }
                         if(innerfield == 'file'){
                             testarray.file_name = '';
@@ -241,14 +252,17 @@ export default class RepeaterComponent extends Component {
                         if(innerfield == 'oEmbed'){
                             testarray.field_frame = '';
                         }
-                        if(innerfield == 'truefalse') {
-                            testarray.field_check = false;
-                        }
-                        /*After post update,add row button field value have old data to avoid this
-                        below code was added */
-                        if(innerfield == 'checkbox') {
+                        if(innerfield == 'taxonomy'){
                             testarray.field_value = [];
                         }
+                        // if(innerfield == 'truefalse') {
+                        //     testarray.field_check = false;
+                        // }
+                        // /*After post update,add row button field value have old data to avoid this
+                        // below code was added */
+                        // if(innerfield == 'checkbox') {
+                        //     testarray.field_value = [];
+                        // }
                     }
                 }
             }
@@ -259,6 +273,9 @@ export default class RepeaterComponent extends Component {
                 }
                 else if (innerfield == 'image') {
                     testarray.field_value = testarray.field_id[repeaterArrayIndex];  
+                }
+                else if (innerfield == 'select'){
+                    testarray.field_value = default_value;  
                 }
                 else {
                     testarray.field_value = '';
@@ -311,6 +328,7 @@ export default class RepeaterComponent extends Component {
                 relationalFieldFilters={repeaterData.data_params.field_filters}
                 relationalFieldInstructions={repeaterData.data_params.field_instructions}
                 relationalFieldMaximumPosts={repeaterData.data_params.field_maximum_posts}
+                relationalFieldMinimumPosts={repeaterData.data_params.field_minimum_posts}
                 relationalFieldPageType={repeaterData.data_params.field_page_type}
             />
         )

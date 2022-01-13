@@ -103,23 +103,29 @@ class SmackFieldTaxonomy
 						if(is_array($value))
 							break;
 						if(is_int($value))	{
-                        $get_label = get_term($value)->name;
-                        $smack_field_array[$temp]['label'] = $get_label;
-                    	$smack_field_array[$temp]['value'] = $value;				
-						if($field['appearance']['label'] == 'Select')
-							break;
-						$temp++;
+							$get_label = get_term($value)->name;
+							$smack_field_array[$temp]['label'] = $get_label;
+							$smack_field_array[$temp]['value'] = $value;				
+							if($field['appearance']['label'] == 'Select')
+								break;
+							$temp++;
 						}
                     }
+					
 					// For repeater
 					foreach($smack_field_value as $key => $smack_ids){
 						$rep_temp = 0;
 						if(is_array($smack_ids)) {
-							foreach($smack_ids as $id) {
-                                $smack_field_array[$key][$rep_temp]['label'] = get_term( $id )->name;
-                                $smack_field_array[$key][$rep_temp]['value'] = $id;
-                                $rep_temp++;
-                            }
+							foreach($smack_ids as $keys => $id) {
+								if (gettype($keys) == 'integer'){
+									$smack_field_array[$key][$rep_temp]['label'] = get_term( $id )->name;
+									$smack_field_array[$key][$rep_temp]['value'] = $id;
+									$rep_temp++;
+								}
+								else{
+									$smack_field_array = $smack_field_value;
+								}
+							}
 						}
 						if(is_string($smack_ids)) {
 							//select
@@ -129,14 +135,16 @@ class SmackFieldTaxonomy
 								$smack_field_array[$key] = $smack_field_value;
 							}
 							else {
-								//radio button
-							foreach($taxonomy_choices as $value) {
-								if($value['label'] == $smack_ids){
-									$smack_field_array[$key][$temp] = $value;
-									break;
+								if ($field['appearance']['label'] == 'Radio Buttons'){
+									//radio button
+									foreach($taxonomy_choices as $value) {
+										if($value['label'] == $smack_ids){
+											$smack_field_array[$key][$temp] = $value;
+											break;
+										}
+									}
 								}
 							}
-						}
 						}
 					}
 
@@ -181,14 +189,20 @@ class SmackFieldTaxonomy
 					foreach($smack_field_value as $key => $smack_ids){
 						$rep_temp = 0;
 						//Checkbox and MultiSelect
-						if(is_array($smack_ids)) {
-							foreach($smack_ids as $id) {
-                                $smack_field_array[$key][$rep_temp]['label'] = get_term( $id )->name;
-                                $smack_field_array[$key][$rep_temp]['value'] = $id;
-                                $rep_temp++;
+						if(is_array($smack_ids) ) {
+							foreach($smack_ids as $keys => $id) {
+                                if (gettype($keys) == 'integer'){
+									$smack_field_array[$key][$rep_temp]['label'] = get_term( $id )->name;
+									$smack_field_array[$key][$rep_temp]['value'] = $id;
+									$rep_temp++;
+								}
+								else{
+									$smack_field_array = $smack_field_value;
+								}
                             }
 						}
-						//Radio button and select
+
+						// Radio button and select
 						if(is_string($smack_ids)) {
 							//Select
 							if(strstr($smack_ids,'{')) {
@@ -198,17 +212,17 @@ class SmackFieldTaxonomy
 							}
 							else {
 								//Radio
-							foreach($taxonomy_choices as $value) {
-								if($value['label'] == $smack_ids){
-									$smack_field_array[$key][$temp] = $value;
-									break;
+								foreach($taxonomy_choices as $value) {
+									if($value['label'] == $smack_ids){
+										$smack_field_array[$key][$temp] = $value;
+										break;
+									}
 								}
 							}
 						}
-						}
 					}
 				}
-		
+				
 				if($smack_field_value != '' && !is_array($smack_field_value)){
 				//Radio button to checkbox values
 					foreach($taxonomy_choices as $value){

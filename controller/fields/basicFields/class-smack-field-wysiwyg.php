@@ -25,6 +25,13 @@ class SmackFieldSiwyg
 	
 	public function render_siwyg_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source){
 		$siwyg_id = "tools-engine-" . $field['field_index'];	
+
+		if (!empty($field['default_value'])){
+			$default_value = $field['default_value'];
+		}
+		else{
+			$default_value = "";
+		}
 		
 		if ($field['required'] === true && empty($smack_field_value)){
 			$required_message = true;
@@ -37,6 +44,7 @@ class SmackFieldSiwyg
 			'field_name' => $smack_field_name,
 			'field_label' => $smack_field_label,
 			'field_value' => $smack_field_value,
+			'default_value' => $default_value,
 			'field_required' => $field['required'],
 			'media_buttons' => $field['show_media_upload_buttons'],
 			'field_instructions' => $smack_field_instructions,
