@@ -15,6 +15,7 @@ export default class CloneComponent extends Component {
             toggleDisplay: "no",
             showCloseField: false,
             deletedCustomFieldStatus: false,
+            default :{ label: "Group(displays selected field in a group within this field)", value: "Group(displays selected field in a group within this field)" }
             
         }
     this.getclonefields();   
@@ -276,7 +277,13 @@ export default class CloneComponent extends Component {
                                     <Select
                                     style = "width:300px;"
                                     options={this.optionclonedisplay}
-                                    value = {this.context.displayComponents[this.props.cloneFieldIndex]["cloneDisplay"]}
+                                    // value = {this.context.displayComponents[this.props.cloneFieldIndex]["cloneDisplay"]}
+                                    value = {(this.context.displayComponents[this.props.cloneFieldIndex]["cloneDisplay"]) !== undefined ?
+                                    this.context.displayComponents[this.props.cloneFieldIndex]["cloneDisplay"]
+                                    :
+                                    this.context.displayComponents[this.props.cloneFieldIndex]["cloneDisplay"]=this.state.default
+                                   }
+                                
                                     className="basic-multi-select col-md-8 text-left"
                                     classNamePrefix="select"                          
                                     onChange={(value)=>{this.context.displayComponents[this.props.cloneFieldIndex]["cloneDisplay"] = value;

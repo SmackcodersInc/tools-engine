@@ -268,13 +268,14 @@ export default class FileComponent extends Component {
                                 } 
                     ></i> */}
                     {(this.props.pageType === "Home") ?
+                    (this.context.displayComponents[this.props.fileIndex].flagclone === false)  ?
                     <i className="fa fa-clone float-right px-2"
                         style={{cursor: "pointer"}} 
                         onClick={(event) => {
                                                 var setlabelname = false;
                                                 var alterlabel;
                                                 var labeltext = this.context.displayComponents[this.props.fileIndex].fileLabel;
-                                                if(this.context.displayComponents[this.props.fileIndex].filetLabel !== undefined){
+                                                if(this.context.displayComponents[this.props.fileIndex].fileLabel !== undefined){
                                                     if(this.context.displayComponents[this.props.fileIndex].fileLabel.indexOf('copy') != -1){
                                                         setlabelname = true;
                                                         alterlabel = labeltext.replace(labeltext.slice(labeltext.indexOf('copy'),labeltext.length),'');
@@ -310,7 +311,7 @@ export default class FileComponent extends Component {
                                             }
                                 }
                     ></i>
-                    :
+                    :"":
                         ""}
                     <i class="fa fa-arrows px-2" 
                         style={{cursor:"pointer"}}
@@ -751,12 +752,13 @@ export default class FileComponent extends Component {
                                 }
                     ></i>
                     {(this.props.pageType === "Home") ?
+                    (this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].flagclone === false)  ?
                     <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
                                                 var setlabelname = false;
                                                 var alterlabel;
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].filetLabel !== undefined){
+                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].fileLabel !== undefined){
                                                     // if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].fileLabel.indexOf('copy') != -1){
                                                     //     setlabelname = true;
                                                     //     alterlabel = labeltext.replace(labeltext.slice(labeltext.indexOf('copy'),labeltext.length),'');
@@ -764,18 +766,18 @@ export default class FileComponent extends Component {
                                                     // else{
                                                     //     setlabelname = false;
                                                     // }
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].filetLabel != ""){
-                                                        setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].filetLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].cloneIndex;
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].fileLabel != ""){
+                                                        setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].fileLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].cloneIndex;
                                                     }
                                                     else{
-                                                        setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].filetLabel;
+                                                        setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].fileLabel;
                                                     }
                                                 }
                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupFileIndex + 1, 0, {"field_name": "file",
                                             "field_index" : `file${this.props.fileIndex+1}-${this.makeid(5)}`,
                                                 "cloneIndex" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].cloneIndex + 1 ,
                                                 "flagclone" : true,
-                                                "fileLabel" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].filetLabel === undefined ?
+                                                "fileLabel" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].fileLabel === undefined ?
                                                 alterlabel : setlabelname,
                                                 "fileName" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].fileName,
                                                 "fileInstructions": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupFileIndex].fileInstructions,
@@ -793,7 +795,7 @@ export default class FileComponent extends Component {
                                         }
                                 }
                     ></i>
-                    :
+                    :"":
                     ""}
                     <i class="fa fa-arrows px-2" 
                         style={{cursor:"pointer"}}

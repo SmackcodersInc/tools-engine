@@ -278,6 +278,7 @@ export default class ImageComponent extends Component {
                                     } 
                         ></i> */}
                         {(this.props.pageType === "Home") ?
+                        (this.context.displayComponents[this.props.imageIndex].flagclone === false)  ?
                     <i className="fa fa-clone float-right px-2"
                         style={{cursor: "pointer"}} 
                         onClick={(event) => {
@@ -320,7 +321,7 @@ export default class ImageComponent extends Component {
                                             }
                                 }
                     ></i>
-                    :
+                    :"":
                         ""}
                         <i class="fa fa-arrows px-2" 
                             style={{cursor:"pointer"}}
@@ -899,6 +900,7 @@ export default class ImageComponent extends Component {
                                     }
                         ></i>
                         {(this.props.pageType === "Home") ?
+                        (this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].flagclone === false)  ?
                         <i className="fa fa-clone px-2" 
                             style={{cursor: "pointer"}}
                             onClick={(event) => {
@@ -926,14 +928,15 @@ export default class ImageComponent extends Component {
                                                 "radiobuttonImageId" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].radiobuttonImageId,
                                                 "radiobuttonImageUrl" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].radiobuttonImageUrl,
                                                 "imagePreviewSize" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].imagePreviewSize,
-                                                "imageFileType" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].imageFileType
+                                                "imageFileType" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].imageFileType,
+                                                "imageLibrary": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].imageLibrary,
                                             }); 
                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupImageIndex].cloneIndex++ ;
                                                 this.context.setDisplayComponents(this.context.displayComponents);
                                             }
                                     }
                         ></i>
-                        :
+                        :"":
                         ""}
                         <i class="fa fa-arrows px-2" 
                             style={{cursor:"pointer"}}

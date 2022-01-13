@@ -193,140 +193,140 @@ export default class ModalComponent extends Component {
                 if(this.context.displayComponents.length == 0) {
 
                     if(result.draggableId === "Text") {
-                        this.context.displayComponents.push({"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}`});
+                        this.context.displayComponents.push({"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayComponents(this.context.displayComponents); 
                     }
                     if(result.draggableId === "TextArea") {
-                        this.context.displayComponents.push({"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}`});
+                        this.context.displayComponents.push({"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayComponents(this.context.displayComponents);
                     }
                     if(result.draggableId === "Number") {
-                        this.context.displayComponents.push({"field_name": "number", "field_index": `number-${this.makeid(5)}`});
+                        this.context.displayComponents.push({"field_name": "number", "field_index": `number-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayComponents(this.context.displayComponents);
                     }
                     if(result.draggableId === "Range") {
-                        this.context.displayComponents.push({"field_name": "range", "field_index": `range-${this.makeid(5)}`});
+                        this.context.displayComponents.push({"field_name": "range", "field_index": `range-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayComponents(this.context.displayComponents); 
                     }
                     if(result.draggableId === "Email") {
-                        this.context.displayComponents.push({"field_name": "email", "field_index": `email-${this.makeid(5)}`});
+                        this.context.displayComponents.push({"field_name": "email", "field_index": `email-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayComponents(this.context.displayComponents); 
                     }
                     if(result.draggableId === "Url") {
-                        this.context.displayComponents.push({"field_name": "url", "field_index": `url-${this.makeid(5)}`});
+                        this.context.displayComponents.push({"field_name": "url", "field_index": `url-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayComponents(this.context.displayComponents);
                     }
                     if(result.draggableId === "Password") {
-                        this.context.displayComponents.push({"field_name": "password", "field_index": `password-${this.makeid(5)}`});
+                        this.context.displayComponents.push({"field_name": "password", "field_index": `password-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayComponents(this.context.displayComponents); 
                     }
                     if(result.draggableId === "Image") {
-                        this.context.displayComponents.push({"field_name": "image", "field_index": `image-${this.makeid(5)}`});
+                        this.context.displayComponents.push({"field_name": "image", "field_index": `image-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayComponents(this.context.displayComponents); 
                     }
                     if(result.draggableId === "Gallery") {
-                        this.context.displayComponents.push({"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}`});
+                        this.context.displayComponents.push({"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayComponents(this.context.displayComponents); 
                     }
                     if(result.draggableId === "File") {
-                        this.context.displayComponents.push({"field_name": "file", "field_index": `file-${this.makeid(5)}`});
+                        this.context.displayComponents.push({"field_name": "file", "field_index": `file-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayComponents(this.context.displayComponents); 
                     }
                     // if(result.draggableId === "Wysiwyg Editor") {
                     if(result.draggableId === "Wysiwyg") {
-                        this.context.displayComponents.push({"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`});
+                        this.context.displayComponents.push({"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayComponents(this.context.displayComponents); 
                     }
                     if(result.draggableId === "oEmbed") {
-                        this.context.displayComponents.push({"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}`});
+                        this.context.displayComponents.push({"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayComponents(this.context.displayComponents); 
                     }
                     if(result.draggableId === "Select") {
-                        this.context.displayComponents.push({"field_name": "select", "field_index": `select-${this.makeid(5)}`});
+                        this.context.displayComponents.push({"field_name": "select", "field_index": `select-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayComponents(this.context.displayComponents); 
                     }
                     if(result.draggableId === "Checkbox") {
-                        this.context.displayComponents.push({"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}`});
+                        this.context.displayComponents.push({"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayComponents(this.context.displayComponents); 
                     }
                     if(result.draggableId === "Radio Button") {
-                        this.context.displayComponents.push({"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}`});
+                        this.context.displayComponents.push({"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayComponents(this.context.displayComponents); 
                     }
                     if(result.draggableId === "Button Group") {
-                        this.context.displayComponents.push({"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}`});
+                        this.context.displayComponents.push({"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayComponents(this.context.displayComponents); 
                     }
                     if(result.draggableId === "True/False") {
-                        this.context.displayComponents.push({"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}`});
+                        this.context.displayComponents.push({"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayComponents(this.context.displayComponents); 
                     }
                     if(result.draggableId === "Link") {
-                        this.context.displayComponents.push({"field_name": "link", "field_index": `link-${this.makeid(5)}`});
+                        this.context.displayComponents.push({"field_name": "link", "field_index": `link-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayComponents(this.context.displayComponents); 
                     }
                     if(result.draggableId === "Post Object") {
-                        this.context.displayComponents.push({"field_name": "postobject", "field_index": `postobject-${this.makeid(5)}`});
+                        this.context.displayComponents.push({"field_name": "postobject", "field_index": `postobject-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayComponents(this.context.displayComponents); 
                     }
                     if(result.draggableId === "Page Link") {
-                        this.context.displayComponents.push({"field_name": "pagelink", "field_index": `pagelink-${this.makeid(5)}`});
+                        this.context.displayComponents.push({"field_name": "pagelink", "field_index": `pagelink-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayComponents(this.context.displayComponents); 
                     }
                     if(result.draggableId === "Relationship") {
-                        this.context.displayComponents.push({"field_name": "relationship", "field_index": `relationship-${this.makeid(5)}`});
+                        this.context.displayComponents.push({"field_name": "relationship", "field_index": `relationship-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayComponents(this.context.displayComponents); 
                     }
                     if(result.draggableId === "Taxonomy") {
-                        this.context.displayComponents.push({"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}`});
+                        this.context.displayComponents.push({"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayComponents(this.context.displayComponents); 
                     }
                     if(result.draggableId === "User") {
-                        this.context.displayComponents.push({"field_name": "user", "field_index": `user-${this.makeid(5)}`});
+                        this.context.displayComponents.push({"field_name": "user", "field_index": `user-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayComponents(this.context.displayComponents);  
                     }
                     if(result.draggableId === "Google Map") {
-                        this.context.displayComponents.push({"field_name": "googlemap", "field_index": `googlemap-${this.makeid(5)}`});
+                        this.context.displayComponents.push({"field_name": "googlemap", "field_index": `googlemap-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayComponents(this.context.displayComponents); 
                     }
                     if(result.draggableId === "Date Picker") {
-                        this.context.displayComponents.push({"field_name": "datepicker", "field_index": `datepicker-${this.makeid(5)}`});
+                        this.context.displayComponents.push({"field_name": "datepicker", "field_index": `datepicker-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayComponents(this.context.displayComponents); 
                     }
                     if(result.draggableId === "DateTime Picker") {
-                        this.context.displayComponents.push({"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}`});
+                        this.context.displayComponents.push({"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayComponents(this.context.displayComponents); 
                     }
                     if(result.draggableId === "Time Picker") {
-                        this.context.displayComponents.push({"field_name": "timepicker", "field_index": `timepicker-${this.makeid(5)}`});
+                        this.context.displayComponents.push({"field_name": "timepicker", "field_index": `timepicker-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayComponents(this.context.displayComponents); 
                     }
                     if(result.draggableId === "Color Picker") {
-                        this.context.displayComponents.push({"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}`});
+                        this.context.displayComponents.push({"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayComponents(this.context.displayComponents); 
                     }
                     if(result.draggableId === "Message") {
-                        this.context.displayComponents.push({"field_name": "message", "field_index": `message-${this.makeid(5)}`});
+                        this.context.displayComponents.push({"field_name": "message", "field_index": `message-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayComponents(this.context.displayComponents); 
                     }
                     if(result.draggableId === "Accordion") {
-                        this.context.displayComponents.push({"field_name": "accordion", "field_index": `accordion-${this.makeid(5)}`});
+                        this.context.displayComponents.push({"field_name": "accordion", "field_index": `accordion-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayComponents(this.context.displayComponents); 
                     }
                     if(result.draggableId === "Tab") {
-                        this.context.displayComponents.push({"field_name": "tab", "field_index": `tab-${this.makeid(5)}`});
+                        this.context.displayComponents.push({"field_name": "tab", "field_index": `tab-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayComponents(this.context.displayComponents); 
                     }
                     if(result.draggableId === "Group") {
-                        this.context.displayComponents.push({"field_name": "group", "field_index": `group-${this.makeid(5)}`,"fromModal" : true});
+                        this.context.displayComponents.push({"field_name": "group", "field_index": `group-${this.makeid(5)}`,"fromModal" : true, "cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayComponents(this.context.displayComponents); 
                     }
                     if(result.draggableId === "Repeater") {
-                        this.context.displayComponents.push({"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`,"fromModal" : true});
+                        this.context.displayComponents.push({"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`,"fromModal" : true, "cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayComponents(this.context.displayComponents); 
                     }
                     if(result.draggableId === "clone") {
-                        this.context.displayComponents.push({"field_name": "clone", "field_index": `clone-${this.makeid(5)}`});
+                        this.context.displayComponents.push({"field_name": "clone", "field_index": `clone-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayComponents(this.context.displayComponents); 
                     }
                 }
@@ -334,140 +334,140 @@ export default class ModalComponent extends Component {
                 else {
 
                     if(result.draggableId === "Text") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}` });
+                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "textfield", "field_index": `textfield-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayComponents(this.context.displayComponents); 
                     }
                     if(result.draggableId === "TextArea") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}` });
+                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "textarea", "field_index": `textarea-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayComponents(this.context.displayComponents);
                     }
                     if(result.draggableId === "Number") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "number", "field_index": `number-${this.makeid(5)}` });
+                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "number", "field_index": `number-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayComponents(this.context.displayComponents); 
                     }
                     if(result.draggableId === "Range") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "range", "field_index": `range-${this.makeid(5)}` });
+                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "range", "field_index": `range-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayComponents(this.context.displayComponents); 
                     }
                     if(result.draggableId === "Email") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "email", "field_index": `email-${this.makeid(5)}`});
+                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "email", "field_index": `email-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false});
                         this.context.setDisplayComponents(this.context.displayComponents);  
                     }
                     if(result.draggableId === "Url") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "url", "field_index": `url-${this.makeid(5)}` });
+                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "url", "field_index": `url-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayComponents(this.context.displayComponents); 
                     }
                     if(result.draggableId === "Password") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "password", "field_index": `password-${this.makeid(5)}` });
+                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "password", "field_index": `password-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayComponents(this.context.displayComponents);
                     }
                     if(result.draggableId === "Image") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "image", "field_index": `image-${this.makeid(5)}` });
+                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "image", "field_index": `image-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayComponents(this.context.displayComponents);
                     }
                     if(result.draggableId === "Gallery") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}` });
+                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "gallery", "field_index": `gallery-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayComponents(this.context.displayComponents);
                     }
                     if(result.draggableId === "File") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "file", "field_index": `file-${this.makeid(5)}` });
+                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "file", "field_index": `file-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayComponents(this.context.displayComponents);
                     }
                     // if(result.draggableId === "Wysiwyg Editor") {
                     if(result.draggableId === "Wysiwyg") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}` });
+                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "wysiwyg", "field_index": `wysiwyg-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayComponents(this.context.displayComponents);
                     }
                     if(result.draggableId === "oEmbed") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}` });
+                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "oEmbed", "field_index": `oEmbed-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayComponents(this.context.displayComponents);
                     }
                     if(result.draggableId === "Select") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "select", "field_index": `select-${this.makeid(5)}` });
+                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "select", "field_index": `select-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayComponents(this.context.displayComponents);
                     }
                     if(result.draggableId === "Checkbox") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}` });
+                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "checkbox", "field_index": `checkbox-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayComponents(this.context.displayComponents);
                     }
                     if(result.draggableId === "Radio Button") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}` });
+                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "radiobutton", "field_index": `radiobutton-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayComponents(this.context.displayComponents);
                     }
                     if(result.draggableId === "Button Group") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}` });
+                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "buttongroup", "field_index": `buttongroup-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayComponents(this.context.displayComponents);
                     }
                     if(result.draggableId === "True/False") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}` });
+                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "truefalse", "field_index": `truefalse-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayComponents(this.context.displayComponents);
                     }
                     if(result.draggableId === "Link") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "link", "field_index": `link-${this.makeid(5)}` });
+                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "link", "field_index": `link-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayComponents(this.context.displayComponents);
                     }
                     if(result.draggableId === "Post Object") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "postobject", "field_index": `postobject-${this.makeid(5)}` });
+                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "postobject", "field_index": `postobject-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayComponents(this.context.displayComponents);
                     }
                     if(result.draggableId === "Page Link") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "pagelink", "field_index": `pagelink-${this.makeid(5)}` });
+                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "pagelink", "field_index": `pagelink-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayComponents(this.context.displayComponents);
                     }
                     if(result.draggableId === "Relationship") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "relationship", "field_index": `relationship-${this.makeid(5)}` });
+                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "relationship", "field_index": `relationship-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayComponents(this.context.displayComponents);
                     }
                     if(result.draggableId === "Taxonomy") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}` });
+                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "taxonomy", "field_index": `taxonomy-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayComponents(this.context.displayComponents);
                     }
                     if(result.draggableId === "User") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "user", "field_index": `user-${this.makeid(5)}` });
+                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "user", "field_index": `user-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayComponents(this.context.displayComponents);
                     }
                     if(result.draggableId === "Google Map") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "googlemap", "field_index": `googlemap-${this.makeid(5)}` });
+                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "googlemap", "field_index": `googlemap-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayComponents(this.context.displayComponents);
                     }
                     if(result.draggableId === "Date Picker") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "datepicker", "field_index": `datepicker-${this.makeid(5)}` });
+                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "datepicker", "field_index": `datepicker-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayComponents(this.context.displayComponents);
                     }
                     if(result.draggableId === "Date Time Picker") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}` });
+                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "datetimepicker", "field_index": `datetimepicker-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayComponents(this.context.displayComponents);
                     }
                     if(result.draggableId === "Time Picker") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "timepicker", "field_index": `timepicker-${this.makeid(5)}` });
+                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "timepicker", "field_index": `timepicker-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayComponents(this.context.displayComponents);
                     }
                     if(result.draggableId === "Color Picker") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}` });
+                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "colorpicker", "field_index": `colorpicker-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayComponents(this.context.displayComponents);
                     }
                     if(result.draggableId === "Message") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "message", "field_index": `message-${this.makeid(5)}` });
+                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "message", "field_index": `message-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayComponents(this.context.displayComponents);
                     }
                     if(result.draggableId === "Accordion") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "accordion", "field_index": `accordion-${this.makeid(5)}` });
+                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "accordion", "field_index": `accordion-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayComponents(this.context.displayComponents);
                     }
                     if(result.draggableId === "Tab") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "tab", "field_index": `tab-${this.makeid(5)}` });
+                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "tab", "field_index": `tab-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayComponents(this.context.displayComponents);
                     }
                     if(result.draggableId === "Group") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "group", "field_index": `group-${this.makeid(5)}`,"fromModal" : true });
+                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "group", "field_index": `group-${this.makeid(5)}`,"fromModal" : true, "cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayComponents(this.context.displayComponents);
                     }
                     if(result.draggableId === "Repeater") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`,"fromModal" : true });
+                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "repeater", "field_index": `repeater-${this.makeid(5)}`,"fromModal" : true, "cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayComponents(this.context.displayComponents);
                     }
                     if(result.draggableId === "Clone") {
-                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "clone", "field_index": `clone-${this.makeid(5)}` });
+                        this.context.displayComponents.splice(destination.index, 0, {"field_name": "clone", "field_index": `clone-${this.makeid(5)}`, "cloneIndex": 0,"flagclone": false });
                         this.context.setDisplayComponents(this.context.displayComponents);
                     }
                 }
@@ -528,6 +528,8 @@ export default class ModalComponent extends Component {
                             this.context.displayComponents[i]["textPrepend"] = response.data.fields[i].prepend;
                             this.context.displayComponents[i]["textAppend"] = response.data.fields[i].append;
                             this.context.displayComponents[i]["textCharacterLimit"] = response.data.fields[i].maxlength;
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone;
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex;
                             // this.context.displayComponents[i]["textConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["textWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -551,6 +553,8 @@ export default class ModalComponent extends Component {
                             this.context.displayComponents[i]["textAreaCharacterLimit"] = response.data.fields[i].character_limit;                        
                             this.context.displayComponents[i]["textAreaRows"] = response.data.fields[i].rows;
                             this.context.displayComponents[i]["textAreaNewLines"] = {"label": response.data.fields[i].textAreaNewLines['label'], "value": response.data.fields[i].textAreaNewLines['value']};
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone;
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex;
                             // this.context.displayComponents[i]["textAreaConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["textareaWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -574,6 +578,8 @@ export default class ModalComponent extends Component {
                             this.context.displayComponents[i]["numberMinimumValue"] = response.data.fields[i].minimum_value; 
                             this.context.displayComponents[i]["numberMaximumValue"] = response.data.fields[i].maximum_value;
                             this.context.displayComponents[i]["numberStepSize"] = response.data.fields[i].step_size;                    
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone;
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex;
                             // this.context.displayComponents[i]["numberConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["numberWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -596,6 +602,8 @@ export default class ModalComponent extends Component {
                             this.context.displayComponents[i]["rangeStepSize"] = response.data.fields[i].step_size; 
                             this.context.displayComponents[i]["rangePrepend"] = response.data.fields[i].prepend;
                             this.context.displayComponents[i]["rangeAppend"] = response.data.fields[i].append;            
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone;
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex;
                             // this.context.displayComponents[i]["rangeConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["rangeWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -616,6 +624,8 @@ export default class ModalComponent extends Component {
                             this.context.displayComponents[i]["emailPlaceholderText"] = response.data.fields[i].placeholder;
                             this.context.displayComponents[i]["emailPrepend"] = response.data.fields[i].prepend;
                             this.context.displayComponents[i]["emailAppend"] = response.data.fields[i].append;
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone;
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex;
                             // this.context.displayComponents[i]["emailConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["emailWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -634,6 +644,8 @@ export default class ModalComponent extends Component {
                             this.context.displayComponents[i]["urlRequired"] = response.data.fields[i].required;
                             this.context.displayComponents[i]["urlDefaultValue"] = response.data.fields[i].default_value;
                             this.context.displayComponents[i]["urlPlaceholderText"] = response.data.fields[i].placeholder;
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone;
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex;
                             // this.context.displayComponents[i]["urlConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["urlWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -653,6 +665,8 @@ export default class ModalComponent extends Component {
                             this.context.displayComponents[i]["passwordPlaceholderText"] = response.data.fields[i].placeholder;
                             this.context.displayComponents[i]["passwordPrepend"] = response.data.fields[i].prepend;
                             this.context.displayComponents[i]["passwordAppend"] = response.data.fields[i].append;                        
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone;
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex;
                             // this.context.displayComponents[i]["passwwordConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["passwordWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -680,6 +694,8 @@ export default class ModalComponent extends Component {
                             // this.context.displayComponents[i]["imageMinimum"] = response.data.fields[i].minimum;
                             // this.context.displayComponents[i]["imageMaximum"] = response.data.fields[i].maximum;
                             this.context.displayComponents[i]["imageFileType"] = response.data.fields[i].allowed_file_types;
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone;
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex;
                             // this.context.displayComponents[i]["imageConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["imageWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -703,6 +719,8 @@ export default class ModalComponent extends Component {
                             this.context.displayComponents[i]["radiobuttonGalleryArray"] = response.data.fields[i].return_format[0].galleryArray;
                             this.context.displayComponents[i]["radiobuttonGalleryUrl"] = response.data.fields[i].return_format[1].galleryUrl;
                             this.context.displayComponents[i]["radiobuttonGalleryId"] = response.data.fields[i].return_format[2].galleryId;
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone;
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex;
     
                             // this.context.displayComponents[i]["galleryLibrary"] = response.data.fields[i].library;                        
                             // this.context.displayComponents[i]["galleryMinimum"] = response.data.fields[i].minimum;
@@ -732,6 +750,8 @@ export default class ModalComponent extends Component {
                              this.context.displayComponents[i]["fileLibrary"] = response.data.fields[i].library;                        
                              this.context.displayComponents[i]["fileMinimumSize"] = response.data.fields[i].fileminimumSize;
                              this.context.displayComponents[i]["fileMaximumSize"] = response.data.fields[i].filemaximumSize;
+                             this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone;
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex;
                             // this.context.displayComponents[i]["imageConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["imageWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -749,6 +769,8 @@ export default class ModalComponent extends Component {
                             this.context.displayComponents[i]["oembedInstructions"] = response.data.fields[i].instructions;
                             this.context.displayComponents[i]["oEmbedRequired"] = response.data.fields[i].required;
                             this.context.displayComponents[i]["embedSize"] = response.data.fields[i].embed_size;
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone;
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex;
                             // this.context.displayComponents[i]["oembedConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["imageWrapperAttributes"] = [response.data.fields[i].wrapper[0], response.data.fields[i].wrapper[1], response.data.fields[i].wrapper[2]];
                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -767,6 +789,8 @@ export default class ModalComponent extends Component {
                             this.context.displayComponents[i]["wysiwygRequired"] = response.data.fields[i].required;
                             this.context.displayComponents[i]["wysiwygDefaultValue"] = response.data.fields[i].default_value;               
                             this.context.displayComponents[i]["wysiwygShowMediaUploadButtons"] = response.data.fields[i].show_media_upload_buttons;
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone;
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex;
 
                             // this.context.displayComponents[i]["wysiwygToolbar"] = response.data.fields[i].toolbar;
                             // this.context.displayComponents[i]["wysiwygTabs"] = response.data.fields[i].tabs;         
@@ -793,6 +817,8 @@ export default class ModalComponent extends Component {
                             this.context.displayComponents[i]["selectMultipleValues"] = response.data.fields[i].select_multiple_values; 
                             // this.context.displayComponents[i]["selectStylisedUI"] = response.data.fields[i].stylish_ui;
                             this.context.displayComponents[i]["selectReturnFormat"] = response.data.fields[i].return_format;
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone;
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex;
                             // this.context.displayComponents[i]["selectConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["selectWrapperAttributes"] = response.data.fields[i].wrapper;
                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -816,6 +842,8 @@ export default class ModalComponent extends Component {
                             this.context.displayComponents[i]["checkboxAllowCustom"] = response.data.fields[i].allow_custom; 
                             this.context.displayComponents[i]["checkboxToggle"] = response.data.fields[i].toggle;
                             this.context.displayComponents[i]["checkboxReturnFormat"] = response.data.fields[i].return_format;
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone;
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex;
                             // this.context.displayComponents[i]["checkboxConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["checkboxWrapperAttributes"] = response.data.fields[i].wrapper;
                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -842,6 +870,8 @@ export default class ModalComponent extends Component {
                             this.context.displayComponents[i]["radiobuttonAllownull"] = response.data.fields[i].allow_null; 
                             this.context.displayComponents[i]["radiobuttonOther"] = response.data.fields[i].other;
                             this.context.displayComponents[i]["radiobuttonReturnFormat"] = response.data.fields[i].return_format;
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone;
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex;
                             // this.context.displayComponents[i]["radiobuttonConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["radiobuttonWrapperAttributes"] = response.data.fields[i].wrapper;
                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -866,6 +896,8 @@ export default class ModalComponent extends Component {
                             this.context.displayComponents[i]["buttonGroupVertical"] = response.data.fields[i].layout[0].vertical;
                             this.context.displayComponents[i]["buttonGroupHorizontal"] = response.data.fields[i].layout[1].horizontal;
                             this.context.displayComponents[i]["buttonGroupReturnFormat"] = response.data.fields[i].return_format;
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone;
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex;
                             // this.context.displayComponents[i]["buttonGroupConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["buttonGroupWrapperAttributes"] = response.data.fields[i].wrapper;
                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -884,6 +916,8 @@ export default class ModalComponent extends Component {
                             this.context.displayComponents[i]["trueFalseInstructions"] = response.data.fields[i].instructions; 
                             this.context.displayComponents[i]["trueFalseMessage"] = response.data.fields[i].message;
                             this.context.displayComponents[i]["trueFalseDefault"] = response.data.fields[i].default;
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone;
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex;
                             
                             // this.context.displayComponents[i]["trueFalseStylisedUi"] = response.data.fields[i].stylised_ui;
                             // this.context.displayComponents[i]["trueFalseConditionalLogic"] = response.data.fields[i].conditional_logic;
@@ -906,6 +940,8 @@ export default class ModalComponent extends Component {
 
                             this.context.displayComponents[i]["linkLinkArray"] = response.data.fields[i].return_value[0].linkarray;
                             this.context.displayComponents[i]["linkLinkUrl"] = response.data.fields[i].return_value[1].linkurl;
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone;
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex;
                             
                             // this.context.displayComponents[i]["linkConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["linkWrapperAttributes"] = response.data.fields[i].wrapper;
@@ -932,6 +968,8 @@ export default class ModalComponent extends Component {
                             
                             this.context.displayComponents[i]["postObjectAllowNull"] = response.data.fields[i].allow_null; 
                             this.context.displayComponents[i]["postObjectSelectMultipleValues"] = response.data.fields[i].select_multiple_values; 
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone;
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex;
                             // this.context.displayComponents[i]["postObjectConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["postObjectAreaWrapperAttributes"] = response.data.fields[i].wrapper;
                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -952,6 +990,8 @@ export default class ModalComponent extends Component {
                             this.context.displayComponents[i]["pageLinkAllowNull"] = response.data.fields[i].allow_null; 
                             this.context.displayComponents[i]["pageLinkFilterByTaxonomy"] = response.data.fields[i].filter_by_taxonomy;
                             this.context.displayComponents[i]["pageLinkSelectMultipleValues"] = response.data.fields[i].select_multiple_values; 
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone;
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex;
                             // this.context.displayComponents[i]["pageLinkAllowArchives"] = response.data.fields[i].allow_archives_urls;
                             // this.context.displayComponents[i]["pageLinkConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["pageLinkareaWrapperAttributes"] = response.data.fields[i].wrapper;
@@ -977,6 +1017,8 @@ export default class ModalComponent extends Component {
                             
                             this.context.displayComponents[i]["relationshipPostObject"] = response.data.fields[i].return_format[0].postobject;
                             this.context.displayComponents[i]["relationshipPostId"] = response.data.fields[i].return_format[1].postid;
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone;
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex;
                             
                             // this.context.displayComponents[i]["relationshipFilters"] = response.data.fields[i].filters;
                             // this.context.displayComponents[i]["relationshipElements"] = response.data.fields[i].elements; 
@@ -1004,6 +1046,8 @@ export default class ModalComponent extends Component {
                             
                             this.context.displayComponents[i]["taxonomyAppearance"] = response.data.fields[i].appearance;
                             this.context.displayComponents[i]["taxonomyCreateTerms"] = response.data.fields[i].create_terms; 
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone;
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex;
                             // this.context.displayComponents[i]["taxonomySaveTerms"] = response.data.fields[i].save_terms;
                             // this.context.displayComponents[i]["taxonomyLoadTerms"] = response.data.fields[i].load_terms;
                             // this.context.displayComponents[i]["taxonomyConditionalLogic"] = response.data.fields[i].conditional_logic;
@@ -1030,6 +1074,8 @@ export default class ModalComponent extends Component {
                             this.context.displayComponents[i]["radiobuttonUserId"] = response.data.fields[i].return_format[2].userid;
     
                             this.context.displayComponents[i]["userAllowNull"] = response.data.fields[i].allow_null;
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone;
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex;
                             //this.context.displayComponents[i]["userSelectMultipleValues"] = response.data.fields[i].select_multiple_values;
                             // this.context.displayComponents[i]["userAreaConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["userAreaWrapperAttributes"] = response.data.fields[i].wrapper;
@@ -1050,6 +1096,8 @@ export default class ModalComponent extends Component {
                             this.context.displayComponents[i]["googleMapCenter"] = response.data.fields[i].center;
                             this.context.displayComponents[i]["googleMapZoom"] = response.data.fields[i].zoom;
                             this.context.displayComponents[i]["googleMapHeight"] = response.data.fields[i].height;
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone;
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex;
                             // this.context.displayComponents[i]["googleMapConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["googleMapWrapperAttiributes"] = response.data.fields[i].wrapper;
                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -1068,6 +1116,8 @@ export default class ModalComponent extends Component {
                             this.context.displayComponents[i]["datePickerInstructions"] = response.data.fields[i].instructions; 
                             this.context.displayComponents[i]["datePickerDateMonthYearDisplayFormat"] = response.data.fields[i].display_format;
                             this.context.displayComponents[i]["datePickerDateMonthYearReturnFormat"] = response.data.fields[i].return_format;
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone;
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex;
                             // this.context.displayComponents[i]["datePickerWeekStartsOn"] = response.data.fields[i].week_starts_on;
                             // this.context.displayComponents[i]["datePickerConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["datePickerWrapperAttributes"] = response.data.fields[i].wrapper;
@@ -1093,6 +1143,8 @@ export default class ModalComponent extends Component {
 
                             this.context.displayComponents[i]["dateTimePickerDateMonthYearDisplayFormat"] = response.data.fields[i].display_format;
                             this.context.displayComponents[i]["dateTimePickerDateMonthYearReturnFormat"] = response.data.fields[i].return_format;
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone;
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex;
                             // this.context.displayComponents[i]["dateTimePickerWeekStartsOn"] = response.data.fields[i].week_starts_on;
                             // this.context.displayComponents[i]["dateTimePickerConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["dateTimePickerWrapperAttiributes"] = response.data.fields[i].wrapper;
@@ -1112,6 +1164,8 @@ export default class ModalComponent extends Component {
                             this.context.displayComponents[i]["timePickerInstructions"] = response.data.fields[i].instructions; 
                             this.context.displayComponents[i]["timePickerHourMinuteDisplayFormat"] = response.data.fields[i].display_format;
                             this.context.displayComponents[i]["timePickerHourMinuteReturnFormat"] = response.data.fields[i].return_format;
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone;
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex;
                             // this.context.displayComponents[i]["timePickerConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["timePickerWrapperAttiributes"] = response.data.fields[i].wrapper;
                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -1129,6 +1183,8 @@ export default class ModalComponent extends Component {
                             this.context.displayComponents[i]["colorPickerRequired"] = response.data.fields[i].required; 
                             this.context.displayComponents[i]["colorPickerInstructions"] = response.data.fields[i].instructions; 
                             this.context.displayComponents[i]["colorPickerDefaultValue"] = response.data.fields[i].default_value; 
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone;
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex;
                             // this.context.displayComponents[i]["colorPickerConditional"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["colorPickerWrapperAttributes"] = response.data.fields[i].wrapper;
                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -1147,6 +1203,8 @@ export default class ModalComponent extends Component {
                             this.context.displayComponents[i]["messageNewLines"] = response.data.fields[i].new_lines; 
                             this.context.displayComponents[i]["messageArea"] = response.data.fields[i].message;
                             this.context.displayComponents[i]["messageAreaEscapeHtml"] = response.data.fields[i].escape_html;
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone;
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex;
                             // this.context.displayComponents[i]["messageAreaConditionalLogic"] = response.data.fields[i].conditional_logic;
                             // this.context.displayComponents[i]["messageAreaWrapperAttributes"] = response.data.fields[i].wrapper;
                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -1167,6 +1225,8 @@ export default class ModalComponent extends Component {
                             this.context.displayComponents[i]["accordionMultiExpand"] = response.data.fields[i].multi_expand;
                             //this.context.displayComponents[i]["accordionConditionalLogic"] = response.data.fields[i].conditional_logic;
                             this.context.displayComponents[i]["accordionEndPoint"] = response.data.fields[i].endpoint;
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone;
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex;
                             this.context.setDisplayComponents(this.context.displayComponents);
                             // this.setState({isPageRefresh: true});
                             // document.getElementById("accordion").click();
@@ -1182,6 +1242,8 @@ export default class ModalComponent extends Component {
                             this.context.displayComponents[i]["tabRequired"] = response.data.fields[i].required; 
                             this.context.displayComponents[i]["tabPlacement"] = response.data.fields[i].placement; 
                             this.context.displayComponents[i]["tabEndPoint"] = response.data.fields[i].endpoint;
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone;
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex;
                             //this.context.displayComponents[i]["tabConditionalLogic"] = response.data.fields[i].conditional_logic;
                             this.context.setDisplayComponents(this.context.displayComponents);
                             // this.setState({isPageRefresh: true});
@@ -1201,6 +1263,8 @@ export default class ModalComponent extends Component {
                             // this.context.displayComponents[i]["clonePrepend"] = response.data.fields[i].prepend;
                             this.context.displayComponents[i]["cloneDisplay"] = response.data.fields[i].display;
                             this.context.displayComponents[i]["cloneFields"] = response.data.fields[i].fields; 
+                            this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone;
+                            this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex;
                             //this.context.displayComponents[i]["tabConditionalLogic"] = response.data.fields[i].conditional_logic;
                             this.context.setDisplayComponents(this.context.displayComponents);
                             // this.setState({isPageRefresh: true});
@@ -1216,7 +1280,7 @@ export default class ModalComponent extends Component {
         }
     }
 
-    async publishModalCustomFields() {
+    async publishModalCustomFields() {        
         var formData = new FormData();
         formData.set('action', 'ultimate_group_field');
         formData.set('field_group_name', this.state.groupName);
@@ -1226,6 +1290,8 @@ export default class ModalComponent extends Component {
                 var val = [
                     {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
                     {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
+                    {"flagclone":(typeof this.context.displayComponents[i].flagclone !== "undefined") ? this.context.displayComponents[i].flagclone : "" },
+                    {"cloneIndex":(typeof this.context.displayComponents[i].cloneIndex !== "undefined") ? this.context.displayComponents[i].cloneIndex : "" },
                     {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
                     {"label": (typeof this.context.displayComponents[i].textLabel !== "undefined") ? this.context.displayComponents[i].textLabel : "" },
                     {"name": (typeof this.context.displayComponents[i].textName !== "undefined") ? this.context.displayComponents[i].textName: "" },
@@ -1250,6 +1316,8 @@ export default class ModalComponent extends Component {
                 var val = [
                     {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
                     {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
+                    {"flagclone":(typeof this.context.displayComponents[i].flagclone !== "undefined") ? this.context.displayComponents[i].flagclone : "" },
+                    {"cloneIndex":(typeof this.context.displayComponents[i].cloneIndex !== "undefined") ? this.context.displayComponents[i].cloneIndex : "" },
                     {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
                     {"label": (typeof this.context.displayComponents[i].textAreaLabel !== "undefined") ? this.context.displayComponents[i].textAreaLabel : "" },
                     {"name": (typeof this.context.displayComponents[i].textAreaName !== "undefined") ? this.context.displayComponents[i].textAreaName: "" },
@@ -1273,6 +1341,8 @@ export default class ModalComponent extends Component {
                     var val = [
                         {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
                         {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
+                        {"flagclone":(typeof this.context.displayComponents[i].flagclone !== "undefined") ? this.context.displayComponents[i].flagclone : "" },
+                    {"cloneIndex":(typeof this.context.displayComponents[i].cloneIndex !== "undefined") ? this.context.displayComponents[i].cloneIndex : "" },
                         {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
                         {"label": (typeof this.context.displayComponents[i].numberLabel !== "undefined") ? this.context.displayComponents[i].numberLabel : "" },
                         {"name": (typeof this.context.displayComponents[i].numberName !== "undefined") ? this.context.displayComponents[i].numberName: "" },
@@ -1298,6 +1368,8 @@ export default class ModalComponent extends Component {
                 var val = [
                     {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
                     {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
+                    {"flagclone":(typeof this.context.displayComponents[i].flagclone !== "undefined") ? this.context.displayComponents[i].flagclone : "" },
+                    {"cloneIndex":(typeof this.context.displayComponents[i].cloneIndex !== "undefined") ? this.context.displayComponents[i].cloneIndex : "" },
                     {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
                     {"label": (typeof this.context.displayComponents[i].rangeLabel !== "undefined") ? this.context.displayComponents[i].rangeLabel : "" },
                     {"name": (typeof this.context.displayComponents[i].rangeName !== "undefined") ? this.context.displayComponents[i].rangeName: "" },
@@ -1322,6 +1394,8 @@ export default class ModalComponent extends Component {
                 var val = [
                     {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
                     {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
+                    {"flagclone":(typeof this.context.displayComponents[i].flagclone !== "undefined") ? this.context.displayComponents[i].flagclone : "" },
+                    {"cloneIndex":(typeof this.context.displayComponents[i].cloneIndex !== "undefined") ? this.context.displayComponents[i].cloneIndex : "" },
                     {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
                     {"label": (typeof this.context.displayComponents[i].emailLabel !== "undefined") ? this.context.displayComponents[i].emailLabel : "" },
                     {"name": (typeof this.context.displayComponents[i].emailName !== "undefined") ? this.context.displayComponents[i].emailName: "" },
@@ -1345,6 +1419,8 @@ export default class ModalComponent extends Component {
                 var val = [
                     {"ID":(typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
                     {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
+                    {"flagclone":(typeof this.context.displayComponents[i].flagclone !== "undefined") ? this.context.displayComponents[i].flagclone : "" },
+                    {"cloneIndex":(typeof this.context.displayComponents[i].cloneIndex !== "undefined") ? this.context.displayComponents[i].cloneIndex : "" },
                     {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
                     {"label": (typeof this.context.displayComponents[i].urlLabel !== "undefined") ? this.context.displayComponents[i].urlLabel : "" },
                     {"name": (typeof this.context.displayComponents[i].urlName !== "undefined") ? this.context.displayComponents[i].urlName: "" },
@@ -1366,6 +1442,8 @@ export default class ModalComponent extends Component {
                 var val = [
                     {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
                     {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
+                    {"flagclone":(typeof this.context.displayComponents[i].flagclone !== "undefined") ? this.context.displayComponents[i].flagclone : "" },
+                    {"cloneIndex":(typeof this.context.displayComponents[i].cloneIndex !== "undefined") ? this.context.displayComponents[i].cloneIndex : "" },
                     {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
                     {"label": (typeof this.context.displayComponents[i].passwordLabel !== "undefined") ? this.context.displayComponents[i].passwordLabel : "" },
                     {"name": (typeof this.context.displayComponents[i].passwordName !== "undefined") ? this.context.displayComponents[i].passwordName: "" },
@@ -1388,6 +1466,8 @@ export default class ModalComponent extends Component {
                 var val = [
                     {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
                     {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
+                    {"flagclone":(typeof this.context.displayComponents[i].flagclone !== "undefined") ? this.context.displayComponents[i].flagclone : "" },
+                    {"cloneIndex":(typeof this.context.displayComponents[i].cloneIndex !== "undefined") ? this.context.displayComponents[i].cloneIndex : "" },
                     {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
                     {"label":(typeof this.context.displayComponents[i].imageLabel !== "undefined") ? this.context.displayComponents[i].imageLabel : "" },
                     {"name": (typeof this.context.displayComponents[i].imageName !== "undefined") ? this.context.displayComponents[i].imageName: "" },
@@ -1413,6 +1493,8 @@ export default class ModalComponent extends Component {
                 var val = [
                     {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
                     {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
+                    {"flagclone":(typeof this.context.displayComponents[i].flagclone !== "undefined") ? this.context.displayComponents[i].flagclone : "" },
+                    {"cloneIndex":(typeof this.context.displayComponents[i].cloneIndex !== "undefined") ? this.context.displayComponents[i].cloneIndex : "" },
                     {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
                     {"label":(typeof this.context.displayComponents[i].galleryLabel !== "undefined") ? this.context.displayComponents[i].galleryLabel : "" },
                     {"name": (typeof this.context.displayComponents[i].galleryName !== "undefined") ? this.context.displayComponents[i].galleryName: "" },
@@ -1436,6 +1518,8 @@ export default class ModalComponent extends Component {
                 var val = [
                     {"ID":(typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
                     {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
+                    {"flagclone":(typeof this.context.displayComponents[i].flagclone !== "undefined") ? this.context.displayComponents[i].flagclone : "" },
+                    {"cloneIndex":(typeof this.context.displayComponents[i].cloneIndex !== "undefined") ? this.context.displayComponents[i].cloneIndex : "" },
                     {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
                     {"label":(typeof this.context.displayComponents[i]["fileLabel"] !== "undefined") ? this.context.displayComponents[i].fileLabel : "" },
                     {"name": (typeof this.context.displayComponents[i]["fileName"] !== "undefined") ? this.context.displayComponents[i].fileName: "" },
@@ -1459,6 +1543,8 @@ export default class ModalComponent extends Component {
                 var val = [
                     {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
                     {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
+                    {"flagclone":(typeof this.context.displayComponents[i].flagclone !== "undefined") ? this.context.displayComponents[i].flagclone : "" },
+                    {"cloneIndex":(typeof this.context.displayComponents[i].cloneIndex !== "undefined") ? this.context.displayComponents[i].cloneIndex : "" },
                     {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
                     {"label": (typeof this.context.displayComponents[i].oEmbedLabel !== "undefined") ? this.context.displayComponents[i].oEmbedLabel : "" },
                     {"name": (typeof this.context.displayComponents[i].oEmbedName !== "undefined") ? this.context.displayComponents[i].oEmbedName : "" },
@@ -1478,6 +1564,8 @@ export default class ModalComponent extends Component {
                 var val = [
                     {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
                     {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
+                    {"flagclone":(typeof this.context.displayComponents[i].flagclone !== "undefined") ? this.context.displayComponents[i].flagclone : "" },
+                    {"cloneIndex":(typeof this.context.displayComponents[i].cloneIndex !== "undefined") ? this.context.displayComponents[i].cloneIndex : "" },
                     {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
                     {"label":(typeof this.context.displayComponents[i]["wysiwygLabel"] !== "undefined") ? this.context.displayComponents[i].wysiwygLabel : "" },
                     {"name": (typeof this.context.displayComponents[i]["wysiwygName"] !== "undefined") ? this.context.displayComponents[i].wysiwygName: "" },
@@ -1502,6 +1590,8 @@ export default class ModalComponent extends Component {
                 var val = [
                     {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
                     {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
+                    {"flagclone":(typeof this.context.displayComponents[i].flagclone !== "undefined") ? this.context.displayComponents[i].flagclone : "" },
+                    {"cloneIndex":(typeof this.context.displayComponents[i].cloneIndex !== "undefined") ? this.context.displayComponents[i].cloneIndex : "" },
                     {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
                     {"label": (typeof this.context.displayComponents[i].selectLabel !== "undefined") ? this.context.displayComponents[i].selectLabel : "" },
                     {"name": (typeof this.context.displayComponents[i].selectName !== "undefined") ? this.context.displayComponents[i].selectName : "" },
@@ -1529,6 +1619,8 @@ export default class ModalComponent extends Component {
                 var val = [
                     {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
                     {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
+                    {"flagclone":(typeof this.context.displayComponents[i].flagclone !== "undefined") ? this.context.displayComponents[i].flagclone : "" },
+                    {"cloneIndex":(typeof this.context.displayComponents[i].cloneIndex !== "undefined") ? this.context.displayComponents[i].cloneIndex : "" },
                     {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
                     {"label": (typeof this.context.displayComponents[i].checkboxLabel !== "undefined") ? this.context.displayComponents[i].checkboxLabel : "" },
                     {"name":(typeof this.context.displayComponents[i].checkboxName !== "undefined") ? this.context.displayComponents[i].checkboxName : "" },
@@ -1554,6 +1646,8 @@ export default class ModalComponent extends Component {
                 var val = [
                     {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
                     {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
+                    {"flagclone":(typeof this.context.displayComponents[i].flagclone !== "undefined") ? this.context.displayComponents[i].flagclone : "" },
+                    {"cloneIndex":(typeof this.context.displayComponents[i].cloneIndex !== "undefined") ? this.context.displayComponents[i].cloneIndex : "" },
                     {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
                     {"label": (typeof this.context.displayComponents[i].radiobuttonLabel !== "undefined") ? this.context.displayComponents[i].radiobuttonLabel : "" },
                     {"name": (typeof this.context.displayComponents[i].radiobuttonName !== "undefined") ? this.context.displayComponents[i].radiobuttonName : "" },
@@ -1579,6 +1673,8 @@ export default class ModalComponent extends Component {
                 var val = [
                     {"ID":(typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
                     {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
+                    {"flagclone":(typeof this.context.displayComponents[i].flagclone !== "undefined") ? this.context.displayComponents[i].flagclone : "" },
+                    {"cloneIndex":(typeof this.context.displayComponents[i].cloneIndex !== "undefined") ? this.context.displayComponents[i].cloneIndex : "" },
                     {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
                     {"label": (typeof this.context.displayComponents[i].buttonGroupLabel !== "undefined") ? this.context.displayComponents[i].buttonGroupLabel : "" },
                     {"name": (typeof this.context.displayComponents[i].buttonGroupName !== "undefined") ? this.context.displayComponents[i].buttonGroupName : "" },
@@ -1603,6 +1699,8 @@ export default class ModalComponent extends Component {
                 var val = [
                     {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
                     {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
+                    {"flagclone":(typeof this.context.displayComponents[i].flagclone !== "undefined") ? this.context.displayComponents[i].flagclone : "" },
+                    {"cloneIndex":(typeof this.context.displayComponents[i].cloneIndex !== "undefined") ? this.context.displayComponents[i].cloneIndex : "" },
                     {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
                     {"label": (typeof this.context.displayComponents[i].trueFalseLabel !== "undefined") ? this.context.displayComponents[i].trueFalseLabel : "" },
                     {"name": (typeof this.context.displayComponents[i].trueFalseName !== "undefined") ? this.context.displayComponents[i].trueFalseName : "" },
@@ -1624,6 +1722,8 @@ export default class ModalComponent extends Component {
                 var val = [
                     {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
                     {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
+                    {"flagclone":(typeof this.context.displayComponents[i].flagclone !== "undefined") ? this.context.displayComponents[i].flagclone : "" },
+                    {"cloneIndex":(typeof this.context.displayComponents[i].cloneIndex !== "undefined") ? this.context.displayComponents[i].cloneIndex : "" },
                     {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
                     {"label": (typeof this.context.displayComponents[i].linkLabel !== "undefined") ? this.context.displayComponents[i].linkLabel : "" },
                     {"name": (typeof this.context.displayComponents[i].linkName !== "undefined") ? this.context.displayComponents[i].linkName : "" },
@@ -1643,6 +1743,8 @@ export default class ModalComponent extends Component {
                 var val = [
                     {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
                     {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
+                    {"flagclone":(typeof this.context.displayComponents[i].flagclone !== "undefined") ? this.context.displayComponents[i].flagclone : "" },
+                    {"cloneIndex":(typeof this.context.displayComponents[i].cloneIndex !== "undefined") ? this.context.displayComponents[i].cloneIndex : "" },
                     {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
                     {"label": (typeof this.context.displayComponents[i].postObjectLabel !== "undefined") ? this.context.displayComponents[i].postObjectLabel : "" },
                     {"name": (typeof this.context.displayComponents[i].postObjectName !== "undefined") ? this.context.displayComponents[i].postObjectName : "" },
@@ -1666,6 +1768,8 @@ export default class ModalComponent extends Component {
                 var val = [
                     {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
                     {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
+                    {"flagclone":(typeof this.context.displayComponents[i].flagclone !== "undefined") ? this.context.displayComponents[i].flagclone : "" },
+                    {"cloneIndex":(typeof this.context.displayComponents[i].cloneIndex !== "undefined") ? this.context.displayComponents[i].cloneIndex : "" },
                     {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
                     {"label": (typeof this.context.displayComponents[i].pageLinkLabel !== "undefined") ? this.context.displayComponents[i].pageLinkLabel : "" },
                     {"name": (typeof this.context.displayComponents[i].pageLinkName !== "undefined") ? this.context.displayComponents[i].pageLinkName : "" },
@@ -1689,6 +1793,8 @@ export default class ModalComponent extends Component {
                 var val = [
                     {"ID":(typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
                     {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
+                    {"flagclone":(typeof this.context.displayComponents[i].flagclone !== "undefined") ? this.context.displayComponents[i].flagclone : "" },
+                    {"cloneIndex":(typeof this.context.displayComponents[i].cloneIndex !== "undefined") ? this.context.displayComponents[i].cloneIndex : "" },
                     {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
                     {"label": (typeof this.context.displayComponents[i].relationshipLabel !== "undefined") ? this.context.displayComponents[i].relationshipLabel : "" },
                     {"name": (typeof this.context.displayComponents[i].relationshipName !== "undefined") ? this.context.displayComponents[i].relationshipName : "" },
@@ -1714,6 +1820,8 @@ export default class ModalComponent extends Component {
                 var val = [
                     {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
                     {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
+                    {"flagclone":(typeof this.context.displayComponents[i].flagclone !== "undefined") ? this.context.displayComponents[i].flagclone : "" },
+                    {"cloneIndex":(typeof this.context.displayComponents[i].cloneIndex !== "undefined") ? this.context.displayComponents[i].cloneIndex : "" },
                     {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
                     {"label": (typeof this.context.displayComponents[i].taxonomyLabel !== "undefined") ? this.context.displayComponents[i].taxonomyLabel : "" },
                     {"name": (typeof this.context.displayComponents[i].taxonomyName !== "undefined") ? this.context.displayComponents[i].taxonomyName : "" },
@@ -1738,6 +1846,8 @@ export default class ModalComponent extends Component {
                     var val = [
                         {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
                         {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
+                        {"flagclone":(typeof this.context.displayComponents[i].flagclone !== "undefined") ? this.context.displayComponents[i].flagclone : "" },
+                    {"cloneIndex":(typeof this.context.displayComponents[i].cloneIndex !== "undefined") ? this.context.displayComponents[i].cloneIndex : "" },
                         {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
                         {"label": (typeof this.context.displayComponents[i].userLabel !== "undefined") ? this.context.displayComponents[i].userLabel : "" },
                         {"name": (typeof this.context.displayComponents[i].userName !== "undefined") ? this.context.displayComponents[i].userName : "" },
@@ -1760,6 +1870,8 @@ export default class ModalComponent extends Component {
                 var val = [
                     {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
                     {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
+                    {"flagclone":(typeof this.context.displayComponents[i].flagclone !== "undefined") ? this.context.displayComponents[i].flagclone : "" },
+                    {"cloneIndex":(typeof this.context.displayComponents[i].cloneIndex !== "undefined") ? this.context.displayComponents[i].cloneIndex : "" },
                     {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
                     {"label": (typeof this.context.displayComponents[i].googleMapLabel !== "undefined") ? this.context.displayComponents[i].googleMapLabel : "" },
                     {"name": (typeof this.context.displayComponents[i].googleMapName !== "undefined") ? this.context.displayComponents[i].googleMapName : "" },
@@ -1781,6 +1893,8 @@ export default class ModalComponent extends Component {
                 var val = [
                     {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
                     {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
+                    {"flagclone":(typeof this.context.displayComponents[i].flagclone !== "undefined") ? this.context.displayComponents[i].flagclone : "" },
+                    {"cloneIndex":(typeof this.context.displayComponents[i].cloneIndex !== "undefined") ? this.context.displayComponents[i].cloneIndex : "" },
                     {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
                     {"label": (typeof this.context.displayComponents[i].datePickerLabel !== "undefined") ? this.context.displayComponents[i].datePickerLabel : "" },
                     {"name": (typeof this.context.displayComponents[i].datePickerName !== "undefined") ? this.context.displayComponents[i].datePickerName : "" },
@@ -1802,6 +1916,8 @@ export default class ModalComponent extends Component {
                 var val = [
                     {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
                     {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
+                    {"flagclone":(typeof this.context.displayComponents[i].flagclone !== "undefined") ? this.context.displayComponents[i].flagclone : "" },
+                    {"cloneIndex":(typeof this.context.displayComponents[i].cloneIndex !== "undefined") ? this.context.displayComponents[i].cloneIndex : "" },
                     {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
                     {"label": (typeof this.context.displayComponents[i].dateTimePickerLabel !== "undefined") ? this.context.displayComponents[i].dateTimePickerLabel : "" },
                     {"name": (typeof this.context.displayComponents[i].dateTimePickerName !== "undefined") ? this.context.displayComponents[i].dateTimePickerName : "" },
@@ -1824,6 +1940,8 @@ export default class ModalComponent extends Component {
                 var val = [
                     {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
                     {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
+                    {"flagclone":(typeof this.context.displayComponents[i].flagclone !== "undefined") ? this.context.displayComponents[i].flagclone : "" },
+                    {"cloneIndex":(typeof this.context.displayComponents[i].cloneIndex !== "undefined") ? this.context.displayComponents[i].cloneIndex : "" },
                     {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
                     {"label": (typeof this.context.displayComponents[i].timePickerLabel !== "undefined") ? this.context.displayComponents[i].timePickerLabel : "" },
                     {"name": (typeof this.context.displayComponents[i].timePickerName !== "undefined") ? this.context.displayComponents[i].timePickerName : "" },
@@ -1844,6 +1962,8 @@ export default class ModalComponent extends Component {
                 var val = [
                     {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
                     {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
+                    {"flagclone":(typeof this.context.displayComponents[i].flagclone !== "undefined") ? this.context.displayComponents[i].flagclone : "" },
+                    {"cloneIndex":(typeof this.context.displayComponents[i].cloneIndex !== "undefined") ? this.context.displayComponents[i].cloneIndex : "" },
                     {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
                     {"label": (typeof this.context.displayComponents[i].colorPickerLabel !== "undefined") ? this.context.displayComponents[i].colorPickerLabel : "" },
                     {"name": (typeof this.context.displayComponents[i].colorPickerName !== "undefined") ? this.context.displayComponents[i].colorPickerName : "" },
@@ -1863,6 +1983,8 @@ export default class ModalComponent extends Component {
                 var val = [
                     {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
                     {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
+                    {"flagclone":(typeof this.context.displayComponents[i].flagclone !== "undefined") ? this.context.displayComponents[i].flagclone : "" },
+                    {"cloneIndex":(typeof this.context.displayComponents[i].cloneIndex !== "undefined") ? this.context.displayComponents[i].cloneIndex : "" },
                     {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
                     {"label": (typeof this.context.displayComponents[i].messageLabel !== "undefined") ? this.context.displayComponents[i].messageLabel : "" },
                     // {"name" :(typeof this.context.displayComponents[i].messageName !== "undefined") ? this.context.displayComponents[i].messageName : "" },
@@ -1883,6 +2005,8 @@ export default class ModalComponent extends Component {
                 var val = [
                     {"ID": (typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
                     {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
+                    {"flagclone":(typeof this.context.displayComponents[i].flagclone !== "undefined") ? this.context.displayComponents[i].flagclone : "" },
+                    {"cloneIndex":(typeof this.context.displayComponents[i].cloneIndex !== "undefined") ? this.context.displayComponents[i].cloneIndex : "" },
                     {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
                     {"label": (typeof this.context.displayComponents[i].accordionLabel !== "undefined") ? this.context.displayComponents[i].accordionLabel : "" },
                     {"name":(typeof this.context.displayComponents[i].accordionName !== "undefined") ? this.context.displayComponents[i].accordionName : "" },
@@ -1904,6 +2028,8 @@ export default class ModalComponent extends Component {
                 var val = [
                     {"ID":(typeof this.context.displayComponents[i].ID !== "undefined") ? this.context.displayComponents[i].ID : i},
                     {"field_index": (typeof this.context.displayComponents[i].field_index !== "undefined") ? this.context.displayComponents[i].field_index : "" },
+                    {"flagclone":(typeof this.context.displayComponents[i].flagclone !== "undefined") ? this.context.displayComponents[i].flagclone : "" },
+                    {"cloneIndex":(typeof this.context.displayComponents[i].cloneIndex !== "undefined") ? this.context.displayComponents[i].cloneIndex : "" },
                     {"field_name": (typeof this.context.displayComponents[i].field_name !== "undefined") ? this.context.displayComponents[i].field_name : "" },
                     {"label": (typeof this.context.displayComponents[i].tabLabel !== "undefined") ? this.context.displayComponents[i].tabLabel : "" },
                     {"name":(typeof this.context.displayComponents[i].tabName !== "undefined") ? this.context.displayComponents[i].tabName : "" },

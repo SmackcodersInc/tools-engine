@@ -196,6 +196,7 @@ export default class TextAreaComponent extends Component {
                                 }
                     ></i> */}
                     {(this.props.pageType === "Home") ?
+                    (this.context.displayComponents[this.props.textAreaIndex].flagclone === false)  ?
                     <i className="fa fa-clone float-right px-2"
                         style={{cursor: "pointer"}} 
                         onClick={(event) => {
@@ -233,7 +234,8 @@ export default class TextAreaComponent extends Component {
                                 }
                     ></i>
                     :
-                        ""}
+                    ""
+                    : ""}
                     <i class="fa fa-arrows px-2" 
                         style={{cursor:"pointer"}}
                         aria-hidden="true"
@@ -543,31 +545,32 @@ export default class TextAreaComponent extends Component {
                     style={{cursor: "pointer"}} 
                     onClick={(event)=>{
                                         this. deleteSubGroupCustomFields(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].field_index, this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].textAreaName, this.props.groupFieldIndex);
-                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupFieldIndex, 1); 
+                                        this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupTextAreaIndex, 1); 
                                         this.context.setDisplayComponents(this.context.displayComponents); 
                                     }
                             }
                 ></i> 
                 {(this.props.pageType === "Home") ?
+                (this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].flagclone === false)  ?
                 <i className="fa fa-clone px-2"
                         style={{cursor: "pointer"}} 
                         onClick={(event) => {
                                                 var setlabelname = false;
                                                 var alterlabel;
-                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].textAreatLabel !== undefined){
+                                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].textAreaLabel !== undefined){
                                                    
-                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].textAreatLabel != ""){
-                                                        setlabelname = this.context.displayComponents[this.props.groupTextAreaIndex]["groupSubGroups"][this.props.groupTextAreaIndex].textAreatLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].cloneIndex;
+                                                    if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].textAreaLabel != ""){
+                                                        setlabelname = this.context.displayComponents[this.props.groupTextAreaIndex]["groupSubGroups"][this.props.groupTextAreaIndex].textAreaLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].cloneIndex;
                                                     }
                                                     else{
-                                                        setlabelname = this.context.displayComponents[this.props.groupTextAreaIndex]["groupSubGroups"][this.props.groupTextAreaIndex].textAreatLabel;
+                                                        setlabelname = this.context.displayComponents[this.props.groupTextAreaIndex]["groupSubGroups"][this.props.groupTextAreaIndex].textAreaLabel;
                                                     }
                                                 }
                                                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupTextAreaIndex + 1 , 0, {"field_name": "textarea",
                                                 "field_index" : `textarea${this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex]+1}-${this.makeid(5)}`,
                                                 "cloneIndex" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].cloneIndex + 1 ,
                                                 "flagclone" : true,
-                                                "textAreaLabel" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].textAreatLabel === undefined ?
+                                                "textAreaLabel" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].textAreaLabel === undefined ?
                                                 alterlabel : setlabelname,
                                                 "textAreaName" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].textAreaName,
                                                 "textAreaInstructions": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextAreaIndex].textAreaInstructions,
@@ -583,7 +586,8 @@ export default class TextAreaComponent extends Component {
                                 }
                     ></i>
                     :
-                    ""}
+                    ""
+                    :""}
                     <i class="fa fa-arrows px-2" 
                         style={{cursor:"pointer"}}
                         aria-hidden="true"

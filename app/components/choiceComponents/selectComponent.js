@@ -245,13 +245,14 @@ export default class SelectComponent extends Component {
                                     } 
                         /> */}
                         {(this.props.pageType === "Home") ?
+                        (this.context.displayComponents[this.props.selectIndex].flagclone === false)  ?
                     <i className="fa fa-clone float-right px-2"
                         style={{cursor: "pointer"}} 
                         onClick={(event) => {
                                                 var setlabelname = false;
                                                 var alterlabel;
                                                 var labelselect = this.context.displayComponents[this.props.selectIndex].selectLabel;
-                                                if(this.context.displayComponents[this.props.selectIndex].selecttLabel !== undefined){
+                                                if(this.context.displayComponents[this.props.selectIndex].selectLabel !== undefined){
                                                     if(this.context.displayComponents[this.props.selectIndex].selectLabel.indexOf('copy') != -1){
                                                         setlabelname = true;
                                                         alterlabel = labelselect.replace(labelselect.slice(labelselect.indexOf('copy'),labelselect.length),'');
@@ -281,7 +282,7 @@ export default class SelectComponent extends Component {
                                             }
                                 }
                     ></i>
-                    :
+                    :"":
                         ""}
                         <i class="fa fa-arrows px-2" 
                             style={{cursor:"pointer"}}
@@ -709,17 +710,18 @@ export default class SelectComponent extends Component {
                                 }
                     />
                     {(this.props.pageType === "Home") ?
+                    (this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex].flagclone === false)  ?
                     <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
                             var setlabelname = false;
                             var alterlabel;
-                            if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex].selecttLabel !== undefined){
-                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex].selecttLabel != ""){
-                                    setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex].selecttLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex].cloneIndex;
+                            if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex].selectLabel !== undefined){
+                                if(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex].selectLabel != ""){
+                                    setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex].selectLabel+'copy'+ this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex].cloneIndex;
                                 }
                                 else{
-                                    setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex].selecttLabel;
+                                    setlabelname = this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupSelectIndex].selectLabel;
                                 }
                             }
                                                 this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"].splice(this.props.groupSelectIndex + 1, 0, {"field_name": "select",
@@ -743,7 +745,7 @@ export default class SelectComponent extends Component {
                                 }
                     />
                     :
-                    ""
+                    "":""
                             }
                     <i class="fa fa-arrows px-2" 
                         style={{cursor:"pointer"}}

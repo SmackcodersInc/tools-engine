@@ -186,6 +186,7 @@ export default class EmailComponent extends Component {
                                 } 
                     ></i> */}
                     {(this.props.pageType === "Home")  ?
+                    (this.context.displayComponents[this.props.emailIndex].flagclone === false)  ?
                     <i className="fa fa-clone float-right px-2"
                         style={{cursor: "pointer"}} 
                         onClick={(event) => {
@@ -223,8 +224,8 @@ export default class EmailComponent extends Component {
                                             }
                                 }
                     ></i>
-                    :
-                        ""}
+                    :""
+                    :""}
                     <i class="fa fa-arrows px-2" 
                         style={{cursor:"pointer"}}
                         aria-hidden="true"
@@ -525,6 +526,7 @@ export default class EmailComponent extends Component {
                                 }
                     ></i>
                     {(this.props.pageType === "Home")  ?
+                    (this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex].flagclone === false)  ?
                     <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
@@ -564,6 +566,7 @@ export default class EmailComponent extends Component {
                                         }
                                 }
                     ></i>
+                    :""
                     :
                     ""}
                     <i class="fa fa-arrows px-2" 

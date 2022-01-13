@@ -250,6 +250,7 @@ export default class GalleryComponent extends Component {
                                 } 
                     ></i> */}
                     {(this.props.pageType === "Home") ?
+                    (this.context.displayComponents[this.props.galleryIndex].flagclone === false)  ?
                     <i className="fa fa-clone float-right px-2"
                         style={{cursor: "pointer"}} 
                         onClick={(event) => {
@@ -288,7 +289,7 @@ export default class GalleryComponent extends Component {
                                             }
                                 }
                     ></i>
-                    :
+                    :"":
                         ""}
                     <i class="fa fa-arrows px-2" 
                         style={{cursor:"pointer"}}
@@ -558,6 +559,7 @@ export default class GalleryComponent extends Component {
                                 }
                     ></i>
                     {(this.props.pageType === "Home") ?
+                    (this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGalleryIndex].flagclone === false)  ?
                     <i className="fa fa-clone px-2" 
                         style={{cursor: "pointer"}}
                         onClick={(event) => {
@@ -589,14 +591,17 @@ export default class GalleryComponent extends Component {
                                                 "galleryInstructions": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGalleryIndex].galleryInstructions,
                                                 "galleryReturnFormat" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGalleryIndex].galleryReturnFormat,
                                                 "galleryPreviewSize" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGalleryIndex].galleryPreviewSize,
-                                                "galleryFileType" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGalleryIndex].galleryFileType
+                                                "galleryFileType" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGalleryIndex].galleryFileType,
+                                                "radiobuttonGalleryArray": this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGalleryIndex].radiobuttonGalleryArray,
+                                                "radiobuttonGalleryUrl" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGalleryIndex].radiobuttonGalleryUrl,
+                                                "radiobuttonGalleryId" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGalleryIndex].radiobuttonGalleryId
                         }); 
                                             this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupGalleryIndex].cloneIndex++ ;
                                             this.context.setDisplayComponents(this.context.displayComponents);
                                         }
                                 }
                     ></i>
-                    :
+                    :"":
                     ""}
                     <i class="fa fa-arrows px-2" 
                         style={{cursor:"pointer"}}
