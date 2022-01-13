@@ -309,6 +309,7 @@ export default class RepeaterComponent extends Component {
                 relationalFieldFilters={repeaterData.data_params.field_filters}
                 relationalFieldInstructions={repeaterData.data_params.field_instructions}
                 relationalFieldMaximumPosts={repeaterData.data_params.field_maximum_posts}
+                relationalFieldMinimumPosts={repeaterData.data_params.field_minimum_posts}
                 relationalFieldPageType={repeaterData.data_params.field_page_type}
             />
         )

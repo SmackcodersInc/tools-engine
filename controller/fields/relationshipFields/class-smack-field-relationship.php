@@ -85,15 +85,15 @@ class SmackFieldRelationship
 			}
 		}
 		}
-
+		
 		$smack_relationship_maximum_posts = 0;
-		//$smack_relationship_minimum_posts = 0;
+		$smack_relationship_minimum_posts = '';
 		if(!empty($field['maximum_posts'])){
 			$smack_relationship_maximum_posts = $field['maximum_posts'];
 		}
-		// if(!empty($field['minimum_posts'])){
-		// 	$smack_relationship_minimum_posts = $field['minimum_posts'];
-		// }
+		if(!empty($field['minimum_posts'])){
+		 	$smack_relationship_minimum_posts = $field['minimum_posts'];
+		 }
 
 		if ($field['required'] === true && empty($smack_field_value)){
 			$required_message = true;
@@ -114,6 +114,7 @@ class SmackFieldRelationship
 			'field_taxos' => json_encode($get_taxonomies),
 			'field_filters' => json_encode($get_filer_array),
 			'field_maximum_posts' => $smack_relationship_maximum_posts,
+			'field_minimum_posts' => $smack_relationship_minimum_posts,
 			'field_page_type' => $page_type,
 			'field_options' => json_encode($post_types),
 		);		
@@ -134,6 +135,7 @@ class SmackFieldRelationship
 				data-taxos="<?php echo htmlspecialchars(json_encode($get_taxonomies), ENT_QUOTES, 'UTF-8'); ?>"
 				data-filters="<?php echo htmlspecialchars(json_encode($get_filer_array), ENT_QUOTES, 'UTF-8'); ?>"
 				data-maximum="<?php echo $smack_relationship_maximum_posts ?>"
+				data-minimum="<?php echo $smack_relationship_minimum_posts ?>"
 				data-page-type="<?php echo $page_type ?>" 
 				>
 			</div>
