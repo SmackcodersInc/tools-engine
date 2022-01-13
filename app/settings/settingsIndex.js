@@ -3269,6 +3269,7 @@ export default class SettingsIndex extends Component {
         formData.set('hide_on_screen', JSON.stringify(this.hideOnScreen));
         formData.set('key', this.makeid(5));
         formData.set('url',ref);
+        formData.set("securekey", window.smack_tools_engine_object.nonce);
        // formData.set('postaction',page.action);
         try {
             const response = await axios({

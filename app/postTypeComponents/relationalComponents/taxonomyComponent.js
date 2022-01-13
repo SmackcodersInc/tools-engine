@@ -147,6 +147,8 @@ export default class TaxonomyComponent extends Component {
         formData.set('action', 'createCustomTaxonomy');
         formData.set('term_name', this.state.customvalue);
         formData.set('taxonomy_type',this.state.taxonomyFieldData.taxonomy_type);
+        formData.set("securekey", window.smack_tools_engine_object.nonce);
+        
         try {
             const response = await axios({
                 method: 'post',

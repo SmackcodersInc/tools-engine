@@ -117,6 +117,7 @@ function smack_field_shortcode_function($atts){
 }
 
 function smack_duplicate(){
+	check_ajax_referer('smack-tools-engine-key', 'securekey');
 	global $wpdb;
 	$post_id = intval($_POST['postId']);
 	$get_parent_data = $wpdb->get_results("SELECT * FROM {$wpdb->prefix}posts WHERE ID = $post_id AND post_type = 'tools-engine' ", ARRAY_A);
@@ -182,7 +183,8 @@ function remove_row_actions( $actions, $post )
 							url: ajaxurl,
 
 							data: {"action":"smack_duplicate",
-								"postId": postIds
+								"postId": postIds,
+								"securekey": smack_tools_engine_object.nonce
 							},
 							
 							success: function(data){

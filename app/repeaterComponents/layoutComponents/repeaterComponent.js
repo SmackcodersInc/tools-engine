@@ -237,6 +237,8 @@ export default class RepeaterUnderRepeaterComponent extends Component {
             formData.set('group_name', parentRepeaterName);
             formData.set('field_name', fieldName);
             formData.set('type', 'repeater');
+            formData.set("securekey", window.smack_tools_engine_object.nonce);
+            
             try {
                 const response = await axios({
                     method: 'post',

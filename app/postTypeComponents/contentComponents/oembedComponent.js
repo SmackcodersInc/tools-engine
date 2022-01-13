@@ -18,6 +18,7 @@ export default class OembedComponent extends Component {
         formData.set('embedUrl', url);
         formData.set('embedWidth', this.state.oembedFieldData.embed_width);
         formData.set('embedHeight', this.state.oembedFieldData.embed_height);
+        formData.set("securekey", window.smack_tools_engine_object.nonce);
 
         try {
             const response = await axios({

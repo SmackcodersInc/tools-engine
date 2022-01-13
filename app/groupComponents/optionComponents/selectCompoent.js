@@ -44,6 +44,8 @@ export default class SelectComponent extends Component {
             formData.set('group_name', this.context.addNewFieldGroupName);
             formData.set('field_name', fieldName);
             formData.set('type', 'group');
+            formData.set("securekey", window.smack_tools_engine_object.nonce);
+            
             try {
                 const response = await axios({
                     method: 'post',
