@@ -197,7 +197,10 @@ export default class RangeComponent extends Component {
                         onClick={(event) => {
                                                 var setlabelname = false;
                                                 var alterlabel;
+                                                var setname = false;
+                                                var altername;
                                                 var labeltext = this.context.displayComponents[this.props.rangeIndex].rangeLabel;
+                                                var nametext = this.context.displayComponents[this.props.rangeIndex].rangeName;
                                                 if(this.context.displayComponents[this.props.rangeIndex].rangetLabel !== undefined){
                                                     if(this.context.displayComponents[this.props.rangeIndex].rangeLabel.indexOf('copy') != -1){
                                                         setlabelname = true;
@@ -207,6 +210,15 @@ export default class RangeComponent extends Component {
                                                         setlabelname = false;
                                                     }
                                                 }
+                                                if(this.context.displayComponents[this.props.rangeIndex].rangetName !== undefined){
+                                                    if(this.context.displayComponents[this.props.rangeIndex].rangeName.indexOf('copy') != -1){
+                                                        setname = true;
+                                                        altername = nametext.replace(nametext.slice(nametext.indexOf('copy'),nametext.length),'');
+                                                    }
+                                                    else{
+                                                        setname = false;
+                                                    }
+                                                }
                                                 this.context.displayComponents.splice(this.props.rangeIndex + 1, 0, {"field_name": "range",
                                                 "field_index" : `range${this.props.rangeIndex+1}-${this.makeid(5)}`,
                                                 "cloneIndex" : this.context.displayComponents[this.props.rangeIndex].cloneIndex + 1 ,
@@ -214,7 +226,9 @@ export default class RangeComponent extends Component {
                                                 "rangeLabel" : setlabelname ? 
                                                     alterlabel + 'copy' + this.context.displayComponents[this.props.rangeIndex].cloneIndex
                                                 : this.context.displayComponents[this.props.rangeIndex].rangeLabel+'copy'+ this.context.displayComponents[this.props.rangeIndex].cloneIndex,
-                                                "rangeName" : this.context.displayComponents[this.props.rangeIndex].rangeName,
+                                                "rangeName" : setname ? 
+                                                    altername + 'copy' + this.context.displayComponents[this.props.rangeIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.rangeIndex].rangeName+'copy'+ this.context.displayComponents[this.props.rangeIndex].cloneIndex,
                                                 "rangeInstructions": this.context.displayComponents[this.props.rangeIndex].rangeInstructions,
                                                 "rangeRequired" : this.context.displayComponents[this.props.rangeIndex].rangeRequired,
                                                 "rangeDefaultValue" : this.context.displayComponents[this.props.rangeIndex].rangeDefaultValue,

@@ -293,7 +293,10 @@ export default class RelationshipComponent extends Component {
                         onClick={(event) => {
                                                 var setlabelname = false;
                                                 var alterlabel;
+                                                var setname = false;
+                                                var altername;
                                                 var labelrelationship = this.context.displayComponents[this.props.relationshipIndex].relationshipLabel;
+                                                var namerelationship = this.context.displayComponents[this.props.relationshipIndex].relationshipName;
                                                 if(this.context.displayComponents[this.props.relationshipIndex].relationshiptLabel !== undefined){
                                                     if(this.context.displayComponents[this.props.relationshipIndex].relationshipLabel.indexOf('copy') != -1){
                                                         setlabelname = true;
@@ -303,6 +306,15 @@ export default class RelationshipComponent extends Component {
                                                         setlabelname = false;
                                                     }
                                                 }
+                                                if(this.context.displayComponents[this.props.relationshipIndex].relationshiptName !== undefined){
+                                                    if(this.context.displayComponents[this.props.relationshipIndex].relationshipName.indexOf('copy') != -1){
+                                                        setname = true;
+                                                        altername = namerelationship.replace(namerelationship.slice(namerelationship.indexOf('copy'),namerelationship.length),'');
+                                                    }
+                                                    else{
+                                                        setname = false;
+                                                    }
+                                                }
                                                 this.context.displayComponents.splice(this.props.relationshipIndex + 1, 0, {"field_name": "relationship",
                                                 "field_index" : `relationship${this.props.relationshipIndex+1}-${this.makeid(5)}`,
                                                 "cloneIndex" : this.context.displayComponents[this.props.relationshipIndex].cloneIndex + 1 ,
@@ -310,7 +322,9 @@ export default class RelationshipComponent extends Component {
                                                 "relationshipLabel" : setlabelname ? 
                                                     alterlabel + 'copy' + this.context.displayComponents[this.props.relationshipIndex].cloneIndex
                                                 : this.context.displayComponents[this.props.relationshipIndex].relationshipLabel+'copy'+ this.context.displayComponents[this.props.relationshipIndex].cloneIndex,
-                                                "relationshipName" : this.context.displayComponents[this.props.relationshipIndex].relationshipName,
+                                                "relationshipName" : setname ? 
+                                                    altername + 'copy' + this.context.displayComponents[this.props.relationshipIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.relationshipIndex].relationshipName+'copy'+ this.context.displayComponents[this.props.relationshipIndex].cloneIndex,
                                                 "relationshipInstructions": this.context.displayComponents[this.props.relationshipIndex].relationshipInstructions,
                                                 "relationshipRequired" : this.context.displayComponents[this.props.relationshipIndex].relationshipRequired,
                                                 "relationshipFilterByPostType" : this.context.displayComponents[this.props.relationshipIndex].relationshipFilterByPostType,

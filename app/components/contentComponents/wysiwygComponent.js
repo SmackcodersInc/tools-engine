@@ -216,7 +216,10 @@ export default class WysiwygComponent extends Component {
                         onClick={(event) => {
                                                 var setlabelname = false;
                                                 var alterlabel;
+                                                var setname = false;
+                                                var altername;
                                                 var labelwysiwyg = this.context.displayComponents[this.props.wysiwygIndex].wysiwygLabel;
+                                                var namewysiwyg = this.context.displayComponents[this.props.wysiwygIndex].wysiwygName;
                                                 if(this.context.displayComponents[this.props.wysiwygIndex].wysiwygLabel !== undefined){
                                                     if(this.context.displayComponents[this.props.wysiwygIndex].wysiwygLabel.indexOf('copy') != -1){
                                                         setlabelname = true;
@@ -226,6 +229,15 @@ export default class WysiwygComponent extends Component {
                                                         setlabelname = false;
                                                     }
                                                 }
+                                                if(this.context.displayComponents[this.props.wysiwygIndex].wysiwygName !== undefined){
+                                                    if(this.context.displayComponents[this.props.wysiwygIndex].wysiwygName.indexOf('copy') != -1){
+                                                        setname = true;
+                                                        altername = namewysiwyg.replace(namewysiwyg.slice(namewysiwyg.indexOf('copy'),namewysiwyg.length),'');
+                                                    }
+                                                    else{
+                                                        setname = false;
+                                                    }
+                                                }
                                                 this.context.displayComponents.splice(this.props.wysiwygIndex + 1, 0, {"field_name": "wysiwyg",
                                                 "field_index" : `wysiwyg${this.props.wysiwygIndex+1}-${this.makeid(5)}`,
                                                 "cloneIndex" : this.context.displayComponents[this.props.wysiwygIndex].cloneIndex + 1 ,
@@ -233,7 +245,9 @@ export default class WysiwygComponent extends Component {
                                                 "wysiwygLabel" : setlabelname ? 
                                                     alterlabel + 'copy' + this.context.displayComponents[this.props.wysiwygIndex].cloneIndex
                                                 : this.context.displayComponents[this.props.wysiwygIndex].wysiwygLabel+'copy'+ this.context.displayComponents[this.props.wysiwygIndex].cloneIndex,
-                                                "wysiwygName" : this.context.displayComponents[this.props.wysiwygIndex].wysiwygName,
+                                                "wysiwygName" : setname ? 
+                                                    altername + 'copy' + this.context.displayComponents[this.props.wysiwygIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.wysiwygIndex].wysiwygName+'copy'+ this.context.displayComponents[this.props.wysiwygIndex].cloneIndex,
                                                 "wysiwygInstructions": this.context.displayComponents[this.props.wysiwygIndex].wysiwygInstructions,
                                                 "wysiwygRequired": this.context.displayComponents[this.props.wysiwygIndex].wysiwygRequired,
                                                 "wysiwygDefaultValue" : this.context.displayComponents[this.props.wysiwygIndex].wysiwygDefaultValue,

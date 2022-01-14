@@ -270,7 +270,10 @@ export default class RadioButtonComponent extends Component {
                         onClick={(event) => {
                                                 var setlabelname = false;
                                                 var alterlabel;
+                                                var setname = false;
+                                                var altername;
                                                 var labeltext = this.context.displayComponents[this.props.radioButtonIndex].radiobuttonLabel;
+                                                var nametext = this.context.displayComponents[this.props.radioButtonIndex].radiobuttonName;
                                                 if(this.context.displayComponents[this.props.radioButtonIndex].radiobuttonLabel !== undefined){
                                                     if(this.context.displayComponents[this.props.radioButtonIndex].radiobuttonLabel.indexOf('copy') != -1){
                                                         setlabelname = true;
@@ -280,6 +283,15 @@ export default class RadioButtonComponent extends Component {
                                                         setlabelname = false;
                                                     }
                                                 }
+                                                if(this.context.displayComponents[this.props.radioButtonIndex].radiobuttonName !== undefined){
+                                                    if(this.context.displayComponents[this.props.radioButtonIndex].radiobuttonName.indexOf('copy') != -1){
+                                                        setname = true;
+                                                        altername = nametext.replace(nametext.slice(nametext.indexOf('copy'),nametext.length),'');
+                                                    }
+                                                    else{
+                                                        setname = false;
+                                                    }
+                                                }
                                                 this.context.displayComponents.splice(this.props.radioButtonIndex + 1, 0, {"field_name": "radiobutton",
                                                 "field_index" : `radiobutton${this.props.radioButtonIndex+1}-${this.makeid(5)}`,
                                                 "cloneIndex" : this.context.displayComponents[this.props.radioButtonIndex].cloneIndex + 1 ,
@@ -287,7 +299,9 @@ export default class RadioButtonComponent extends Component {
                                                 "radiobuttonLabel" : setlabelname ? 
                                                     alterlabel + 'copy' + this.context.displayComponents[this.props.radioButtonIndex].cloneIndex
                                                 : this.context.displayComponents[this.props.radioButtonIndex].radiobuttonLabel+'copy'+ this.context.displayComponents[this.props.radioButtonIndex].cloneIndex,
-                                                "radiobuttonName" : this.context.displayComponents[this.props.radioButtonIndex].radiobuttonName,
+                                                "radiobuttonName" : setname ? 
+                                                    altername + 'copy' + this.context.displayComponents[this.props.radioButtonIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.radioButtonIndex].radiobuttonName+'copy'+ this.context.displayComponents[this.props.radioButtonIndex].cloneIndex,
                                                 "radiobuttonInstructions": this.context.displayComponents[this.props.radioButtonIndex].radiobuttonInstructions,
                                                 "radiobuttonRequired" : this.context.displayComponents[this.props.radioButtonIndex].radiobuttonRequired,
                                                 "radiobuttonChoices" : this.context.displayComponents[this.props.radioButtonIndex].radiobuttonChoices,

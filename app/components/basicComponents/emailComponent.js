@@ -196,8 +196,12 @@ export default class EmailComponent extends Component {
                         style={{cursor: "pointer"}} 
                         onClick={(event) => {
                                                 var setlabelname = false;
+                                                var setname = false;
+                                                var altername;
                                                 var alterlabel;
                                                 var labelemail = this.context.displayComponents[this.props.emailIndex].emailLabel;
+                                                var nameemail = this.context.displayComponents[this.props.emailIndex].emailName;
+                                                console.log('nameemail',nameemail);
                                                 if(this.context.displayComponents[this.props.emailIndex].emailtLabel !== undefined){
                                                     if(this.context.displayComponents[this.props.emailIndex].emailLabel.indexOf('copy') != -1){
                                                         setlabelname = true;
@@ -207,6 +211,15 @@ export default class EmailComponent extends Component {
                                                         setlabelname = false;
                                                     }
                                                 }
+                                                if(this.context.displayComponents[this.props.emailIndex].emailName !== undefined){
+                                                    if(this.context.displayComponents[this.props.emailIndex].emailName.indexOf('copy') != -1){
+                                                        setname = true;
+                                                        altername = nameemail.replace(nameemail.slice(nameemail.indexOf('copy'),nameemail.length),'');
+                                                    }
+                                                    else{
+                                                        setname = false;
+                                                    }
+                                                }
                                                 this.context.displayComponents.splice(this.props.emailIndex + 1, 0, {"field_name": "email",
                                                 "field_index" : `email${this.props.emailIndex+1}-${this.makeid(5)}`,
                                                 "cloneIndex" : this.context.displayComponents[this.props.emailIndex].cloneIndex + 1 ,
@@ -214,7 +227,9 @@ export default class EmailComponent extends Component {
                                                 "emailLabel" : setlabelname ? 
                                                     alterlabel + 'copy' + this.context.displayComponents[this.props.emailIndex].cloneIndex
                                                 : this.context.displayComponents[this.props.emailIndex].emailLabel+'copy'+ this.context.displayComponents[this.props.emailIndex].cloneIndex,
-                                                "emailName" : this.context.displayComponents[this.props.emailIndex].emailName,
+                                                "emailName" : setname ? 
+                                                    namelabel + 'copy' + this.context.displayComponents[this.props.emailIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.emailIndex].emailName+'copy'+ this.context.displayComponents[this.props.emailIndex].cloneIndex,
                                                 "emailInstructions": this.context.displayComponents[this.props.emailIndex].emailInstructions,
                                                 "emailRequired": this.context.displayComponents[this.props.emailIndex].emailRequired,
                                                 "emailDefaultValue" : this.context.displayComponents[this.props.emailIndex].emailDefaultValue,

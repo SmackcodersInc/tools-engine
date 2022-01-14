@@ -58,7 +58,7 @@ class SmackThemeCode {
         $get_content_details = unserialize($get_content);
         
         if($get_content_details['type'] == 'textfield' || $get_content_details['type'] == 'textarea' || $get_content_details['type'] == 'number' || $get_content_details['type'] == 'email' || $get_content_details['type'] == 'url' || $get_content_details['type'] == 'range' || $get_content_details['type'] == 'wysiwyg' || $get_content_details['type'] == 'radiobutton' || $get_content_details['type'] == 'buttongroup' || $get_content_details['type'] == 'datepicker' || $get_content_details['type'] == 'datetimepicker' || $get_content_details['type'] == 'timepicker' || $get_content_details['type'] == 'colorpicker' || $get_content_details['type'] == 'googlemap'){        
-            $field_code['theme_code_name'] = $get_field['post_excerpt'];
+            $field_code['theme_code_name'] = $get_field['post_title'];
             $field_code['theme_code'] = "<?php \Smackcoders\TOOLSENGINE\TEFunctions::".$the_function_name."( '" . $get_field['post_name'] . "' ); ?>";            
         }
 
@@ -81,12 +81,12 @@ class SmackThemeCode {
                     $oEmbed_code .= "<?php endif; ?>\n";
                     $oEmbed_code .= "<?php endforeach; ?>";
                 }
-            $field_code['theme_code_name'] = $get_field['post_excerpt'];
+            $field_code['theme_code_name'] = $get_field['post_title'];
             $field_code['theme_code'] =  $oEmbed_code;
         }
 
         if($get_content_details['type'] == 'password'){
-            $field_code['theme_code_name'] = $get_field['post_excerpt'];
+            $field_code['theme_code_name'] = $get_field['post_title'];
             $field_code['theme_code'] = "<?php $" . $get_field['post_excerpt'] . " = \Smackcoders\TOOLSENGINE\TEFunctions::".$the_function_name."( '" . $get_field['post_name'] . "' ); ?>";
         }
 
@@ -111,7 +111,7 @@ class SmackThemeCode {
                 $image_code .= "<?php endif; ?>";
             }
             // $field_code[$get_field['post_name']] = $image_code;
-            $field_code['theme_code_name'] = $get_field['post_excerpt'];
+            $field_code['theme_code_name'] = $get_field['post_title'];
             $field_code['theme_code'] = $image_code;
         }
 
@@ -136,7 +136,7 @@ class SmackThemeCode {
                 $file_code .= "<?php endif; ?>";
             }
             // $field_code[$get_field['post_name']] = $file_code;
-            $field_code['theme_code_name'] = $get_field['post_excerpt'];
+            $field_code['theme_code_name'] = $get_field['post_title'];
             $field_code['theme_code'] = $file_code;
         }
 
@@ -154,7 +154,7 @@ class SmackThemeCode {
             $choice_code .= "<?php endif; ?>";
 
             // $field_code[$get_field['post_name']] = $choice_code;
-            $field_code['theme_code_name'] = $get_field['post_excerpt'];
+            $field_code['theme_code_name'] = $get_field['post_title'];
             $field_code['theme_code'] = $choice_code;
         }
 
@@ -169,7 +169,7 @@ class SmackThemeCode {
             $truefalse_code .= "<?php endif; ?>";
 
             // $field_code[$get_field['post_name']] = $truefalse_code;
-            $field_code['theme_code_name'] = $get_field['post_excerpt'];
+            $field_code['theme_code_name'] = $get_field['post_title'];
             $field_code['theme_code'] = $truefalse_code;
         }
 
@@ -189,7 +189,7 @@ class SmackThemeCode {
             }
 
             // $field_code[$get_field['post_name']] = $link_code;
-            $field_code['theme_code_name'] = $get_field['post_excerpt'];
+            $field_code['theme_code_name'] = $get_field['post_title'];
             $field_code['theme_code'] = $link_code;
         }
 
@@ -201,7 +201,7 @@ class SmackThemeCode {
             $pagelink_code .= "<?php endif; ?>";
 
             // $field_code[$get_field['post_name']] = $pagelink_code;
-            $field_code['theme_code_name'] = $get_field['post_excerpt'];
+            $field_code['theme_code_name'] = $get_field['post_title'];
             $field_code['theme_code'] = $pagelink_code;
         }
 
@@ -236,7 +236,7 @@ class SmackThemeCode {
             }
 
             // $field_code[$get_field['post_name']] = $user_code;
-            $field_code['theme_code_name'] = $get_field['post_excerpt'];
+            $field_code['theme_code_name'] = $get_field['post_title'];
             $field_code['theme_code'] = $user_code;
         }
 
@@ -274,7 +274,7 @@ class SmackThemeCode {
                 $taxonomy_code .= "<?php endif; ?>";
             }
             // $field_code[$get_field['post_name']] = $taxonomy_code;
-            $field_code['theme_code_name'] = $get_field['post_excerpt'];
+            $field_code['theme_code_name'] = $get_field['post_title'];
             $field_code['theme_code'] = $taxonomy_code;
         }
 
@@ -309,7 +309,7 @@ class SmackThemeCode {
                 $gallery_code .= "<?php endif; ?>";
             }
             // $field_code[$get_field['post_name']] = $gallery_code;
-            $field_code['theme_code_name'] = $get_field['post_excerpt'];
+            $field_code['theme_code_name'] = $get_field['post_title'];
             $field_code['theme_code'] = $gallery_code;                
         }
 
@@ -334,7 +334,7 @@ class SmackThemeCode {
                 $postobject_code .= "<?php endif; ?>";
             }
             // $field_code[$get_field['post_name']] = $postobject_code;
-            $field_code['theme_code_name'] = $get_field['post_excerpt'];
+            $field_code['theme_code_name'] = $get_field['post_title'];
             $field_code['theme_code'] = $postobject_code; 
         }
       {/*  if($get_content_details['type'] == 'message'){
@@ -362,7 +362,7 @@ class SmackThemeCode {
         
             $message_code .= "<?php endif; ?>";
             // $field_code[$get_field['post_name']] = $group_code;
-            $field_code['theme_code_name'] = $get_field['post_excerpt'];
+            $field_code['theme_code_name'] = $get_field['post_title'];
             $field_code['theme_code'] = $message_code;
         }
         if($get_content_details['type'] == 'repeater'){
@@ -376,7 +376,7 @@ class SmackThemeCode {
         
             $rep_code .= "<?php endif; ?>";
             // $field_code[$get_field['post_name']] = $group_code;
-            $field_code['theme_code_name'] = $get_field['post_excerpt'];
+            $field_code['theme_code_name'] = $get_field['post_title'];
             $field_code['theme_code'] = $rep_code;
         }
 
@@ -391,7 +391,7 @@ class SmackThemeCode {
         
             $group_code .= "<?php endif; ?>";
             // $field_code[$get_field['post_name']] = $group_code;
-            $field_code['theme_code_name'] = $get_field['post_excerpt'];
+            $field_code['theme_code_name'] = $get_field['post_title'];
             $field_code['theme_code'] = $group_code;
         }
 
@@ -399,7 +399,7 @@ class SmackThemeCode {
             $clone_index = 0;   //Used for sub fields
             $temp = 0;         //Used for total number of fields selected in clone
 
-            $field_code['theme_code_name'] = $get_field['post_excerpt'];
+            $field_code['theme_code_name'] = $get_field['post_title'];
             foreach($get_content_details['fields'] as $subfields){
                 foreach($subfields as $clone_fields){
                     $clonefd_array[$temp] = explode(" ",$clone_fields);                    

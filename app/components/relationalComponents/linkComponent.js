@@ -268,7 +268,10 @@ export default class LinkComponent extends Component {
                             onClick={(event) => {
                                                 var setlabelname = false;
                                                 var alterlabel;
+                                                var setname = false;
+                                                var altername;
                                                 var labellink = this.context.displayComponents[this.props.linkIndex].linkLabel;
+                                                var namelink = this.context.displayComponents[this.props.linkIndex].linkName;
                                                 if(this.context.displayComponents[this.props.linkIndex].linktLabel !== undefined){
                                                     if(this.context.displayComponents[this.props.linkIndex].linkLabel.indexOf('copy') != -1){
                                                         setlabelname = true;
@@ -276,6 +279,15 @@ export default class LinkComponent extends Component {
                                                     }
                                                     else{
                                                         setlabelname = false;
+                                                    }
+                                                }
+                                                if(this.context.displayComponents[this.props.linkIndex].linktName !== undefined){
+                                                    if(this.context.displayComponents[this.props.linkIndex].linkName.indexOf('copy') != -1){
+                                                        setname = true;
+                                                        altername = namelink.replace(namelink.slice(namelink.indexOf('copy'),namelink.length),'');
+                                                    }
+                                                    else{
+                                                        setname = false;
                                                     }
                                                 }
                                                 
@@ -287,7 +299,9 @@ export default class LinkComponent extends Component {
                                                 "linkLabel" : setlabelname ? 
                                                     alterlabel + 'copy' + this.context.displayComponents[this.props.linkIndex].cloneIndex
                                                 : this.context.displayComponents[this.props.linkIndex].linkLabel+'copy'+ this.context.displayComponents[this.props.linkIndex].cloneIndex,
-                                                "linkName" : this.context.displayComponents[this.props.linkIndex].linkName,
+                                                "linkName" : setname ? 
+                                                    altername + 'copy' + this.context.displayComponents[this.props.linkIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.linkIndex].linkName+'copy'+ this.context.displayComponents[this.props.linkIndex].cloneIndex,
                                                 "linkInstructions": this.context.displayComponents[this.props.linkIndex].linkInstructions,
                                                 "linkRequired" : this.context.displayComponents[this.props.linkIndex].linkRequired,
                                                 "linkReturnValue" : this.context.displayComponents[this.props.linkIndex].linkReturnValue,

@@ -279,7 +279,10 @@ export default class FileComponent extends Component {
                         onClick={(event) => {
                                                 var setlabelname = false;
                                                 var alterlabel;
+                                                var setname = false;
+                                                var altername;
                                                 var labeltext = this.context.displayComponents[this.props.fileIndex].fileLabel;
+                                                var nametext = this.context.displayComponents[this.props.fileIndex].fileName;
                                                 if(this.context.displayComponents[this.props.fileIndex].fileLabel !== undefined){
                                                     if(this.context.displayComponents[this.props.fileIndex].fileLabel.indexOf('copy') != -1){
                                                         setlabelname = true;
@@ -289,6 +292,15 @@ export default class FileComponent extends Component {
                                                         setlabelname = false;
                                                     }
                                                 }
+                                                if(this.context.displayComponents[this.props.fileIndex].fileName !== undefined){
+                                                    if(this.context.displayComponents[this.props.fileIndex].fileName.indexOf('copy') != -1){
+                                                        setname = true;
+                                                        altername = nametext.replace(nametext.slice(nametext.indexOf('copy'),nametext.length),'');
+                                                    }
+                                                    else{
+                                                        setname = false;
+                                                    }
+                                                }
                                                 this.context.displayComponents.splice(this.props.fileIndex + 1, 0, {"field_name": "file",
                                                 "field_index" : `file${this.props.fileIndex+1}-${this.makeid(5)}`,
                                                 "cloneIndex" : this.context.displayComponents[this.props.fileIndex].cloneIndex + 1 ,
@@ -296,7 +308,9 @@ export default class FileComponent extends Component {
                                                 "fileLabel" : setlabelname ? 
                                                     alterlabel + 'copy' + this.context.displayComponents[this.props.fileIndex].cloneIndex
                                                 : this.context.displayComponents[this.props.fileIndex].fileLabel+'copy'+ this.context.displayComponents[this.props.fileIndex].cloneIndex,
-                                                "fileName" : this.context.displayComponents[this.props.fileIndex].fileName,
+                                                "fileName" : setname ? 
+                                                    altername + 'copy' + this.context.displayComponents[this.props.fileIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.fileIndex].fileName+'copy'+ this.context.displayComponents[this.props.fileIndex].cloneIndex,
                                                 "fileInstructions": this.context.displayComponents[this.props.fileIndex].fileInstructions,
                                                 "fileRequired" : this.context.displayComponents[this.props.fileIndex].fileRequired,
                                                 "fileReturnFormat" : this.context.displayComponents[this.props.fileIndex].fileReturnFormat,

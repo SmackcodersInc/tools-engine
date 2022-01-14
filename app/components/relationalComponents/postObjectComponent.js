@@ -294,7 +294,10 @@ export default class PostObjectComponent extends Component {
                         onClick={(event) => {
                                                 var setlabelname = false;
                                                 var alterlabel;
+                                                var setname = false;
+                                                var altername;
                                                 var labelpostobject = this.context.displayComponents[this.props.postObjectIndex].postObjectLabel;
+                                                var namepostobject = this.context.displayComponents[this.props.postObjectIndex].postObjectName;
                                                 if(this.context.displayComponents[this.props.postObjectIndex].postObjecttLabel !== undefined){
                                                     if(this.context.displayComponents[this.props.postObjectIndex].postObjectLabel.indexOf('copy') != -1){
                                                         setlabelname = true;
@@ -304,6 +307,15 @@ export default class PostObjectComponent extends Component {
                                                         setlabelname = false;
                                                     }
                                                 }
+                                                if(this.context.displayComponents[this.props.postObjectIndex].postObjecttName !== undefined){
+                                                    if(this.context.displayComponents[this.props.postObjectIndex].postObjectName.indexOf('copy') != -1){
+                                                        setname = true;
+                                                        altername = namepostobject.replace(namepostobject.slice(namepostobject.indexOf('copy'),namepostobject.length),'');
+                                                    }
+                                                    else{
+                                                        setname = false;
+                                                    }
+                                                }
                                                 this.context.displayComponents.splice(this.props.postObjectIndex + 1, 0, {"field_name": "postobject",
                                                 "field_index" : `postobject${this.props.postObjectIndex+1}-${this.makeid(5)}`,
                                                 "cloneIndex" : this.context.displayComponents[this.props.postObjectIndex].cloneIndex + 1 ,
@@ -311,7 +323,9 @@ export default class PostObjectComponent extends Component {
                                                 "postObjectLabel" : setlabelname ? 
                                                     alterlabel + 'copy' + this.context.displayComponents[this.props.postObjectIndex].cloneIndex
                                                 : this.context.displayComponents[this.props.postObjectIndex].postObjectLabel+'copy'+ this.context.displayComponents[this.props.postObjectIndex].cloneIndex,
-                                                "postObjectName" : this.context.displayComponents[this.props.postObjectIndex].postObjectName,
+                                                "postObjectName" : setname ? 
+                                                    altername + 'copy' + this.context.displayComponents[this.props.postObjectIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.postObjectIndex].postObjectName+'copy'+ this.context.displayComponents[this.props.postObjectIndex].cloneIndex,
                                                 "postObjectInstructions": this.context.displayComponents[this.props.postObjectIndex].postObjectInstructions,
                                                 "postObjectRequired" : this.context.displayComponents[this.props.postObjectIndex].postObjectRequired,
                                                 "postObjectAllowNull" : this.context.displayComponents[this.props.postObjectIndex].postObjectAllowNull,

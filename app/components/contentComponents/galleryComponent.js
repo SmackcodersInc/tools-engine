@@ -261,7 +261,10 @@ export default class GalleryComponent extends Component {
                         onClick={(event) => {
                                                 var setlabelname = false;
                                                 var alterlabel;
+                                                var setname = false;
+                                                var altername;
                                                 var labelgallery = this.context.displayComponents[this.props.galleryIndex].galleryLabel;
+                                                var namegallery = this.context.displayComponents[this.props.galleryIndex].galleryName;
                                                 if(this.context.displayComponents[this.props.galleryIndex].gallerytLabel !== undefined){
                                                     if(this.context.displayComponents[this.props.galleryIndex].galleryLabel.indexOf('copy') != -1){
                                                         setlabelname = true;
@@ -271,6 +274,15 @@ export default class GalleryComponent extends Component {
                                                         setlabelname = false;
                                                     }
                                                 }
+                                                if(this.context.displayComponents[this.props.galleryIndex].gallerytName !== undefined){
+                                                    if(this.context.displayComponents[this.props.galleryIndex].galleryName.indexOf('copy') != -1){
+                                                        setname = true;
+                                                        altername = namegallery.replace(namegallery.slice(namegallery.indexOf('copy'),namegallery.length),'');
+                                                    }
+                                                    else{
+                                                        setname = false;
+                                                    }
+                                                }
                                                 this.context.displayComponents.splice(this.props.galleryIndex + 1, 0, {"field_name": "gallery",
                                                 "field_index" : `gallery-${this.props.galleryIndex+1}-${this.makeid(5)}`,
                                                 "cloneIndex" : this.context.displayComponents[this.props.galleryIndex].cloneIndex + 1 ,
@@ -278,7 +290,9 @@ export default class GalleryComponent extends Component {
                                                 "galleryLabel" : setlabelname ? 
                                                     alterlabel + 'copy' + this.context.displayComponents[this.props.galleryIndex].cloneIndex
                                                 : this.context.displayComponents[this.props.galleryIndex].galleryLabel+'copy'+ this.context.displayComponents[this.props.galleryIndex].cloneIndex,
-                                                "galleryName" : this.context.displayComponents[this.props.galleryIndex].galleryName,
+                                                "galleryName" : setname ? 
+                                                    altername + 'copy' + this.context.displayComponents[this.props.galleryIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.galleryIndex].galleryName+'copy'+ this.context.displayComponents[this.props.galleryIndex].cloneIndex,
                                                 "galleryInstructions": this.context.displayComponents[this.props.galleryIndex].galleryInstructions,
                                                 "galleryDefaultValue" : this.context.displayComponents[this.props.galleryIndex].galleryDefaultValue,
                                                 "galleryRequired" : this.context.displayComponents[this.props.galleryIndex].galleryRequired,

@@ -193,7 +193,10 @@ export default class UrlComponent extends Component {
                         onClick={(event) => {
                                                 var setlabelname = false;
                                                 var alterlabel;
+                                                var setname = false;
+                                                var altername;
                                                 var labelurl = this.context.displayComponents[this.props.urlIndex].urlLabel;
+                                                var nameurl = this.context.displayComponents[this.props.urlIndex].nameLabel;
                                                 if(this.context.displayComponents[this.props.urlIndex].urltLabel !== undefined){
                                                     if(this.context.displayComponents[this.props.urlIndex].urlLabel.indexOf('copy') != -1){
                                                         setlabelname = true;
@@ -203,6 +206,15 @@ export default class UrlComponent extends Component {
                                                         setlabelname = false;
                                                     }
                                                 }
+                                                if(this.context.displayComponents[this.props.urlIndex].urltName !== undefined){
+                                                    if(this.context.displayComponents[this.props.urlIndex].urlName.indexOf('copy') != -1){
+                                                        setname = true;
+                                                        altername = nameurl.replace(nameurl.slice(nameurl.indexOf('copy'),nameurl.length),'');
+                                                    }
+                                                    else{
+                                                        setname = false;
+                                                    }
+                                                }
                                                 this.context.displayComponents.splice(this.props.urlIndex + 1, 0, {"field_name": "url",
                                                 "field_index" : `url${this.props.urlIndex+1}-${this.makeid(5)}`,
                                                 "cloneIndex" : this.context.displayComponents[this.props.urlIndex].cloneIndex + 1 ,
@@ -210,7 +222,9 @@ export default class UrlComponent extends Component {
                                                 "urlLabel" : setlabelname ? 
                                                     alterlabel + 'copy' + this.context.displayComponents[this.props.urlIndex].cloneIndex
                                                 : this.context.displayComponents[this.props.urlIndex].urlLabel+'copy'+ this.context.displayComponents[this.props.urlIndex].cloneIndex,
-                                                "urlName" : this.context.displayComponents[this.props.urlIndex].urlName,
+                                                "urlName" : setname ? 
+                                                    altername + 'copy' + this.context.displayComponents[this.props.urlIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.urlIndex].urlName+'copy'+ this.context.displayComponents[this.props.urlIndex].cloneIndex,
                                                 "urlInstructions": this.context.displayComponents[this.props.urlIndex].urlInstructions,
                                                 "urlRequired" : this.context.displayComponents[this.props.urlIndex].urlRequired,
                                                 "urlDefaultValue" : this.context.displayComponents[this.props.urlIndex].urlDefaultValue,

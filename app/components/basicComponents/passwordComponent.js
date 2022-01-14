@@ -197,7 +197,10 @@ export default class PasswordComponent extends Component {
                         onClick={(event) => {
                                                 var setlabelname = false;
                                                 var alterlabel;
+                                                var setname = false;
+                                                var altername;
                                                 var labelpassword = this.context.displayComponents[this.props.passwordIndex].passwordLabel;
+                                                var namepassword = this.context.displayComponents[this.props.passwordIndex].passwordName;
                                                 if(this.context.displayComponents[this.props.passwordIndex].passwordtLabel !== undefined){
                                                     if(this.context.displayComponents[this.props.passwordIndex].passwordLabel.indexOf('copy') != -1){
                                                         setlabelname = true;
@@ -207,6 +210,15 @@ export default class PasswordComponent extends Component {
                                                         setlabelname = false;
                                                     }
                                                 }
+                                                if(this.context.displayComponents[this.props.passwordIndex].passwordtName !== undefined){
+                                                    if(this.context.displayComponents[this.props.passwordIndex].passwordName.indexOf('copy') != -1){
+                                                        setname = true;
+                                                        altername = namepassword.replace(namepassword.slice(namepassword.indexOf('copy'),namepassword.length),'');
+                                                    }
+                                                    else{
+                                                        setname = false;
+                                                    }
+                                                }
                                                 this.context.displayComponents.splice(this.props.passwordIndex + 1, 0, {"field_name": "password",
                                                 "field_index" : `password${this.props.passwordIndex+1}-${this.makeid(5)}`,
                                                 "cloneIndex" : this.context.displayComponents[this.props.passwordIndex].cloneIndex + 1 ,
@@ -214,7 +226,9 @@ export default class PasswordComponent extends Component {
                                                 "passwordLabel" : setlabelname ? 
                                                     alterlabel + 'copy' + this.context.displayComponents[this.props.passwordIndex].cloneIndex
                                                 : this.context.displayComponents[this.props.passwordIndex].passwordLabel+'copy'+ this.context.displayComponents[this.props.passwordIndex].cloneIndex,
-                                                "passwordName" : this.context.displayComponents[this.props.passwordIndex].passwordName,
+                                                "passwordName" : setname ? 
+                                                    altername + 'copy' + this.context.displayComponents[this.props.passwordIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.passwordIndex].passwordName+'copy'+ this.context.displayComponents[this.props.passwordIndex].cloneIndex,
                                                 "passwordInstructions": this.context.displayComponents[this.props.passwordIndex].passwordInstructions,
                                                 "passwordRequired" : this.context.displayComponents[this.props.passwordIndex].passwordRequired,
                                                 "passwordPlaceholderText" : this.context.displayComponents[this.props.passwordIndex].passwordPlaceholderText,

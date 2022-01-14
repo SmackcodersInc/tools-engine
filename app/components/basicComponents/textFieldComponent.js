@@ -201,12 +201,21 @@ export default class TextFieldComponent extends Component {
                             onClick={(event) => {
                                                 var setlabelname;
                                                 var alterlabel;
+                                                var setname;
                                                 if(this.context.displayComponents[this.props.textFieldIndex].textLabel !== undefined){
                                                     if(this.context.displayComponents[this.props.textFieldIndex].textLabel != ""){
                                                         setlabelname = this.context.displayComponents[this.props.textFieldIndex].textLabel+'copy'+ this.context.displayComponents[this.props.textFieldIndex].cloneIndex;
                                                     }
                                                     else{
                                                         setlabelname = this.context.displayComponents[this.props.textFieldIndex].textLabel;
+                                                    }
+                                                }
+                                                if(this.context.displayComponents[this.props.textFieldIndex].textName !== undefined){
+                                                    if(this.context.displayComponents[this.props.textFieldIndex].textName != ""){
+                                                        setname = this.context.displayComponents[this.props.textFieldIndex].textName+'copy'+ this.context.displayComponents[this.props.textFieldIndex].cloneIndex;
+                                                    }
+                                                    else{
+                                                        setname = this.context.displayComponents[this.props.textFieldIndex].textName;
                                                     }
                                                 }
 
@@ -217,7 +226,8 @@ export default class TextFieldComponent extends Component {
                                                 "flagclone" : true,
                                                 "textLabel" : this.context.displayComponents[this.props.textFieldIndex].textLabel === undefined ?
                                                 alterlabel : setlabelname,
-                                                "textName" : this.context.displayComponents[this.props.textFieldIndex].textName,
+                                                "textName" : this.context.displayComponents[this.props.textFieldIndex].textName === undefined ?
+                                                alterlabel : setname,
                                                 "textInstructions": this.context.displayComponents[this.props.textFieldIndex].textInstructions,
                                                 "textRequired": this.context.displayComponents[this.props.textFieldIndex].textRequired,
                                                 "textDefaultValue" : this.context.displayComponents[this.props.textFieldIndex].textDefaultValue,

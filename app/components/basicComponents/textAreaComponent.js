@@ -207,7 +207,10 @@ export default class TextAreaComponent extends Component {
                         onClick={(event) => {
                                                 var setlabelname = false;
                                                 var alterlabel;
+                                                var setname = false;
+                                                var altername;
                                                 var labeltext = this.context.displayComponents[this.props.textAreaIndex].textAreaLabel;
+                                                var nametext = this.context.displayComponents[this.props.textAreaIndex].textAreaName;
                                                 if(this.context.displayComponents[this.props.textAreaIndex].textAreatLabel !== undefined){
                                                     if(this.context.displayComponents[this.props.textAreaIndex].textAreaLabel.indexOf('copy') != -1){
                                                         setlabelname = true;
@@ -217,6 +220,15 @@ export default class TextAreaComponent extends Component {
                                                         setlabelname = false;
                                                     }
                                                 }
+                                                if(this.context.displayComponents[this.props.textAreaIndex].textAreatName !== undefined){
+                                                    if(this.context.displayComponents[this.props.textAreaIndex].textAreaName.indexOf('copy') != -1){
+                                                        setname = true;
+                                                        altername = nametext.replace(nametext.slice(nametext.indexOf('copy'),nametext.length),'');
+                                                    }
+                                                    else{
+                                                        setname = false;
+                                                    }
+                                                }
                                                 this.context.displayComponents.splice(this.props.textAreaIndex + 1, 0, {"field_name": "textarea",
                                                 "field_index" : `textarea${this.props.textAreaIndex+1}-${this.makeid(5)}`,
                                                 "cloneIndex" : this.context.displayComponents[this.props.textAreaIndex].cloneIndex + 1 ,
@@ -224,7 +236,9 @@ export default class TextAreaComponent extends Component {
                                                 "textAreaLabel" : setlabelname ? 
                                                     alterlabel + 'copy' + this.context.displayComponents[this.props.textAreaIndex].cloneIndex
                                                 : this.context.displayComponents[this.props.textAreaIndex].textAreaLabel+'copy'+ this.context.displayComponents[this.props.textAreaIndex].cloneIndex,
-                                                "textAreaName" : this.context.displayComponents[this.props.textAreaIndex].textAreaName,
+                                                "textAreaName" :  setname ? 
+                                                    altername + 'copy' + this.context.displayComponents[this.props.textAreaIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.textAreaIndex].textAreaName+'copy'+ this.context.displayComponents[this.props.textAreaIndex].cloneIndex,
                                                 "textAreaInstructions": this.context.displayComponents[this.props.textAreaIndex].textAreaInstructions,
                                                 "textAreaRequired": this.context.displayComponents[this.props.textAreaIndex].textAreaRequired,
                                                 "textAreaDefaultValue" : this.context.displayComponents[this.props.textAreaIndex].textAreaDefaultValue,
