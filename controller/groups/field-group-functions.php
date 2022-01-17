@@ -43,6 +43,76 @@ class FieldGroup
 		return self::$instance;
 	}
 
+	public function postToolsParamsRule(){
+		global $wpdb;
+
+		$field_id = explode(",",$_POST['exportField']);
+		sort($field_id);
+
+		foreach($field_id as $selected_id){
+			$response_field_group = $wpdb->get_results("SELECT * FROM {$wpdb->prefix}posts WHERE ID = $selected_id");
+
+			$response_sub_group = $wpdb->get_results("SELECT * FROM {$wpdb->prefix}posts WHERE post_parent = $selected_id");
+
+			unset($json_sub_group);
+
+			foreach($response_sub_group as $sub_group){
+				$sub_group->post_content = unserialize($sub_group->post_content);
+				$json_sub_group[] = (object)array(
+					'key' => $sub_group->post_name,
+					'title' => $sub_group->post_title,
+					'content' => $sub_group->post_content,
+				);
+			}
+
+			foreach($response_field_group as $field_group){
+				$field_group->post_content = unserialize($field_group->post_content);
+				$json_field_group[] = (object)array(
+					'key' => $field_group->post_name,
+					'title' => $field_group->post_title,
+					'fields' => $json_sub_group,
+					'content' => $field_group->post_content,
+					'menu_order' => $field_group->menu_order,
+				);
+			}
+		}
+		echo wp_json_encode($json_field_group);
+		wp_die();
+	}
+
+	public function importToolsParams() {
+		global $wpdb;
+
+		$import_field_group = json_decode(stripslashes($_POST['importedValue']));
+
+		foreach($import_field_group as $field_group){
+
+			$wpdb->insert("{$wpdb->prefix}posts",array(
+				'post_name' => $field_group->key ,
+				'post_title' => $field_group->title,
+				'post_excerpt' => strtolower($field_group->title),
+				'post_content' => serialize(json_decode(json_encode($field_group->content), true)),
+				'post_type' => 'tools-engine',
+				'menu_order' => $field_group->menu_order,
+			));
+
+			$last_id = $wpdb->insert_id;
+
+			foreach($field_group->fields as $sub_group){
+				$wpdb->insert("{$wpdb->prefix}posts",array(
+					'post_name' => $sub_group->key ,
+					'post_title' => $sub_group->title,
+					'post_excerpt' => strtolower($sub_group->title),
+					'post_content' => serialize(json_decode(json_encode($sub_group->content), true)),
+					'post_parent' => $last_id,
+					'post_type' => 'smack-field',
+				));
+			}
+		}
+		// echo wp_json_encode("Imported Successfully");
+		wp_die();
+	}
+
 	public static function doHooks(){
 		add_action('wp_ajax_saveFields',array(self::$instance, 'postSave'), 10, 2);
 		add_action('wp_ajax_sendIdAction',array(self::$instance,'editAction'),10,2);
@@ -53,8 +123,11 @@ class FieldGroup
 		add_action('wp_ajax_createCustomTaxonomy',array(self::$instance,'createTerms'));
 		add_action('wp_ajax_UpdatePostContent',array(self::$instance, 'UpdatePostContent'));
 		add_action('wp_ajax_smack_delete_sub_field',array(self::$instance, 'smack_delete_subfield'));
-	}
 
+		// ajax for import and export Tools
+		add_action('wp_ajax_postToolsParamsRule',array(self::$instance,'postToolsParamsRule'));
+		add_action('wp_ajax_importToolsParams',array(self::$instance,'importToolsParams'));
+	}
 
 	public static function remove_duplicateChoice($choices) {
 		$get_choice = explode('<br />',$choices);

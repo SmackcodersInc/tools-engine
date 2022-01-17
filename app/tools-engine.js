@@ -43,6 +43,7 @@ import RepeaterComponent  from './postTypeComponents/layoutComponents/repeaterCo
 import CloneComponent  from './postTypeComponents/layoutComponents/cloneComponent.js'
 import GoogleMapComponent from './postTypeComponents/jqueryComponents/googleMapComponent.js'
 
+
 document.addEventListener('DOMContentLoaded', function() {
     if((document.getElementById('root') !== null) && (document.getElementById('root').getAttribute("id") === "root"))  {
         ReactDOM.render(

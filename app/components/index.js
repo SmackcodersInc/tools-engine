@@ -43,6 +43,16 @@ import LocationIndex from '../location/locationIndex.js';
 import SettingsIndex from '../settings/settingsIndex.js';
 import ReactTooltip from 'react-tooltip';
 import CloneComponent from './layoutComponents/cloneComponent.js';
+import ToolsComponent from '../components/toolsComponents/toolsComponent.js';
+
+document.addEventListener('DOMContentLoaded', function() {
+    if ((document.getElementById('tools') != null) && typeof (document.getElementById('tools') != undefined)){
+        ReactDOM.render(
+            <ToolsComponent />,
+            document.getElementById('tools')            
+        );
+    }
+})
 
 const getItems = (count, offset = 0) =>
     Array.from({ length: count.length }, (v, k) => k).map(k => ({

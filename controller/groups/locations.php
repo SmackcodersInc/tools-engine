@@ -69,7 +69,19 @@ class LocationRule
 		// ajax calls for basic rule
 		add_action('wp_ajax_basicRulePosttype', array(self::$instance,'basicRulePosttype'));	
 		add_action('wp_ajax_basicRuleUser', array(self::$instance,'basicRuleUser'));	
-		add_action('wp_ajax_basicRuleTaxonomy', array(self::$instance,'basicRuleTaxonomy'));	
+		add_action('wp_ajax_basicRuleTaxonomy', array(self::$instance,'basicRuleTaxonomy'));
+		
+		// ajax for import and export
+		add_action('wp_ajax_getToolsParamsRule',array(self::$instance,'getToolsParams'));
+	}
+
+	public function getToolsParams() {
+		global $wpdb;
+
+		$response = $wpdb->get_results("SELECT ID , post_title FROM {$wpdb->prefix}posts WHERE (post_type = 'tools-engine') AND post_status = 'publish'");
+		
+		echo wp_json_encode($response);
+		wp_die();
 	}
 
 	public static function getLocationTypes(){

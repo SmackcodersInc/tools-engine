@@ -217,6 +217,16 @@ class Admin
 			);
 		add_submenu_page('edit.php?post_type=tools-engine', 'Field Groups','Field Groups', "administrator", 'edit.php?post_type=tools-engine' );
 		add_submenu_page('edit.php?post_type=tools-engine', 'Add New','Add New', "administrator", 'post-new.php?post_type=tools-engine' );
+		add_submenu_page('edit.php?post_type=tools-engine', 'Tools','Tools',"administrator",'tools',array(self::$instance,'importExport'));
+	}
+
+	public function importExport(){
+		wp_register_script(self::$plugin->getPluginSlug() . 'smack_react_script', plugins_url('assets/js/tools-engine.js', __FILE__), array('jquery'));
+        wp_enqueue_script(self::$plugin->getPluginSlug() . 'smack_react_script');
+		wp_enqueue_style(self::$plugin->getPluginSlug() . 'ultimate-tools-css', plugins_url('assets/css/ultimate_tools.css', __FILE__));
+		?>
+		<div id="tools" class="tools"></div>
+		<?php
 	}
 
 	public function display_plugin_admin_page(){
