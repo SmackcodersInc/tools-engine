@@ -6,7 +6,7 @@ Stable tag: 0.1
 Version: 0.1
 Requires PHP: 5.2.4
 Author: smackcoders
-Author URI: http://profiles.wordpress.org/smackcoders/
+Author URI: https://profiles.wordpress.org/smackcoders/
 Donate link: https://www.paypal.me/smackcoders
 Tags: custom fields, fields, tools
 License: GPLv2 or later

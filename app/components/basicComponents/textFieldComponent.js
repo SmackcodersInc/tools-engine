@@ -144,7 +144,7 @@ export default class TextFieldComponent extends Component {
                             }
                         }
                     >        
-                        <b><label className="nopadding " for="textfield"> <svg className="float-left ml-3 mr-3" xmlns="http://www.w3.org/2000/svg" width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>Text Field : {(this.context.displayComponents[this.props.textFieldIndex]["textLabel"] !== undefined) ? this.context.displayComponents[this.props.textFieldIndex]["textLabel"] : "" }</label></b><br></br>
+                        <b><label className="nopadding " for="textfield"> <svg className="float-left ml-3 mr-3" xmlns="https://www.w3.org/2000/svg" width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>Text Field : {(this.context.displayComponents[this.props.textFieldIndex]["textLabel"] !== undefined) ? this.context.displayComponents[this.props.textFieldIndex]["textLabel"] : "" }</label></b><br></br>
                     </div>
                     
                     <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
@@ -552,7 +552,7 @@ export default class TextFieldComponent extends Component {
                             }
                         }
                     >        
-                        <label className="nopadding" for="textfield"> <svg className="float-left ml-3 mr-3" xmlns="http://www.w3.org/2000/svg" width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>Text Field : {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextFieldIndex]["textLabel"] !== undefined) ? this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextFieldIndex]["textLabel"] : "" }</label><br></br>
+                        <label className="nopadding" for="textfield"> <svg className="float-left ml-3 mr-3" xmlns="https://www.w3.org/2000/svg" width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>Text Field : {(this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextFieldIndex]["textLabel"] !== undefined) ? this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupTextFieldIndex]["textLabel"] : "" }</label><br></br>
                     </div>
                     
                     <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
@@ -797,7 +797,7 @@ export default class TextFieldComponent extends Component {
                             }
                         }
                     >        
-                        <label className="nopadding" for="textfield"> <svg className="float-left ml-3 mr-3" xmlns="http://www.w3.org/2000/svg" width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>Text Field : {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTextFieldIndex]["textLabel"] !== undefined) ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTextFieldIndex]["textLabel"] : "" }</label><br></br>
+                        <label className="nopadding" for="textfield"> <svg className="float-left ml-3 mr-3" xmlns="https://www.w3.org/2000/svg" width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 7 4 4 20 4 20 7"></polyline><line x1="9" y1="20" x2="15" y2="20"></line><line x1="12" y1="4" x2="12" y2="20"></line></svg>Text Field : {(this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTextFieldIndex]["textLabel"] !== undefined) ? this.context.displayComponents[this.props.repeaterFieldIndex]["repeaterSubFields"][this.props.repeaterTextFieldIndex]["textLabel"] : "" }</label><br></br>
                     </div>
                     
                     <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
