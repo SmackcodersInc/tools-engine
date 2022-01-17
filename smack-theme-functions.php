@@ -91,7 +91,7 @@ class TEFunctions {
             $result = implode(', ', $result);
         }
 
-        echo $result;
+        return $result;
     }
 
     public static function get_te_fields($post_id = null){
@@ -614,7 +614,7 @@ class TEFunctions {
         if(is_array($result)){
             $result = implode(',', $result);
         }        
-        echo $result;
+        return $result;
         
     }
     public static function the_te_repsub_field($fieldname, $post_id = null){
@@ -629,7 +629,7 @@ class TEFunctions {
         if(is_array($result)){
             $result = implode(', ', $result);            
         }
-        echo $result;
+        return $result;
     }
 }
 

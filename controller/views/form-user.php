@@ -624,7 +624,7 @@ class Users{
 
         }
         if( $fieldGroup['style'] === 'default' )  {
-           echo '<h2>' . $fieldGroup['title'] . '</h2>';
+           echo '<h2>' . esc_html($fieldGroup['title']) . '</h2>';
         }
         
         // render

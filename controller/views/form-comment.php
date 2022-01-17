@@ -101,8 +101,8 @@ class Comments {
                                     }
                                     
                                     ?>
-                                    <div id="smack-<?php echo $field_group['ID']; ?>" class="stuffbox">
-                                        <h3 class="hndle"><?php echo $field_group['title']; ?></h3>
+                                    <div id="smack-<?php echo esc_attr($field_group['ID']); ?>" class="stuffbox">
+                                        <h3 class="hndle"><?php echo esc_html($field_group['title']); ?></h3>
                                         <div class="inside">
                                             <?php self::$postInst->renderFields( $fields, $post_id, 'div', 'label' ); ?>
                                         
@@ -145,8 +145,8 @@ class Comments {
                                     }
                                     
                                     ?>
-                                    <div id="smack-<?php echo $field_group['ID']; ?>" class="stuffbox">
-                                        <h3 class="hndle"><?php echo $field_group['title']; ?></h3>
+                                    <div id="smack-<?php echo esc_attr($field_group['ID']); ?>" class="stuffbox">
+                                        <h3 class="hndle"><?php echo esc_html($field_group['title']); ?></h3>
                                         <div class="inside">
                                             <?php self::$postInst->renderFields( $fields, $post_id, 'div', 'label' ); ?>
                                         

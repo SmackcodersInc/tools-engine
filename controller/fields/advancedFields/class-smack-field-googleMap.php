@@ -70,7 +70,7 @@ class SmackFieldGoogleMap
         
 
 		?><div 
-				id="<?php echo $googlemap_id ?>" 
+				id="<?php echo esc_attr($googlemap_id) ?>" 
 				data-params="<?php echo htmlspecialchars(json_encode($googlemap_array), ENT_QUOTES, 'UTF-8'); ?>" >
 			</div>
 		<?php

@@ -56,7 +56,7 @@ class SmackFieldUrl
 		}
 		
 		?><div 
-				id="<?php echo $url_id ?>" 
+				id="<?php echo esc_attr($url_id) ?>" 
 				data-params="<?php echo htmlspecialchars(json_encode($url_field_array), ENT_QUOTES, 'UTF-8'); ?>" >
 			</div>
 		<?php

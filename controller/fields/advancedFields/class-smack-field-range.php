@@ -64,7 +64,7 @@ class SmackFieldRange
 		}
 		
 		?><div 
-				id="<?php echo $range_id ?>" 
+				id="<?php echo esc_attr($range_id) ?>" 
 				data-params="<?php echo htmlspecialchars(json_encode($range_field_array), ENT_QUOTES, 'UTF-8'); ?>" >
 			</div>
 		<?php

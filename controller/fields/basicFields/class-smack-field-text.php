@@ -61,7 +61,7 @@ class SmackFieldText
 		}
 
 		?><div 
-				id="<?php echo $text_id ?>" 
+				id="<?php echo esc_attr($text_id) ?>" 
 				data-params="<?php echo htmlspecialchars(json_encode($text_field_array), ENT_QUOTES, 'UTF-8'); ?>" >
 			</div>
 		<?php

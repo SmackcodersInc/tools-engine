@@ -93,7 +93,7 @@ class SmackFieldCheckbox
 		}
 
 		?><div 
-				id="<?php echo $checkbox_id ?>" 
+				id="<?php echo esc_attr($checkbox_id) ?>" 
 				data-params="<?php echo htmlspecialchars(json_encode($checkbox_field_array), ENT_QUOTES, 'UTF-8'); ?>" >
 			</div>
 		<?php

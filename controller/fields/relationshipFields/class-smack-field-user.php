@@ -71,7 +71,7 @@ class SmackFieldUser
 		}
 
 		?><div 
-				id="<?php echo $users_id ?>" 
+				id="<?php echo esc_attr($users_id) ?>" 
 				data-params="<?php echo htmlspecialchars(json_encode($user_field_array), ENT_QUOTES, 'UTF-8'); ?>" >
 			</div>
 		<?php

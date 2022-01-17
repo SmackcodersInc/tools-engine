@@ -58,7 +58,7 @@ class SmackFieldMessage
 		}
 
 		?><div 
-				id="<?php echo $message_id ?>" 
+				id="<?php echo esc_attr($message_id) ?>" 
 				data-params="<?php echo htmlspecialchars(json_encode($message_field_array), ENT_QUOTES, 'UTF-8'); ?>" >
 			</div>
 		<?php

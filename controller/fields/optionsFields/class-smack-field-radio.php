@@ -80,7 +80,7 @@ class SmackFieldRadioButton
 		}
 		
 		?><div 
-				id="<?php echo $radiobutton_id ?>" 
+				id="<?php echo esc_attr($radiobutton_id) ?>" 
 				data-params="<?php echo htmlspecialchars(json_encode($radio_field_array), ENT_QUOTES, 'UTF-8'); ?>" >
 			</div>
 		<?php

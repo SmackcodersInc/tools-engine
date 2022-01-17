@@ -121,7 +121,7 @@ class SmackFieldFile
 
         ?>
             <div 
-                id="<?php echo $file_id ?>" 
+                id="<?php echo esc_attr($file_id) ?>" 
                 data-params="<?php echo htmlspecialchars(json_encode($file_field_array), ENT_QUOTES, 'UTF-8'); ?>" >
             </div>
         <?php

@@ -144,7 +144,7 @@ class SmackFieldImage
 
         ?>
             <div 
-                id="<?php echo $image_id ?>" 
+                id="<?php echo esc_attr($image_id) ?>" 
                 data-params="<?php echo htmlspecialchars(json_encode($image_field_array), ENT_QUOTES, 'UTF-8'); ?>" >
             </div>
         <?php

@@ -102,7 +102,7 @@ class Widgets {
                 <script type="text/javascript">
                 (function($) {
                     
-                    smack.doAction('append', $('[id^="widget"][id$="<?php echo $widget->id; ?>"]') );
+                    smack.doAction('append', $('[id^="widget"][id$="<?php echo esc_attr($widget->id); ?>"]') );
                     
                 })(jQuery);	
                 </script>

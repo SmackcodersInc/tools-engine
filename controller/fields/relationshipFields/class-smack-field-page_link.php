@@ -29,13 +29,13 @@ class SmackFieldPageLink
 		$pagelink_id = "tools-engine-" . $field['field_index'];
 		$get_titles = self::$helperInst->get_all_post_titles('pagelink', $field['filter_by_post_type'], $field['filter_by_taxonomy']);
 		?><div 
-				id="<?php echo $pagelink_id ?>" 
-				data-name="<?php echo $smack_field_name ?>" 
-				data-label="<?php echo $smack_field_label ?>" 
+				id="<?php echo esc_attr($pagelink_id) ?>" 
+				data-name="<?php echo esc_attr($smack_field_name) ?>" 
+				data-label="<?php echo esc_attr($smack_field_label) ?>" 
 				data-value="<?php echo htmlspecialchars(json_encode($field_array), ENT_QUOTES, 'UTF-8'); ?>" 
-				data-instructions="<?php echo $smack_field_instructions ?>"
+				data-instructions="<?php echo esc_attr($smack_field_instructions) ?>"
 				data-params="<?php echo htmlspecialchars(json_encode($get_titles), ENT_QUOTES, 'UTF-8'); ?>"
-				data-page-type="<?php echo $page_type ?>">
+				data-page-type="<?php echo esc_attr($page_type) ?>">
 			</div>
 		<?php
 	}

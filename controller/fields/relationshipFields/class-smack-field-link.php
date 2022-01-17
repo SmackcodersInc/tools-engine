@@ -56,13 +56,13 @@ class SmackFieldLink
 			return $link_field_array;
 		}
 		?><div 
-				id="<?php echo $link_id ?>" 
-				data-name="<?php echo $smack_field_name ?>" 
-				data-label="<?php echo $smack_field_label ?>" 
+				id="<?php echo esc_attr($link_id) ?>" 
+				data-name="<?php echo esc_attr($smack_field_name) ?>" 
+				data-label="<?php echo esc_attr($smack_field_label) ?>" 
 				data-value="<?php echo htmlspecialchars(json_encode($smack_field_value), ENT_QUOTES, 'UTF-8'); ?>" 
-				data-instructions="<?php echo $smack_field_instructions ?>"
+				data-instructions="<?php echo esc_attr($smack_field_instructions) ?>"
 				data-params="<?php echo htmlspecialchars(json_encode($get_titles), ENT_QUOTES, 'UTF-8'); ?>"
-				data-page-type="<?php echo $page_type ?>">
+				data-page-type="<?php echo esc_attr($page_type) ?>">
 			</div>
 		<?php	
 	}

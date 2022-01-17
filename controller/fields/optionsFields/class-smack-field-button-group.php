@@ -159,7 +159,7 @@ class SmackFieldButtonGroup
 		}
 		
 		?><div 
-				id="<?php echo $buttongroup_id ?>" 
+				id="<?php echo esc_attr($buttongroup_id) ?>" 
 				data-params="<?php echo htmlspecialchars(json_encode($button_group_field_array), ENT_QUOTES, 'UTF-8'); ?>" >
 			</div>
 		<?php

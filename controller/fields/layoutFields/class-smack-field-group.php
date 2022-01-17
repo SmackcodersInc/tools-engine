@@ -44,7 +44,7 @@ class SmackFieldGroup
 				<table class="form-table">
 					<tr>
 						<th>
-							<label><?php echo $smack_field_label ?></label>
+							<label><?php echo esc_html($smack_field_label) ?></label>
 						</th>
 						<td>	
 							<div class="mb-3">

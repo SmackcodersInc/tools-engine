@@ -59,7 +59,7 @@ class SmackFieldColor
 		}
 
 		?><div 
-				id="<?php echo $colorpicker_id ?>" 
+				id="<?php echo esc_attr($colorpicker_id) ?>" 
 				data-params="<?php echo htmlspecialchars(json_encode($color_field_array), ENT_QUOTES, 'UTF-8'); ?>" >
 			</div>
 		<?php

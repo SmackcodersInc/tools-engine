@@ -72,7 +72,7 @@ class SmackFieldPostObject
 		}
 
 		?><div 
-				id="<?php echo $postobject_id ?>" 
+				id="<?php echo esc_attr($postobject_id) ?>" 
 				data-params="<?php echo htmlspecialchars(json_encode($postobject_field_array), ENT_QUOTES, 'UTF-8'); ?>" >
 			</div>
 		<?php

@@ -99,14 +99,14 @@ class Taxonomy{
 							if($posttypes=='Taxonomy'){
 								if( $taxonomy=='post_tag' ) {
 									if($posttype=='post_tag'  ){
-										echo '<h2>' . $fieldGroup['title'] . '</h2>';
+										echo '<h2>' . esc_html($fieldGroup['title']) . '</h2>';
 										echo '<table>';
 										$fields =self::$fieldInst->getFields( $fieldGroup );
 										echo self::$postInst->renderFields( $fields, $post_id, 'tr', 'field', 'taxonomy' );
 										echo '</table>';
 									}
 									elseif($posttype == 'category'){
-										echo '<h2>' . $fieldGroup['title'] . '</h2>';
+										echo '<h2>' . esc_html($fieldGroup['title']) . '</h2>';
 										echo '<table>';
 										$fields =self::$fieldInst->getFields( $fieldGroup );
 										echo self::$postInst->renderFields( $fields, $post_id, 'tr', 'field', 'taxonomy' );
@@ -119,7 +119,7 @@ class Taxonomy{
 									}
 								}
 								else{
-									echo '<h2>' . $fieldGroup['title'] . '</h2>';
+									echo '<h2>' . esc_html($fieldGroup['title']) . '</h2>';
 									// echo '<table class="form-table">';
 									echo '<div>';
 									$fields =self::$fieldInst-> getFields( $fieldGroup );
@@ -146,14 +146,14 @@ class Taxonomy{
 						if($field_groups_value['selected']){
 							if( $taxonomy == 'post_tag' ) {
 								if($field_groups_value['label'] == 'post_tag'  ){
-									echo '<h2>' . $fieldGroup['title'] . '</h2>';
+									echo '<h2>' . esc_html($fieldGroup['title']) . '</h2>';
 									echo '<table>';
 									$fields =self::$fieldInst->getFields( $fieldGroup );
 									echo self::$postInst->renderFields( $fields, $post_id, 'tr', 'field', 'taxonomy' );
 									echo '</table>';
 								}
 								elseif($field_groups_value['label'] == 'category'){
-									echo '<h2>' . $fieldGroup['title'] . '</h2>';
+									echo '<h2>' . esc_html($fieldGroup['title']) . '</h2>';
 									echo '<table>';
 									$fields =self::$fieldInst->getFields( $fieldGroup );
 									echo self::$postInst->renderFields( $fields, $post_id, 'tr', 'field', 'taxonomy' );
@@ -167,7 +167,7 @@ class Taxonomy{
 							}
 							else{
 								if($screen_id == $field_groups_value['label']){
-									echo '<h2>' . $fieldGroup['title'] . '</h2>';
+									echo '<h2>' . esc_html($fieldGroup['title']) . '</h2>';
 									// echo '<table class="form-table">';
 									echo '<div>';
 									$fields =self::$fieldInst->getFields( $fieldGroup );
@@ -202,7 +202,7 @@ class Taxonomy{
 						if($field_groups_value['selected']){
 							if( $taxonomy == 'post_tag' ) {
 								if($field_groups_value['label'] == 'post_tag'  ){
-									echo '<h2>' . $fieldGroup['title'] . '</h2>';
+									echo '<h2>' . esc_html($fieldGroup['title']) . '</h2>';
 									echo '<table>';
 									$fields =self::$fieldInst-> getFields( $fieldGroup );
 									echo self::$postInst->renderFields( $fields, $post_id, 'tr', 'field', 'taxonomy' );
@@ -232,7 +232,7 @@ class Taxonomy{
 							if($posttypes=='Taxonomy'){
 								if( $taxonomy=='post_tag' ) {
 									if($posttype=='post_tag'  ){
-										echo '<h2>' . $fieldGroup['title'] . '</h2>';
+										echo '<h2>' . esc_html($fieldGroup['title']) . '</h2>';
 										echo '<table>';
 										$fields =self::$fieldInst-> getFields( $fieldGroup );
 										echo self::$postInst->renderFields( $fields, $post_id, 'tr', 'field', 'taxonomy' );
@@ -268,7 +268,7 @@ class Taxonomy{
 							if($posttypes=='Taxonomy'){
 								if( $taxonomy!='post_tag' ) {
 									if($posttype=='tag'  ){
-										echo '<h2>' . $fieldGroup['title'] . '</h2>';
+										echo '<h2>' . esc_html($fieldGroup['title']) . '</h2>';
 										echo '<table>';
 										$fields =self::$fieldInst-> getFields( $fieldGroup );
 										echo self::$postInst->renderFields( $fields, $post_id, 'tr', 'field', 'taxonomy' );
@@ -277,7 +277,7 @@ class Taxonomy{
 								}
 								else if ($taxonomy!='category'){
 									if($posttype=='category'  ){
-										echo '<h2>' . $fieldGroup['title'] . '</h2>';
+										echo '<h2>' . esc_html($fieldGroup['title']) . '</h2>';
 										echo '<table class="form-table">';
 										$fields =self::$fieldInst-> getFields( $fieldGroup );
 										self::$postInst->renderFields( $fields, $post_id, 'tr', 'field', 'taxonomy' );
@@ -293,7 +293,7 @@ class Taxonomy{
 	}
 
 	public function display_category($fieldGroup, $post_id){
-		echo '<h2>' . $fieldGroup['title'] . '</h2>';
+		echo '<h2>' . esc_html($fieldGroup['title']) . '</h2>';
 		echo '<table class="form-table">';
 		$fields = self::$fieldInst->getFields( $fieldGroup );
 		self::$postInst->renderFields( $fields, $post_id, 'tr', 'field', 'taxonomy' );

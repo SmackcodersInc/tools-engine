@@ -57,7 +57,7 @@ class SmackFieldSiwyg
 		}
 
 		?><div 
-				id="<?php echo $siwyg_id ?>" 
+				id="<?php echo esc_attr($siwyg_id) ?>" 
 				data-params="<?php echo htmlspecialchars(json_encode($siwyg_field_array), ENT_QUOTES, 'UTF-8'); ?>" >
 			</div>
 		<?php

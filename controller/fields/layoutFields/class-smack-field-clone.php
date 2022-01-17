@@ -240,12 +240,12 @@ class SmackFieldClone
         $clone_id = "tools-engine-" . $field['field_index'];
         	?>
         <div 
-				id="<?php echo $clone_id ?>"  
-				data-label="<?php echo $smack_field_label ?>" 
-                data-display = "<?php echo $display_value ?>"
-				data-name="<?php echo $smack_field_name ?>" 
-				data-page-type="<?php echo $page_type ?>"
-                data-instructions="<?php echo $smack_field_instruction ?>"
+				id="<?php echo esc_attr($clone_id) ?>"  
+				data-label="<?php echo esc_attr($smack_field_label) ?>" 
+                data-display = "<?php echo esc_attr($display_value) ?>"
+				data-name="<?php echo esc_attr($smack_field_name) ?>" 
+				data-page-type="<?php echo esc_attr($page_type) ?>"
+                data-instructions="<?php echo esc_attr($smack_field_instruction) ?>"
 				data-subfields="<?php echo htmlspecialchars(json_encode($sub_field_array), ENT_QUOTES, 'UTF-8'); ?>"
 				>
 			</div>

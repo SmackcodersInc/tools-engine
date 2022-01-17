@@ -149,7 +149,7 @@ class SmackFieldGallery
 
         ?>
             <div 
-                id="<?php echo $gallery_id ?>" 
+                id="<?php echo esc_attr($gallery_id) ?>" 
                 data-params="<?php echo htmlspecialchars(json_encode($gallery_field_array), ENT_QUOTES, 'UTF-8'); ?>" >
             </div>
         <?php

@@ -246,7 +246,7 @@ class Taxmenu{
 			if( self::$instance->isAjax('add-menu-item') ): ?>
                 <script type="text/javascript">
                 (function($) {
-                    smack.doAction('append', $('#menu-item-settings-<?php echo $item_id; ?>') );
+                    smack.doAction('append', $('#menu-item-settings-<?php echo esc_attr($item_id); ?>') );
                 })(jQuery);
                 </script>
                 <?php endif;
@@ -368,9 +368,9 @@ class Taxmenu{
                                 if($menu==1){
                                     $fields = self::$fieldInst->getFields( $fieldGroup );
                         
-                                    echo '<div class=" menu-settings -'.$fieldGroup['style'].'">';
+                                    echo '<div class=" menu-settings -'.esc_attr($fieldGroup['style']).'">';
                                     
-                                        echo '<h2>' . $fieldGroup['title'] . '</h2>';
+                                        echo '<h2>' . esc_html($fieldGroup['title']) . '</h2>';
                                     
                                         echo '<div class="smack-fields -left -clear">';
                                     
@@ -388,9 +388,9 @@ class Taxmenu{
                                 if($menu==1){
                                     $fields = self::$fieldInst->getFields( $fieldGroup );
                         
-                                    echo '<div class=" menu-settings -'.$fieldGroup['style'].'">';
+                                    echo '<div class=" menu-settings -'.esc_attr($fieldGroup['style']).'">';
                                     
-                                        echo '<h2>' . $fieldGroup['title'] . '</h2>';
+                                        echo '<h2>' . esc_html($fieldGroup['title']) . '</h2>';
                                     
                                         echo '<div class="smack-fields -left -clear">';
                                     
@@ -407,9 +407,9 @@ class Taxmenu{
                                 if($menu==1){
                                     $fields = self::$fieldInst->getFields( $fieldGroup );
                         
-                                    echo '<div class=" menu-settings -'.$fieldGroup['style'].'">';
+                                    echo '<div class=" menu-settings -'.esc_attr($fieldGroup['style']).'">';
                                     
-                                        echo '<h2>' . $fieldGroup['title'] . '</h2>';
+                                        echo '<h2>' . esc_html($fieldGroup['title']) . '</h2>';
                                     
                                         echo '<div class="smack-fields -left -clear">';
                                     
@@ -426,9 +426,9 @@ class Taxmenu{
                                 if($menu==1){
                                     $fields = self::$fieldInst->getFields( $fieldGroup );
                         
-                                    echo '<div class=" menu-settings -'.$fieldGroup['style'].'">';
+                                    echo '<div class=" menu-settings -'.esc_attr($fieldGroup['style']).'">';
                                     
-                                        echo '<h2>' . $fieldGroup['title'] . '</h2>';
+                                        echo '<h2>' . esc_html($fieldGroup['title']) . '</h2>';
                                     
                                         echo '<div class="smack-fields -left -clear">';
                                     
@@ -445,9 +445,9 @@ class Taxmenu{
                                 if($menu==1){
                                     $fields = self::$fieldInst->getFields( $fieldGroup );
                         
-                                    echo '<div class=" menu-settings -'.$fieldGroup['style'].'">';
+                                    echo '<div class=" menu-settings -'.esc_attr($fieldGroup['style']).'">';
                                     
-                                        echo '<h2>' . $fieldGroup['title'] . '</h2>';
+                                        echo '<h2>' . esc_html($fieldGroup['title']) . '</h2>';
                                     
                                         echo '<div class="smack-fields -left -clear">';
                                     
@@ -468,9 +468,9 @@ class Taxmenu{
                                 if($menu!=1){
                                     $fields = self::$fieldInst->getFields( $fieldGroup );
                         
-                                    echo '<div class=" menu-settings -'.$fieldGroup['style'].'">';
+                                    echo '<div class=" menu-settings -'.esc_attr($fieldGroup['style']).'">';
                                     
-                                        echo '<h2>' . $fieldGroup['title'] . '</h2>';
+                                        echo '<h2>' . esc_html($fieldGroup['title']) . '</h2>';
                                     
                                         echo '<div class="smack-fields -left -clear">';
                                     
@@ -488,9 +488,9 @@ class Taxmenu{
                                 if($menu!=1){
                                     $fields = self::$fieldInst->getFields( $fieldGroup );
                         
-                                    echo '<div class=" menu-settings -'.$fieldGroup['style'].'">';
+                                    echo '<div class=" menu-settings -'.esc_attr($fieldGroup['style']).'">';
                                     
-                                        echo '<h2>' . $fieldGroup['title'] . '</h2>';
+                                        echo '<h2>' . esc_html($fieldGroup['title']) . '</h2>';
                                     
                                         echo '<div class="smack-fields -left -clear">';
                                     
@@ -507,9 +507,9 @@ class Taxmenu{
                                 if($menu!=1){
                                     $fields = self::$fieldInst->getFields( $fieldGroup );
                         
-                                    echo '<div class=" menu-settings -'.$fieldGroup['style'].'">';
+                                    echo '<div class=" menu-settings -'.esc_attr($fieldGroup['style']).'">';
                                     
-                                        echo '<h2>' . $fieldGroup['title'] . '</h2>';
+                                        echo '<h2>' . esc_html($fieldGroup['title']) . '</h2>';
                                     
                                         echo '<div class="smack-fields -left -clear">';
                                     
@@ -526,9 +526,9 @@ class Taxmenu{
                                 if($menu!=1){
                                     $fields = self::$fieldInst->getFields( $fieldGroup );
                         
-                                    echo '<div class=" menu-settings -'.$fieldGroup['style'].'">';
+                                    echo '<div class=" menu-settings -'.esc_attr($fieldGroup['style']).'">';
                                     
-                                        echo '<h2>' . $fieldGroup['title'] . '</h2>';
+                                        echo '<h2>' . esc_html($fieldGroup['title']) . '</h2>';
                                     
                                         echo '<div class="smack-fields -left -clear">';
                                     
@@ -545,9 +545,9 @@ class Taxmenu{
                                 if($menu!=1){
                                     $fields = self::$fieldInst->getFields( $fieldGroup );
                         
-                                    echo '<div class=" menu-settings -'.$fieldGroup['style'].'">';
+                                    echo '<div class=" menu-settings -'.esc_attr($fieldGroup['style']).'">';
                                     
-                                        echo '<h2>' . $fieldGroup['title'] . '</h2>';
+                                        echo '<h2>' . esc_html($fieldGroup['title']) . '</h2>';
                                     
                                         echo '<div class="smack-fields -left -clear">';
                                     

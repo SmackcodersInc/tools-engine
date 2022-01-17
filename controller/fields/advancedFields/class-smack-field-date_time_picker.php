@@ -112,7 +112,7 @@ class SmackFieldDateTime
 			}
 
 			?><div 
-					id="<?php echo $datetimepicker_id ?>" 
+					id="<?php echo esc_attr($datetimepicker_id) ?>" 
 					data-params="<?php echo htmlspecialchars(json_encode($datetime_field_array), ENT_QUOTES, 'UTF-8'); ?>" >
 				</div>
 			<?php
@@ -172,7 +172,7 @@ class SmackFieldDateTime
 			}
 
 			?><div 
-					id="<?php echo $datepicker_id ?>" 
+					id="<?php echo esc_attr($datepicker_id) ?>" 
 					data-params="<?php echo htmlspecialchars(json_encode($date_field_array), ENT_QUOTES, 'UTF-8'); ?>" >
 				</div>
 			<?php
@@ -228,7 +228,7 @@ class SmackFieldDateTime
 			}
 
 			?><div 
-					id="<?php echo $timepicker_id ?>" 
+					id="<?php echo esc_attr($timepicker_id) ?>" 
 					data-params="<?php echo htmlspecialchars(json_encode($time_field_array), ENT_QUOTES, 'UTF-8'); ?>" >
 				</div>
 			<?php

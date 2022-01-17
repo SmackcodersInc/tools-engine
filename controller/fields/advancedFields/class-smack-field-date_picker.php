@@ -47,13 +47,13 @@ class SmackFieldDate
 		}
 
 		?><div 
-				id="<?php echo $datepicker_id ?>" 
-				data-name="<?php echo $smack_field_name ?>" 
-				data-label="<?php echo $smack_field_label ?>" 
-				data-value="<?php echo $smack_field_value ?>" 
-				data-instructions="<?php echo $smack_field_instructions ?>"
-				data-display-format="<?php echo $datepicker_display_format ?>"
-				data-page-type="<?php echo $page_type ?>">
+				id="<?php echo esc_attr($datepicker_id) ?>" 
+				data-name="<?php echo esc_attr($smack_field_name) ?>" 
+				data-label="<?php echo esc_attr($smack_field_label) ?>" 
+				data-value="<?php echo esc_attr($smack_field_value) ?>" 
+				data-instructions="<?php echo esc_attr($smack_field_instructions) ?>"
+				data-display-format="<?php echo esc_attr($datepicker_display_format) ?>"
+				data-page-type="<?php echo esc_attr($page_type) ?>">
 			</div>
 		<?php
 	}

@@ -73,7 +73,7 @@ class SmackFieldEmbed
 	
         ?>
             <div 
-                id="<?php echo $oembed_id ?>" 
+                id="<?php echo esc_attr($oembed_id) ?>" 
                 data-params="<?php echo htmlspecialchars(json_encode($oembed_field_array), ENT_QUOTES, 'UTF-8'); ?>" >
             </div>
         <?php

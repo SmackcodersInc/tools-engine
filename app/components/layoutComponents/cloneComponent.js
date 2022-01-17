@@ -99,7 +99,7 @@ export default class CloneComponent extends Component {
                         }
                     }
                 }>
-                    <label className="nopadding" for="clone"><svg className="float-left ml-3 mr-3" xmlns="http://www.w3.org/2000/svg" width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>Clone: {(this.context.displayComponents[this.props.cloneFieldIndex]["cloneLabel"] !== undefined) ? this.context.displayComponents[this.props.cloneFieldIndex]["cloneLabel"] : ""}</label><br></br>
+                    <label className="nopadding" for="clone"><svg className="float-left ml-3 mr-3" xmlns="https://www.w3.org/2000/svg" width="16" height="18" viewBox="0 0 24 24" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>Clone: {(this.context.displayComponents[this.props.cloneFieldIndex]["cloneLabel"] !== undefined) ? this.context.displayComponents[this.props.cloneFieldIndex]["cloneLabel"] : ""}</label><br></br>
                 </div>
                 <div className="col-md-2 float-right d-flex flex-row-reverse nopadding">
                     {(!this.state.showSmartView) ?

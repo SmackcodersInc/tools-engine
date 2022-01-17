@@ -124,19 +124,19 @@ class SmackFieldRelationship
 		}
 
 		?><div 
-				id="<?php echo $relational_id ?>" 
+				id="<?php echo esc_attr($relational_id) ?>" 
 				data-params="<?php echo htmlspecialchars(json_encode($post_types), ENT_QUOTES, 'UTF-8'); ?>" 
-				data-name="<?php echo $smack_field_name ?>" 
-				data-label="<?php echo $smack_field_label ?>" 
+				data-name="<?php echo esc_attr($smack_field_name) ?>" 
+				data-label="<?php echo esc_attr($smack_field_label) ?>" 
 				post-value="<?php echo htmlspecialchars(json_encode($post_value), ENT_QUOTES, 'UTF-8'); ?>"
 				taxo-value="<?php echo htmlspecialchars(json_encode($taxo_value), ENT_QUOTES, 'UTF-8'); ?>"
 				filter-values="<?php echo htmlspecialchars(json_encode($sorted_filter), ENT_QUOTES, 'UTF-8'); ?>"
-				data-instructions="<?php echo $smack_field_instructions ?>"
+				data-instructions="<?php echo esc_attr($smack_field_instructions) ?>"
 				data-taxos="<?php echo htmlspecialchars(json_encode($get_taxonomies), ENT_QUOTES, 'UTF-8'); ?>"
 				data-filters="<?php echo htmlspecialchars(json_encode($get_filer_array), ENT_QUOTES, 'UTF-8'); ?>"
-				data-maximum="<?php echo $smack_relationship_maximum_posts ?>"
-				data-minimum="<?php echo $smack_relationship_minimum_posts ?>"
-				data-page-type="<?php echo $page_type ?>" 
+				data-maximum="<?php echo esc_attr($smack_relationship_maximum_posts) ?>"
+				data-minimum="<?php echo esc_attr($smack_relationship_minimum_posts) ?>"
+				data-page-type="<?php echo esc_attr($page_type) ?>" 
 				>
 			</div>
 		<?php	

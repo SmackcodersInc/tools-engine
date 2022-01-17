@@ -60,7 +60,7 @@ class SmackFieldTextarea
 		}
 
 		?><div 
-				id="<?php echo $textarea_id ?>" 
+				id="<?php echo esc_attr($textarea_id) ?>" 
 				data-params="<?php echo htmlspecialchars(json_encode($textarea_field_array), ENT_QUOTES, 'UTF-8'); ?>" >
 			</div>
 		<?php
