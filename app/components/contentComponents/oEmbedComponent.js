@@ -31,6 +31,7 @@ export default class OembedComponent extends Component {
                 formData.set('action', 'smack_delete_field');
                 formData.set('group_name', this.context.addNewFieldGroupPostName);
                 formData.set('field_name', fieldName);
+                formData.set("securekey", window.smack_tools_engine_object.nonce);
                 try {
                     const response = await axios({
                         method: 'post',
@@ -64,6 +65,8 @@ export default class OembedComponent extends Component {
             formData.set('parent_group_name', this.context.addNewFieldGroupName);
             formData.set('group_name', this.context.groupFields[repeaterIndex].name);
             formData.set('field_name', fieldName);
+            formData.set("securekey", window.smack_tools_engine_object.nonce);
+
             try {
                 const response = await axios({
                     method: 'post',
@@ -81,7 +84,7 @@ export default class OembedComponent extends Component {
     async deleteSubGroupCustomFields(deletedFieldIndex, fieldName, groupIndex) {
         this.context.groupFields.map(
             (fields, index) => {
-                if(fields.type === 'group' && groupIndex == index) {
+                if(fields.type === 'group' && groupIndex == index && fields.sub_fields != null) {
                     fields.sub_fields.map((subfields, subfieldsIndex) => {
                         if(subfields.field_index === deletedFieldIndex) {
                             this.state.deletedCustomFieldStatus = true;
@@ -97,6 +100,8 @@ export default class OembedComponent extends Component {
             formData.set('parent_group_name', this.context.addNewFieldGroupName);
             formData.set('group_name', this.context.groupFields[groupIndex].name);
             formData.set('field_name', fieldName);
+            formData.set("securekey", window.smack_tools_engine_object.nonce);
+
             try {
                 const response = await axios({
                     method: 'post',
@@ -129,6 +134,8 @@ export default class OembedComponent extends Component {
             formData.set('parent_group_name', this.context.addNewFieldGroupName);
             formData.set('group_name', this.context.groupFields[repeaterIndex].name);
             formData.set('field_name', fieldName);
+            formData.set("securekey", window.smack_tools_engine_object.nonce);
+            
             try {
                 const response = await axios({
                     method: 'post',
@@ -224,7 +231,10 @@ export default class OembedComponent extends Component {
                         onClick={(event) => {
                                                 var setlabelname = false;
                                                 var alterlabel;
+                                                var setname = false;
+                                                var altername;
                                                 var labeloembed = this.context.displayComponents[this.props.oEmbedIndex].oEmbedLabel;
+                                                var nameoembed = this.context.displayComponents[this.props.oEmbedIndex].oEmbedName;
                                                 if(this.context.displayComponents[this.props.oEmbedIndex].oEmbedtLabel !== undefined){
                                                     if(this.context.displayComponents[this.props.oEmbedIndex].oEmbedLabel.indexOf('copy') != -1){
                                                         setlabelname = true;
@@ -234,6 +244,15 @@ export default class OembedComponent extends Component {
                                                         setlabelname = false;
                                                     }
                                                 }
+                                                if(this.context.displayComponents[this.props.oEmbedIndex].oEmbedtName !== undefined){
+                                                    if(this.context.displayComponents[this.props.oEmbedIndex].oEmbedName.indexOf('copy') != -1){
+                                                        setname = true;
+                                                        altername = nameoembed.replace(nameoembed.slice(nameoembed.indexOf('copy'),nameoembed.length),'');
+                                                    }
+                                                    else{
+                                                        setname = false;
+                                                    }
+                                                }
                                                 this.context.displayComponents.splice(this.props.oEmbedIndex + 1, 0, {"field_name": "oEmbed",
                                                 "field_index" : `oEmbed${this.props.oEmbedIndex+1}-${this.makeid(5)}`,
                                                 "cloneIndex" : this.context.displayComponents[this.props.oEmbedIndex].cloneIndex + 1 ,
@@ -241,7 +260,9 @@ export default class OembedComponent extends Component {
                                                 "oEmbedLabel" : setlabelname ? 
                                                     alterlabel + 'copy' + this.context.displayComponents[this.props.oEmbedIndex].cloneIndex
                                                 : this.context.displayComponents[this.props.oEmbedIndex].oEmbedLabel+'copy'+ this.context.displayComponents[this.props.oEmbedIndex].cloneIndex,
-                                                "oEmbedName" : this.context.displayComponents[this.props.oEmbedIndex].oEmbedName,
+                                                "oEmbedName" : setname ? 
+                                                    altername + 'copy' + this.context.displayComponents[this.props.oEmbedIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.oEmbedIndex].oEmbedName+'copy'+ this.context.displayComponents[this.props.oEmbedIndex].cloneIndex,
                                                 "oembedInstructions": this.context.displayComponents[this.props.oEmbedIndex].oembedInstructions,
                                                 "oEmbedRequired" : this.context.displayComponents[this.props.oEmbedIndex].oEmbedRequired,
                                                 "embedSize" : this.context.displayComponents[this.props.oEmbedIndex].embedSize,

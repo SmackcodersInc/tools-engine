@@ -88,6 +88,7 @@ export default class UserComponent extends Component {
                 formData.set('action', 'smack_delete_field');
                 formData.set('group_name', this.context.addNewFieldGroupPostName);
                 formData.set('field_name', fieldName);
+                formData.set("securekey", window.smack_tools_engine_object.nonce);
                 try {
                     const response = await axios({
                         method: 'post',
@@ -106,7 +107,7 @@ export default class UserComponent extends Component {
     async deleteSubGroupCustomFields(deletedFieldIndex, fieldName, groupIndex) {
         this.context.groupFields.map(
             (fields, index) => {
-                if(fields.type === 'group' && groupIndex == index) {
+                if(fields.type === 'group' && groupIndex == index && fields.sub_fields != null) {
                     fields.sub_fields.map((subfields, subfieldsIndex) => {
                         if(subfields.field_index === deletedFieldIndex) {
                             this.state.deletedCustomFieldStatus = true;
@@ -122,6 +123,8 @@ export default class UserComponent extends Component {
             formData.set('parent_group_name', this.context.addNewFieldGroupName);
             formData.set('group_name', this.context.groupFields[groupIndex].name);
             formData.set('field_name', fieldName);
+            formData.set("securekey", window.smack_tools_engine_object.nonce);
+
             try {
                 const response = await axios({
                     method: 'post',
@@ -154,6 +157,8 @@ export default class UserComponent extends Component {
             formData.set('parent_group_name', this.context.addNewFieldGroupName);
             formData.set('group_name', this.context.groupFields[repeaterIndex].name);
             formData.set('field_name', fieldName);
+            formData.set("securekey", window.smack_tools_engine_object.nonce);
+            
             try {
                 const response = await axios({
                     method: 'post',
@@ -259,7 +264,10 @@ export default class UserComponent extends Component {
                         onClick={(event) => {
                                                 var setlabelname = false;
                                                 var alterlabel;
+                                                var setname = false;
+                                                var altername;
                                                 var labeluser = this.context.displayComponents[this.props.userIndex].userLabel;
+                                                var nameuser = this.context.displayComponents[this.props.userIndex].userName;
                                                 if(this.context.displayComponents[this.props.userIndex].usertLabel !== undefined){
                                                     if(this.context.displayComponents[this.props.userIndex].userLabel.indexOf('copy') != -1){
                                                         setlabelname = true;
@@ -269,6 +277,15 @@ export default class UserComponent extends Component {
                                                         setlabelname = false;
                                                     }
                                                 }
+                                                if(this.context.displayComponents[this.props.userIndex].usertName !== undefined){
+                                                    if(this.context.displayComponents[this.props.userIndex].userName.indexOf('copy') != -1){
+                                                        setname = true;
+                                                        altername = nameuser.replace(nameuser.slice(nameuser.indexOf('copy'),nameuser.length),'');
+                                                    }
+                                                    else{
+                                                        setname = false;
+                                                    }
+                                                }
                                                 this.context.displayComponents.splice(this.props.userIndex + 1, 0, {"field_name": "user",
                                                 "field_index" : `user${this.props.userIndex+1}-${this.makeid(5)}`,
                                                 "cloneIndex" : this.context.displayComponents[this.props.userIndex].cloneIndex + 1 ,
@@ -276,7 +293,9 @@ export default class UserComponent extends Component {
                                                 "userLabel" : setlabelname ? 
                                                     alterlabel + 'copy' + this.context.displayComponents[this.props.userIndex].cloneIndex
                                                 : this.context.displayComponents[this.props.userIndex].userLabel+'copy'+ this.context.displayComponents[this.props.userIndex].cloneIndex,
-                                                "userName" : this.context.displayComponents[this.props.userIndex].userName,
+                                                "userName" : setname ? 
+                                                    altername + 'copy' + this.context.displayComponents[this.props.userIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.userIndex].userName+'copy'+ this.context.displayComponents[this.props.userIndex].cloneIndex,
                                                 "userInstructions": this.context.displayComponents[this.props.userIndex].userInstructions,
                                                 "userRequired" : this.context.displayComponents[this.props.userIndex].userRequired,
                                                 "userAreaNewLines" : this.context.displayComponents[this.props.userIndex].userAreaNewLines,

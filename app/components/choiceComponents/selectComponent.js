@@ -91,6 +91,7 @@ export default class SelectComponent extends Component {
                 formData.set('action', 'smack_delete_field');
                 formData.set('group_name', this.context.addNewFieldGroupPostName);
                 formData.set('field_name', fieldName);
+                formData.set("securekey", window.smack_tools_engine_object.nonce);
                 try {
                     const response = await axios({
                         method: 'post',
@@ -109,7 +110,7 @@ export default class SelectComponent extends Component {
     async deleteSubGroupCustomFields(deletedFieldIndex, fieldName, groupIndex) {
         this.context.groupFields.map(
             (fields, index) => {
-                if(fields.type === 'group' && groupIndex == index) {
+                if(fields.type === 'group' && groupIndex == index && fields.sub_fields != null) {
                     fields.sub_fields.map((subfields, subfieldsIndex) => {
                         if(subfields.field_index === deletedFieldIndex) {
                             this.state.deletedCustomFieldStatus = true;
@@ -125,6 +126,8 @@ export default class SelectComponent extends Component {
             formData.set('parent_group_name', this.context.addNewFieldGroupName);
             formData.set('group_name', this.context.groupFields[groupIndex].name);
             formData.set('field_name', fieldName);
+            formData.set("securekey", window.smack_tools_engine_object.nonce);
+
             try {
                 const response = await axios({
                     method: 'post',
@@ -157,6 +160,8 @@ export default class SelectComponent extends Component {
             formData.set('parent_group_name', this.context.addNewFieldGroupName);
             formData.set('group_name', this.context.groupFields[repeaterIndex].name);
             formData.set('field_name', fieldName);
+            formData.set("securekey", window.smack_tools_engine_object.nonce);
+            
             try {
                 const response = await axios({
                     method: 'post',
@@ -251,7 +256,10 @@ export default class SelectComponent extends Component {
                         onClick={(event) => {
                                                 var setlabelname = false;
                                                 var alterlabel;
+                                                var setname = false;
+                                                var altername;
                                                 var labelselect = this.context.displayComponents[this.props.selectIndex].selectLabel;
+                                                var nameselect = this.context.displayComponents[this.props.selectIndex].selectName;
                                                 if(this.context.displayComponents[this.props.selectIndex].selectLabel !== undefined){
                                                     if(this.context.displayComponents[this.props.selectIndex].selectLabel.indexOf('copy') != -1){
                                                         setlabelname = true;
@@ -261,6 +269,15 @@ export default class SelectComponent extends Component {
                                                         setlabelname = false;
                                                     }
                                                 }
+                                                if(this.context.displayComponents[this.props.selectIndex].selectName !== undefined){
+                                                    if(this.context.displayComponents[this.props.selectIndex].selectName.indexOf('copy') != -1){
+                                                        setname = true;
+                                                        altername = nameselect.replace(nameselect.slice(nameselect.indexOf('copy'),nameselect.length),'');
+                                                    }
+                                                    else{
+                                                        setname = false;
+                                                    }
+                                                }
                                                 this.context.displayComponents.splice(this.props.selectIndex + 1, 0, {"field_name": "select",
                                                 "field_index" : `select${this.props.selectIndex+1}-${this.makeid(5)}`,
                                                 "cloneIndex" : this.context.displayComponents[this.props.selectIndex].cloneIndex + 1 ,
@@ -268,7 +285,9 @@ export default class SelectComponent extends Component {
                                                 "selectLabel" : setlabelname ? 
                                                     alterlabel + 'copy' + this.context.displayComponents[this.props.selectIndex].cloneIndex
                                                 : this.context.displayComponents[this.props.selectIndex].selectLabel+'copy'+ this.context.displayComponents[this.props.selectIndex].cloneIndex,
-                                                "selectName" : this.context.displayComponents[this.props.selectIndex].selectName,
+                                                "selectName" : setname ? 
+                                                    altername + 'copy' + this.context.displayComponents[this.props.selectIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.selectIndex].selectName+'copy'+ this.context.displayComponents[this.props.selectIndex].cloneIndex,
                                                 "selectInstructions": this.context.displayComponents[this.props.selectIndex].selectInstructions,
                                                 "selectRequired" : this.context.displayComponents[this.props.selectIndex].selectRequired,
                                                 "selectChoices" : this.context.displayComponents[this.props.selectIndex].selectChoices,

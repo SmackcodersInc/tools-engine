@@ -31,6 +31,7 @@ export default class ColorPickerComponent extends Component {
                     formData.set('action', 'smack_delete_field');
                     formData.set('group_name', this.context.addNewFieldGroupPostName);
                     formData.set('field_name', fieldName);
+                    formData.set("securekey", window.smack_tools_engine_object.nonce);
                     try {
                         const response = await axios({
                             method: 'post',
@@ -49,7 +50,7 @@ export default class ColorPickerComponent extends Component {
         async deleteSubGroupCustomFields(deletedFieldIndex, fieldName, groupIndex) {
             this.context.groupFields.map(
                 (fields, index) => {
-                    if(fields.type === 'group' && groupIndex == index) {
+                    if(fields.type === 'group' && groupIndex == index && fields.sub_fields != null) {
                         fields.sub_fields.map((subfields, subfieldsIndex) => {
                             if(subfields.field_index === deletedFieldIndex) {
                                 this.state.deletedCustomFieldStatus = true;
@@ -65,6 +66,8 @@ export default class ColorPickerComponent extends Component {
                 formData.set('parent_group_name', this.context.addNewFieldGroupName);
                 formData.set('group_name', this.context.groupFields[groupIndex].name);
                 formData.set('field_name', fieldName);
+                formData.set("securekey", window.smack_tools_engine_object.nonce);
+
                 try {
                     const response = await axios({
                         method: 'post',
@@ -97,6 +100,8 @@ export default class ColorPickerComponent extends Component {
                 formData.set('parent_group_name', this.context.addNewFieldGroupName);
                 formData.set('group_name', this.context.groupFields[repeaterIndex].name);
                 formData.set('field_name', fieldName);
+                formData.set("securekey", window.smack_tools_engine_object.nonce);
+                
                 try {
                     const response = await axios({
                         method: 'post',
@@ -190,7 +195,10 @@ export default class ColorPickerComponent extends Component {
                         onClick={(event) => {
                                                 var setlabelname = false;
                                                 var alterlabel;
+                                                var setname = false;
+                                                var altername;
                                                 var labeltext = this.context.displayComponents[this.props.colorPickerIndex].colorPickerLabel;
+                                                var nametext = this.context.displayComponents[this.props.colorPickerIndex].colorPickerName;
                                                 if(this.context.displayComponents[this.props.colorPickerIndex].colorPickertLabel !== undefined){
                                                     if(this.context.displayComponents[this.props.colorPickerIndex].colorPickerLabel.indexOf('copy') != -1){
                                                         setlabelname = true;
@@ -200,6 +208,15 @@ export default class ColorPickerComponent extends Component {
                                                         setlabelname = false;
                                                     }
                                                 }
+                                                if(this.context.displayComponents[this.props.colorPickerIndex].colorPickertName !== undefined){
+                                                    if(this.context.displayComponents[this.props.colorPickerIndex].colorPickerName.indexOf('copy') != -1){
+                                                        setname = true;
+                                                        altername = nametext.replace(nametext.slice(nametext.indexOf('copy'),nametext.length),'');
+                                                    }
+                                                    else{
+                                                        setname = false;
+                                                    }
+                                                }
                                                 this.context.displayComponents.splice(this.props.colorPickerIndex + 1, 0, {"field_name": "colorpicker",
                                                 "field_index" : `colorpicker${this.props.colorPickerIndex+1}-${this.makeid(5)}`,
                                                 "cloneIndex" : this.context.displayComponents[this.props.colorPickerIndex].cloneIndex + 1 ,
@@ -207,7 +224,9 @@ export default class ColorPickerComponent extends Component {
                                                 "colorPickerLabel" : setlabelname ? 
                                                     alterlabel + 'copy' + this.context.displayComponents[this.props.colorPickerIndex].cloneIndex
                                                 : this.context.displayComponents[this.props.colorPickerIndex].colorPickerLabel+'copy'+ this.context.displayComponents[this.props.colorPickerIndex].cloneIndex,
-                                                "colorPickerName" : this.context.displayComponents[this.props.colorPickerIndex].colorPickerName,
+                                                "colorPickerName" : setname ? 
+                                                    altername + 'copy' + this.context.displayComponents[this.props.colorPickerIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.colorPickerIndex].colorPickerName+'copy'+ this.context.displayComponents[this.props.colorPickerIndex].cloneIndex,
                                                 "colorPickerInstructions": this.context.displayComponents[this.props.colorPickerIndex].colorPickerInstructions,
                                                 "colorPickerRequired" : this.context.displayComponents[this.props.colorPickerIndex].colorPickerRequired,
                                                 "colorPickerDefaultValue" : this.context.displayComponents[this.props.colorPickerIndex].colorPickerDefaultValue

@@ -74,6 +74,8 @@ export default class CheckboxComponent extends Component {
             formData.set('action', 'UpdatePostContent');
             formData.set('new_option', this.state.customvalue);
             formData.set('name',this.state.checkboxFieldData.field_name);
+            formData.set("securekey", window.smack_tools_engine_object.nonce);
+            
             try {
                 const response = await axios({
                 method: 'post',

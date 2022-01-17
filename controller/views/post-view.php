@@ -78,6 +78,7 @@ class PostView
 	//For repeater relational and link fd
 
 	Public function removeFieldValue() {
+		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		$index = $_POST['index'];
 		if(isset($_POST['field_value']) && !empty($_POST['field_value'])){
 			$fieldvalue = $_POST['field_value'];
@@ -1345,6 +1346,7 @@ public static function renderFieldWrap( $field, $element = 'div', $instruction =
 	}
 
 	public function smack_posttype_based_filter(){
+		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		global $wpdb;
 		$get_post_type = sanitize_text_field($_POST['post_type']);
 		$get_taxo_type = sanitize_text_field($_POST['taxo_type']);
@@ -1407,6 +1409,7 @@ public static function renderFieldWrap( $field, $element = 'div', $instruction =
 	}
 
 	public function smack_taxo_based_filter(){
+		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		global $wpdb;
 		$get_post_type = sanitize_text_field($_POST['post_type']);
 		$get_taxo_type = sanitize_text_field($_POST['taxo_type']);

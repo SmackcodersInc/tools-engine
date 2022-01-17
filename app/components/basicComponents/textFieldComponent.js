@@ -31,6 +31,7 @@ export default class TextFieldComponent extends Component {
                 formData.set('action', 'smack_delete_field');
                 formData.set('group_name', this.context.addNewFieldGroupPostName);
                 formData.set('field_name', fieldName);
+                formData.set("securekey", window.smack_tools_engine_object.nonce);
                 try {
                     const response = await axios({
                         method: 'post',
@@ -49,7 +50,7 @@ export default class TextFieldComponent extends Component {
     async deleteSubGroupCustomFields(deletedFieldIndex, fieldName, groupIndex) {
         this.context.groupFields.map(
             (fields, index) => {
-                if(fields.type === 'group' && groupIndex == index) {
+                if(fields.type === 'group' && groupIndex == index && fields.sub_fields != null) {
                     fields.sub_fields.map((subfields, subfieldsIndex) => {
                         if(subfields.field_index === deletedFieldIndex) {
                             this.state.deletedCustomFieldStatus = true;
@@ -64,6 +65,8 @@ export default class TextFieldComponent extends Component {
             formData.set('parent_group_name', this.context.addNewFieldGroupName);
             formData.set('group_name', this.context.groupFields[groupIndex].name);
             formData.set('field_name', fieldName);
+            formData.set("securekey", window.smack_tools_engine_object.nonce);
+
             try {
                 const response = await axios({
                     method: 'post',
@@ -96,6 +99,8 @@ export default class TextFieldComponent extends Component {
             formData.set('parent_group_name', this.context.addNewFieldGroupName);
             formData.set('group_name', this.context.groupFields[repeaterIndex].name);
             formData.set('field_name', fieldName);
+            formData.set("securekey", window.smack_tools_engine_object.nonce);
+            
             try {
                 const response = await axios({
                     method: 'post',
@@ -196,12 +201,21 @@ export default class TextFieldComponent extends Component {
                             onClick={(event) => {
                                                 var setlabelname;
                                                 var alterlabel;
+                                                var setname;
                                                 if(this.context.displayComponents[this.props.textFieldIndex].textLabel !== undefined){
                                                     if(this.context.displayComponents[this.props.textFieldIndex].textLabel != ""){
                                                         setlabelname = this.context.displayComponents[this.props.textFieldIndex].textLabel+'copy'+ this.context.displayComponents[this.props.textFieldIndex].cloneIndex;
                                                     }
                                                     else{
                                                         setlabelname = this.context.displayComponents[this.props.textFieldIndex].textLabel;
+                                                    }
+                                                }
+                                                if(this.context.displayComponents[this.props.textFieldIndex].textName !== undefined){
+                                                    if(this.context.displayComponents[this.props.textFieldIndex].textName != ""){
+                                                        setname = this.context.displayComponents[this.props.textFieldIndex].textName+'copy'+ this.context.displayComponents[this.props.textFieldIndex].cloneIndex;
+                                                    }
+                                                    else{
+                                                        setname = this.context.displayComponents[this.props.textFieldIndex].textName;
                                                     }
                                                 }
 
@@ -212,7 +226,8 @@ export default class TextFieldComponent extends Component {
                                                 "flagclone" : true,
                                                 "textLabel" : this.context.displayComponents[this.props.textFieldIndex].textLabel === undefined ?
                                                 alterlabel : setlabelname,
-                                                "textName" : this.context.displayComponents[this.props.textFieldIndex].textName,
+                                                "textName" : this.context.displayComponents[this.props.textFieldIndex].textName === undefined ?
+                                                alterlabel : setname,
                                                 "textInstructions": this.context.displayComponents[this.props.textFieldIndex].textInstructions,
                                                 "textRequired": this.context.displayComponents[this.props.textFieldIndex].textRequired,
                                                 "textDefaultValue" : this.context.displayComponents[this.props.textFieldIndex].textDefaultValue,

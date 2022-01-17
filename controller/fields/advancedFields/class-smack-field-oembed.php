@@ -102,6 +102,7 @@ class SmackFieldEmbed
 	}
 
 	public function smack_get_oembed_link(){
+		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		$get_embed_url = esc_url($_POST['embedUrl']);
 		$embed_width = intval($_POST['embedWidth']);
 		$embed_height = intval($_POST['embedHeight']);

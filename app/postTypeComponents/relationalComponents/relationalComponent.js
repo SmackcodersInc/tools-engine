@@ -7,7 +7,7 @@ export default class RelationalComponent extends Component {
     static contextType = AppContext;
 
     constructor(props) {
-        super(props);
+        super(props);        
         var post_val = JSON.parse(this.props.relationalPostValue);
         var taxo_val = JSON.parse(this.props.relationalTaxoValue);
         var filter_val = JSON.parse(this.props.relationalFilterValue);
@@ -52,8 +52,28 @@ export default class RelationalComponent extends Component {
             FieldFilterName : this.props.relationalFieldName,
 	        showMaximumAlertMessage: false,
             relationalFieldMaximumPosts: this.props.relationalFieldMaximumPosts,
+            relationalFieldMinimumPosts: this.props.relationalFieldMinimumPosts,
             relationalFieldPageType: this.props.relationalFieldPageType,
+            alert : false,
+            warnMessage : ""
         }   
+    }
+
+    static getDerivedStateFromProps(props,state){        
+        var postsize;
+        postsize = parseInt(state.relationalFieldMinimumPosts);        
+        if((state.relationalFieldFilterValue != null) &&
+        (state.relationalFieldMinimumPosts >  state.relationalFieldFilterValue.length )) {            
+            return{
+                alert : true,
+                warnMessage : state.relationalFieldLabel + ' have at least ' + state.relationalFieldMinimumPosts + 'in selections.'
+            }
+        }   
+        else {            
+            return{
+                alert : false
+            }
+        }                 
     }
 
     async selectedPostType(postType) {
@@ -62,6 +82,7 @@ export default class RelationalComponent extends Component {
             formData.set('action', 'smack_posttype_based_filter');
             formData.set('post_type', postType.value);
             formData.set('taxo_type', this.state.relationalFieldTaxoValue.value);
+            formData.set("securekey", window.smack_tools_engine_object.nonce);
 
             try {
                 const response = await axios({
@@ -87,6 +108,7 @@ export default class RelationalComponent extends Component {
             formData.set('action', 'smack_taxo_based_filter');
             formData.set('post_type',this.state.relationalFieldPostValue.value);
             formData.set('taxo_type', taxoType.value);
+            formData.set("securekey", window.smack_tools_engine_object.nonce);
 
             try {
                 const response = await axios({
@@ -106,12 +128,14 @@ export default class RelationalComponent extends Component {
         }           
     }
 
-    render() {
+    render() {        
         return(
             (this.state.relationalFieldPageType === "post") ?
             <div className="tools-engine mb-3" style={{height:"auto"}} id="relationship">
                <label style={{fontWeight: "bold"}} for="select">{this.state.relationalFieldLabel}{(this.state.relationalFieldLabel.field_required) === true ? <span style={{color: "red"}}> *</span> : ""}</label><br></br>         
                {(this.state.relationalFieldLabel.field_required_alert) === true ? <div style={{borderLeft: '6px solid red',padding: '10px',backgroundColor: '#FDEDEC', /* Red */color: 'red',marginBottom: '15px',}}>{this.state.relationalFieldLabel.field_label} value is required</div> : ""}
+               { (this.state.alert) ? <div style={{borderLeft: '6px solid red',padding: '10px',backgroundColor: '#FDEDEC', /* Red */color: 'red',marginBottom: '15px',}}>{this.state.warnMessage} 
+               {/*<input type="hidden" id="relational-validate-hidden" name='validate'  value = 'true'></input>*/}</div>: ""}            
                 {(this.state.relationalFieldInstructions) !== "" ? <p style={{color: "gray"}}>{this.state.relationalFieldInstructions}</p> : ""}
 
 		        { (this.state.showMaximumAlertMessage) ? <p style={{color: "red"}}>Maximum Posts reached ( {this.state.relationalFieldMaximumPosts} values)</p> : ""}

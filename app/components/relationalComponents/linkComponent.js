@@ -67,6 +67,7 @@ export default class LinkComponent extends Component {
                 formData.set('action', 'smack_delete_field');
                 formData.set('group_name', this.context.addNewFieldGroupPostName);
                 formData.set('field_name', fieldName);
+                formData.set("securekey", window.smack_tools_engine_object.nonce);
                 try {
                     const response = await axios({
                         method: 'post',
@@ -85,7 +86,7 @@ export default class LinkComponent extends Component {
     async deleteSubGroupCustomFields(deletedFieldIndex, fieldName, groupIndex) {
         this.context.groupFields.map(
             (fields, index) => {
-                if(fields.type === 'group' && groupIndex == index) {
+                if(fields.type === 'group' && groupIndex == index && fields.sub_fields != null) {
                     fields.sub_fields.map((subfields, subfieldsIndex) => {
                         if(subfields.field_index === deletedFieldIndex) {
                             this.state.deletedCustomFieldStatus = true;
@@ -101,6 +102,8 @@ export default class LinkComponent extends Component {
             formData.set('parent_group_name', this.context.addNewFieldGroupName);
             formData.set('group_name', this.context.groupFields[groupIndex].name);
             formData.set('field_name', fieldName);
+            formData.set("securekey", window.smack_tools_engine_object.nonce);
+
             try {
                 const response = await axios({
                     method: 'post',
@@ -134,6 +137,8 @@ export default class LinkComponent extends Component {
             formData.set('parent_group_name', this.context.addNewFieldGroupName);
             formData.set('group_name', this.context.groupFields[groupIndex].name);
             formData.set('field_name', fieldName);
+            formData.set("securekey", window.smack_tools_engine_object.nonce);
+
             try {
                 const response = await axios({
                     method: 'post',
@@ -166,6 +171,8 @@ export default class LinkComponent extends Component {
             formData.set('parent_group_name', this.context.addNewFieldGroupName);
             formData.set('group_name', this.context.groupFields[repeaterIndex].name);
             formData.set('field_name', fieldName);
+            formData.set("securekey", window.smack_tools_engine_object.nonce);
+            
             try {
                 const response = await axios({
                     method: 'post',
@@ -261,7 +268,10 @@ export default class LinkComponent extends Component {
                             onClick={(event) => {
                                                 var setlabelname = false;
                                                 var alterlabel;
+                                                var setname = false;
+                                                var altername;
                                                 var labellink = this.context.displayComponents[this.props.linkIndex].linkLabel;
+                                                var namelink = this.context.displayComponents[this.props.linkIndex].linkName;
                                                 if(this.context.displayComponents[this.props.linkIndex].linktLabel !== undefined){
                                                     if(this.context.displayComponents[this.props.linkIndex].linkLabel.indexOf('copy') != -1){
                                                         setlabelname = true;
@@ -269,6 +279,15 @@ export default class LinkComponent extends Component {
                                                     }
                                                     else{
                                                         setlabelname = false;
+                                                    }
+                                                }
+                                                if(this.context.displayComponents[this.props.linkIndex].linktName !== undefined){
+                                                    if(this.context.displayComponents[this.props.linkIndex].linkName.indexOf('copy') != -1){
+                                                        setname = true;
+                                                        altername = namelink.replace(namelink.slice(namelink.indexOf('copy'),namelink.length),'');
+                                                    }
+                                                    else{
+                                                        setname = false;
                                                     }
                                                 }
                                                 
@@ -280,7 +299,9 @@ export default class LinkComponent extends Component {
                                                 "linkLabel" : setlabelname ? 
                                                     alterlabel + 'copy' + this.context.displayComponents[this.props.linkIndex].cloneIndex
                                                 : this.context.displayComponents[this.props.linkIndex].linkLabel+'copy'+ this.context.displayComponents[this.props.linkIndex].cloneIndex,
-                                                "linkName" : this.context.displayComponents[this.props.linkIndex].linkName,
+                                                "linkName" : setname ? 
+                                                    altername + 'copy' + this.context.displayComponents[this.props.linkIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.linkIndex].linkName+'copy'+ this.context.displayComponents[this.props.linkIndex].cloneIndex,
                                                 "linkInstructions": this.context.displayComponents[this.props.linkIndex].linkInstructions,
                                                 "linkRequired" : this.context.displayComponents[this.props.linkIndex].linkRequired,
                                                 "linkReturnValue" : this.context.displayComponents[this.props.linkIndex].linkReturnValue,

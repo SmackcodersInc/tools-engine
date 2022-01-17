@@ -230,6 +230,7 @@ export default class RepeaterComponent extends Component {
                 formData.set('group_name', this.context.addNewFieldGroupPostName);
                 formData.set('field_name', fieldName);
                 formData.set('field_type','repeater');
+                formData.set("securekey", window.smack_tools_engine_object.nonce);
                 try {
                     const response = await axios({
                         method: 'post',
@@ -596,7 +597,7 @@ export default class RepeaterComponent extends Component {
                                         }
                                 }
                     ></i>
-                   { !(this.context.displayComponents[this.props.repeaterFieldIndex]["fromModal"]) 
+                {/*   { !(this.context.displayComponents[this.props.repeaterFieldIndex]["fromModal"]) 
                    ?
                    <i className="fa fa-clone px-2"
                         style={{cursor: "pointer"}} 
@@ -607,7 +608,7 @@ export default class RepeaterComponent extends Component {
                                 }
                     ></i>
                    : ""
-                   }
+                   }*/}
                     <i class="fa fa-arrows px-2" 
                         style={{cursor:"pointer"}}
                         aria-hidden="true"

@@ -61,7 +61,8 @@ export default class RelationshipComponent extends Component {
     async getPostTypes() {
         var formData = new FormData();  
         formData.set('action', 'getPostTypeRule');     
-    
+        formData.set("securekey", window.smack_tools_engine_object.nonce);
+
         try {
             const response = await axios({
                 method: 'post',
@@ -87,7 +88,8 @@ export default class RelationshipComponent extends Component {
     async getTaxonomyTypes() {
       
         var formData = new FormData();  
-        formData.set('action', 'getPostTaxonomy');     
+        formData.set('action', 'getPostTaxonomy');  
+        formData.set("securekey", window.smack_tools_engine_object.nonce);   
         try {
             const response = await axios({
                 method: 'post',
@@ -125,6 +127,7 @@ export default class RelationshipComponent extends Component {
                 formData.set('action', 'smack_delete_field');
                 formData.set('group_name', this.context.addNewFieldGroupPostName);
                 formData.set('field_name', fieldName);
+                formData.set("securekey", window.smack_tools_engine_object.nonce);
                 try {
                     const response = await axios({
                         method: 'post',
@@ -143,7 +146,7 @@ export default class RelationshipComponent extends Component {
     async deleteSubGroupCustomFields(deletedFieldIndex, fieldName, groupIndex) {
         this.context.groupFields.map(
             (fields, index) => {
-                if(fields.type === 'group' && groupIndex == index) {
+                if(fields.type === 'group' && groupIndex == index && fields.sub_fields != null) {
                     fields.sub_fields.map((subfields, subfieldsIndex) => {
                         if(subfields.field_index === deletedFieldIndex) {
                             this.state.deletedCustomFieldStatus = true;
@@ -159,6 +162,8 @@ export default class RelationshipComponent extends Component {
             formData.set('parent_group_name', this.context.addNewFieldGroupName);
             formData.set('group_name', this.context.groupFields[groupIndex].name);
             formData.set('field_name', fieldName);
+            formData.set("securekey", window.smack_tools_engine_object.nonce);
+
             try {
                 const response = await axios({
                     method: 'post',
@@ -191,6 +196,8 @@ export default class RelationshipComponent extends Component {
             formData.set('parent_group_name', this.context.addNewFieldGroupName);
             formData.set('group_name', this.context.groupFields[repeaterIndex].name);
             formData.set('field_name', fieldName);
+            formData.set("securekey", window.smack_tools_engine_object.nonce);
+
             try {
                 const response = await axios({
                     method: 'post',
@@ -286,7 +293,10 @@ export default class RelationshipComponent extends Component {
                         onClick={(event) => {
                                                 var setlabelname = false;
                                                 var alterlabel;
+                                                var setname = false;
+                                                var altername;
                                                 var labelrelationship = this.context.displayComponents[this.props.relationshipIndex].relationshipLabel;
+                                                var namerelationship = this.context.displayComponents[this.props.relationshipIndex].relationshipName;
                                                 if(this.context.displayComponents[this.props.relationshipIndex].relationshiptLabel !== undefined){
                                                     if(this.context.displayComponents[this.props.relationshipIndex].relationshipLabel.indexOf('copy') != -1){
                                                         setlabelname = true;
@@ -296,6 +306,15 @@ export default class RelationshipComponent extends Component {
                                                         setlabelname = false;
                                                     }
                                                 }
+                                                if(this.context.displayComponents[this.props.relationshipIndex].relationshiptName !== undefined){
+                                                    if(this.context.displayComponents[this.props.relationshipIndex].relationshipName.indexOf('copy') != -1){
+                                                        setname = true;
+                                                        altername = namerelationship.replace(namerelationship.slice(namerelationship.indexOf('copy'),namerelationship.length),'');
+                                                    }
+                                                    else{
+                                                        setname = false;
+                                                    }
+                                                }
                                                 this.context.displayComponents.splice(this.props.relationshipIndex + 1, 0, {"field_name": "relationship",
                                                 "field_index" : `relationship${this.props.relationshipIndex+1}-${this.makeid(5)}`,
                                                 "cloneIndex" : this.context.displayComponents[this.props.relationshipIndex].cloneIndex + 1 ,
@@ -303,7 +322,9 @@ export default class RelationshipComponent extends Component {
                                                 "relationshipLabel" : setlabelname ? 
                                                     alterlabel + 'copy' + this.context.displayComponents[this.props.relationshipIndex].cloneIndex
                                                 : this.context.displayComponents[this.props.relationshipIndex].relationshipLabel+'copy'+ this.context.displayComponents[this.props.relationshipIndex].cloneIndex,
-                                                "relationshipName" : this.context.displayComponents[this.props.relationshipIndex].relationshipName,
+                                                "relationshipName" : setname ? 
+                                                    altername + 'copy' + this.context.displayComponents[this.props.relationshipIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.relationshipIndex].relationshipName+'copy'+ this.context.displayComponents[this.props.relationshipIndex].cloneIndex,
                                                 "relationshipInstructions": this.context.displayComponents[this.props.relationshipIndex].relationshipInstructions,
                                                 "relationshipRequired" : this.context.displayComponents[this.props.relationshipIndex].relationshipRequired,
                                                 "relationshipFilterByPostType" : this.context.displayComponents[this.props.relationshipIndex].relationshipFilterByPostType,

@@ -114,6 +114,7 @@ export default class GroupComponent extends Component {
                 relationalFieldFilters={groupFields.field_filters}
                 relationalFieldInstructions={groupFields.field_instructions}
                 relationalFieldMaximumPosts={groupFields.field_maximum_posts}
+                relationalFieldMinimumPosts={groupFields.field_minimum_posts}
                 relationalFieldPageType={groupFields.field_page_type}
             />
         )

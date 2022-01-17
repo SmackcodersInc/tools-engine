@@ -31,6 +31,7 @@ export default class TrueFalseComponent extends Component {
                 formData.set('action', 'smack_delete_field');
                 formData.set('group_name', this.context.addNewFieldGroupPostName);
                 formData.set('field_name', fieldName);
+                formData.set("securekey", window.smack_tools_engine_object.nonce);
                 try {
                     const response = await axios({
                         method: 'post',
@@ -49,7 +50,7 @@ export default class TrueFalseComponent extends Component {
     async deleteSubGroupCustomFields(deletedFieldIndex, fieldName, groupIndex) {
         this.context.groupFields.map(
             (fields, index) => {
-                if(fields.type === 'group' && groupIndex == index) {
+                if(fields.type === 'group' && groupIndex == index && fields.sub_fields != null) {
                     fields.sub_fields.map((subfields, subfieldsIndex) => {
                         if(subfields.field_index === deletedFieldIndex) {
                             this.state.deletedCustomFieldStatus = true;
@@ -65,6 +66,8 @@ export default class TrueFalseComponent extends Component {
             formData.set('parent_group_name', this.context.addNewFieldGroupName);
             formData.set('group_name', this.context.groupFields[groupIndex].name);
             formData.set('field_name', fieldName);
+            formData.set("securekey", window.smack_tools_engine_object.nonce);
+
             try {
                 const response = await axios({
                     method: 'post',
@@ -97,6 +100,8 @@ export default class TrueFalseComponent extends Component {
             formData.set('parent_group_name', this.context.addNewFieldGroupName);
             formData.set('group_name', this.context.groupFields[repeaterIndex].name);
             formData.set('field_name', fieldName);
+            formData.set("securekey", window.smack_tools_engine_object.nonce);
+            
             try {
                 const response = await axios({
                     method: 'post',
@@ -191,7 +196,10 @@ export default class TrueFalseComponent extends Component {
                         onClick={(event) => {
                                                 var setlabelname = false;
                                                 var alterlabel;
+                                                var setname = false;
+                                                var altername;
                                                 var labeltruefalse = this.context.displayComponents[this.props.trueFalseIndex].trueFalseLabel;
+                                                var nametruefalse = this.context.displayComponents[this.props.trueFalseIndex].trueFalseName;
                                                 if(this.context.displayComponents[this.props.trueFalseIndex].trueFalseLabel !== undefined){
                                                     if(this.context.displayComponents[this.props.trueFalseIndex].trueFalseLabel.indexOf('copy') != -1){
                                                         setlabelname = true;
@@ -201,6 +209,15 @@ export default class TrueFalseComponent extends Component {
                                                         setlabelname = false;
                                                     }
                                                 }
+                                                if(this.context.displayComponents[this.props.trueFalseIndex].trueFalseName !== undefined){
+                                                    if(this.context.displayComponents[this.props.trueFalseIndex].trueFalseName.indexOf('copy') != -1){
+                                                        setname = true;
+                                                        altername = nametruefalse.replace(nametruefalse.slice(nametruefalse.indexOf('copy'),nametruefalse.length),'');
+                                                    }
+                                                    else{
+                                                        setname = false;
+                                                    }
+                                                }
                                                 this.context.displayComponents.splice(this.props.trueFalseIndex + 1, 0, {"field_name": "truefalse",
                                                 "field_index" : `truefalse${this.props.trueFalseIndex+1}-${this.makeid(5)}`,
                                                 "cloneIndex" : this.context.displayComponents[this.props.trueFalseIndex].cloneIndex + 1 ,
@@ -208,7 +225,9 @@ export default class TrueFalseComponent extends Component {
                                                 "trueFalseLabel" : setlabelname ? 
                                                     alterlabel + 'copy' + this.context.displayComponents[this.props.trueFalseIndex].cloneIndex
                                                 : this.context.displayComponents[this.props.trueFalseIndex].trueFalseLabel+'copy'+ this.context.displayComponents[this.props.trueFalseIndex].cloneIndex,
-                                                "trueFalseName" : this.context.displayComponents[this.props.trueFalseIndex].trueFalseName,
+                                                "trueFalseName" : setname ? 
+                                                    altername + 'copy' + this.context.displayComponents[this.props.trueFalseIndex].cloneIndex
+                                                : this.context.displayComponents[this.props.trueFalseIndex].trueFalseName+'copy'+ this.context.displayComponents[this.props.trueFalseIndex].cloneIndex,
                                                 "trueFalseInstructions": this.context.displayComponents[this.props.trueFalseIndex].trueFalseInstructions,
                                                 "trueFalseRequired" : this.context.displayComponents[this.props.trueFalseIndex].trueFalseRequired,
                                                 "trueFalseMessage" : this.context.displayComponents[this.props.trueFalseIndex].trueFalseMessage,

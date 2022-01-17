@@ -63,6 +63,8 @@ export default class RepeaterComponent extends Component {
         var formData = new FormData();   
         formData.set("action", "removeFieldValue");
         formData.set("index",rowIndex);
+        formData.set("securekey", window.smack_tools_engine_object.nonce);
+        
         this.state.showRowArray.splice(rowIndex, 1);
         this.state.repeatFieldFields.map(async (fieldLabel, fieldIndex) => {
             if(fieldLabel.id !== undefined)
@@ -326,6 +328,7 @@ export default class RepeaterComponent extends Component {
                 relationalFieldFilters={repeaterData.data_params.field_filters}
                 relationalFieldInstructions={repeaterData.data_params.field_instructions}
                 relationalFieldMaximumPosts={repeaterData.data_params.field_maximum_posts}
+                relationalFieldMinimumPosts={repeaterData.data_params.field_minimum_posts}
                 relationalFieldPageType={repeaterData.data_params.field_page_type}
             />
         )

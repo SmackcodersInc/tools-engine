@@ -37,7 +37,8 @@ export default class RelationshipComponent extends Component {
     async getPostTypes() {
         var formData = new FormData();  
         formData.set('action', 'getPostTypeRule');     
-    
+        formData.set("securekey", window.smack_tools_engine_object.nonce);
+
         try {
             const response = await axios({
                 method: 'post',
@@ -63,7 +64,8 @@ export default class RelationshipComponent extends Component {
     async getTaxonomyTypes() {
       
         var formData = new FormData();  
-        formData.set('action', 'getPostTaxonomy');     
+        formData.set('action', 'getPostTaxonomy');
+        formData.set("securekey", window.smack_tools_engine_object.nonce);     
         try {
             const response = await axios({
                 method: 'post',
@@ -101,6 +103,8 @@ export default class RelationshipComponent extends Component {
             formData.set('group_name', this.context.addNewFieldGroupName);
             formData.set('field_name', fieldName);
             formData.set('type', 'group');
+            formData.set("securekey", window.smack_tools_engine_object.nonce);
+
             try {
                 const response = await axios({
                     method: 'post',

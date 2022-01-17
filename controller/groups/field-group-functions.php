@@ -137,6 +137,7 @@ class FieldGroup
 	}
 
 	public static function postSave($post_id){
+		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		global $wpdb;
 		if(sanitize_text_field($_POST['active']) == 'Delete'){
 			$group_name = sanitize_text_field($_POST['field_group_name']);
@@ -407,6 +408,7 @@ class FieldGroup
 	}
 
     public static function editAction(){
+		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		$id = intval($_POST['post_id']);
 		$action = sanitize_text_field($_POST['action_type']);
 		global $wpdb;
@@ -619,6 +621,7 @@ class FieldGroup
 	}
 
 	public function smack_group_add_fields(){
+		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		$group_id = intval($_POST['group_id']);
 
 		$fieldGroup=self::$instance->getFieldGroup($group_id);
@@ -632,6 +635,7 @@ class FieldGroup
 	}
 
 	public function ultimate_group_field(){
+		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		global $wpdb;
 	
 		$group_name = sanitize_text_field($_POST['field_group_name']);
@@ -699,6 +703,7 @@ class FieldGroup
 	}
 
 	public function smack_add_groups(){
+		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		$result['success'] = true;
 		$result['url'] = admin_url(). 'post-new.php?post_type=tools-engine';
 		echo wp_json_encode($result);
@@ -706,6 +711,7 @@ class FieldGroup
 	}
 
 	public function smack_delete_field(){
+		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		global $wpdb;
 		$group_name = sanitize_text_field($_POST['group_name']);
 		$field_name = sanitize_text_field($_POST['field_name']);
@@ -769,7 +775,8 @@ class FieldGroup
 		wp_die();
 	}
 
-	public function smack_delete_subfield(){		
+	public function smack_delete_subfield(){	
+		check_ajax_referer('smack-tools-engine-key', 'securekey');	
 		global $wpdb;
 		$parent_group_name = sanitize_text_field($_POST['parent_group_name']);
 		$group_name = sanitize_text_field($_POST['group_name']);
@@ -784,6 +791,7 @@ class FieldGroup
 	}
 
 	public function createTerms() {
+		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		global $wpdb;
 		$term_name = sanitize_text_field($_POST['term_name']);
 		$type = sanitize_text_field($_POST['taxonomy_type']);
@@ -800,6 +808,7 @@ class FieldGroup
 	}
 
 	public function UpdatePostContent() {
+		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		global $wpdb;
 		$name = sanitize_text_field($_POST['name']);
 		$newvalue = sanitize_text_field($_POST['new_option']);
