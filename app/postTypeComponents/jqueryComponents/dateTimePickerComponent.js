@@ -1,7 +1,7 @@
 import React, { useState, Component } from 'react';
 import { AppContext } from '../../context.js';
 import Datetime from "react-datetime"; 
-import 'react-datetime/css/react-datetime.css';
+//import 'react-datetime/css/react-datetime.css';
 import moment from 'moment';
 
 export default class DateTimePickerComponent extends Component {

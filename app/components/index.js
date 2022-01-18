@@ -1,7 +1,7 @@
 import React, { Component, useContext, useEffect } from 'react';
 import { AppContext } from '../context.js';
-import { Accordion, AccordionItem, AccordionItemButton, AccordionItemHeading, AccordionItemPanel, } from 'react-accessible-accordion';
-import 'react-accessible-accordion/dist/fancy-example.css';
+//import { Accordion, AccordionItem, AccordionItemButton, AccordionItemHeading, AccordionItemPanel, } from 'react-accessible-accordion';
+//import 'react-accessible-accordion/dist/fancy-example.css';
 import { DragDropContext, Droppable, Draggable } from 'react-beautiful-dnd';
 import ReactDOM from 'react-dom';
 // import { Draggable, Droppable } from 'react-drag-and-drop';
