@@ -63,6 +63,7 @@ class FieldGroup
 					$parent_group_id = $sub_group->ID;
 
 					$child_group = $wpdb->get_results("SELECT * FROM {$wpdb->prefix}posts WHERE post_parent = $parent_group_id");
+					$child_group_fields = [];
 
 					foreach ($child_group as $child) {
 						$child->post_content = unserialize($child->post_content);
@@ -84,6 +85,7 @@ class FieldGroup
 				}
 				elseif ($sub_group->post_content['type'] == 'repeater'){
 					$parent_repeater_id = $sub_group->ID;
+					$child_repeater_fields = [];
 
 					$child_repeater = $wpdb->get_results("SELECT * FROM {$wpdb->prefix}posts WHERE post_parent = $parent_repeater_id");
 

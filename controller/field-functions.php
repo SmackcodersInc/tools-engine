@@ -293,27 +293,37 @@ class UltimateFields
 		$field =self::$instance->getRawField( $id );
 		$field = self::$instance->validateField( $field );
 		$field['prefix'] = 'smack-field';
+
 		if($field['type'] == 'group' || $field['type'] == 'repeater'){
 			global $wpdb;
-			if(is_array($field['sub_fields'])){
-				$subfield = $field['sub_fields'];
-				foreach($subfield as $fieldd){
-					foreach($fieldd as $key => $val){
-						if($field['type'] == 'group'){
-							$field_name = $val[5]['label'];
-						}
-						else{
-							$field_name = $val[3]['label'];
-						}
-						$get_id = $wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_title = '$field_name' AND post_type = 'smack-field' ", ARRAY_A);
-						foreach($get_id as $ids){
-							$sub_fields[] = self::$instance->getField($ids['ID']);
-						}
-						
-					}
-				}
-				$field['sub_fields'] = $sub_fields;	
+
+			$get_id = $wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_parent = $id AND post_type = 'smack-field' ", ARRAY_A);
+			foreach($get_id as $ids){
+				$sub_fields[] = self::$instance->getField($ids['ID']);
 			}
+
+			$field['sub_fields'] = $sub_fields;
+
+			// if(is_array($field['sub_fields'])){
+			// 	$subfield = $field['sub_fields'];
+			// 	foreach($subfield as $fieldd){
+			// 		foreach($fieldd as $key => $val){
+			// 			if($field['type'] == 'group'){
+			// 				$field_name = $val[5]['label'];
+			// 			}
+			// 			else{
+			// 				$field_name = $val[3]['label'];
+			// 			}
+			// 			$get_id = $wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_title = '$field_name' AND post_type = 'smack-field' ", ARRAY_A);
+			// 			foreach($get_id as $ids){
+							
+			// 				// $sub_fields[] = self::$instance->getField($ids['ID']);
+			// 			}
+						
+			// 		}
+			// 	}
+			// 	$field['sub_fields'] = $sub_fields;	
+			// }
 
 		}
 		// if($field['type'] == 'repeater'){
