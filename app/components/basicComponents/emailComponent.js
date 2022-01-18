@@ -201,7 +201,6 @@ export default class EmailComponent extends Component {
                                                 var alterlabel;
                                                 var labelemail = this.context.displayComponents[this.props.emailIndex].emailLabel;
                                                 var nameemail = this.context.displayComponents[this.props.emailIndex].emailName;
-                                                console.log('nameemail',nameemail);
                                                 if(this.context.displayComponents[this.props.emailIndex].emailtLabel !== undefined){
                                                     if(this.context.displayComponents[this.props.emailIndex].emailLabel.indexOf('copy') != -1){
                                                         setlabelname = true;

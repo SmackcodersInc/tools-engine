@@ -546,8 +546,7 @@ export default class Index extends Component {
         navigator.clipboard.writeText(themeCode)
     }
 
-    async getPostTypes() {
-        console.log('yeah', window.smack_tools_engine_object);
+    async getPostTypes() {        
         var formData = new FormData();        
         formData.set("action", "basicRulePosttype");
         formData.set("group_name", this.context.addNewFieldGroupName);
