@@ -46,7 +46,7 @@ class FieldGroup
 	public function postToolsParamsRule(){
 		global $wpdb;
 
-		$field_id = explode(",",$_POST['exportField']);
+		$field_id = explode(",",sanitize_text_field($_POST['exportField']));
 		sort($field_id);
 
 		foreach($field_id as $selected_id){
@@ -58,11 +58,61 @@ class FieldGroup
 
 			foreach($response_sub_group as $sub_group){
 				$sub_group->post_content = unserialize($sub_group->post_content);
-				$json_sub_group[] = (object)array(
-					'key' => $sub_group->post_name,
-					'title' => $sub_group->post_title,
-					'content' => $sub_group->post_content,
-				);
+
+				if ($sub_group->post_content['type'] == 'group'){
+					$parent_group_id = $sub_group->ID;
+
+					$child_group = $wpdb->get_results("SELECT * FROM {$wpdb->prefix}posts WHERE post_parent = $parent_group_id");
+
+					foreach ($child_group as $child) {
+						$child->post_content = unserialize($child->post_content);
+						$child_group_fields[] = (object)array(
+							'key' => $child->post_name,
+							'title' => $child->post_title,
+							'content' => $child->post_content,
+							'menu_order' => $child->menu_order,
+						);
+					}
+
+					$json_sub_group[] = (object)array(
+						'key' => $sub_group->post_name,
+						'title' => $sub_group->post_title,
+						'content' => $sub_group->post_content,
+						'group_sub_fields' => $child_group_fields,
+						'menu_order' => $sub_group->menu_order,
+					);
+				}
+				elseif ($sub_group->post_content['type'] == 'repeater'){
+					$parent_repeater_id = $sub_group->ID;
+
+					$child_repeater = $wpdb->get_results("SELECT * FROM {$wpdb->prefix}posts WHERE post_parent = $parent_repeater_id");
+
+					foreach ($child_repeater as $child) {
+						$child->post_content = unserialize($child->post_content);
+						$child_repeater_fields[] = (object)array(
+							'key' => $child->post_name,
+							'title' => $child->post_title,
+							'content' => $child->post_content,
+							'menu_order' => $child->menu_order,
+						);
+					}
+
+					$json_sub_group[] = (object)array(
+						'key' => $sub_group->post_name,
+						'title' => $sub_group->post_title,
+						'content' => $sub_group->post_content,
+						'repeater_sub_fields' => $child_repeater_fields,
+						'menu_order' => $sub_group->menu_order,
+					);
+				}
+				else {
+					$json_sub_group[] = (object)array(
+						'key' => $sub_group->post_name,
+						'title' => $sub_group->post_title,
+						'content' => $sub_group->post_content,
+						'menu_order' => $sub_group->menu_order,
+					);
+				}
 			}
 
 			foreach($response_field_group as $field_group){
@@ -76,6 +126,7 @@ class FieldGroup
 				);
 			}
 		}
+
 		echo wp_json_encode($json_field_group);
 		wp_die();
 	}
@@ -94,6 +145,10 @@ class FieldGroup
 				'post_content' => serialize(json_decode(json_encode($field_group->content), true)),
 				'post_type' => 'tools-engine',
 				'menu_order' => $field_group->menu_order,
+				'post_date' => date("y-m-d h:i:s"),
+				'post_date_gmt' => date("y-m-d h:i:s"),
+				'post_modified' => date("y-m-d h:i:s"),
+				'post_modified_gmt' => date("y-m-d h:i:s"),
 			));
 
 			$last_id = $wpdb->insert_id;
@@ -106,7 +161,52 @@ class FieldGroup
 					'post_content' => serialize(json_decode(json_encode($sub_group->content), true)),
 					'post_parent' => $last_id,
 					'post_type' => 'smack-field',
+					'menu_order' => $sub_group->menu_order,
+					'post_date' => date("y-m-d h:i:s"),
+					'post_date_gmt' => date("y-m-d h:i:s"),
+					'post_modified' => date("y-m-d h:i:s"),
+					'post_modified_gmt' => date("y-m-d h:i:s"),
 				));
+
+				if ($sub_group->content->type == 'group'){
+					$parent_group_id = $wpdb->insert_id;
+
+					foreach($sub_group->group_sub_fields as $group_child){
+						$wpdb->insert("{$wpdb->prefix}posts",array(
+							'post_name' => $group_child->key ,
+							'post_title' => $group_child->title,
+							'post_excerpt' => strtolower($group_child->title),
+							'post_content' => serialize(json_decode(json_encode($group_child->content), true)),
+							'post_parent' => $parent_group_id,
+							'post_type' => 'smack-field',
+							'menu_order' => $group_child->menu_order,
+							'post_date' => date("y-m-d h:i:s"),
+							'post_date_gmt' => date("y-m-d h:i:s"),
+							'post_modified' => date("y-m-d h:i:s"),
+							'post_modified_gmt' => date("y-m-d h:i:s"),
+						));
+					}
+				}
+
+				if ($sub_group->content->type == 'repeater'){
+					$parent_repeater_id = $wpdb->insert_id;
+
+					foreach($sub_group->repeater_sub_fields as $repeater_child){
+						$wpdb->insert("{$wpdb->prefix}posts",array(
+							'post_name' => $repeater_child->key ,
+							'post_title' => $repeater_child->title,
+							'post_excerpt' => strtolower($repeater_child->title),
+							'post_content' => serialize(json_decode(json_encode($repeater_child->content), true)),
+							'post_parent' => $parent_repeater_id,
+							'post_type' => 'smack-field',
+							'menu_order' => $repeater_child->menu_order,
+							'post_date' => date("y-m-d h:i:s"),
+							'post_date_gmt' => date("y-m-d h:i:s"),
+							'post_modified' => date("y-m-d h:i:s"),
+							'post_modified_gmt' => date("y-m-d h:i:s"),
+						));
+					}
+				}
 			}
 		}
 		// echo wp_json_encode("Imported Successfully");
@@ -644,7 +744,7 @@ class FieldGroup
 	
 		if( !empty($_POST['ultimate_smack_fields']) ) {
 			
-			$fields = ($_POST['ultimate_smack_fields']);
+			$fields = sanitize_text_field($_POST['ultimate_smack_fields']);
 			$field = str_replace( "\\", "", $fields );
 			$field = json_decode( $field, true );
 			$check_fdlabel = self::$instance->CheckFieldLabelisempty($field);
