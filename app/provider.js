@@ -27,9 +27,22 @@ export default class AppProviderFields extends Component {
     showPostTypes: true,
     showUsers: false,
     showTaxonomies: false,
-    postTypesFields: [],
-    users: [],
-    taxonomies: [],
+    postTypesFields: [
+      {label: "All", selected: false},
+      {label: "Post", selected: true},
+      {label: "Page", selected: false},
+    ],
+    users: [
+      { label: "Administrator", selected: false },
+      { label: "Editor", selected: false },
+      { label: "Author", selected: false },
+      { label: "Contributor", selected: false },
+      { label: "Subscriber", selected: false }
+    ],
+    taxonomies: [
+      { label: "category", selected: false },
+      { label: "post_tag", selected: false }
+    ],
     rules: {
       locationTableArray: [0],
       locationRule: [{ label: "Post Type", value: "Post Type" }],
