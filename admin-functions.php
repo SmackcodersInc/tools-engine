@@ -351,12 +351,13 @@ class Admin
         	wp_enqueue_script(self::$plugin->getPluginSlug() . 'smack_react_script');
 			wp_enqueue_style(self::$plugin->getPluginSlug().'boostrap-css', plugins_url( 'assets/css/bootstrap.min.css',__FILE__));
 			wp_enqueue_style(self::$plugin->getPluginSlug() . 'font-awesome-css', plugins_url('assets/css/font-awesome.min.css', __FILE__));
-			wp_enqueue_style(self::$plugin->getPluginSlug() . 'ultimate-fields-css', plugins_url('assets/css/ultimate_fields.css', __FILE__));
+			// wp_enqueue_style(self::$plugin->getPluginSlug() . 'ultimate-fields-css', plugins_url('assets/css/ultimate_fields.css', __FILE__));
 			wp_enqueue_style(self::$plugin->getPluginSlug() . 'react-datepicker-css', plugins_url('assets/css/react-datepicker.css', __FILE__));
 			wp_enqueue_style(self::$plugin->getPluginSlug() . 'react-datetimepicker-css', plugins_url('assets/css/react-datetime.css', __FILE__));
 			wp_enqueue_style(self::$plugin->getPluginSlug() . 'react-timepicker-css', plugins_url('assets/css/react-timepicker.css', __FILE__));
-			wp_enqueue_style(self::$plugin->getPluginSlug() . 'react-toastify-css', plugins_url('assets/css/ReactToastify.min.css', __FILE__));
-
+			wp_enqueue_style(self::$plugin->getPluginSlug() . 'react-toastify-css', plugins_url('assets/css/ReactToastify.css', __FILE__));
+			wp_enqueue_style(self::$plugin->getPluginSlug() . 'ultimate-fields-css', plugins_url('assets/css/ultimate_fields.css', __FILE__));
+			
 			wp_enqueue_style(self::$plugin->getPluginSlug() . 'rc-timepicker-css', plugins_url('assets/css/rc-timepicker.css', __FILE__));
 			wp_localize_script(self::$plugin->getPluginSlug().'admin-script', 'wpr_object', array( 'imagePath' => 'assets/images/'));
 			// wp_localize_script(self::$plugin->getPluginSlug().'admin-script', 'wpr_object', array( 'file' => 'assets/images'));

@@ -138,9 +138,9 @@ label{
 /* The switch - the box around the slider */
 .switch {
     position: relative;
-    display: inline-block;
+    /* display: inline-block; */
     width: 60px;
-    height: 34px;
+    height: 20px;
 }
 
 /* Hide default HTML checkbox */
@@ -154,7 +154,7 @@ label{
 .slider {
     position: absolute;
     cursor: pointer;
-    top: 15px;
+    /* top: 15px; */
     left: 0;
     right: 0;
     bottom: 0;
@@ -1072,5 +1072,86 @@ iframe{
 }
 a.row-title{
   font-weight: 400;
+}
+/* .Toastify__toast-theme--light {
+  background: #000000;
+  color: #ffffff;
+} */
+/* .leads-builder-app-container .Toastify {
+  font-family: "Poppins", sans-serif;
+} */
+.leads-builder-app-container .Toastify .Toastify__toast {
+  font-family: inherit;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+}
+.leads-builder-app-container .Toastify .Toastify__toast {
+  font-family: inherit;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05) !important;
+}
+.leads-builder-app-container .Toastify .Toastify__toast--info {
+  background: #0073aa;
+}
+.leads-builder-app-container .Toastify .Toastify__toast-body {
+  /* padding: 10px 50px; */
+  padding: 10px 10px;
+}
+.leads-builder-app-container .Toastify__toast.Toastify__toast--success,
+.leads-builder-app-container .Toastify__toast.Toastify__toast--error,
+.leads-builder-app-container .Toastify__toast.Toastify__toast--info {
+  border-radius: 6px;
+  font-weight: 500;
+}
+.leads-builder-app-container .Toastify__toast.Toastify__toast--success {
+  border-left: 4px solid #38b2ac;
+}
+.leads-builder-app-container .Toastify__toast.Toastify__toast--success::before {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  /* background: url("../../images/check-circle.png"); */
+  content: " ";
+  top: 25px;
+  left: 10px;
+}
+.leads-builder-app-container .Toastify__toast--success {
+  background: #e6fffa !important;
+  color: #234e52 !important;
+}
+.Toastify__toast--error {
+color:#000000;
+}
+.leads-builder-app-container .Toastify__toast--error {
+  background: #ff0000;
+  color: #ffffff !important;
+  border-left: 7px solid #000000 !important;
+  border-radius: 6px;
+}
+/* .wp-ultimate-csv-importer .Toastify__toast--error::before {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  background: url("../../images/warning.png");
+  content: " ";
+  top: 25px;
+  left: 10px;
+} */
+.leads-builder-app-container .Toastify__toast--info, .text-container .Toastify__toast--info{
+  background: #ebf8ff !important;
+  color: #2b6cb0 !important;
+  border-left: 7px solid #4299e1 !important;
+  border-radius: 6px;
+}
+/* .wp-ultimate-csv-importer .Toastify__toast--info::before {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  background: url("../../images/info.png");
+  content: " ";
+  top: 25px;
+  left: 10px;
+} */
+.Toastify__toast-container--top-right {
+  top: 3em;
+  right: 1em;
 }
 
