@@ -10,7 +10,7 @@
  *
  * @wordpress-plugin
  * Plugin Name:  Tools Engine 
- * Version:    	 0.1
+ * Version:    	 1.1
  * Description:  Tools engine provides an easy to use interface for registering and managing custom fields for your website.
  * Author:       Smackcoders
  * Author URI:   https://www.smackcoders.com/wordpress.html
@@ -39,7 +39,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	die;
 }
 
-define( 'TOOLS_ENGINE', '0.1' );
+define( 'TOOLS_ENGINE', '1.1' );
 
 include_once(ABSPATH.'wp-admin/includes/plugin.php');
 
