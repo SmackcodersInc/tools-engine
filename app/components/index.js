@@ -830,6 +830,9 @@ export default class Index extends Component {
                             this.context.displayComponents[i]["emailPlaceholderText"] = response.data.fields[i].placeholder;
                             this.context.displayComponents[i]["emailPrepend"] = response.data.fields[i].prepend;
                             this.context.displayComponents[i]["emailAppend"] = response.data.fields[i].append;
+                            this.context.displayComponents[i]["emailcondition_text"] = response.data.fields[i].condition_text;
+                            this.context.displayComponents[i]["emailcondition_field"] = response.data.fields[i].condition_field;
+                            this.context.displayComponents[i]["emailcondition_condition"] = response.data.fields[i].condition_condition;
                             this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone,
                             this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex,
                             // this.context.displayComponents[i]["emailConditionalLogic"] = response.data.fields[i].conditional_logic;
@@ -1610,6 +1613,9 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["groupSubGroups"][j]["emailPlaceholderText"] = response.data.fields[i].sub_fields[j].placeholder;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["emailPrepend"] = response.data.fields[i].sub_fields[j].prepend;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["emailAppend"] = response.data.fields[i].sub_fields[j].append;
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["emailcondition_text"] = response.data.fields[i].sub_fields[j].condition_text;
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["emailcondition_field"] = response.data.fields[i].sub_fields[j].condition_field;
+                                        this.context.displayComponents[i]["groupSubGroups"][j]["emailcondition_condition"] = response.data.fields[i].sub_fields[j].condition_condition;
                                         this.context.displayComponents[i]["groupSubGroups"][j]["flagclone"] = response.data.fields[i].sub_fields[j].flagclone,
                                         this.context.displayComponents[i]["groupSubGroups"][j]["cloneIndex"] = response.data.fields[i].sub_fields[j].cloneIndex,
                                         // this.context.displayComponents[i]["groupSubGroups"][j]["emailConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
@@ -2409,6 +2415,9 @@ export default class Index extends Component {
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["emailPlaceholderText"] = response.data.fields[i].sub_fields[j].placeholder;
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["emailPrepend"] = response.data.fields[i].sub_fields[j].prepend;
                                         this.context.displayComponents[i]["repeaterSubFields"][j]["emailAppend"] = response.data.fields[i].sub_fields[j].append;
+                                        this.context.displayComponents[i]["repeaterSubFields"][j]["emailcondition_text"] = response.data.fields[i].sub_fields[j].condition_text;
+                                        this.context.displayComponents[i]["repeaterSubFields"][j]["emailcondition_field"] = response.data.fields[i].sub_fields[j].condition_field;
+                                        this.context.displayComponents[i]["repeaterSubFields"][j]["emailcondition_condition"] = response.data.fields[i].sub_fields[j].condition_condition;
                                         // this.context.displayComponents[i]["repeaterSubFields"][j]["emailConditionalLogic"] = response.data.fields[i].sub_fields[j].conditional_logic;
                                         // this.context.displayComponents[i]["repeaterSubFields"][j]["emailWrapperAttributes"] = [response.data.fields[i].sub_fields[j].wrapper[0], response.data.fields[i].sub_fields[j].wrapper[1], response.data.fields[i].sub_fields[j].wrapper[2]];
                                         this.context.setDisplayComponents(this.context.displayComponents);

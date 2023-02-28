@@ -625,6 +625,9 @@ export default class ModalComponent extends Component {
                             this.context.displayComponents[i]["emailPlaceholderText"] = response.data.fields[i].placeholder;
                             this.context.displayComponents[i]["emailPrepend"] = response.data.fields[i].prepend;
                             this.context.displayComponents[i]["emailAppend"] = response.data.fields[i].append;
+                            this.context.displayComponents[i]["emailcondition_text"] = response.data.fields[i].condition_text;
+                            this.context.displayComponents[i]["emailcondition_field"] = response.data.fields[i].condition_field;
+                            this.context.displayComponents[i]["emailcondition_condition"] = response.data.fields[i].condition_condition;
                             this.context.displayComponents[i]["flagclone"] = response.data.fields[i].flagclone;
                             this.context.displayComponents[i]["cloneIndex"] = response.data.fields[i].cloneIndex;
                             // this.context.displayComponents[i]["emailConditionalLogic"] = response.data.fields[i].conditional_logic;
@@ -1408,6 +1411,9 @@ export default class ModalComponent extends Component {
                     {"placeholder": (typeof this.context.displayComponents[i].emailPlaceholderText !== "undefined") ? this.context.displayComponents[i].emailPlaceholderText : "" },
                     {"prepend": (typeof this.context.displayComponents[i].emailPrepend !== "undefined") ? this.context.displayComponents[i].emailPrepend : "" },
                     {"append": (typeof this.context.displayComponents[i].emailAppend !== "undefined") ? this.context.displayComponents[i].emailAppend : "" },
+                    {"condition_text": (typeof this.context.displayComponents[i].emailcondition_text !== "undefined") ? this.context.displayComponents[i].emailcondition_text : "" },
+                    {"condition_field": (typeof this.context.displayComponents[i].emailcondition_field !== "undefined") ? this.context.displayComponents[i].emailcondition_field : "" },
+                    {"condition_condition": (typeof this.context.displayComponents[i].emailcondition_condition !== "undefined") ? this.context.displayComponents[i].emailcondition_condition : "" },
                     //{"conditional_logic": (typeof this.context.displayComponents[i].emailConditionalLogic !== "undefined") ? this.context.displayComponents[i].emailConditionalLogic : "" },
                     // {"wrapper": this.context.wrapperAttributesEmailArray[i]},
                 ]

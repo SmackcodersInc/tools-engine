@@ -21,9 +21,44 @@ class SmackFieldEmail
 		}
 		return self::$instance;
 	}
-
-	public function render_email_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $smack_field_placeholder, $smack_field_prepend, $smack_field_append, $page_type, $source){
+	public function render_email_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $smack_field_placeholder, $smack_field_prepend, $smack_field_append,$smack_field_condition_field,$smack_field_condition_condition, $smack_field_condition_text,$smack_field_condition_logic, $page_type, $source){
+	
+		global $default_value_number;
+	if($smack_field_condition_condition==equal_to){
+		if($smack_field_condition_field==$smack_field_condition_text){
 		$email_id = "tools-engine-" . $field['field_index'];
+		}
+	}
+	if($smack_field_condition_condition==has_any_value){
+		if($smack_field_condition_field!==''){
+		$email_id = "tools-engine-" . $field['field_index'];
+		}
+	}
+	if($smack_field_condition_condition==has_no_value){
+		if($smack_field_condition_field==''){
+		$email_id = "tools-engine-" . $field['field_index'];
+		}
+	}
+	if($smack_field_condition_condition==not_equal_to){
+		if($smack_field_condition_field!=$smack_field_condition_text){
+
+		$email_id = "tools-engine-" . $field['field_index'];
+		}
+	}
+	if($smack_field_condition_condition==value_matches_pattern){
+		if (preg_match("/$smack_field_condition_text/",$smack_field_condition_field)){
+		$email_id = "tools-engine-" . $field['field_index'];
+		}
+	}
+	if($smack_field_condition_condition==value_contains){
+		
+		if (preg_match("/$smack_field_condition_text/",$smack_field_condition_field)){
+		$email_id = "tools-engine-" . $field['field_index'];
+		}
+	}
+	else{
+		$email_id = "tools-engine-" . $field['field_index'];
+	}		
 
 		if (!empty($field['default_value'])){
 			$default_value = $field['default_value'];
@@ -50,6 +85,9 @@ class SmackFieldEmail
 			'field_placeholder' => $smack_field_placeholder,
 			'field_prepend' => $smack_field_prepend,
 			'field_append' => $smack_field_append,
+			'field_condition_field' => $smack_field_condition_field,
+			'field_condition_condition' => $smack_field_condition_condition,
+			'field_condition_text' => $smack_field_condition_text,
 			'field_pagetype' => $page_type,
 		);
 

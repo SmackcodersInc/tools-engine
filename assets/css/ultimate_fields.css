@@ -1155,3 +1155,63 @@ color:#000000;
   right: 1em;
 }
 
+
+button.btn.btn-light.btn-sm.border.mb-2.ml-4 {
+  color: #00a699;
+  background-color: none;
+  width: 25%;
+  border: 1px solid #00a699!important;
+}
+button.smack-btn.smack-btn-primary.btn-sm.border {
+  border: 1px solid #00a699!important;
+  color: #00a699;
+}
+.smack-btn.smack-btn-secondary{
+  color:#00a699;
+  background-color: none;
+  border-radius: 6px;
+  height: 43px;
+  border: 1px solid #00a699!important;
+}
+button.and_rulegroup {
+  color: #00a699;
+  border-radius: 6px;
+  height: 30px;
+  border: 1px solid #00a699!important;
+}
+span.slider {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+button.and_rulegroup {
+  margin-right: 75%;
+  margin-top: 10px;
+}
+.addrule_or_condition {
+  margin-right: 100%;
+}
+input#emailcondition_text {
+  height: 94%;
+}
+select#emailcondition_condition {
+  border-color: #ffffff !important;
+  box-shadow: none !important;
+  border: 1px solid grey;
+  border-radius: 5px;
+  height: 15px;
+  width: 100%;
+  padding: 2px 23px 2px 30px;
+  outline: 0;
+  margin-right: 10px;
+}
+select#emailcondition_field {
+  margin-right: 10px;
+  border-color: #ffffff !important;
+  box-shadow: none !important;
+  border: 1px solid grey;
+  border-radius: 5px;
+  height: 15px;
+  width: 100%;
+  padding: 2px 23px 2px 30px;
+  outline: 0;
+}

@@ -247,6 +247,9 @@ export default class SettingsIndex extends Component {
                         {"placeholder": (typeof this.context.displayComponents[i]["groupSubGroups"][j].emailPlaceholderText !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].emailPlaceholderText : "" },
                         {"prepend": (typeof this.context.displayComponents[i]["groupSubGroups"][j].emailPrepend !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].emailPrepend : "" },
                         {"append": (typeof this.context.displayComponents[i]["groupSubGroups"][j].emailAppend !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].emailAppend : "" },
+                        {"condition_text": (typeof this.context.displayComponents[i]["groupSubGroups"][j].emailcondition_text !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].emailcondition_text : "" },
+                        {"condition_field": (typeof this.context.displayComponents[i]["groupSubGroups"][j].emailcondition_field !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].emailcondition_field : "" },
+                        {"condition_condition": (typeof this.context.displayComponents[i]["groupSubGroups"][j].emailcondition_condition !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].emailcondition_condition : "" },
                         //{"conditional_logic": (typeof this.context.displayComponents[i]["groupSubGroups"][j].emailConditionalLogic !== "undefined") ? this.context.displayComponents[i]["groupSubGroups"][j].emailConditionalLogic : "" },
                         // {"wrapper": this.context.wrapperAttributesEmailArray[i]},
                     ]
@@ -1040,6 +1043,9 @@ export default class SettingsIndex extends Component {
                         {"placeholder": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].emailPlaceholderText !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].emailPlaceholderText : "" },
                         {"prepend": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].emailPrepend !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].emailPrepend : "" },
                         {"append": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].emailAppend !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].emailAppend : "" },
+                        {"condition_text": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].emailcondition_text !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].emailcondition_text: "" },
+                        {"condition_field": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].emailcondition_field !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].emailcondition_field : "" },
+                        {"condition_condition": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].emailcondition_condition !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].emailcondition_condition : "" },
                         //{"conditional_logic": (typeof this.context.displayComponents[i]["repeaterSubFields"][j].emailConditionalLogic !== "undefined") ? this.context.displayComponents[i]["repeaterSubFields"][j].emailConditionalLogic : "" },
                         // {"wrapper": this.context.wrapperAttributesEmailArray[i]},
                     ]
@@ -1829,6 +1835,9 @@ export default class SettingsIndex extends Component {
                     {"placeholder": (typeof this.context.displayRepeaterComponents[i].emailPlaceholderText !== "undefined") ? this.context.displayRepeaterComponents[i].emailPlaceholderText : "" },
                     {"prepend": (typeof this.context.displayRepeaterComponents[i].emailPrepend !== "undefined") ? this.context.displayRepeaterComponents[i].emailPrepend : "" },
                     {"append": (typeof this.context.displayRepeaterComponents[i].emailAppend !== "undefined") ? this.context.displayRepeaterComponents[i].emailAppend : "" },
+                    {"condition_text": (typeof this.context.displayRepeaterComponents[i].emailcondition_text !== "undefined") ? this.context.displayRepeaterComponents[i].emailcondition_text : "" },
+                    {"condition_field": (typeof this.context.displayRepeaterComponents[i].emailcondition_field !== "undefined") ? this.context.displayRepeaterComponents[i].emailcondition_field : "" },
+                    {"condition_condition": (typeof this.context.displayRepeaterComponents[i].emailcondition_condition !== "undefined") ? this.context.displayRepeaterComponents[i].emailcondition_condition : "" },
                     //{"conditional_logic": (typeof this.context.displayRepeaterComponents[i].emailConditionalLogic !== "undefined") ? this.context.displayRepeaterComponents[i].emailConditionalLogic : "" },
                     // {"wrapper": this.context.wrapperAttributesEmailArray[i]},
                 ]
@@ -2569,6 +2578,9 @@ export default class SettingsIndex extends Component {
                     {"placeholder": (typeof this.context.displayComponents[i].emailPlaceholderText !== "undefined") ? this.context.displayComponents[i].emailPlaceholderText : "" },
                     {"prepend": (typeof this.context.displayComponents[i].emailPrepend !== "undefined") ? this.context.displayComponents[i].emailPrepend : "" },
                     {"append": (typeof this.context.displayComponents[i].emailAppend !== "undefined") ? this.context.displayComponents[i].emailAppend : "" },
+                    {"condition_text": (typeof this.context.displayComponents[i].emailcondition_text !== "undefined") ? this.context.displayComponents[i].emailcondition_text : "" },
+                    {"condition_field": (typeof this.context.displayComponents[i].emailcondition_field !== "undefined") ? this.context.displayComponents[i].emailcondition_field : "" },
+                    {"condition_condition": (typeof this.context.displayComponents[i].emailcondition_condition !== "undefined") ? this.context.displayComponents[i].emailcondition_condition : "" },
                     //{"conditional_logic": (typeof this.context.displayComponents[i].emailConditionalLogic !== "undefined") ? this.context.displayComponents[i].emailConditionalLogic : "" },
                     // {"wrapper": this.context.wrapperAttributesEmailArray[i]},
                 ]

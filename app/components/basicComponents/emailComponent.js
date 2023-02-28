@@ -127,6 +127,18 @@ export default class EmailComponent extends Component {
     }
 
     render() {
+
+        const selectOptions = this.context.displayComponents.map(field => {
+            if (field.numberLabel || field.emailLabel || field.textLabel || field.textAreaLabel || field.imageLabel || field.wysiwygLabel) {
+                return(
+            <option key={field.ID} value={field.numberDefaultValue || field.emailDefaultValue || field.textDefaultValue ||field.textAreaDefaultValue ||field.wysiwygDefaultValue}>
+              {field.numberLabel}{field.emailLabel}{field.textLabel}{field.textAreaLabel}{field.imageLabel}{field.wysiwygLabel}
+            </option>
+                );
+            }
+            return null;
+        });
+
         return(
             (this.context.displayComponents[this.props.emailIndex] !== undefined) ?
             <div className="row border rounded mx-auto my-auto" id="text">
@@ -234,7 +246,11 @@ export default class EmailComponent extends Component {
                                                 "emailDefaultValue" : this.context.displayComponents[this.props.emailIndex].emailDefaultValue,
                                                 "emailPlaceholderText" : this.context.displayComponents[this.props.emailIndex].emailPlaceholderText,
                                                 "emailPrepend" : this.context.displayComponents[this.props.emailIndex].emailPrepend,
-                                                "emailAppend" : this.context.displayComponents[this.props.emailIndex].emailAppend
+                                                "emailAppend" : this.context.displayComponents[this.props.emailIndex].emailAppend,
+                                                "emailcondition_text" : this.context.displayComponents[this.props.emailIndex].emailcondition_text,
+                                                "emailcondition_field" : this.context.displayComponents[this.props.emailIndex].emailcondition_field,
+                                                "emailcondition_condition" : this.context.displayComponents[this.props.emailIndex].emailcondition_condition,
+
                                                 
                                                 
                                             }); 
@@ -401,6 +417,68 @@ export default class EmailComponent extends Component {
                                             }
                                 ></input>
                             </div>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                            <label className="col-md-8 text-left ml-3 my-auto"><h6>Show this field if,</h6></label>
+                            </div>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                            
+                             
+                                 <select 
+                                    type="text"
+                                    className="select col-md-4 border-top-0 border-left-0 border-right-0"
+                                    id="emailcondition_field"
+                                    value={this.context.displayComponents[this.props.emailIndex]["emailcondition_field"]}
+                                    
+                                    onChange={(event) => { 
+                                                            
+                                                            this.context.displayComponents[this.props.emailIndex]["emailcondition_field"] = event.target.value;
+                                                            this.context.setDisplayComponents(this.context.displayComponents); 
+                                                        }
+                                            }
+                                >
+                                    {selectOptions}
+                                    
+                                </select>
+                                {console.log('this.context.displayComponents')}
+                                {console.log(this.context.displayComponents)}
+                                <select 
+                                    type="text"
+                                    className="selectcondition col-md-4 border-top-0 border-left-0 border-right-0"
+                                    id="emailcondition_condition" 
+                                    value={this.context.displayComponents[this.props.emailIndex]["emailcondition_condition"]}
+                                    
+                                    onChange={(event) => { 
+                                                            this.context.displayComponents[this.props.emailIndex]["emailcondition_condition"] = event.target.value;
+                                                            this.context.setDisplayComponents(this.context.displayComponents); 
+                                                        }
+                                            }
+                                >
+                                    <option value="has_any_value">Has any value</option>
+                                    <option value="has_no_value">Has no value</option>
+                                    <option value="equal_to">Value is equal to</option>
+                                    <option value="not_equal_to">Value is not equal to</option>
+                                    <option value="value_matches_pattern">Value matches pattern</option>
+                                    <option value="value_contains">Value contains</option>
+                                </select>  
+                                <input
+                                    className="selectcondition col-md-4 border-top-0 border-left-0 border-right-0"
+                                    type="text"
+                                    id="emailcondition_text" 
+                                    // ref={input => (this.input = input)} 
+                                    value={this.context.displayComponents[this.props.emailIndex]["emailcondition_text"]}
+                                    onChange={(event) => { 
+                                                            this.context.displayComponents[this.props.emailIndex]["emailcondition_text"] = event.target.value;
+                                                            console.log("display components");
+                                                            console.log(this.context.displayComponents);
+                                                            this.context.setDisplayComponents(this.context.displayComponents); 
+                                                            // this.context.setEmailValue(event.target.value);
+
+                                                        }
+                                            }
+                                ></input>  
+                            </div>
+                            {/* <button type="submit">Submit</button> */}
+        {/* </form> */}
                             {/* <div className="form-group col-md-12 d-flex pl-0">
                                 <label className="col-md-4 text-left ml-3 my-auto" for="emailconditionallogic">Conditional Logic</label><br></br>
                                 <div className="col-md-8 mx-auto my-auto">
@@ -578,7 +656,11 @@ export default class EmailComponent extends Component {
                                                 "emailDefaultValue" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex].emailDefaultValue,
                                                 "emailPlaceholderText" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex].emailPlaceholderText,
                                                 "emailPrepend" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex].emailPrepend,
-                                                "emailAppend" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex].emailAppend
+                                                "emailAppend" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex].emailAppend,
+                                                "emailcondition_text" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex].emailcondition_text,
+                                                "emailcondition_field" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex].emailcondition_field,
+                                                "emailcondition_condition" : this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex].emailcondition_condition,
+
                                         }); 
                                         this.context.displayComponents[this.props.groupFieldIndex]["groupSubGroups"][this.props.groupEmailIndex].cloneIndex++ ;
                                             this.context.setDisplayComponents(this.context.displayComponents);
@@ -733,6 +815,89 @@ export default class EmailComponent extends Component {
                                                         }
                                             }
                                 ></input>
+                            </div>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                            <label className="col-md-8 text-left ml-3 my-auto"><h6>(optional) Show this field if,</h6></label>
+                            </div>
+                            {/* <form onSubmit={this.handleSubmit}> */}
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                                        
+                                 <select 
+                                    className="form-control col-md-4 border-top-0 border-left-0 border-right-0"
+                                    type="text" 
+                                    id="emailcondition_field" 
+                                    value={this.context.displayComponents[this.props.emailIndex]["emailcondition_field"]}
+                                    onChange={(event) => { 
+                                                            this.context.displayComponents[this.props.emailIndex]["emailcondition_field"] = event.target.value;
+                                                            this.context.setDisplayComponents(this.context.displayComponents);
+                                                        }
+                                            }
+                                >
+                                    <option >Number</option>
+                                    <option>Email</option>
+                                    <option>Text</option>
+                                </select>
+                                <select 
+                                    className="selectcondition col-md-4 border-top-0 border-left-0 border-right-0"
+                                    id="emailcondition_condition" 
+                                    value={this.context.displayComponents[this.props.emailIndex]["emailcondition_condition"]}
+                                    
+                                    onChange={(event) => { 
+                                                            this.context.displayComponents[this.props.emailIndex]["emailcondition_condition"] = event.target.value;
+                                                            this.context.setDisplayComponents(this.context.displayComponents); 
+                                                        }
+                                            }
+                                >
+                                    <option value="has_any_value">Has any value</option>
+                                    <option value="has_no_value">Has no value</option>
+                                    <option value="equal_to">Value is equal to</option>
+                                    <option value="not_equal_to">Value is not equal to</option>
+                                    <option value="value_contains">Value contains</option>
+                                    <option value="greater_than">Value is greater than</option>
+                                    <option value="less_than">Value is less than</option>
+
+
+                                </select> 
+                                <input 
+                                    className="form-control col-md-4 border-top-0 border-left-0 border-right-0"
+                                    type="text" 
+                                    id="emailcondition_text" 
+                                    value={this.context.displayComponents[this.props.emailIndex]["emailcondition_text"]}
+                                    
+                                    onChange={(event) => { 
+                                                            this.context.displayComponents[this.props.emailIndex]["emailcondition_text"] = event.target.value;
+                                                            console.log(event.target.value);
+                                                            this.context.setDisplayComponents(this.context.displayComponents); 
+                                                        }
+                                            }
+                                ></input>  
+                                 {console.log("display component")}
+                                {console.log(this.context.displayComponents)}
+                            </div>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                <label className="col-md-4 text-left ml-3 my-auto" for="emailconditionallogic">Conditional Logic</label><br></br>
+                                <div className="col-md-8 mx-auto my-auto">
+                                    <label className="switch" for="emailconditionallogic">
+                                    <input 
+                                        type="checkbox" 
+                                        id="emailconditionallogic" 
+                                        name="emailconditionallogic" 
+                                        value={this.context.displayComponents[this.props.emailIndex]["emailConditionalLogic"]}
+                                        onClick={(event)=>{
+                                                            this.context.displayComponents[this.props.emailIndex]["emailConditionalLogic"] = event.target.checked;
+                                                            this.context.setDisplayComponents(this.context.displayComponents); 
+                                                            if(event.target.checked) { 
+                                                                this.setState({toggleDisplay: "yes"}); 
+                                                            } 
+                                                            else {
+                                                                    this.setState({toggleDisplay: "no"}); 
+                                                            }
+                                                        }
+                                                }
+                                    />
+                                    <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
+                                    </label>
+                                </div>
                             </div>
                             </div>
                      </div>
@@ -945,6 +1110,77 @@ export default class EmailComponent extends Component {
                                             }
                                 ></input>
                             </div>
+                            <div className="form-group col-md-12 d-flex pl-0">
+                            <label className="col-md-8 text-left ml-3 my-auto"><h6>(optional) Show this field if,</h6></label>
+                            </div>
+                            {/* <form onSubmit={this.handleSubmit}> */}
+                            <div className="form-group col-md-12 d-flex pl-0">
+                                                       
+                                 <select 
+                                    className="form-control col-md-4 border-top-0 border-left-0 border-right-0"
+                                    type="text" 
+                                    id="emailcondition_field"
+                                    value={this.context.displayComponents[this.props.emailIndex]["emailcondition_field"]}
+                                    
+                                    onChange={(event) => { 
+                                                            this.context.displayComponents[this.props.emailIndex]["emailcondition_field"] = event.target.value;
+                                                            this.context.setDisplayComponents(this.context.displayComponents); 
+                                                        }
+                                            }
+                                >
+                                    <option >Number</option>
+                                    <option>Email</option>
+                                    <option>Text</option>
+                                </select>
+                                <select 
+                                    className="selectcondition col-md-4 border-top-0 border-left-0 border-right-0"
+                                    id="emailcondition_condition" 
+                                    value={this.context.displayComponents[this.props.emailIndex]["emailcondition_condition"]}
+                                    
+                                    onChange={(event) => { 
+                                                            this.context.displayComponents[this.props.emailIndex]["emailcondition_condition"] = event.target.value;
+                                                            this.context.setDisplayComponents(this.context.displayComponents); 
+                                                        }
+                                            }
+                                >
+                                    <option value="equal_to">Equal to</option>
+                                    <option value="less_than">Less than</option>
+                                    <option value="greater_than">Greater than</option>
+                                </select> 
+                                <input 
+                                    className="form-control col-md-4 border-top-0 border-left-0 border-right-0"
+                                    type="text" 
+                                    id="emailcondition_text" 
+                                    value={this.context.displayComponents[this.props.emailIndex]["emailcondition_text"]}
+                                    onChange={(event) => { 
+                                                            this.context.displayComponents[this.props.emailIndex]["emailcondition_text"] = event.target.value;
+                                                            this.context.setDisplayComponents(this.context.displayComponents); 
+                                                        }
+                                            }
+                                ></input>   
+                            </div>
+                            <div className="col-md-8 mx-auto my-auto">
+                                    {/* <label className="switch" for="emailconditionallogic"> */}
+                                    <input 
+                                        type="checkbox" 
+                                        id="emailconditionallogic" 
+                                        // name="emailconditionallogic" 
+                                        value={this.context.displayComponents[this.props.emailIndex]["emailConditionalLogic"]}
+                                        onClick={(event)=>{
+                                                            this.context.displayComponents[this.props.emailIndex]["emailConditionalLogic"] = event.target.checked;
+                                                            this.context.setDisplayComponents(this.context.displayComponents); 
+                                                            if(event.target.checked) { 
+                                                                this.setState({toggleDisplay: "yes"}); 
+                                                            } 
+                                                            else {
+                                                                    this.setState({toggleDisplay: "no"}); 
+                                                            }
+                                                        }
+                                                }
+                                    />
+                                    <span className="slider" style={{textAlign: (this.state.toggleDisplay == "yes") ? "left" : "right"}}>{this.state.toggleDisplay}</span>                                
+                                    {/* </label> */}
+                                </div>
                             </div>
                     </div>
                 </div>

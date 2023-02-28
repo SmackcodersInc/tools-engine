@@ -163,6 +163,13 @@ function smack_duplicate(){
 
 function remove_row_actions( $actions, $post )
 {
+	if ( $post->post_type == 'page' ) {
+		$actions['edit'] = '<a href="' . get_edit_post_link( $post->ID ) . '">' . __( 'Edit' ) . '</a>';
+		$actions['inline hide-if-no-js'] = '<a href="#" class="editinline" title="' . esc_attr( __( 'Quick Edit' ) ) . '">' . __( 'Quick Edit' ) . '</a>';
+		$actions['trash'] = '<a href="' . get_delete_post_link( $post->ID ) . '">' . __( 'Trash' ) . '</a>';
+		$actions['view'] = '<a href="' . get_permalink( $post->ID ) . '" rel="bookmark">' . __( 'View' ) . '</a>';
+	}
+	return $actions;
 	
     if( get_post_type() === 'tools-engine' ){
         unset( $actions['Quick Edit'] );
