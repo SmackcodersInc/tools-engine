@@ -4,13 +4,61 @@
 *
 * Copyright (C) 2010-2020, Smackcoders Inc - info@smackcoders.com 
 */
+namespace Smackcoders\FCSV;
+
+use Smackcoders\TOOLSENGINE\TEFunctions;
+
+class SmackFilters {
+	public static function smack_csv_image_handling_function($image_url) {
+		if (TEFunctions::get_te_field( 'images' )) {
+			$image_url = TEFunctions::get_te_field( 'images' );
+			return '<img src="' . esc_url($image_url) . '" />';
+		}
+		return $image_url;
+	}
+	
+	public static function smack_csv_field_handling_function($field_name) {
+		if (TEFunctions::get_te_field( $field_name )) {
+			$field_value = TEFunctions::get_te_field( $field_name );
+			return $field_value;
+		}
+		return '';
+	}
+
+}
+
+add_filter( 'smack_csv_field_handling', function( $value, $image_url ) {
+	$image_url = SmackFilters::smack_csv_image_handling_function( $image_url );
+	return $image_url;
+}, 10, 3 );
+
+add_filter( 'smack_csv_field_handling', function( $value, $field_name ) {
+	$field_value = SmackFilters::smack_csv_field_handling_function( $field_name );
+	return $field_value;
+}, 10, 3 );
+
+function my_custom_color_picker($color_picker_field_value){
+    // Modify the output of the color_picker field here
+    // For example, add a custom class to the input field
+    $color_picker_field_value = str_replace('class="', 'class="my-custom-class ', $color_picker_field_value);
+    return $color_picker_field_value;
+}
+add_filter('color_picker', 'my_custom_color_picker');
+
+// Add filter hook in your theme code
+add_filter('my_custom_filter', 'my_custom_filter_callback');
+function my_custom_filter_callback($choice_code) {
+	$choice_code = SmackFilters::smack_csv_field_handling_function( $choice_code );
+    return $choice_code;
+}
+
 
 namespace Smackcoders\TOOLSENGINE;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	die;
 }
-
+	
 /**
  * Class Admin
  * @package Smackcoders\TOOLSENGINE
@@ -372,3 +420,5 @@ class Admin
 		wp_localize_script(self::$plugin->getPluginSlug() . 'smack_react_script', 'smack_tools_engine_object', $secure_uniquekey_tools);
 	}
 }
+
+
