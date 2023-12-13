@@ -46,11 +46,11 @@ function my_custom_color_picker($color_picker_field_value){
 add_filter('color_picker', 'my_custom_color_picker');
 
 // Add filter hook in your theme code
-add_filter('my_custom_filter', 'my_custom_filter_callback');
 function my_custom_filter_callback($choice_code) {
 	$choice_code = SmackFilters::smack_csv_field_handling_function( $choice_code );
     return $choice_code;
 }
+add_filter('my_custom_filter', 'my_custom_filter_callback');
 
 
 namespace Smackcoders\TOOLSENGINE;
@@ -66,7 +66,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Admin
 {
 	protected static $instance = null,$plugin;
-	public $plugisnScreenHookSuffix=null;
+	public $pluginScreenHookSuffix=null;
 	/**
 	 * Admin constructor.
 	 */

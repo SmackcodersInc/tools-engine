@@ -769,31 +769,32 @@ class FieldGroup
 			}
 		
 			for($i=0;$i<count($field);$i++){
-			
-				foreach ($field[$i] as $fieldkey1){
-					$newArray = array();
-					foreach($fieldkey1 as $key => $value) {
-								
-						foreach($value as $key2 => $value2) {	
-							$newArray[$key2] = $value2;		 
-						}
+				if(!empty($field[$i])){
+					foreach ($field[$i] as $fieldkey1){
+						$newArray = array();
+						foreach($fieldkey1 as $key => $value) {
+									
+							foreach($value as $key2 => $value2) {	
+								$newArray[$key2] = $value2;		 
+							}
+							
+							$specific = false;
+							$save = self::$helperInst->formattedVar( $newArray, 'save' );							
 						
-						$specific = false;
-						$save = self::$helperInst->formattedVar( $newArray, 'save' );							
+							if( $save == 'meta' ) {
+								$specific = array(
+									'menu_order',
+									'post_parent',
+								);
+							}
+							
+							if( !isset($newArray['parent'] )) {
+								$newArray['parent'] = $Id;
+							}
+						}
+						$field1=self::$fieldInst->updateField( $newArray, $specific ,'edit', $i);	
 					
-						if( $save == 'meta' ) {
-							$specific = array(
-								'menu_order',
-								'post_parent',
-							);
-						}
-						
-						if( !isset($newArray['parent'] )) {
-							$newArray['parent'] = $Id;
-						}
 					}
-					$field1=self::$fieldInst->updateField( $newArray, $specific ,'edit', $i);	
-				
 				}
 			}	
 		}
@@ -826,44 +827,46 @@ class FieldGroup
 			$meta_key = 'wp-smack-'.$field_name;
 			$metaid = $wpdb->get_results("SELECT meta_id FROM {$wpdb->prefix}postmeta WHERE meta_key = '$meta_key'",ARRAY_A);
 		}
-		if(sanitize_text_field ($_POST['field_type']) == 'repeater') {
-			$sub_field_id = $wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_parent = $get_field_id ");
-			if(!empty($sub_field_id)){
-				foreach($sub_field_id as $sub_field => $id){
-					$id = 	json_decode(json_encode($id), true);
-					$id = intval($id['ID']);	
-					$val = $wpdb->get_var("SELECT post_name FROM {$wpdb->prefix}posts WHERE id = $id");
-					$meta_key = 'wp-smack-'.$field_name;
-					$metavalue = $wpdb->get_results("SELECT meta_value FROM {$wpdb->prefix}postmeta WHERE meta_key = '$meta_key'",ARRAY_A);	
-					foreach($metavalue as $meta_val){
-						$repeat = $meta_val['meta_value'];
-						for($i=0;$i<$repeat;$i++){
-							$meta_key = 'wp-smack-'.$field_name.'_'.$i.'_'.$val;
-							$meta_id = $wpdb->get_results("SELECT meta_id FROM {$wpdb->prefix}postmeta WHERE meta_key = '$meta_key'",ARRAY_A);
-							foreach($meta_id as $meta){
-								$meta_id = $meta['meta_id'];
-								$wpdb->get_results("DELETE FROM {$wpdb->prefix}postmeta where meta_id ='$meta_id'");
-							}
-						} 
-					}	
-					wp_delete_post($id);
+		if(isset($_POST['field_type'])){
+			if(sanitize_text_field ($_POST['field_type']) == 'repeater') {
+				$sub_field_id = $wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_parent = $get_field_id ");
+				if(!empty($sub_field_id)){
+					foreach($sub_field_id as $sub_field => $id){
+						$id = 	json_decode(json_encode($id), true);
+						$id = intval($id['ID']);	
+						$val = $wpdb->get_var("SELECT post_name FROM {$wpdb->prefix}posts WHERE id = $id");
+						$meta_key = 'wp-smack-'.$field_name;
+						$metavalue = $wpdb->get_results("SELECT meta_value FROM {$wpdb->prefix}postmeta WHERE meta_key = '$meta_key'",ARRAY_A);	
+						foreach($metavalue as $meta_val){
+							$repeat = $meta_val['meta_value'];
+							for($i=0;$i<$repeat;$i++){
+								$meta_key = 'wp-smack-'.$field_name.'_'.$i.'_'.$val;
+								$meta_id = $wpdb->get_results("SELECT meta_id FROM {$wpdb->prefix}postmeta WHERE meta_key = '$meta_key'",ARRAY_A);
+								foreach($meta_id as $meta){
+									$meta_id = $meta['meta_id'];
+									$wpdb->get_results("DELETE FROM {$wpdb->prefix}postmeta where meta_id ='$meta_id'");
+								}
+							} 
+						}	
+						wp_delete_post($id);
+					}
 				}
 			}
-		}
-		if(sanitize_text_field ($_POST['field_type']) == 'group') {
-			$sub_field_id = $wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_parent = $get_field_id ");
-			if(!empty($sub_field_id)){
-				foreach($sub_field_id as $sub_field => $id){
-					$id = 	json_decode(json_encode($id), true);
-					$id = intval($id['ID']);	
-					$val = $wpdb->get_var("SELECT post_name FROM {$wpdb->prefix}posts WHERE id = $id");
-					$meta_key = 'wp-smack-'.$field_name.'_'.$val;
-					$metaid = $wpdb->get_results("SELECT meta_id FROM {$wpdb->prefix}postmeta WHERE meta_key = '$meta_key'",ARRAY_A);
-					foreach($metaid as $meta){
-						$meta_id = $meta['meta_id'];
-						$wpdb->get_results("DELETE FROM {$wpdb->prefix}postmeta where meta_id ='$meta_id'");
-					}	
-					wp_delete_post($id);
+			if(sanitize_text_field ($_POST['field_type']) == 'group') {
+				$sub_field_id = $wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'smack-field' AND post_parent = $get_field_id ");
+				if(!empty($sub_field_id)){
+					foreach($sub_field_id as $sub_field => $id){
+						$id = 	json_decode(json_encode($id), true);
+						$id = intval($id['ID']);	
+						$val = $wpdb->get_var("SELECT post_name FROM {$wpdb->prefix}posts WHERE id = $id");
+						$meta_key = 'wp-smack-'.$field_name.'_'.$val;
+						$metaid = $wpdb->get_results("SELECT meta_id FROM {$wpdb->prefix}postmeta WHERE meta_key = '$meta_key'",ARRAY_A);
+						foreach($metaid as $meta){
+							$meta_id = $meta['meta_id'];
+							$wpdb->get_results("DELETE FROM {$wpdb->prefix}postmeta where meta_id ='$meta_id'");
+						}	
+						wp_delete_post($id);
+					}
 				}
 			}
 		}
@@ -945,41 +948,43 @@ class FieldGroup
 	public static function CheckFieldLabelisempty($field){
 		$missing_array = [];
 			foreach($field as $field_key => $field_value){
-				foreach($field_value as $field_per_value){
-					if (array_keys($field_per_value[5])[0] === 'label'){
-						if(empty($field_per_value[5]['label'])){
-							array_push($missing_array, $field_per_value[7]['type']);
+				if(!empty($field_value)){
+					foreach($field_value as $field_per_value){
+						if (array_keys($field_per_value[5])[0] === 'label'){
+							if(empty($field_per_value[5]['label'])){
+								array_push($missing_array, $field_per_value[7]['type']);
+							}
 						}
-					}
-					else{
-						if(empty($field_per_value[3]['label'])){
-							array_push($missing_array, $field_per_value[5]['type']);
+						else{
+							if(empty($field_per_value[3]['label'])){
+								array_push($missing_array, $field_per_value[5]['type']);
+							}
 						}
-					}
-					/** For Repeater Field */		
-					if (isset($field_per_value[5]['type'])){
-						if($field_per_value[5]['type'] == 'repeater') {
-							if(!empty($field_per_value[8]['sub_fields'])){
-								foreach($field_per_value[8]['sub_fields'] as $sub_index => $sub_data){
-									foreach($sub_data as $key => $field_data){
-										if(empty($field_data[3]['label'])){
-											$rep_missing = 'rep_'. $field_data[5]['type'];
-											array_push($missing_array,$rep_missing);
+						/** For Repeater Field */		
+						if (isset($field_per_value[5]['type'])){
+							if($field_per_value[5]['type'] == 'repeater') {
+								if(!empty($field_per_value[8]['sub_fields'])){
+									foreach($field_per_value[8]['sub_fields'] as $sub_index => $sub_data){
+										foreach($sub_data as $key => $field_data){
+											if(empty($field_data[3]['label'])){
+												$rep_missing = 'rep_'. $field_data[5]['type'];
+												array_push($missing_array,$rep_missing);
+											}
 										}
 									}
 								}
 							}
 						}
-					}
-					/** For Group Field */		
-					if (isset($field_per_value[5]['type'])){
-						if($field_per_value[5]['type'] == 'group') {
-							if(!empty($field_per_value[8]['sub_fields'])){
-								foreach($field_per_value[8]['sub_fields'] as $sub_index => $sub_data){
-									foreach($sub_data as $key => $field_data){
-										if(empty($field_data[3]['label'])){
-											$gp_missing = 'gp_'. $field_data[5]['type'];
-											array_push($missing_array,$gp_missing);
+						/** For Group Field */		
+						if (isset($field_per_value[5]['type'])){
+							if($field_per_value[5]['type'] == 'group') {
+								if(!empty($field_per_value[8]['sub_fields'])){
+									foreach($field_per_value[8]['sub_fields'] as $sub_index => $sub_data){
+										foreach($sub_data as $key => $field_data){
+											if(empty($field_data[3]['label'])){
+												$gp_missing = 'gp_'. $field_data[5]['type'];
+												array_push($missing_array,$gp_missing);
+											}
 										}
 									}
 								}

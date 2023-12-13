@@ -18,7 +18,7 @@ class SmackThemeCode {
     }
 
     public function smack_theme_code($grp_id, $source = null){
-        global $wpdb;
+        global $wpdb;       
         $field_code = [];
         if($source == 'group'){
             $get_function_name = 'get_te_sub_field';
@@ -409,7 +409,7 @@ class SmackThemeCode {
                             $clone_fieldtype = str_replace(array('(',')'),"",$clonefd_array[$key][1]);               
                             $getfield_data = $wpdb->get_results("SELECT * FROM {$wpdb->prefix}posts WHERE post_excerpt = '$clone_postexcerpt' AND post_type = 'smack-field' ORDER BY menu_order ASC ", ARRAY_A);                
                             foreach($getfield_data as $key => $get_field){                                        
-                                $clone_field_code[$clone_index]  = self::$instance->smack_field_code($get_field,$get_function_name,$the_function_name,$i);
+                                $clone_field_code[$clone_index]  = self::$instance->smack_field_code($get_field,$get_function_name,$the_function_name,$clone_index);
                                 $clone_index++;                                    
                             }        
                         }
@@ -420,7 +420,7 @@ class SmackThemeCode {
                             $groupid = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_excerpt = '$clone_postexcerpt' AND post_type = 'tools-engine'");                
                             $subfields = $wpdb->get_results("SELECT * FROM {$wpdb->prefix}posts WHERE post_parent = $groupid AND post_type = 'smack-field' ORDER BY menu_order ASC ", ARRAY_A);                
                             foreach($subfields as $get_field){                                                
-                                $clone_field_code[$clone_index]  = self::$instance->smack_field_code($get_field,$get_function_name,$the_function_name,$i);
+                                $clone_field_code[$clone_index]  = self::$instance->smack_field_code($get_field,$get_function_name,$the_function_name,$clone_index);
                                 $clone_index++;                                    
                             }                             
                         }

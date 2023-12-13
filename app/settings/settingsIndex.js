@@ -2788,6 +2788,7 @@ export default class SettingsIndex extends Component {
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
                 this.state.firstData[i] = obj;
+                console.log("obj-select",this.state.firstData);
 
             }
             if(this.context.displayComponents[i].field_name === "checkbox") {
@@ -2815,6 +2816,8 @@ export default class SettingsIndex extends Component {
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
                 this.state.firstData[i] = obj;
+                console.log("obj-checkbox",this.state.firstData);
+
             }
             if(this.context.displayComponents[i].field_name === "radiobutton") {
                 var val = [
@@ -2841,6 +2844,8 @@ export default class SettingsIndex extends Component {
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
                 this.state.firstData[i] = obj;
+                console.log("obj-radio",this.state.firstData);
+
             }
             if(this.context.displayComponents[i].field_name === "buttongroup") {
                 var val = [

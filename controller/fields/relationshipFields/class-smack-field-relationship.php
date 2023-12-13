@@ -71,16 +71,18 @@ class SmackFieldRelationship
 			if(array_key_exists(2,$fields_value) && is_array($fields_value[2])){
 			foreach($fields_value[2] as $values){
 				$index_2 = 0;
-				foreach ($values as $vals){
-					$get_filter_title = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $vals");
-					$filter_value[$index_2]['label'] = $get_filter_title;
-					$filter_value[$index_2]['value'] = $vals;
-					$index_2++;
-				}
-				if (!empty($filter_value)){
-					$sorted_filter[$temps_2] = $filter_value;
-					$temps_2++;
-					$filter_value = [];
+				if(!empty($values)){
+					foreach ($values as $vals){
+						$get_filter_title = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $vals");
+						$filter_value[$index_2]['label'] = $get_filter_title;
+						$filter_value[$index_2]['value'] = $vals;
+						$index_2++;
+					}
+					if (!empty($filter_value)){
+						$sorted_filter[$temps_2] = $filter_value;
+						$temps_2++;
+						$filter_value = [];
+					}
 				}
 			}
 		}

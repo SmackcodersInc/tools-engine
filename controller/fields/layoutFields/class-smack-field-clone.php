@@ -242,13 +242,13 @@ class SmackFieldClone
         <div 
 				id="<?php echo esc_attr($clone_id) ?>"  
 				data-label="<?php echo esc_attr($smack_field_label) ?>" 
-                data-display = "<?php echo esc_attr($display_value) ?>"
+                data-display = "<?php echo esc_attr(isset($display_value)? $display_value :'a' ) ?>"
 				data-name="<?php echo esc_attr($smack_field_name) ?>" 
 				data-page-type="<?php echo esc_attr($page_type) ?>"
                 data-instructions="<?php echo esc_attr($smack_field_instruction) ?>"
 				data-subfields="<?php echo htmlspecialchars(json_encode($sub_field_array), ENT_QUOTES, 'UTF-8'); ?>"
 				>
-			</div>
+		</div>
 
         
 

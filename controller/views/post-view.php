@@ -18,7 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class PostView
 {
 	protected static $instance = null,$widgetInst,$smacktypeInst,$attachInst,$comInst,$plugin,$helperInst,$groupInst,$formTaxInst,$fieldInst,$formmenuInst,$ultimatefield,$userInst;
-	protected static $smackHelperInst = null;
+	protected static $smackHelperInst = null,$name_array=[];
 	public $selected_image = '';
 	public $valid = false;
 
@@ -898,7 +898,7 @@ class PostView
 	//}
 }
 
-public static function renderFieldWrap( $field, $element = 'div', $instruction = 'label' , $postID, $screen) {
+public static function renderFieldWrap($field, $postID, $screen, $element = 'div', $instruction = 'label') {
 	
 		?><div id="wp-ultimate-test-div"></div><?php
 		$field = self::$ultimatefield->validateField( $field );
@@ -1081,12 +1081,14 @@ public static function renderFieldWrap( $field, $element = 'div', $instruction =
 
 			$array_key_meta = array_keys($_POST);
 			foreach ($array_key_meta as $array_key){
-				foreach($name_array as $name){
-					if (strstr($array_key,$name) != null){
-						$metaKey = $array_key;
-						$meta_value = $_POST[$metaKey];
-						if (empty($meta_value)){
-							$empty_values_array[] = $metaKey;
+				if(!empty($name_array)){
+					foreach($name_array as $name){
+						if (strstr($array_key,$name) != null){
+							$metaKey = $array_key;
+							$meta_value = $_POST[$metaKey];
+							if (empty($meta_value)){
+								$empty_values_array[] = $metaKey;
+							}
 						}
 					}
 				}

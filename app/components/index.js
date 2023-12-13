@@ -539,7 +539,7 @@ export default class Index extends Component {
         }       
         
         document.getElementById("postbox-container-1").style.display = "none";
-        document.getElementById("postbox-container-2").style.width = "130%";
+        document.getElementById("postbox-container-2").style.width = "100%";
     }
 
     copyThemeCode(themeCode){

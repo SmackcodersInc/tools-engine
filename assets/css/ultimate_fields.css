@@ -842,7 +842,7 @@ max-width: 100%;
     margin-left: 0px;
   }
   #postbox-container-2{
-    width: 137%!important;
+    width: 100%!important;
   }
   .fa_icon_deign_1{
     width: 15.5%!important;
@@ -883,7 +883,7 @@ max-width: 100%;
 }
 @media(width:1401px){
   #postbox-container-2{
-    width: 133% !important;
+    width: 100% !important;
   }
   .fa-tencent-weibo::before{
     margin-left: 2px;

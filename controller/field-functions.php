@@ -43,7 +43,7 @@ class UltimateFields
 	}
    
 	
-	public static function updateField( $field, $specific = array(),$action, $i = null ) {
+	public static function updateField( $field, $specific = array(),$action=null, $i = null ) {
 		$field = self::$instance->validateField( $field );
 		$field = wp_unslash( $field );        
 		$field = self::$groupInst->parseType( $field );
@@ -296,7 +296,7 @@ class UltimateFields
 
 		if($field['type'] == 'group' || $field['type'] == 'repeater'){
 			global $wpdb;
-
+			$sub_fields=[];
 			$get_id = $wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_parent = $id AND post_type = 'smack-field' ", ARRAY_A);
 			foreach($get_id as $ids){
 				$sub_fields[] = self::$instance->getField($ids['ID']);

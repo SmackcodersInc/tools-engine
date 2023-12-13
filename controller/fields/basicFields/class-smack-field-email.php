@@ -24,33 +24,33 @@ class SmackFieldEmail
 	public function render_email_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $smack_field_placeholder, $smack_field_prepend, $smack_field_append,$smack_field_condition_field,$smack_field_condition_condition, $smack_field_condition_text,$smack_field_condition_logic, $page_type, $source){
 	
 		global $default_value_number;
-	if($smack_field_condition_condition==equal_to){
+	if($smack_field_condition_condition=='equal_to'){
 		if($smack_field_condition_field==$smack_field_condition_text){
 		$email_id = "tools-engine-" . $field['field_index'];
 		}
 	}
-	if($smack_field_condition_condition==has_any_value){
+	if($smack_field_condition_condition=='has_any_value'){
 		if($smack_field_condition_field!==''){
 		$email_id = "tools-engine-" . $field['field_index'];
 		}
 	}
-	if($smack_field_condition_condition==has_no_value){
+	if($smack_field_condition_condition=='has_no_value'){
 		if($smack_field_condition_field==''){
 		$email_id = "tools-engine-" . $field['field_index'];
 		}
 	}
-	if($smack_field_condition_condition==not_equal_to){
+	if($smack_field_condition_condition=='not_equal_to'){
 		if($smack_field_condition_field!=$smack_field_condition_text){
 
 		$email_id = "tools-engine-" . $field['field_index'];
 		}
 	}
-	if($smack_field_condition_condition==value_matches_pattern){
+	if($smack_field_condition_condition=='value_matches_pattern'){
 		if (preg_match("/$smack_field_condition_text/",$smack_field_condition_field)){
 		$email_id = "tools-engine-" . $field['field_index'];
 		}
 	}
-	if($smack_field_condition_condition==value_contains){
+	if($smack_field_condition_condition=='value_contains'){
 		
 		if (preg_match("/$smack_field_condition_text/",$smack_field_condition_field)){
 		$email_id = "tools-engine-" . $field['field_index'];
