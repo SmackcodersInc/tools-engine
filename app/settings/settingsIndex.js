@@ -1748,6 +1748,7 @@ export default class SettingsIndex extends Component {
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
                 this.state.repeaterData[i] = obj;
+                console.log("obj-textfieldsss",this.state.firstData);
             }
             if(this.context.displayRepeaterComponents[i].field_name === "textarea") {
                 var val = [
@@ -1771,6 +1772,8 @@ export default class SettingsIndex extends Component {
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
                 this.state.repeaterData[i] = obj;
+                console.log("obj-textaresss",this.state.firstData);
+
             }
             if(this.context.displayRepeaterComponents[i].field_name === "number") {
                     var val = [
@@ -1795,7 +1798,8 @@ export default class SettingsIndex extends Component {
                     var obj = {};
                     var createdID = this.makeid(5);
                     obj[createdID] = val;
-                    this.state.repeaterData[i] = obj;        
+                    this.state.repeaterData[i] = obj;   
+                console.log("obj-password_number",this.state.firstData);
             }            
             if(this.context.displayRepeaterComponents[i].field_name === "range") {
                 var val = [
@@ -1819,7 +1823,8 @@ export default class SettingsIndex extends Component {
                 var obj = {};
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
-                this.state.repeaterData[i] = obj;        
+                this.state.repeaterData[i] = obj; 
+                console.log("obj-password_range",this.state.firstData);
             }
             if(this.context.displayRepeaterComponents[i].field_name === "email") {
                 var val = [
@@ -1845,6 +1850,8 @@ export default class SettingsIndex extends Component {
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
                 this.state.repeaterData[i] = obj;
+                console.log("obj-password_emails",this.state.firstData);
+
         
             }
             if(this.context.displayRepeaterComponents[i].field_name === "url") {
@@ -1866,6 +1873,8 @@ export default class SettingsIndex extends Component {
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
                 this.state.repeaterData[i] = obj;
+                console.log("obj-urlss",this.state.firstData);
+
         
             }
             if(this.context.displayRepeaterComponents[i].field_name === "password") {
@@ -1888,6 +1897,8 @@ export default class SettingsIndex extends Component {
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
                 this.state.repeaterData[i] = obj;
+                console.log("obj-passwordss",this.state.firstData);
+
         
             }
             if(this.context.displayRepeaterComponents[i].field_name === "image") {
@@ -1913,6 +1924,7 @@ export default class SettingsIndex extends Component {
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
                 this.state.repeaterData[i] = obj;
+                console.log("obj-image",this.state.firstData);
         
             }
             if(this.context.displayRepeaterComponents[i].field_name === "gallery") {
@@ -1936,6 +1948,7 @@ export default class SettingsIndex extends Component {
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
                 this.state.repeaterData[i] = obj;
+                console.log("obj-gallery",this.state.firstData);
         
             }
             if(this.context.displayRepeaterComponents[i].field_name === "file") {
@@ -1959,7 +1972,8 @@ export default class SettingsIndex extends Component {
                 var obj = {};
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
-                this.state.repeaterData[i] = obj;        
+                this.state.repeaterData[i] = obj;    
+                console.log("obj-file",this.state.firstData);
             }
             if(this.context.displayRepeaterComponents[i].field_name ==="oEmbed") {
                 var val = [
@@ -1979,6 +1993,8 @@ export default class SettingsIndex extends Component {
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
                 this.state.repeaterData[i] = obj;
+                console.log("obj-OEmbed",this.state.firstData);
+
             }
             if(this.context.displayRepeaterComponents[i].field_name === "wysiwyg") {
                 var val = [
@@ -2001,7 +2017,8 @@ export default class SettingsIndex extends Component {
                 var obj = {};
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
-                this.state.repeaterData[i] = obj;        
+                this.state.repeaterData[i] = obj;   
+                console.log("obj-wysuwyg",this.state.firstData);
             }
         
             if(this.context.displayRepeaterComponents[i].field_name === "select") {
@@ -2029,6 +2046,7 @@ export default class SettingsIndex extends Component {
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
                 this.state.repeaterData[i] = obj;
+                console.log("obj-select",this.state.firstData);
         
             }
             if(this.context.displayRepeaterComponents[i].field_name === "checkbox") {
@@ -2054,6 +2072,7 @@ export default class SettingsIndex extends Component {
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
                 this.state.repeaterData[i] = obj;
+                console.log("obj-checkbox",this.state.firstData);
             }
             if(this.context.displayRepeaterComponents[i].field_name === "radiobutton") {
                 var val = [
@@ -2079,6 +2098,7 @@ export default class SettingsIndex extends Component {
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
                 this.state.repeaterData[i] = obj;
+                console.log("obj-radiobutton",this.state.firstData);
             }
             if(this.context.displayRepeaterComponents[i].field_name === "buttongroup") {
                 var val = [
@@ -2103,6 +2123,7 @@ export default class SettingsIndex extends Component {
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
                 this.state.repeaterData[i] = obj;
+                console.log("obj-buttongroup",this.state.firstData);
             }
             if(this.context.displayRepeaterComponents[i].field_name === "truefalse") {
                 var val = [
@@ -2124,6 +2145,7 @@ export default class SettingsIndex extends Component {
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
                 this.state.repeaterData[i] = obj;
+                console.log("obj-trueorfalse",this.state.firstData);
             }
             if(this.context.displayRepeaterComponents[i].field_name === "link") {
                 var val = [
@@ -2143,6 +2165,7 @@ export default class SettingsIndex extends Component {
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
                 this.state.repeaterData[i] = obj;
+                console.log("obj-link",this.state.firstData);
             }
             if(this.context.displayRepeaterComponents[i].field_name === "postobject") {
                 var val = [
@@ -2166,6 +2189,7 @@ export default class SettingsIndex extends Component {
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
                 this.state.repeaterData[i] = obj;
+                console.log("obj-postobject",this.state.firstData);
             }
             if(this.context.displayRepeaterComponents[i].field_name === "pagelink") {
                 var val = [
@@ -2189,6 +2213,7 @@ export default class SettingsIndex extends Component {
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
                 this.state.repeaterData[i] = obj;
+                console.log("obj-pagelink",this.state.firstData);
             }
             if(this.context.displayRepeaterComponents[i].field_name === "relationship") {
                 var val = [
@@ -2214,6 +2239,8 @@ export default class SettingsIndex extends Component {
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
                 this.state.repeaterData[i] = obj;
+                console.log("obj-relationship",this.state.firstData);
+
             }
             if(this.context.displayRepeaterComponents[i].field_name === "taxonomy") {
                 var val = [
@@ -2238,6 +2265,7 @@ export default class SettingsIndex extends Component {
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
                 this.state.repeaterData[i] = obj;
+                console.log("obj-taxonomy",this.state.firstData);
             }
             if(this.context.displayRepeaterComponents[i].field_name === "user") {
                     var val = [
@@ -2260,6 +2288,8 @@ export default class SettingsIndex extends Component {
                     var createdID = this.makeid(5);
                     obj[createdID] = val;
                     this.state.repeaterData[i] = obj;
+                console.log("obj-user",this.state.firstData);
+
                 }
             if(this.context.displayRepeaterComponents[i].field_name === "googlemap") { 
                 var val = [
@@ -2281,6 +2311,7 @@ export default class SettingsIndex extends Component {
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
                 this.state.repeaterData[i] = obj;
+                console.log("obj-googlemap",this.state.firstData);
             }
             if(this.context.displayRepeaterComponents[i].field_name === "datepicker") { 
                 var val = [
@@ -2302,6 +2333,8 @@ export default class SettingsIndex extends Component {
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
                 this.state.repeaterData[i] = obj;
+                console.log("obj-datepicker",this.state.firstData);
+
             }
             if(this.context.displayRepeaterComponents[i].field_name === "datetimepicker") {     
                 var val = [
@@ -2324,6 +2357,7 @@ export default class SettingsIndex extends Component {
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
                 this.state.repeaterData[i] = obj;
+                console.log("obj-datetimepicker",this.state.firstData);
             }  
             if(this.context.displayRepeaterComponents[i].field_name === "timepicker") {
                 var val = [
@@ -2344,6 +2378,8 @@ export default class SettingsIndex extends Component {
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
                 this.state.repeaterData[i] = obj;
+                console.log("obj-timepicker",this.state.firstData);
+
             }
             if(this.context.displayRepeaterComponents[i].field_name === "colorpicker") {
                 var val = [
@@ -2363,6 +2399,7 @@ export default class SettingsIndex extends Component {
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
                 this.state.repeaterData[i] = obj;
+                console.log("obj-colorpicker",this.state.firstData);
             }
             if(this.context.displayRepeaterComponents[i].field_name === "message") {
                 var val = [
@@ -2383,6 +2420,7 @@ export default class SettingsIndex extends Component {
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
                 this.state.repeaterData[i] = obj;
+                console.log("obj-message",this.state.firstData);
             }
             if(this.context.displayRepeaterComponents[i].field_name === "accordion") {
                 var val = [
@@ -2403,6 +2441,7 @@ export default class SettingsIndex extends Component {
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
                 this.state.repeaterData[i] = obj;
+                console.log("obj-according",this.state.firstData);
             }
             
             if(this.context.displayRepeaterComponents[i].field_name === "tab") {
@@ -2422,6 +2461,7 @@ export default class SettingsIndex extends Component {
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
                 this.state.repeaterData[i] = obj;
+                console.log("obj-tab",this.state.firstData);
             }
         
             if(this.context.displayRepeaterComponents[i].field_name === "group") {
@@ -2438,6 +2478,8 @@ export default class SettingsIndex extends Component {
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
                 this.state.repeaterData[i] = obj;
+                console.log("obj-group",this.state.firstData);
+
             }
         
             if(this.context.displayRepeaterComponents[i].field_name === "repeater") {
@@ -2455,6 +2497,8 @@ export default class SettingsIndex extends Component {
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
                 this.state.repeaterData[i] = obj;
+                console.log("obj-repeater",this.state.firstData);
+
             }
         }
         for(var i=0; i<this.context.displayComponents.length; i++) {   
@@ -2483,6 +2527,8 @@ export default class SettingsIndex extends Component {
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
                 this.state.firstData[i] = obj;
+                console.log("obj-textfields",this.state.firstData);
+
             }
             if(this.context.displayComponents[i].field_name === "textarea") {
                 var val = [
@@ -2508,6 +2554,8 @@ export default class SettingsIndex extends Component {
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
                 this.state.firstData[i] = obj;
+                console.log("obj-textarea",this.state.firstData);
+
             }
             if(this.context.displayComponents[i].field_name === "number") {
                     var val = [
@@ -2534,7 +2582,9 @@ export default class SettingsIndex extends Component {
                     var obj = {};
                     var createdID = this.makeid(5);
                     obj[createdID] = val;
-                    this.state.firstData[i] = obj;        
+                    this.state.firstData[i] = obj;   
+                console.log("obj-number",this.state.firstData);
+
             }            
             if(this.context.displayComponents[i].field_name === "range") {
                 var val = [
@@ -2560,7 +2610,8 @@ export default class SettingsIndex extends Component {
                 var obj = {};
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
-                this.state.firstData[i] = obj;        
+                this.state.firstData[i] = obj;   
+                console.log("obj-range",this.state.firstData);
             }
             if(this.context.displayComponents[i].field_name === "email") {
                 var val = [
@@ -2588,6 +2639,8 @@ export default class SettingsIndex extends Component {
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
                 this.state.firstData[i] = obj;
+                console.log("obj-email",this.state.firstData);
+
 
             }
             if(this.context.displayComponents[i].field_name === "url") {
@@ -2611,6 +2664,8 @@ export default class SettingsIndex extends Component {
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
                 this.state.firstData[i] = obj;
+                console.log("obj-url",this.state.firstData);
+
 
             }
             if(this.context.displayComponents[i].field_name === "password") {
@@ -2635,6 +2690,7 @@ export default class SettingsIndex extends Component {
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
                 this.state.firstData[i] = obj;
+                console.log("obj-password",this.state.firstData);
 
             }
             if(this.context.displayComponents[i].field_name === "image") {
@@ -2662,6 +2718,7 @@ export default class SettingsIndex extends Component {
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
                 this.state.firstData[i] = obj;
+                console.log("obj-image",this.state.firstData);
 
             }
             if(this.context.displayComponents[i].field_name === "gallery") {
@@ -2687,6 +2744,7 @@ export default class SettingsIndex extends Component {
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
                 this.state.firstData[i] = obj;
+                console.log("obj-gallery",this.state.firstData);
 
             }
             if(this.context.displayComponents[i].field_name === "file") {
@@ -2712,7 +2770,9 @@ export default class SettingsIndex extends Component {
                 var obj = {};
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
-                this.state.firstData[i] = obj;        
+                this.state.firstData[i] = obj;  
+                console.log("obj-file",this.state.firstData);
+
             }
             if(this.context.displayComponents[i].field_name ==="oEmbed") {
                 var val = [
@@ -2734,6 +2794,8 @@ export default class SettingsIndex extends Component {
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
                 this.state.firstData[i] = obj;
+                console.log("obj-oEmbed",this.state.firstData);
+
             }
             if(this.context.displayComponents[i].field_name === "wysiwyg") {
                 var val = [
@@ -2758,7 +2820,9 @@ export default class SettingsIndex extends Component {
                 var obj = {};
                 var createdID = this.makeid(5);
                 obj[createdID] = val;
-                this.state.firstData[i] = obj;        
+                this.state.firstData[i] = obj;    
+                console.log("obj-wysiwyg",this.state.firstData);
+
             }
         
             if(this.context.displayComponents[i].field_name === "select") {

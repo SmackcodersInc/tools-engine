@@ -43,7 +43,7 @@ class TEFunctions {
         
         if(empty($post_id)){
             global $post;
-            $post_id = $post->ID;
+            $post_id = isset($post->ID) ? $post->ID : '';
             $post_type = 'post';
         }
 

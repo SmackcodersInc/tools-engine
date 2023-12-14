@@ -57,7 +57,7 @@ class SmackThemeCode {
         $get_content = $get_field['post_content'];
         $get_content_details = unserialize($get_content);
         
-        if($get_content_details['type'] == 'textfield' || $get_content_details['type'] == 'textarea' || $get_content_details['type'] == 'number' || $get_content_details['type'] == 'email' || $get_content_details['type'] == 'url' || $get_content_details['type'] == 'range' || $get_content_details['type'] == 'wysiwyg' || $get_content_details['type'] == 'radiobutton' || $get_content_details['type'] == 'buttongroup' || $get_content_details['type'] == 'datepicker' || $get_content_details['type'] == 'datetimepicker' || $get_content_details['type'] == 'timepicker' || $get_content_details['type'] == 'colorpicker' || $get_content_details['type'] == 'googlemap'){        
+        if($get_content_details['type'] == 'textfield' || $get_content_details['type'] == 'textarea' || $get_content_details['type'] == 'number' || $get_content_details['type'] == 'email' || $get_content_details['type'] == 'url' || $get_content_details['type'] == 'range' || $get_content_details['type'] == 'wysiwyg' || $get_content_details['type'] == 'radiobutton' || $get_content_details['type'] == 'buttongroup' || $get_content_details['type'] == 'datepicker' || $get_content_details['type'] == 'datetimepicker' || $get_content_details['type'] == 'timepicker' || $get_content_details['type'] == 'colorpicker' || $get_content_details['type'] == 'googlemap' || $get_content_details['type'] == 'select' || $get_content_details['type'] == 'checkbox'){        
             $field_code['theme_code_name'] = $get_field['post_title'];
             $field_code['theme_code'] = "<?php echo apply_filters( '".$get_field['post_name']."', \Smackcoders\TOOLSENGINE\TEFunctions::get_te_field( '".$get_field['post_name']."' )); ?>";
         }
@@ -139,7 +139,7 @@ class SmackThemeCode {
         }
         
 
-        if ($get_content_details['type'] == 'select' || $get_content_details['type'] == 'checkbox') {
+        if ($get_content_details['type'] == 'select1' || $get_content_details['type'] == 'checkbox1') {
             $choice_code = '';
             $choice_code .= "<?php $" . $get_field['post_title'] . "_values = \Smackcoders\TOOLSENGINE\TEFunctions::get_te_field( '" . $get_field['post_name'] . "' ); ?>\n";
             $choice_code .= "<?php if ( $".$get_field['post_title']."_values ) : ?>\n";

@@ -76,6 +76,7 @@ export default class LocationIndex extends Component {
     }
 
     handleLocationRule(selectedValue, indexRuleArray, indexTableArray) {
+        console.log('selecyedlocation',this.state.locationRule,selectedValue,indexRuleArray,indexTableArray);
         this.setState({locationRule: selectedValue});
         this.selectedOption = selectedValue;
         this.getOptionsTypeRule(indexRuleArray, indexTableArray);        
@@ -117,10 +118,24 @@ export default class LocationIndex extends Component {
             });
             
             if(response.status === 200) {
-                    this.context.locationRuleArray[indexRuleArray].typeOptions[indexTableArray].options = response.data;
-                    this.context.locationRuleArray[indexRuleArray].typeRule[indexTableArray] = response.data[0];
-                    this.context.setLocationRuleArray(this.context.locationRuleArray);
-                // this.setState({typeOptions: response.data, typeRule: response.data[0]});
+                const newLocationRuleArray = [...this.context.locationRuleArray];
+
+                // Assuming indexRuleArray and indexTableArray are valid indices within the arrays
+                
+                // Create a copy of the target typeOptions
+                const updatedTypeOptions = { ...newLocationRuleArray[indexRuleArray].typeOptions[indexTableArray] };
+                
+                // Update the options of the copied typeOptions
+                updatedTypeOptions.options = response.data;
+                
+                // Update the typeOptions at the specified index
+                newLocationRuleArray[indexRuleArray].typeOptions[indexTableArray] = updatedTypeOptions;
+                
+                // Optionally, update other properties if needed
+                newLocationRuleArray[indexRuleArray].typeRule[indexTableArray] = response.data[0];
+                
+                // Set the updated array in the context
+                this.context.setLocationRuleArray(newLocationRuleArray);    
             }
         }        
         catch (e) {
@@ -174,13 +189,14 @@ export default class LocationIndex extends Component {
 
                     { (this.context.showBasicLocationComponent) ? <BasicView /> :                 
                     <>
+                    {console.log("this.context.locationRuleArray-ram",this.context.locationRuleArray)}
                     {this.context.locationRuleArray.map((locationrulearray, indexRuleArray) => {
                     return(
-                    <div className="row flex-column mt-2 mb-2 mr-2">
+                    <div className="row flex-column mt-2 mb-2 mr-2" key={indexRuleArray}>
                             {locationrulearray.locationTableArray.map((locationTableArray, indexTableArray) => {
                             return(
-                            <div className="row col-md-12 d-flex mt-2 mb-2 ml-2 mr-2">
-                                <div className="col-md-3">
+                            <div className="row col-md-12 d-flex mt-2 mb-2 ml-2 mr-2" key={indexTableArray}>
+                                <div className="col-md-4 pl-0">
                                     <Select
                                             // style={{borderRadius: "5px", backgroundColor: "white"}} 
                                             // components={{
@@ -196,7 +212,7 @@ export default class LocationIndex extends Component {
                                             }}
                                     ></Select>
                                 </div>
-                                <div className="col-md-3">
+                                <div className="col-md-3 pl-0">
                                     <Select 
                                             className="select" 
                                             value={this.context.locationRuleArray[indexRuleArray].equateRule[indexTableArray]} 
@@ -207,7 +223,7 @@ export default class LocationIndex extends Component {
                                             }}
                                     ></Select>
                                 </div>
-                                <div className="col-md-3">
+                                <div className="col-md-3 pl-0">
                                     <Select 
                                             className="select"
                                             value={this.context.locationRuleArray[indexRuleArray].typeRule[indexTableArray]} 
@@ -218,8 +234,8 @@ export default class LocationIndex extends Component {
                                             }}
                                     ></Select>
                                 </div>
-                                <div className="col-md-3">
-                                 <div className="col-md-3 my-auto d-flex">
+                                <div className="col-md-2 p-0">
+                                 <div className=" my-auto d-flex justify-content-around">
                                     <button type="button"
                                             style={{}}   
                                             className="smack-btn smack-btn-secondary btn-sm border and_button" 

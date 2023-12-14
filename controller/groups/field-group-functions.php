@@ -265,7 +265,6 @@ class FieldGroup
 		$position = json_decode($position,true);
 		$style = wp_unslash(sanitize_text_field($_POST['style']));
 		$style = json_decode($style,true);
-	
 		if(sanitize_text_field($_POST['type_rule']) == 'advanced'){
 			foreach ($location as $keyloc=>$values){
 				if(is_array($values)){
@@ -347,12 +346,13 @@ class FieldGroup
 		// $Id = $grp['ID'];
 
 		$required_fields = [];
-
 		if( !empty(wp_kses_post($_POST['ultimate_smack_fields']) )) {
 			$fields = wp_kses_post($_POST['ultimate_smack_fields']);
 			$field = str_replace( "\\", "", $fields );
 			$field = json_decode( $field, true );
+
 			if(!empty($field)){
+
 				$grp = self::$instance->updateFieldGroup( $fieldGroup,$url,$id);
 				$Id = $grp['ID'];
 			}
@@ -404,7 +404,6 @@ class FieldGroup
 			
 			
 		}
-		
 		// $check_for_existing_required_fields = get_option('wp_smack_required_fields');
 		update_option('wp_smack_required_fields', $required_fields);
 	
@@ -460,12 +459,14 @@ class FieldGroup
 	public static function updateFieldGroup( $field_group ,$url,$id) {
 		
 		$field_group = self::$instance->validateFieldGroup( $field_group );
-		$field_group = wp_unslash( $field_group );		
+		$field_group = wp_unslash( $field_group );
+
 		$field_group = self::$instance->parseType( $field_group );
 
 		$_field_group = $field_group;
 		
 		self::$instance->extractVars( $_field_group, array( 'ID', 'key', 'title', 'menu_order', 'fields', 'active', '_valid' ) );
+
 		if(is_numeric($id)){
 			$save = array(
 				'ID'			=> $id,
@@ -605,6 +606,7 @@ class FieldGroup
 		foreach( $keys as $key ) {
 			$r[ $key ] = self::$instance->extractVar( $array, $key );
 		}
+
 		return $r;
 	}
 

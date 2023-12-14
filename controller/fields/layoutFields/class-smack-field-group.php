@@ -138,7 +138,7 @@ class SmackFieldGroup
 		}
 
 		?><div 
-				id="<?php echo $group_id ?>"
+				id="<?php echo isset($group_id) ? $group_id :'' ?>"
 				field_required="<?php echo $field['required'] ?>"
 				field_required_alert="<?php echo $required_message ?>" 
 				data-label="<?php echo $smack_field_label ?>" 
