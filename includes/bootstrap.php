@@ -14,10 +14,14 @@ require_once TOOLS_ENGINE_PATH . 'src/php/modules/theme/smack-theme-functions.ph
 require_once TOOLS_ENGINE_PATH . 'src/php/modules/theme/SmackThemeCode.php';
 
 // Load helpers
-require_once TOOLS_ENGINE_PATH . 'src/php/helpers/SmackFieldHelper.php';
-require_once TOOLS_ENGINE_PATH . 'src/php/helpers/UltimateHelper.php';
-require_once TOOLS_ENGINE_PATH . 'src/php/helpers/UltimateFields.php';
-
+$folders = [
+    'src/php/helpers/'
+];
+foreach ($folders as $folder) {
+    foreach (glob(TOOLS_ENGINE_PATH . $folder . '*.php') as $file) {
+        require_once $file;
+    }
+}
 // Auto-load all relevant PHP files from key module directories
 $folders = [
     'src/php/modules/',

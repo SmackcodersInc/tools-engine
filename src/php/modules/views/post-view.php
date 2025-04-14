@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 class PostView
 {
-	protected static $instance = null,$widgetInst,$smacktypeInst,$attachInst,$comInst,$plugin,$helperInst,$groupInst,$formTaxInst,$fieldInst,$formmenuInst,$ultimatefield,$userInst;
+	protected static $instance = null,$widgetInst,$smacktypeInst,$attachInst,$comInst,$plugin,$helperInst,$groupInst,$formTaxInst,$fieldInst,$formmenuInst,$ultimatefield,$userInst,$validateField;
 	protected static $smackHelperInst = null,$name_array=[];
 	public $selected_image = '';
 	public $valid = false;
@@ -50,6 +50,7 @@ class PostView
 			self::$smacktypeInst=SmackFieldtype::getInstance();
 			self::$ultimatefield=UltimateFields::getInstance();
 			self::$smackHelperInst = SmackFieldHelper::getInstance();
+			self::$validateField = ValidateFields::getInstance();
 			self::$instance->doHooks();
 		}
 		return self::$instance;
@@ -901,7 +902,7 @@ class PostView
 public static function renderFieldWrap($field, $postID, $screen, $element = 'div', $instruction = 'label') {
 	
 		?><div id="wp-ultimate-test-div"></div><?php
-		$field = self::$ultimatefield->validateField( $field );
+		$field = self::$validateField->validateField( $field );
 		$field = self::$instance->prepareField( $field );
 		if( !$field ) {
 			return;

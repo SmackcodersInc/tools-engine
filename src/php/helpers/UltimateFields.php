@@ -18,7 +18,7 @@ if (! defined('ABSPATH')) {
  */
 class UltimateFields
 {
-    protected static $instance = null, $plugin, $helperInst, $groupInst, $formTaxInst;
+    protected static $instance = null, $plugin, $helperInst, $groupInst, $formTaxInst, $validateField;
 
     /**
      * UltimateField constructor.
@@ -36,15 +36,16 @@ class UltimateFields
             self::$groupInst = FieldGroup::getInstance();
             self::$helperInst = UltimateHelper::getInstance();
             self::$formTaxInst = Taxonomy::getInstance();
+            self::$validateField = ValidateFields::getInstance();
         }
         return self::$instance;
     }
     public static function updateField($field, $specific = array(), $action = null, $i = null)
     {
         // Validate and prepare the field
-        $field = self::$instance->validateField($field);
+        $field = self::$validateField->validateField($field);
         $field = wp_unslash($field);
-        $field = self::$groupInst->parseType($field);
+        $field = self::$validateField->parseType($field);
         // Convert parent name to post ID if it's not numeric
         if (!empty($field['parent']) && !is_numeric($field['parent'])) {
             $parent = self::$instance->getFieldPost($field['parent']);
@@ -70,15 +71,13 @@ class UltimateFields
             '_prepare',
             '_valid'
         ]);
-		error_log(print_r(['label' => $field['label']], true), 3, '/var/www/html/antony.log');
         // Handle "copy" fields (cloned fields)
-        if (strstr($field['label'], 'copy')) {
-            $parts = explode('copy', $field['label']);
-            $excerpt = is_numeric($parts[1] ?? null) ? $field['name'] . 'copy' . $parts[1] : $field['name'];
+        if (preg_match('/copy(\d+)$/', $field['label'], $matches)) {
+            // Only if label ends in 'copy' followed by a number
+            $excerpt = $field['name'];
         } else {
             $excerpt = $field['name'];
         }
-
         // Build the array to save/update the field as a WordPress custom post
         $save = [
             'ID'            => $field['ID'],
@@ -91,16 +90,13 @@ class UltimateFields
             'post_parent'   => $field['parent'],
             'menu_order'    => $i,
         ];
-
         // If specific keys are given, keep only those
         if (!empty($specific)) {
             $specific[] = 'ID'; // Always include ID if specified
             $save = self::$helperInst->getSubArray($save, $specific);
         }
-
         // Sanitize for database
         $save = wp_slash($save);
-
         // Save or update the field post
         if ($action === 'edit') {
             if (!empty($field['ID'])) {
@@ -117,12 +113,10 @@ class UltimateFields
             unset($save['ID']);
             $field['ID'] = wp_insert_post($save);
         }
-
         // Handle subfields if the field is a group or repeater
         if (in_array($field['type'], ['group', 'repeater'])) {
             self::$instance->insertGroupFields($field, $action);
         }
-
         // Return the updated field array
         return $field;
     }
@@ -130,60 +124,82 @@ class UltimateFields
     public static function insertGroupFields($field, $action)
     {
         global $wpdb;
+        // Get group post ID using the group name (post_name)
         $group_name = $field['name'];
-        $get_group_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_name = '$group_name' AND post_type = 'smack-field' ");
+        $get_group_id = $wpdb->get_var(
+            $wpdb->prepare(
+                "SELECT ID FROM {$wpdb->prefix}posts WHERE post_name = %s AND post_type = 'smack-field'",
+                $group_name
+            )
+        );
+        $temp = 0; // For maintaining order with menu_order
 
-        $temp = 0;
+        // Loop through sub_fields structure
         foreach ($field['sub_fields'] as $subfields) {
-
             foreach ($subfields as $sub_field) {
+
                 $fields_array = [];
-                foreach ($sub_field as $sub_field_key => $sub_field_value) {
-                    foreach ($sub_field_value as $sub_field_key1 => $sub_field_value1) {
-                        $fields_array[$sub_field_key1] = $sub_field_value1;
+
+                // Flatten the nested sub_field array [] instead with [[]]
+                foreach ($sub_field as $sub_field_value) {
+                    foreach ($sub_field_value as $key => $value) {
+                        $fields_array[$key] = $value;
                     }
                 }
 
-                $fields_array = self::$instance->validateField($fields_array);
+                // Validate, sanitize, and parse the field data
+                $fields_array = self::$validateField->validateField($fields_array);
                 $fields_array = wp_unslash($fields_array);
-                $fields_array = self::$groupInst->parseType($fields_array);
+                $fields_array = self::$validateField->parseType($fields_array);
 
+                // Set parent to the group ID found earlier
                 $fields_array['parent'] = $get_group_id;
 
+                // Remove unnecessary keys from field content before saving to post_content
                 $_field = $fields_array;
-                self::$groupInst->extractVars($_field, array('ID', 'key', 'label', 'name', 'prefix', 'value', 'menu_order', 'id', 'class', 'parent', '_name', '_prepare', '_valid'));
+                self::$groupInst->extractVars($_field, [
+                    'ID',
+                    'key',
+                    'label',
+                    'name',
+                    'prefix',
+                    'value',
+                    'menu_order',
+                    'id',
+                    'class',
+                    'parent',
+                    '_name',
+                    '_prepare',
+                    '_valid'
+                ]);
 
-                $excerpt = '';
-
-                //** Handling the clone(copy) fields */
-
-                if (strstr($fields_array['label'], 'copy')) {
-                    $excerpt = explode('copy', $fields_array['label']);
-                    if (is_numeric($excerpt[1])) {
-                        $excerpt = $fields_array['name'] . 'copy' . $excerpt[1];
-                    } else {
-                        $excerpt = $fields_array['name'];
-                    }
+                // Build the excerpt for the field
+                if (preg_match('/copy(\d+)$/', $fields_array['label'])) {
+                    // Label ends with 'copy' + number → it's a clone field, don't add 'copy' again
+                    $excerpt = $fields_array['name'];
                 } else {
                     $excerpt = $fields_array['name'];
                 }
 
-                $save_field = array(
+                // Build the field post data to insert/update
+                $save_field = [
                     'ID'            => $fields_array['ID'],
-                    'post_status'    => 'publish',
-                    'post_type'        => 'smack-field',
+                    'post_status'   => 'publish',
+                    'post_type'     => 'smack-field',
                     'post_title'    => $fields_array['label'],
-                    'post_name'        => $fields_array['name'],
-                    'post_excerpt'    => $excerpt,
-                    'post_content'    => maybe_serialize($_field),
-                    'post_parent'    => $fields_array['parent'],
+                    'post_name'     => $fields_array['name'],
+                    'post_excerpt'  => $excerpt,
+                    'post_content'  => maybe_serialize($_field),
+                    'post_parent'   => $fields_array['parent'],
                     'menu_order'    => $temp,
-                );
-
-                if ($action == 'edit') {
-                    if ($fields_array['ID'] != 0) {
+                ];
+                // Insert or update logic based on action
+                if ($action === 'edit') {
+                    if (!empty($fields_array['ID'])) {
+                        // Try updating post
                         $update_result = wp_update_post($save_field);
-                        if ($update_result == 0) {
+                        if ($update_result === 0) {
+                            // If update failed, insert as new
                             unset($save_field['ID']);
                             $fields_array['ID'] = wp_insert_post($save_field);
                         }
@@ -196,37 +212,8 @@ class UltimateFields
                     $fields_array['ID'] = wp_insert_post($save_field);
                 }
             }
-            $temp++;
+            $temp++; // Increment menu order
         }
-    }
-
-    public static function validateField($field = array())
-    {
-        if (is_array($field) && !empty($field['_valid'])) {
-            return $field;
-        }
-        //merges two arrays
-        $field = wp_parse_args($field, array(
-            'ID'                => 0,
-            'key'                => isset($_POST['key']) ? sanitize_text_field($_POST['key']) : '',
-            'label'                => '',
-            'name'                => '',
-            'prefix'            => '',
-            'type'                => 'text',
-            'value'                => null,
-            'menu_order'        => 0,
-            'instructions'        => '',
-            'required'            => false,
-            'conditional_logic'    => false,
-            'parent'            => 0,
-        ));
-
-        $field['ID'] = (int) $field['ID'];
-        $field['menu_order'] = (int) $field['menu_order'];
-
-        $field['_name'] = $field['name'];
-        $field['_valid'] = 1;
-        return $field;
     }
 
     /**
@@ -301,13 +288,12 @@ class UltimateFields
 
     public static function getField($id = 0)
     {
-
         if (is_object($id)) {
             $id = $id->ID;
         }
 
         $field = self::$instance->getRawField($id);
-        $field = self::$instance->validateField($field);
+        $field = self::$validateField->validateField($field);
         $field['prefix'] = 'smack-field';
 
         if ($field['type'] == 'group' || $field['type'] == 'repeater') {
@@ -338,6 +324,10 @@ class UltimateFields
         $value = apply_filters("smack/settings/{$name}", $value);
 
         return $value;
+    }
+    public static function validateSetting($name = '')
+    {
+        return apply_filters("smack/validateSetting", $name);
     }
 
     public static function hasSetting($name)
@@ -390,12 +380,6 @@ class UltimateFields
     {
         return isset(self::$instance->settings[$name]) ? self::$instance->settings[$name] : null;
     }
-
-    public static function validateSetting($name = '')
-    {
-        return apply_filters("smack/validateSetting", $name);
-    }
-
     public static function isFilterEnabled($name = '')
     {
         return self::$instance->getStore('filters')->get($name);
@@ -451,14 +435,12 @@ class UltimateFields
 
         if (!is_array($parent)) {
             $parent = self::$groupInst->getFieldGroup($parent);
-
             if (!$parent) {
                 return array();
             }
         }
 
         $raw_fields = self::$instance->getRawFields($parent['ID']);
-
         foreach ($raw_fields as $raw_field) {
             $fields[] = self::$instance->getField($raw_field['ID']);
         }

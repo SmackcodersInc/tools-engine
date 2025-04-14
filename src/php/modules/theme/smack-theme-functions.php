@@ -23,7 +23,6 @@ class TEFunctions {
         $post_type = $get_post_id_type['post_type'];
        
         $result = self::$instance->returnFieldValues($post_id, $fieldname, 'array', 'basic', $post_type);
-
         return $result;
     }
 

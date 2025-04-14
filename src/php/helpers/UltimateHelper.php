@@ -52,14 +52,13 @@ class UltimateHelper
 
     public static function getSubArray($array, $keys)
     {
-
-        $subArray = array();
-
+        $subArray = array(); // Initialize an empty array
+    
         foreach ($keys as $key) {
-
-            $subArray[$key] = $array[$key];
+            $subArray[$key] = $array[$key]; // Add only specified keys
         }
-
-        return $subArray;
+    
+        return $subArray; // Return filtered array
     }
+    
 }
