@@ -595,10 +595,6 @@ class TEFunctions {
         if ((is_array($result) && $result['url'])){
             return $result;
         }
-        
-        // if(is_array($result)){
-        //     $result = implode(', ', $result);            
-        // }
 
         return $result;
             

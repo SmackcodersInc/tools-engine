@@ -1,0 +1,452 @@
+<?php
+
+/**
+ * Admin Functions and CSV Filters - Tools Engine Plugin
+ *
+ * This file manages admin-side enhancements including script management
+ * and provides filter handling for CSV imports under Smackcoders namespaces.
+ *
+ * @copyright Copyright (C) 2010-2020, Smackcoders Inc - info@smackcoders.com
+ */
+
+namespace Smackcoders\FCSV;
+
+use Smackcoders\TOOLSENGINE\TEFunctions;
+
+class SmackFilters
+{
+    public static function smack_csv_image_handling_function($image_url)
+    {
+        $image_field = TEFunctions::get_te_field('images');
+        if ($image_field) {
+            return '<img src="' . esc_url($image_field) . '" />';
+        }
+        return $image_url;
+    }
+
+    public static function smack_csv_field_handling_function($field_name)
+    {
+        $field_value = TEFunctions::get_te_field($field_name);
+        return $field_value ? $field_value : '';
+    }
+}
+
+add_filter('smack_csv_field_handling', function ($value, $image_url) {
+    return SmackFilters::smack_csv_image_handling_function($image_url);
+}, 10, 2);
+
+add_filter('smack_csv_field_handling', function ($value, $field_name) {
+    return SmackFilters::smack_csv_field_handling_function($field_name);
+}, 10, 2);
+
+add_filter('color_picker', function ($color_picker_field_value) {
+    return str_replace('class="', 'class="my-custom-class ', $color_picker_field_value);
+});
+
+add_filter('my_custom_filter', function ($choice_code) {
+    return SmackFilters::smack_csv_field_handling_function($choice_code);
+});
+
+namespace Smackcoders\TOOLSENGINE;
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+class Admin
+{
+    protected static $instance = null, $plugin;
+    public $pluginScreenHookSuffix = null;
+
+    public function __construct() {}
+
+    /**
+     * Load the Admin singleton instance.
+     */
+    public static function getInstance()
+    {
+        if (null === self::$instance) {
+            self::$instance = new self;
+            self::$plugin = Plugin::getInstance(); // Ensures plugin core is loaded
+            self::$instance->doHooks();
+        }
+        return self::$instance;
+    }
+
+    /**
+     * Register all admin-related WordPress hooks.
+     */
+    public function doHooks()
+    {
+        // Post types and statuses
+        add_action('init', [$this, 'register_post_types'], 5);
+        add_action('init', [$this, 'register_post_status'], 5);
+
+        // Admin UI
+        add_action('admin_menu', [$this, 'addpluginAdminmenu']);
+        add_action('current_screen', [$this, 'current_screen']);
+        add_action('admin_enqueue_scripts', [$this, 'enqueueAdminScripts']);
+
+        // Editor & Scripts
+        // This hook runs before WordPress loads default scripts (like jQuery)
+        // -1 means: run this very early
+        add_action('wp_default_scripts', [__CLASS__, 'replace_scripts'], -1);
+        if (!class_exists('_WP_Editors', false)) {
+            require ABSPATH . WPINC . '/class-wp-editor.php';
+        }
+        add_action('admin_print_footer_scripts', ['_WP_Editors', 'print_default_editor_scripts']);
+
+        // Columns
+        add_filter('manage_edit-tools-engine_columns', [$this, 'smack_group_columns'], 10);
+        add_action('manage_tools-engine_posts_custom_column', [$this, 'smack_group_columns_html'], 10, 2);
+    }
+
+    /**
+     * Register both custom post types.
+     */
+    public function register_post_types()
+    {
+        $this->registerFieldGroupPostType();
+        $this->registerFieldPostType();
+    }
+
+    private function registerFieldGroupPostType()
+    {
+        register_post_type('tools-engine', [
+            'labels' => $this->getFieldGroupLabels(),
+            'public' => false,
+            'show_ui' => true,
+            'capability_type' => 'post',
+            'capabilities' => $this->getAdminCapabilities(),
+            'hierarchical' => true,
+            'rewrite' => false,
+            'query_var' => false,
+            'supports' => ['title'],
+            'show_in_menu' => false,
+        ]);
+    }
+
+    private function registerFieldPostType()
+    {
+        register_post_type('smack-field', [
+            'labels' => $this->getFieldLabels(),
+            'public' => false,
+            'show_ui' => false,
+            'capability_type' => 'post',
+            'capabilities' => $this->getAdminCapabilities(),
+            'hierarchical' => true,
+            'rewrite' => false,
+            'query_var' => false,
+            'supports' => ['title'],
+            'show_in_menu' => false,
+        ]);
+    }
+    /**
+     * Field group post type labels.
+     */
+    private function getFieldGroupLabels()
+    {
+        return [
+            'name' => 'Field Groups',
+            'singular_name' => 'Field Group',
+            'add_new' => 'Add New',
+            'add_new_item' => 'Add New Field Group',
+            'edit_item' => 'Edit Field Group',
+            'new_item' => 'New Field Group',
+            'view_item' => 'View Field Group',
+            'search_items' => 'Search Field Groups',
+            'not_found' => 'No Field Groups found',
+            'not_found_in_trash' => 'No Field Groups found in Trash',
+        ];
+    }
+    /**
+     * Field post type labels.
+     */
+    private function getFieldLabels()
+    {
+        return [
+            'name' => 'Fields',
+            'singular_name' => 'Field',
+            'add_new' => 'Add New',
+            'add_new_item' => 'Add New Field',
+            'edit_item' => 'Edit Field',
+            'new_item' => 'New Field',
+            'view_item' => 'View Field',
+            'search_items' => 'Search Fields',
+            'not_found' => 'No Fields found',
+            'not_found_in_trash' => 'No Fields found in Trash',
+        ];
+    }
+    /**
+     * Admin-only capabilities (basic for now).
+     */
+    private function getAdminCapabilities()
+    {
+        return [
+            'edit_post' => 'administrator',
+            'delete_post' => 'administrator',
+            'edit_posts' => 'administrator',
+            'delete_posts' => 'administrator',
+        ];
+    }
+
+    /**
+     * Register custom post status for disabled field groups.
+     */
+    public function register_post_status()
+    {
+        register_post_status('smack-disabled', [
+            'label' => 'Inactive',
+            'public' => true,
+            'exclude_from_search' => false,
+            'show_in_admin_all_list' => true,
+            'show_in_admin_status_list' => true,
+            'label_count' => _n_noop('Inactive <span class="count">(%s)</span>', 'Inactive <span class="count">(%s)</span>', 'smack'),
+        ]);
+    }
+
+    /**
+     * Add plugin admin menu and submenus.
+     */
+    public function addpluginAdminmenu()
+    {
+        $this->pluginScreenHookSuffix = add_menu_page(
+            'Tools Engine',
+            'Tools Engine',
+            'manage_options',
+            'edit.php?post_type=tools-engine',
+            '',
+            plugins_url('assets/images/tools-engine-logo.png', __DIR__)
+        );
+
+        add_submenu_page('edit.php?post_type=tools-engine', 'Field Groups', 'Field Groups', 'administrator', 'edit.php?post_type=tools-engine');
+        add_submenu_page('edit.php?post_type=tools-engine', 'Add New', 'Add New', 'administrator', 'post-new.php?post_type=tools-engine');
+        add_submenu_page('edit.php?post_type=tools-engine', 'Tools', 'Tools', 'administrator', 'tools', [$this, 'importExport']);
+    }
+
+    /**
+     * Callback for import/export screen.
+     */
+    public function importExport()
+    {
+        // Future implementation: import/export JSON, XML, etc.
+        wp_register_script(self::$plugin->getPluginSlug() . 'smack_react_script', plugins_url('assets/js/tools-engine.js', __DIR__), array('jquery'));
+        wp_enqueue_script(self::$plugin->getPluginSlug() . 'smack_react_script');
+        wp_enqueue_style(self::$plugin->getPluginSlug() . 'ultimate-tools-css', plugins_url('assets/css/ultimate_tools.css', __DIR__));
+?>
+        <div id="tools" class="tools"></div>
+    <?php
+    }
+
+    /**
+     * Replace jQuery with custom version.
+     */
+    public static function replace_scripts($scripts)
+    {
+        $assets_url = plugins_url('assets/js/', __DIR__);
+        // Register your custom "jquery-core" script
+        // WordPress will now use this file instead of its built-in jQuery
+        self::set_script($scripts, 'jquery-core', $assets_url . 'jquery-1.12.4-wp.min.js', [], '1.12.4-wp');
+        // Register the main "jquery" handle
+        // This is used by most plugins and themes
+        // It depends on your "jquery-core" file
+        self::set_script($scripts, 'jquery', false, ['jquery-core'], '1.12.4-wp');
+    }
+
+    private static function set_script($scripts, $handle, $src, $deps = [], $ver = false, $in_footer = false)
+    {
+        $script = $scripts->query($handle, 'registered');
+
+        if ($script) {
+            $script->src = $src;
+            $script->deps = $deps;
+            $script->ver = $ver;
+            $script->args = $in_footer;
+            unset($script->extra['group']);
+            if ($in_footer) {
+                $script->add_data('group', 1);
+            }
+        } else {
+            $scripts->add($handle, $src, $deps, $ver, $in_footer ? 1 : false);
+        }
+    }
+
+    public function display_plugin_admin_page()
+    {
+        wp_redirect(admin_url() . 'edit.php?post_type=tools-engine');
+    }
+
+    /**
+     * Customize admin columns (stub).
+     */
+    public function smack_group_columns($columns)
+    {
+        // Add custom column headers here
+        return array(
+            'cb'                     => '<input type="checkbox" />',
+            'title'                 => __('Title', 'smack'),
+            'smack-fg-count'         => __('Fields', 'smack'),
+            'date'                    => __('Date', 'smack'),
+        );
+    }
+
+    /**
+     * Render custom column content (stub).
+     */
+    public function smack_group_columns_html($column, $post_id)
+    {
+        // Render custom column content here
+        if ($column == 'smack-fg-count') {
+            global $wpdb;
+            $count = $wpdb->get_var("SELECT count(*) FROM {$wpdb->prefix}posts WHERE post_parent = $post_id AND post_type = 'smack-field' ");
+            echo esc_html($count);
+        }
+    }
+
+    /**
+     * Handle current screen logic (stub).
+     */
+    public function current_screen()
+    {
+        // Use this for screen-specific loading or logic
+        self::$instance->admin_head();
+        global $wp_post_statuses;
+        $wp_post_statuses['publish']->label_count = _n_noop('Active <span class="count">(%s)</span>', 'Active <span class="count">(%s)</span>', 'smack-custom-fields');
+    }
+
+    /**
+     * Added meta box in field groups
+     */
+    public static function admin_head()
+    {
+        add_meta_box('tools-engine-options', "Tools Engine", array(self::$instance, 'rootDiv'), 'tools-engine', 'normal', 'high');
+        remove_meta_box('metabox_id', 'post_type', 'default_position');
+    }
+
+
+    function hide_publish_metabox()
+    {
+        $post_types = get_post_types('', 'names');
+
+        if (! empty($post_types)) {
+            foreach ($post_types as $type) {
+                remove_meta_box('submitdiv', $type, 'side');
+            }
+        }
+    }
+
+    public function rootDiv()
+    {
+    ?>
+        <div id="root" class="root">
+            <div id="wp-ultimate-field-display"></div>
+            <div id="wp-ultimate-location-display"></div>
+            <div id="wp-ultimate-setting-display"></div>
+        </div>
+<?php
+    }
+    /**
+     * Placeholder for saving custom fields.
+     */
+    public function saveCustomFields($postID)
+    {
+        // Save logic if needed
+    }
+
+    /**
+     * Enqueue admin scripts and styles for Tools Engine plugin.
+     */
+    public function enqueueAdminScripts()
+    {
+        wp_enqueue_editor();
+
+        if (!isset($this->pluginScreenHookSuffix)) {
+            return;
+        }
+
+        $screen = get_current_screen();
+
+        // Default acceptable screens
+        $acceptable_screens = array(
+            'tools-engine',
+            'edit-tools-engine',
+            'post',
+            'page',
+            'user',
+            'user-edit',
+            'profile',
+            'edit-category',
+            'edit-post_tag',
+            'product'
+        );
+
+        // Determine post types from field groups
+        $posttype = [];
+        //$fieldGroups = FieldGroup::getInstance()->getFieldGroupsView([]);
+
+        if (!empty($fieldGroups)) {
+            foreach ($fieldGroups as $fieldGroup) {
+                if ($fieldGroup['type_rule'] === 'basic') {
+                    foreach ($fieldGroup['location'] as $location_group) {
+                        foreach ($location_group as $key => $values) {
+                            foreach ($values as $value) {
+                                if (!empty($value['selected'])) {
+                                    if ($key === 'postTypes') {
+                                        if ($value['label'] === 'All') {
+                                            $posttype = array_merge($posttype, LocationRule::getInstance()->getAllPostTypes([]));
+                                        } else {
+                                            $posttype[] = $value['label'];
+                                        }
+                                    } else {
+                                        $posttype[] = 'edit-' . $value['label'];
+                                    }
+                                }
+                            }
+                        }
+                    }
+                } elseif ($fieldGroup['type_rule'] === 'advanced') {
+                    foreach ($fieldGroup['location']['group_0'][0] as $rule) {
+                        if (!empty($rule[2]['value'])) {
+                            $posttype[] = ($rule[0]['param'] === 'Post Type')
+                                ? $rule[2]['value']
+                                : 'edit-' . $rule[2]['value'];
+                        }
+                    }
+                }
+            }
+        }
+
+        $acceptable_screens_arr = array_merge($acceptable_screens, $posttype);
+
+        // Enqueue only for matching screens
+        if ($this->pluginScreenHookSuffix === $screen->id || in_array($screen->id, $acceptable_screens_arr)) {
+            $plugin_slug = self::$plugin->getPluginSlug();
+            wp_register_script(
+                $plugin_slug . 'smack_react_script',
+                plugins_url('assets/js/tools-engine.js', __DIR__),
+                array('jquery')
+            );
+            wp_enqueue_script($plugin_slug . 'smack_react_script');
+
+            // Enqueue styles
+            wp_enqueue_style($plugin_slug . 'boostrap-css', plugins_url('assets/css/bootstrap.min.css', __DIR__));
+            wp_enqueue_style($plugin_slug . 'font-awesome-css', plugins_url('assets/css/font-awesome.min.css', __DIR__));
+            wp_enqueue_style($plugin_slug . 'react-datepicker-css', plugins_url('assets/css/react-datepicker.css', __DIR__));
+            wp_enqueue_style($plugin_slug . 'react-datetimepicker-css', plugins_url('assets/css/react-datetime.css', __DIR__));
+            wp_enqueue_style($plugin_slug . 'react-timepicker-css', plugins_url('assets/css/react-timepicker.css', __DIR__));
+            wp_enqueue_style($plugin_slug . 'react-toastify-css', plugins_url('assets/css/ReactToastify.css', __DIR__));
+            wp_enqueue_style($plugin_slug . 'ultimate-fields-css', plugins_url('assets/css/ultimate_fields.css', __DIR__));
+            wp_enqueue_style($plugin_slug . 'rc-timepicker-css', plugins_url('assets/css/rc-timepicker.css', __DIR__));
+
+            wp_localize_script($plugin_slug . 'admin-script', 'wpr_object', array(
+                'imagePath' => 'assets/images/'
+            ));
+        }
+
+        // Localize script for secure AJAX handling
+        wp_localize_script(self::$plugin->getPluginSlug() . 'smack_react_script', 'smack_tools_engine_object', array(
+            'url' => admin_url('admin-ajax.php'),
+            'nonce' => wp_create_nonce('smack-tools-engine-key')
+        ));
+    }
+}

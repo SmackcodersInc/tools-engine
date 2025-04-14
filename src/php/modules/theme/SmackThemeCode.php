@@ -166,8 +166,6 @@ class SmackThemeCode {
             $truefalse_code .= "<?php else : ?>\n";
             $truefalse_code .= "    <?php echo 'false'; ?>\n"; 
             $truefalse_code .= "<?php endif; ?>";
-
-            // $field_code[$get_field['post_name']] = $truefalse_code;
             $field_code['theme_code_name'] = $get_field['post_title'];
             $field_code['theme_code'] = $truefalse_code;
         }
@@ -187,7 +185,6 @@ class SmackThemeCode {
                 $link_code .= "<?php endif; ?>";
             }
 
-            // $field_code[$get_field['post_name']] = $link_code;
             $field_code['theme_code_name'] = $get_field['post_title'];
             $field_code['theme_code'] = $link_code;
         }
@@ -199,7 +196,6 @@ class SmackThemeCode {
             $pagelink_code .= "     <a href=\"<?php echo esc_url( $". $get_field['post_name'] ."); ?>\"><?php echo esc_html( $". $get_field['post_name'] ." ); ?></a>\n";
             $pagelink_code .= "<?php endif; ?>";
 
-            // $field_code[$get_field['post_name']] = $pagelink_code;
             $field_code['theme_code_name'] = $get_field['post_title'];
             $field_code['theme_code'] = $pagelink_code;
         }
@@ -234,7 +230,6 @@ class SmackThemeCode {
                 $user_code .= "<?php endif; ?>";
             }
 
-            // $field_code[$get_field['post_name']] = $user_code;
             $field_code['theme_code_name'] = $get_field['post_title'];
             $field_code['theme_code'] = $user_code;
         }
@@ -272,7 +267,6 @@ class SmackThemeCode {
                 $taxonomy_code .= "     <?php endif; ?>";
                 $taxonomy_code .= "<?php endif; ?>";
             }
-            // $field_code[$get_field['post_name']] = $taxonomy_code;
             $field_code['theme_code_name'] = $get_field['post_title'];
             $field_code['theme_code'] = $taxonomy_code;
         }
@@ -307,7 +301,6 @@ class SmackThemeCode {
                 $gallery_code .= "      <?php endforeach; ?>\n";
                 $gallery_code .= "<?php endif; ?>";
             }
-            // $field_code[$get_field['post_name']] = $gallery_code;
             $field_code['theme_code_name'] = $get_field['post_title'];
             $field_code['theme_code'] = $gallery_code;                
         }
@@ -332,24 +325,9 @@ class SmackThemeCode {
                 $postobject_code .= "   <?php endforeach; ?>\n";
                 $postobject_code .= "<?php endif; ?>";
             }
-            // $field_code[$get_field['post_name']] = $postobject_code;
             $field_code['theme_code_name'] = $get_field['post_title'];
             $field_code['theme_code'] = $postobject_code; 
         }
-      {/*  if($get_content_details['type'] == 'message'){
-            $message_code = '';
-               $message_code .= "<?php if ( \Smackcoders\TOOLSENGINE\TEFunctions::check_rows('".$get_field['post_name']."') ) : ?>\n";
-
-            $final_result = self::$instance->smack_theme_code($get_field['ID'], 'message');
-            foreach($final_result as $final_value){
-                $message_code .=  "  ".$final_value."\n";
-            }
-        
-            $message_code .= "<?php else : ?>\n";
-            $message_code .= "<?php // no rows found ?>\n";
-            $message_code .= "<?php endif; ?>";
-            $field_code[$get_field['post_title']] = $message_code;
-        }*/}
         if($get_content_details['type'] == 'message'){
             $message_code = '';
             $message_code .= "<?php if ( \Smackcoders\TOOLSENGINE\TEFunctions::check_rows('".$get_field['post_name']."') ) : ?>\n";
@@ -360,7 +338,6 @@ class SmackThemeCode {
             }
         
             $message_code .= "<?php endif; ?>";
-            // $field_code[$get_field['post_name']] = $group_code;
             $field_code['theme_code_name'] = $get_field['post_title'];
             $field_code['theme_code'] = $message_code;
         }
@@ -374,7 +351,6 @@ class SmackThemeCode {
             }
         
             $rep_code .= "<?php endif; ?>";
-            // $field_code[$get_field['post_name']] = $group_code;
             $field_code['theme_code_name'] = $get_field['post_title'];
             $field_code['theme_code'] = $rep_code;
         }
@@ -389,7 +365,6 @@ class SmackThemeCode {
             }
         
             $group_code .= "<?php endif; ?>";
-            // $field_code[$get_field['post_name']] = $group_code;
             $field_code['theme_code_name'] = $get_field['post_title'];
             $field_code['theme_code'] = $group_code;
         }
