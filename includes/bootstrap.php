@@ -13,6 +13,9 @@ require_once TOOLS_ENGINE_PATH . 'plugin.php';
 require_once TOOLS_ENGINE_PATH . 'src/php/modules/theme/smack-theme-functions.php';
 require_once TOOLS_ENGINE_PATH . 'src/php/modules/theme/SmackThemeCode.php';
 
+//Load Interface
+require_once TOOLS_ENGINE_PATH . 'src/php/Interfaces/FieldRendererInterface.php';
+
 // Load helpers
 $folders = [
     'src/php/helpers/'

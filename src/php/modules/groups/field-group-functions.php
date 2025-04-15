@@ -18,7 +18,7 @@ if (! defined('ABSPATH')) {
  */
 class FieldGroup
 {
-	protected static $instance = null, $plugin, $helperInst, $fieldInst, $postinst, $themeCodeInst, $validateField;
+	protected static $instance = null, $plugin, $helperInst, $fieldInst, $postinst, $themeCodeInst;
 
 	/**
 	 * FieldGroup constructor.
@@ -37,7 +37,6 @@ class FieldGroup
 			self::$fieldInst =  UltimateFields::getInstance();
 			self::$postinst = PostView::getInstance();
 			self::$themeCodeInst = SmackThemeCode::getInstance();
-			self::$validateField = ValidateFields::getInstance();
 			self::$instance->doHooks();
 		}
 		return self::$instance;
@@ -415,6 +414,7 @@ class FieldGroup
 					}
 					// Update the field using field instance logic
 					$updatedField = self::$fieldInst->updateField($newField, $specific, $action, $index);
+
 					// Track required fields for validation/UI
 					if (!empty($updatedField['required'])) {
 						$required_fields[] = 'wp-smack-' . $updatedField['_name'];
@@ -422,6 +422,7 @@ class FieldGroup
 				}
 			}
 		}
+
 		// Save required field list to options
 		update_option('wp_smack_required_fields', $required_fields);
 
@@ -472,10 +473,10 @@ class FieldGroup
 	public static function updateFieldGroup($field_group, $url, $id)
 	{
 
-		$field_group = self::$validateField->validateFieldGroup($field_group);
+		$field_group = self::$instance->validateFieldGroup($field_group);
 
 		$field_group = wp_unslash($field_group);
-		$field_group = self::$validateField->parseType($field_group);
+		$field_group = self::$instance->parseType($field_group);
 		$_field_group = $field_group;
 
 		self::$instance->extractVars($_field_group, array('ID', 'key', 'title', 'menu_order', 'fields', 'active', '_valid'));
@@ -483,6 +484,7 @@ class FieldGroup
 		if (is_numeric($id)) {
 			$save = array(
 				'ID'			=> $id,
+				//'post_status'	=> $field_group['active'] == 'true' ? 'publish' : 'smack-disabled',
 				'post_status'	=> $field_group['active'] == 'Publish' ? 'publish' : 'smack-disabled',
 				'post_type'		=> 'tools-engine',
 				'post_title'	=> $field_group['title'],
@@ -496,6 +498,7 @@ class FieldGroup
 		} else {
 			$save = array(
 				'ID'			=> $field_group['ID'],
+				// 'post_status'	=> $field_group['active'] ? 'publish' : 'smack-disabled',
 				'post_status'	=> $field_group['active'] == 'Publish' ? 'publish' : 'smack-disabled',
 				'post_type'		=> 'tools-engine',
 				'post_title'	=> $field_group['title'],
@@ -510,6 +513,7 @@ class FieldGroup
 		$save = wp_slash($save);
 
 		if ($field_group['ID'] != 0) {
+			//	$field_group['ID'] = wp_insert_post( $save );
 			wp_update_post($save);
 		} else {
 			$field_group['ID'] = wp_insert_post($save);
@@ -519,84 +523,96 @@ class FieldGroup
 
 	public static function editAction()
 	{
+		error_log(print_r(['editAction' => 'called'], true), 3, '/var/www/html/antony.log');
 		check_ajax_referer('smack-tools-engine-key', 'securekey');
-
-		global $wpdb;
-
-		// Sanitize input
 		$id = intval($_POST['post_id']);
 		$action = sanitize_text_field($_POST['action_type']);
-
-		$result = [];
-
-		if ($action === 'edit') {
+		global $wpdb;
+		if ($action == 'edit') {
 			$result['success'] = true;
 		}
+		$fieldgrp_details['post_title'] = $wpdb->get_results("SELECT post_title from {$wpdb->prefix}posts where ID=$id");
+		$fieldgrp_details['post_name'] = $wpdb->get_results("SELECT post_name from {$wpdb->prefix}posts where ID=$id");
 
-		// Fetch post title and post name
-		$fieldgrp_details['post_title']=$wpdb->get_results("SELECT post_title from {$wpdb->prefix}posts where ID=$id");
-		$fieldgrp_details['post_name']=$wpdb->get_results("SELECT post_name from {$wpdb->prefix}posts where ID=$id");
-
-		// Get field group and its associated fields
 		$fieldGroup = self::$instance->getFieldGroup($id);
 		$fields = self::$fieldInst->getFields($fieldGroup);
+		if ($fieldGroup['type_rule'] == 'advanced') {
+			// added code to change term id to term name
+			foreach ($fieldGroup['location']['group_0'][0] as $fieldGroupKeys => $fieldGroupValues) {
+				$posttypes = $fieldGroupValues[0]['param'];
+				$operator = $fieldGroupValues[1]['operator'];
+				$posttype = $fieldGroupValues[2]['value'];
 
-		// If the group has advanced location rules, resolve taxonomy slugs to term names
-		if (!empty($fieldGroup['type_rule']) && $fieldGroup['type_rule'] === 'advanced') {
-			foreach ($fieldGroup['location']['group_0'][0] as $key => $groupValues) {
-				$param = $groupValues[0]['param'];
-				$operator = $groupValues[1]['operator'];
-				$value = $groupValues[2]['value'];
-
-				if ($param === 'Post Taxonomy' && $operator === 'is equal to') {
-					$term = get_term($value);
-					if ($term && !is_wp_error($term)) {
-						$fieldGroup['location']['group_0'][0][$key][2]['value'] = $term->name;
-					}
+				if ($posttypes == 'Post Taxonomy' && $operator == 'is equal to') {
+					$term_name = get_term($posttype)->name;
+					$fieldGroup['location']['group_0'][0][$fieldGroupKeys][2]['value'] = $term_name;
 				}
 
-				if ($param === 'Post Category' && $operator === 'is equal to') {
-					$term_name = $wpdb->get_var($wpdb->prepare("SELECT name FROM {$wpdb->prefix}terms WHERE slug = %s", $value));
-					if ($term_name) {
-						$fieldGroup['location']['group_0'][0][$key][2]['value'] = $term_name;
-					}
+				if ($posttypes == 'Post Category' && $operator == 'is equal to') {
+					$term_name = $wpdb->get_var("SELECT name FROM {$wpdb->prefix}terms WHERE slug = '$posttype'");
+					$fieldGroup['location']['group_0'][0][$fieldGroupKeys][2]['value'] = $term_name;
 				}
 			}
 		}
 
-		// Determine publish status using if-else
-		$get_group_status = $wpdb->get_var("SELECT post_status FROM {$wpdb->prefix}posts WHERE ID = $id");
-		if ($get_group_status === 'publish') {
+		$get_group_status = $wpdb->get_var("SELECT post_status FROM {$wpdb->prefix}posts WHERE ID = $id ");
+
+		if ($get_group_status == 'publish') {
 			$active_status = 'Publish';
-		} elseif ($get_group_status === 'smack-disabled') {
+		} elseif ($get_group_status == 'smack-disabled') {
 			$active_status = 'Draft';
-		} else {
-			$active_status = 'Unknown';
 		}
 
-		// Assemble result array
 		$result['post_title'] = $fieldgrp_details;
 		$result['fields'] = $fields;
 		$result['location'] = $fieldGroup['location'];
+		// $result['active']=$fieldGroup['active'];
 		$result['active'] = $active_status;
-		$result['style'] = $fieldGroup['style'] ?? '';
-		$result['position'] = $fieldGroup['position'] ?? '';
-		$result['label_placement'] = $fieldGroup['label_placement'] ?? '';
-		$result['instruction_placement'] = $fieldGroup['instruction_placement'] ?? '';
-		$result['menu_order'] = $fieldGroup['menu_order'] ?? 0;
-		$result['description'] = $fieldGroup['description'] ?? '';
-		$result['type_rule'] = $fieldGroup['type_rule'] ?? '';
-		$result['hide_on_screen'] = $fieldGroup['hide_on_screen'] ?? [];
-		$result['key'] = $fieldGroup['key'] ?? '';
-
-		// Generate theme code output
+		$result['style'] = $fieldGroup['style'];
+		$result['position'] = $fieldGroup['position'];
+		$result['label_placement'] = $fieldGroup['label_placement'];
+		$result['instruction_placement'] = $fieldGroup['instruction_placement'];
+		$result['menu_order'] = $fieldGroup['menu_order'];
+		$result['description'] = $fieldGroup['description'];
+		$result['type_rule'] = $fieldGroup['type_rule'];
+		$result['hide_on_screen'] = $fieldGroup['hide_on_screen'];
+		$result['key'] = $fieldGroup['key'];
+		//$result['url']=$url;
 		$result['code'] = self::$themeCodeInst->smack_theme_code($id);
 
-		// Return result as JSON and exit
 		echo wp_json_encode($result);
 		wp_die();
 	}
 
+	public static function validateFieldGroup($field_group = array())
+	{
+
+		if (is_array($field_group) && !empty($field_group['_valid'])) {
+			return $field_group;
+		}
+		//Fills in missing values
+		$field_group = wp_parse_args($field_group, array(
+			'ID'		    		=> 0,
+			'key'                => '',
+			'title'					=> '',
+			'fields'				=> array(),
+			'location'				=> array(),
+			'menu_order'			=> 0,
+			'position'				=> 'normal',
+			'style'					=> 'default',
+			'label_placement'		=> 'top',
+			'instruction_placement'	=> 'label',
+			'hide_on_screen'		=> array(),
+			'active'				=> true,
+			'description'			=> '',
+			'type_rule'             => 'basic',
+		));
+
+		$field_group['ID'] = (int) $field_group['ID'];
+		$field_group['menu_order'] = (int) $field_group['menu_order'];
+		$field_group['_valid'] = 1;
+		return $field_group;
+	}
 
 	public static function extractVars(&$array, $keys)
 	{
@@ -616,6 +632,18 @@ class FieldGroup
 		}
 		return $default;
 	}
+	public static function parseType($v)
+	{
+		//Checks if a value is a numeric string and converts it to an integer — otherwise, it returns the value unchanged
+		if (is_string($v)) {
+			$v = trim($v);
+			if (is_numeric($v) && strval(intval($v)) === $v) {
+				$v = intval($v);  // convert clean numeric string to integer
+			}
+		}
+		return $v;
+	}
+
 	public function getFieldGroupsView($filter = array())
 	{
 		$fieldGroups = array();
@@ -668,7 +696,7 @@ class FieldGroup
 		if (!$fieldGroup) {
 			return false;
 		}
-		$fieldGroup = self::$validateField->validateFieldGroup($fieldGroup);
+		$fieldGroup = self::$instance->validateFieldGroup($fieldGroup);
 
 		return $fieldGroup;
 	}

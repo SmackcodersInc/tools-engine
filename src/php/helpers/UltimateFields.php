@@ -429,7 +429,7 @@ class UltimateFields
         return $field;
     }
 
-    function getFields($parent)
+    public function getFields($parent)
     {
         $fields = [];
 
