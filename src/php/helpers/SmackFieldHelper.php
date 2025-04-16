@@ -117,11 +117,108 @@ class SmackFieldHelper
                 $options['max']       = $field['maximum_value'] ?? '';
                 $options['step_size'] = $field['step_size'] ?? '';
             }
+            if ($field['type'] == 'postobject' || $field['type'] == 'pagelink' || $field['type'] == 'user') {
+                global $wpdb;
+                $smack_field_title = '';
+                $temps = 0;
+                // If the field value is a non-empty array (multi-select or repeaters)
+                if (!empty($smack_field_value) && is_array($smack_field_value)) {
+                    foreach ($smack_field_value as $field_value) {
+                        // Get post title for pagelink and postobject types
+                        if ($field['type'] == 'pagelink') {
+                            $smack_field_title = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $field_value ");
+                        }
+                        if ($field['type'] == 'postobject' && is_numeric($field_value)) {
+                            $smack_field_title = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $field_value ");
+                        }
+                        // Get user info for user type
+                        if ($field['type'] == 'user' && is_numeric($field_value)) {
+                            $smack_user_login = $wpdb->get_var("SELECT user_login FROM {$wpdb->prefix}users WHERE ID = $field_value ");
+                            $smack_display_name = $wpdb->get_var("SELECT display_name FROM {$wpdb->prefix}users WHERE ID = $field_value ");
+                            $smack_field_title = $smack_user_login . '(' . $smack_display_name . ')';
+                        }
+                        // Store label-value pair in options array
+                        if ($smack_field_title) {
+                            $options[$temps]['label'] = $smack_field_title;
+                            $options[$temps]['value'] = $field_value;
+                            $temps++;
+                        }
+                    }
+
+                    // Handle repeater format values for postobject fields
+                    foreach ($smack_field_value as $repkey => $field_value) {
+                        if ($field['type'] == 'postobject') {
+                            if (is_string($field_value) && strstr($field_value, '{')) {
+                                $rep_post = str_replace(['{', '"', '}'], '', $field_value);
+                                $rep_post = explode(",", $rep_post);
+                                foreach ($rep_post as $repdata) {
+                                    $repval[$repkey][] = substr($repdata, strpos($repdata, ':') + 1);
+                                }
+                                // Convert repval array into label-value format
+                                foreach ($repval as $index => $final_data) {
+                                    if (is_array($final_data)) {
+                                        foreach ($final_data as $finalkey => $finalval) {
+                                            if ($finalkey == 0)
+                                                $options[$index][0]['label'] = $finalval;
+                                            if ($finalkey == 1)
+                                                $options[$index][0]['value'] = $finalval;
+                                        }
+                                    }
+                                }
+                            } else {
+                                // Handle normal array of post IDs
+                                if (is_array($field_value)) {
+                                    $temps = 0;
+                                    foreach ($field_value as $id) {
+                                        if (is_numeric($id)) {
+                                            $smack_field_title = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $id ");
+                                            $options[$repkey][$temps]['label'] = $smack_field_title;
+                                            $options[$repkey][$temps]['value'] = $id;
+                                            $temps++;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        // Handle user field type inside repeater
+                        if ($field['type'] == 'user') {
+                            if (is_array($field_value)) {
+                                $temps = 0;
+                                foreach ($field_value as $id) {
+                                    if (is_numeric($id)) {
+                                        $smack_user_login = $wpdb->get_var("SELECT user_login FROM {$wpdb->prefix}users WHERE ID = $id ");
+                                        $smack_display_name = $wpdb->get_var("SELECT display_name FROM {$wpdb->prefix}users WHERE ID = $id ");
+                                        $smack_field_title = $smack_user_login . '(' . $smack_display_name . ')';
+                                        $options[$repkey][$temps]['label'] = $smack_field_title;
+                                        $options[$repkey][$temps]['value'] = $id;
+                                        $temps++;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // If value is a single encoded string instead of array (from export/import)
+                if ($smack_field_value != '' && !is_array($smack_field_value)) {
+                    if ($field['type'] == 'postobject' || $field['type'] == 'user') {
+                        $smack_field_value = str_replace(['{', '"', '}'], '', $smack_field_value);
+                        $smack_field_value = explode(",", $smack_field_value);
+                        foreach ($smack_field_value as $field_value) {
+                            $value[] = substr($field_value, strpos($field_value, ':') + 1);
+                        }
+                        foreach ($value as $index => $field_value) {
+                            if ($index == 0)
+                                $options[0]['label'] = $field_value;
+                            if ($index == 1)
+                                $options[0]['value'] = $field_value;
+                        }
+                    }
+                }
+            }
 
             // Call render method using interface
             $fieldRenderer = self::$getFieldRenderer->getRenderer($field_type);
-
-            // error_log(print_r(['fieldRenderer_class_object' => $fieldRenderer], true), 3, '/var/www/html/antony.log');
 
             $field_result = $fieldRenderer->render(
                 $field,

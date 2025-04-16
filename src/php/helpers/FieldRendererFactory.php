@@ -51,7 +51,12 @@ class FieldRendererFactory
         //advancedFields
         'color'          => 'SmackFieldColor',
         'date'           => 'SmackFieldDate',
-
+        'file'           => 'SmackFieldFile',
+        'oEmbed'         => 'SmackFieldEmbed',
+        'colorpicker'    => 'SmackFieldColor',
+        'datetimepicker' => 'SmackFieldDateTime',
+        'range'          => 'SmackFieldRange',
+        'password'       => 'SmackFieldPassword',
 
         //layoutFields
         'clone'          => 'SmackFieldClone',
@@ -59,14 +64,22 @@ class FieldRendererFactory
 
 
         //optionsFields
-        'button_group'   => 'SmackFieldButtonGroup',
-        'checkbox'       => 'render_checkbox_field',
+        'select'          => 'SmackFieldSelect',
+        'checkbox'       => 'SmackFieldCheckbox',
+        'buttongroup'   => 'SmackFieldButtonGroup',
+        'truefalse'          => 'SmackFieldTrueFalse',
+        'googlemap'          => 'SmackFieldGoogleMap',
+        'radiobutton'          => 'SmackFieldRadioButton',
 
 
         //relationshipFields
         'link'           => 'SmackFieldLink',
-        'page_link'      => 'SmackFieldPageLink',
-
+        'pagelink'      => 'SmackFieldPageLink',       
+        'postobject'           => 'SmackFieldPostObject',
+        'url'           => 'SmackFieldUrl',
+        'relationship'           => 'SmackFieldRelationship',
+        'taxonomy'           => 'SmackFieldTaxonomy',
+        'user'           => 'SmackFieldUser',
     ];
 
     /**

@@ -157,7 +157,15 @@ class PostView
 							if ($posttypes == 'Post Type') {
 								if ($posttype == 'Post') {
 									//self::$instance->groupinpost($id,$title,$post_type,$context,$priority,$fieldGroup);
-									add_meta_box($id, $title, array(self::$instance, 'renderMetaBox'), 'post', $context, $priority, array('field_group' => $fieldGroup));
+									add_meta_box(
+										$id,                                               // Unique meta box ID
+										$title,                                            // Title displayed on the meta box
+										array(self::$instance, 'renderMetaBox'),           // Callback to render the meta box content
+										'post',                                            // Screen/post type to which the meta box is added
+										$context,                                          // Context: 'normal', 'side', or 'advanced'
+										$priority,                                         // Priority: 'high', 'core', 'default', or 'low'
+										array('field_group' => $fieldGroup)               // Additional arguments passed to the callback
+									);									
 								}
 								if ($posttype == 'Page') {
 									add_meta_box($id, $title, array(self::$instance, 'renderMetaBox'), 'page', $context, $priority, array('field_group' => $fieldGroup));
@@ -973,13 +981,11 @@ class PostView
 			}
 			echo "<$inner_element class=\"smack-input\">\n";
 		}
-
 		// Assign field label, name, and instruction content
 		$smack_field_label       = $field['label'];
 		$smack_field_instructions = $field['instructions'];
 		$smack_field_name        = 'wp-smack-' . $field['_name'];
 		$is_required             = $field['required'] ? 'true' : 'false';
-
 		// Check if this field was marked as missing a required value previously
 		$check_for_required = get_option('wp_smack_required_fields_missing');
 		$required_message   = 'false';

@@ -108,7 +108,6 @@ class Admin
 	{
 		// 1. Get the URL to your plugin's JS folder
 		$assets_url = plugins_url('assets/js/', __FILE__);
-		error_log(print_r(['assets_url' => $assets_url],true),3,'/var/www/html/antony.log');
 		// 2. Replace "jquery-core" with your own version (from your plugin)
 		self::set_script(
 			$scripts,

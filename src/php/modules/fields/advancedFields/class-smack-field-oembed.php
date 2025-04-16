@@ -1,107 +1,171 @@
 <?php
+
 /**
-* Tools Engine plugin file. 
-*
-* Copyright (C) 2010-2020, Smackcoders Inc - info@smackcoders.com 
-*/
+ * Tools Engine plugin file. 
+ *
+ * Copyright (C) 2010-2020, Smackcoders Inc - info@smackcoders.com 
+ */
 
 namespace Smackcoders\TOOLSENGINE;
 // If this file is called directly, abort.
-if ( ! defined( 'ABSPATH' ) ) {
+if (! defined('ABSPATH')) {
 	die;
 }
 
-class SmackFieldEmbed
+class SmackFieldEmbed implements FieldRendererInterface
 {
 	protected static $instance = null;
 
 	public function __construct()
 	{
-		add_action('wp_ajax_smack_get_oembed_link',array($this,'smack_get_oembed_link'));	
+		add_action('wp_ajax_smack_get_oembed_link', array($this, 'smack_get_oembed_link'));
 	}
 
-	public static function getInstance() {
-		if ( null == self::$instance ) {
+	public static function getInstance()
+	{
+		if (null == self::$instance) {
 			self::$instance = new self;
 		}
 		return self::$instance;
 	}
 
-	public function render_embed_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source){
+	public function render_embed_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source)
+	{
 		$oembed_width = isset($field['embed_size'][0]['width']) ? $field['embed_size'][0]['width'] : 640;
 		$oembed_height = isset($field['embed_size'][1]['height']) ? $field['embed_size'][1]['height'] : 320;
-		
+
 		$oembed_id = "tools-engine-" . $field['field_index'];
 
 		$smack_field_frame = '';
-		if(!empty($smack_field_value)){
-			if(!is_array($smack_field_value)){
+		if (!empty($smack_field_value)) {
+			if (!is_array($smack_field_value)) {
 				$smack_field_frame = self::$instance->wp_oembed_get($smack_field_value, $oembed_width, $oembed_height);
-			}
-			else {
+			} else {
 				//For repeater
 				$smack_field_frame = [];
-				foreach($smack_field_value as $repkey => $url){
+				foreach ($smack_field_value as $repkey => $url) {
 					$smack_field_frame[$repkey] = self::$instance->wp_oembed_get($url, $oembed_width, $oembed_height);
 				}
 			}
 		}
 
-		if ($field['required'] === true && empty($smack_field_value)){
+		if ($field['required'] === true && empty($smack_field_value)) {
 			$required_message = true;
-		}
-		else{
+		} else {
 			$required_message = false;
-		}	
+		}
 
-        $oembed_field_array = array(
+		$oembed_field_array = array(
 			'field_name' => $smack_field_name,
 			'field_label' => $smack_field_label,
 			'field_value' => $smack_field_value,
 			'field_required' => $field['required'],
 			'field_required_alert' => $required_message,
-			'field_frame' => $smack_field_frame,						
+			'field_frame' => $smack_field_frame,
 			'field_instructions' => $smack_field_instructions,
 			'embed_width' => $oembed_width,
 			'embed_height' => $oembed_height,
 			'field_pagetype' => $page_type,
 		);
 
-		if($source == 'via_group'){
+		if ($source == 'via_group') {
 			return $oembed_field_array;
 		}
-	
-        ?>
-            <div 
-                id="<?php echo esc_attr($oembed_id) ?>" 
-                data-params="<?php echo htmlspecialchars(json_encode($oembed_field_array), ENT_QUOTES, 'UTF-8'); ?>" >
-            </div>
-        <?php
+
+?>
+		<div
+			id="<?php echo esc_attr($oembed_id) ?>"
+			data-params="<?php echo htmlspecialchars(json_encode($oembed_field_array), ENT_QUOTES, 'UTF-8'); ?>">
+		</div>
+	<?php
 	}
 
-	public static function wp_oembed_get( $url = '', $width = 0, $height = 0 ) {	
-		$embed = '';
+	// Helper method to get oEmbed content from a URL
+	public static function wp_oembed_get($url = '', $width = 0, $height = 0)
+	{
 		$res = [];
-		if($width != 0) {
+
+		// Set width and height if specified
+		if ($width > 0) {
 			$res['width'] = $width;
 		}
-		if($height != 0) {
+		if ($height > 0) {
 			$res['height'] = $height;
 		}
-		
-		// get emebed
-		$embed = @wp_oembed_get( $url, $res );
-		
-		// try shortcode
-		if( !$embed ) {
+
+		// Attempt to retrieve the oEmbed HTML
+		$embed = @wp_oembed_get($url, $res);
+
+		// Fallback to using shortcode if wp_oembed_get fails
+		if (!$embed) {
 			global $wp_embed;
 			$embed = $wp_embed->shortcode($res, $url);
 		}
-		
+
 		return $embed;
 	}
 
-	public function smack_get_oembed_link(){
+	public function render($field, $smack_field_name, $smack_field_label, $smack_field_value, $page_type, $source, $options)
+	{
+		global $wpdb;
+
+		$smack_field_instructions = $field['instructions'] ?? '';
+
+		// Get oEmbed size values with fallbacks
+		$oembed_width = !empty($field['embed_size'][0]['width']) ? (int) $field['embed_size'][0]['width'] : 640;
+		$oembed_height = !empty($field['embed_size'][1]['height']) ? (int) $field['embed_size'][1]['height'] : 320;
+
+		$oembed_id = "tools-engine-" . $field['field_index'];
+		$smack_field_frame = '';
+
+		// Check if field has a value and generate oEmbed preview(s)
+		if (!empty($smack_field_value)) {
+			if (!is_array($smack_field_value)) {
+				// Single URL
+				$smack_field_frame = self::$instance->wp_oembed_get($smack_field_value, $oembed_width, $oembed_height);
+			} else {
+				// Multiple URLs (for repeater fields)
+				$smack_field_frame = [];
+				foreach ($smack_field_value as $repkey => $url) {
+					$smack_field_frame[$repkey] = self::$instance->wp_oembed_get($url, $oembed_width, $oembed_height);
+				}
+			}
+		}
+
+		// Check if the field is required and the value is empty
+		$required_message = ($field['required'] === true && empty($smack_field_value));
+
+		// Prepare array of field data for front-end
+		$oembed_field_array = array(
+			'field_name' => $smack_field_name,
+			'field_label' => $smack_field_label,
+			'field_value' => $smack_field_value,
+			'field_required' => $field['required'],
+			'field_required_alert' => $required_message,
+			'field_frame' => $smack_field_frame,
+			'field_instructions' => $smack_field_instructions,
+			'embed_width' => $oembed_width,
+			'embed_height' => $oembed_height,
+			'field_pagetype' => $page_type,
+		);
+
+		// If rendering as a group field (e.g., ACF repeater), return data instead of outputting HTML
+		if ($source === 'via_group') {
+			return $oembed_field_array;
+		}
+
+		// Output a <div> with all data as JSON (for JS rendering)
+	?>
+		<div
+			id="<?php echo esc_attr($oembed_id); ?>"
+			data-params="<?php echo htmlspecialchars(json_encode($oembed_field_array), ENT_QUOTES, 'UTF-8'); ?>">
+		</div>
+<?php
+	}
+
+
+	public function smack_get_oembed_link()
+	{
 		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		$get_embed_url = esc_url($_POST['embedUrl']);
 		$embed_width = intval($_POST['embedWidth']);
@@ -110,6 +174,6 @@ class SmackFieldEmbed
 		$response['embedLink'] = $embed_link;
 
 		echo wp_json_encode($response);
-		wp_die();		
+		wp_die();
 	}
 }
