@@ -569,22 +569,24 @@ class LocationRule
 		wp_die();
 	}
 
-	public function basicRulePosttype($args = array()){
-		check_ajax_referer('smack-tools-engine-key', 'securekey');
-		$posttypelabel = self::$instance->getAllPostTypes($args);
-		foreach($posttypelabel as $sKey => $sValue){
-			if($sValue == 'Post'){
-				$labelName[] = array('label' => $sValue,
-				'selected' => true);
-				continue;
-			}
-			$labelName[] = array('label' => $sValue,
-				'selected' => false		
-			);
-		}
-		echo wp_json_encode($labelName);
-		wp_die();
-	}
+	public function basicRulePosttype($args = array()) {
+        check_ajax_referer('smack-tools-engine-key', 'securekey');
+        $posttypelabel = self::$instance->getAllPostTypes($args);
+        $labelName = array();
+        foreach ($posttypelabel as $sKey => $sValue) {
+            // Normalize 'Post (Post)' to 'Post'
+            if ($sValue === 'Post (Post)') {
+                $sValue = 'Post';
+            }
+    
+            $labelName[] = array(
+                'label' => $sValue,
+                'selected' => ($sValue === 'Post')
+            );
+        }
+        echo wp_json_encode($labelName);
+        wp_die();
+    }
 
 	public function basicRuleUser(){	
 		check_ajax_referer('smack-tools-engine-key', 'securekey');

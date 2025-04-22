@@ -891,7 +891,7 @@ class PostView
 			</div>
 			<?php
 			foreach( $fields as $field ) { 
-				self::$instance->renderFieldWrap( $field, $el, $instruction, $post_id, $screen );
+				self::$instance->renderFieldWrap( $field, $post_id, $instruction, $el, $screen );
 			}
 		}
 		do_action( 'smack/render_fields', $fields, $post_id );
