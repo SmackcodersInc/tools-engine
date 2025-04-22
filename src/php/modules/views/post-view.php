@@ -165,7 +165,7 @@ class PostView
 										$context,                                          // Context: 'normal', 'side', or 'advanced'
 										$priority,                                         // Priority: 'high', 'core', 'default', or 'low'
 										array('field_group' => $fieldGroup)               // Additional arguments passed to the callback
-									);									
+									);
 								}
 								if ($posttype == 'Page') {
 									add_meta_box($id, $title, array(self::$instance, 'renderMetaBox'), 'page', $context, $priority, array('field_group' => $fieldGroup));
@@ -885,7 +885,7 @@ class PostView
 
 			// Render each field individually
 			foreach ($fields as $field) {
-				self::$instance->renderFieldWrap($field, $el, $instruction, $post_id, $screen);
+				self::$instance->renderFieldWrap($field, $post_id, $instruction, $el, $screen);
 			}
 		}
 

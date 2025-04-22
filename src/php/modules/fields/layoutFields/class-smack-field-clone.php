@@ -11,11 +11,10 @@ namespace Smackcoders\TOOLSENGINE;
 if (! defined('ABSPATH')) {
     die;
 }
-class SmackFieldClone
+class SmackFieldClone implements FieldRendererInterface
 {
     protected static $instance = null;
     protected static $smackCloneInst = null, $smackTextInst, $smackHelperInst;
-
     public function __construct()
     {
         add_action('wp_ajax_smack_clone_field', array($this, 'smack_clone_field'));
@@ -36,209 +35,241 @@ class SmackFieldClone
         check_ajax_referer('smack-tools-engine-key', 'securekey');
         global $wpdb;
 
-        $i = 0;
-        $field_array = array();
-        $result = array();
-        $check_for_group = $wpdb->get_results("SELECT post_title,id,post_status FROM {$wpdb->prefix}posts WHERE post_type = 'tools-engine'", ARRAY_A);
-        foreach ($check_for_group  as $field) {
+        $result = [];
+        $groups = $wpdb->get_results("SELECT post_title, ID, post_status FROM {$wpdb->prefix}posts WHERE post_type = 'tools-engine'", ARRAY_A);
 
-            $field_group = $field['post_title'];
-            $id = $field['id'];
-            $post_status = $field['post_status'];
-            if ($field_group != 'Auto Draft'  && $post_status != 'trash') {
-                $value = array();
-                $value[] = $field_group;
-                $value[] = 'All fields from ' . $field_group . ' field group';
-                $check_for_field = $wpdb->get_results("SELECT post_title,post_content, id FROM {$wpdb->prefix}posts WHERE post_parent = $id", ARRAY_A);
-                foreach ($check_for_field as $fields) {
-                    $post_content = unserialize($fields['post_content']);
-                    $value[] = $fields['post_title'] . ' ' . '(' . $post_content['type'] . ')';
-                }
-                $i++;
-                $field_array[] = $value;
+        foreach ($groups as $group) {
+            if ($group['post_title'] === 'Auto Draft' || $group['post_status'] === 'trash') {
+                continue;
             }
-        }
-        $l = 0;
-        foreach ($field_array as $field_value) {
-            $k = 0;
-            foreach ($field_value as $val) {
-                if ($val != '') {
-                    if ((strpos($val, 'fields') != false) || (strpos($val, '(') != false)) {
-                        $values['label'] = $val;
-                        $values['value'] = $val;
-                        // $result[] = $values;
-                        $new[$k++] = $values;
-                    } else {
-                        $label = $val;
-                    }
-                }
+
+            $group_title = $group['post_title'];
+            $options = [];
+
+            // Add the "All fields from ..." entry
+            $options[] = [
+                'label' => 'All fields from ' . $group_title . ' field group',
+                'value' => 'All fields from ' . $group_title . ' field group'
+            ];
+
+            $fields = $wpdb->get_results($wpdb->prepare(
+                "SELECT post_title, post_content FROM {$wpdb->prefix}posts WHERE post_parent = %d",
+                $group['ID']
+            ), ARRAY_A);
+
+            foreach ($fields as $field) {
+                $content = unserialize($field['post_content']);
+                $type = isset($content['type']) ? $content['type'] : 'unknown';
+
+                $options[] = [
+                    'label' => $field['post_title'] . ' (' . $type . ')',
+                    'value' => $field['post_title'] . ' (' . $type . ')'
+                ];
             }
-            $result[$l]['label'] = $label;
-            $result[$l]['options'] = $new;
-            $l++;
+
+            $result[] = [
+                'label' => $group_title,
+                'options' => $options
+            ];
         }
+
         echo wp_json_encode($result);
         wp_die();
     }
+
+
     public function smackclonefieldgroupdetails($field_group)
     {
         global $wpdb;
-        $title = $field_group;
-        $fields = array();
-        $check_for_field = $wpdb->get_results("SELECT post_content, id FROM {$wpdb->prefix}posts WHERE post_title ='$title' AND post_status='publish'", ARRAY_A);
-        foreach ($check_for_field as $field) {
-            $id = $field['id'];
-        }
-        $all_fields = $wpdb->get_results("SELECT post_title FROM {$wpdb->prefix}posts WHERE post_parent ='$id' AND post_status='publish'", ARRAY_A);
-        foreach ($all_fields as $fieldtitle) {
-            $fields[] = $fieldtitle['post_title'];
-        }
-        return $fields;
+        $group_id = $wpdb->get_var($wpdb->prepare(
+            "SELECT ID FROM {$wpdb->prefix}posts WHERE post_title = %s AND post_status = 'publish'",
+            $field_group
+        ));
+
+        if (!$group_id) return [];
+
+        return $wpdb->get_col($wpdb->prepare(
+            "SELECT post_title FROM {$wpdb->prefix}posts WHERE post_parent = %d AND post_status = 'publish'",
+            $group_id
+        ));
     }
 
-    public function smack_clone_fielddetails($label)
+    public function smack_clone_fielddetails($labels)
     {
         global $wpdb;
-        $field = $label;
-        $field_title = array();
-        $field_details = array();
-        foreach ($field as $val) {
+        $field_titles = [];
 
-            if (preg_match('/[\[\]\'^£$%&*()}{@#~?><>,|=_+¬-]/', $val)) {
-                $ex = explode("(", $val);
-                $len = strlen($ex[0]);
-                $field_title[] = substr($ex[0], 0, -1);
+        foreach ($labels as $val) {
+            if (strpos($val, '(') !== false) {
+                $field_titles[] = trim(substr($val, 0, strpos($val, '(')));
             } else {
-                $fieldval = substr($val, 16);
-                $field_group = substr($fieldval, 0, -12);
-                $len = strlen($field_group);
-                $value = $this->smackclonefieldgroupdetails($field_group);
-                $field_title = array_merge($field_title, $value);
+                $group = trim(substr($val, 16, -12));
+                $field_titles = array_merge($field_titles, $this->smackclonefieldgroupdetails($group));
             }
         }
-        foreach ($field_title as $title) {
-            $check_for_field = $wpdb->get_results("SELECT post_content, id FROM {$wpdb->prefix}posts WHERE post_title ='$title' AND post_status='publish'", ARRAY_A);
-            foreach ($check_for_field as $fields) {
 
-                $post_content = unserialize($fields['post_content']);
+        $field_details = [];
+        foreach ($field_titles as $title) {
+            $fields = $wpdb->get_results($wpdb->prepare(
+                "SELECT ID, post_content, post_name, post_title, post_type FROM {$wpdb->prefix}posts WHERE post_title = %s AND post_status = 'publish'",
+                $title
+            ), ARRAY_A);
 
-                $id = $fields['id'];
-                $post_details = $wpdb->get_results("SELECT * FROM {$wpdb->prefix}posts WHERE id =$id", ARRAY_A);
-                foreach ($post_details as $post) {
-                    $field_array['ID'] = $post['ID'];
-                    $field_array['key'] = $post['post_name'];
-                    $field_array['label'] = $post['post_title'];
-                    $field_array['name'] = "smack-field[" . $post['post_name'] . "]";
-                    $field_array['prefix'] = $post['post_type'];
-                    $field_array['type'] = $post_content['type'];
-                    $field_array['value'] = "";
-                    $field_array['menu_order'] = 0;
-                    $field_array['parent'] = 0;
-                    $field_array['_name'] = $post['post_name'];
-                    $field_array['_valid'] = 1;
-                    $field_array['id'] = "smack-field-" . $post['post_name'];
-                    $field_array['_prepare'] = 1;
-                    $field_array['0'] = "";
-                    $field_details[] = array_merge($field_array, $post_content);
-                }
+            foreach ($fields as $field) {
+                $content = unserialize($field['post_content']);
+                $meta = [
+                    'ID' => $field['ID'],
+                    'key' => $field['post_name'],
+                    'label' => $field['post_title'],
+                    'name' => "smack-field[{$field['post_name']}]",
+                    'prefix' => $field['post_type'],
+                    'type' => $content['type'],
+                    'value' => '',
+                    'menu_order' => 0,
+                    'parent' => 0,
+                    '_name' => $field['post_name'],
+                    '_valid' => 1,
+                    'id' => "smack-field-{$field['post_name']}",
+                    '_prepare' => 1,
+                    '0' => ''
+                ];
+                $field_details[] = array_merge($meta, $content);
             }
         }
+
         return $field_details;
     }
 
-    public function render_clone_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instruction, $smack_field_prepend, $smack_field_append, $page_type, $screen, $current_screen, $postID)
+    // public function render_clone_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instruction, $smack_field_prepend, $smack_field_append, $page_type, $screen, $current_screen, $postID)
+    // {
+    //     $labels = array_column($field['fields'], 'label');
+    //     $fields_array = $this->smack_clone_fielddetails($labels);
+    //     $extract_name = explode('wp-smack-', $smack_field_name);
+    //     $sub_field_array = [];
+    //     $index = 0;
+
+    //     foreach ($fields_array as $sub_field) {
+    //         $base_name = substr(end(explode('[', $sub_field['name'])), 0, -1);
+    //         $field_name = "wp-smack-cloneField--{$extract_name[1]}--$base_name";
+    //         $field_meta_key = "wp-smack-{$extract_name[1]}_{$base_name}";
+
+    //         if ($field['display']['label'] === 'Seamless(replace this fields with selected fields)') {
+    //             $sub_field['label'] = $field['label'] . $sub_field['label'];
+    //         }
+
+    //         $field_value = $this->get_field_value($sub_field, $screen, $postID, $extract_name[1], $base_name, $index);
+
+    //         $sub_field_array[++$index] = [
+    //             'id' => "tools-engine-innerclone-{$sub_field['type']}",
+    //             'data_params' => self::$smackHelperInst->render_sub_fields(
+    //                 $screen,
+    //                 $current_screen,
+    //                 $field_name,
+    //                 $sub_field['label'],
+    //                 $field_value,
+    //                 $postID,
+    //                 $sub_field,
+    //                 $page_type,
+    //                 'via_group'
+    //             )
+    //         ];
+    //     }
+    //     $clone_id = "tools-engine-{$field['field_index']}";
+    //     echo "<div id=\"{$clone_id}\" data-label=\"{$smack_field_label}\" data-display=\"{$field['display']['label']}\" data-name=\"{$smack_field_name}\" data-page-type=\"{$page_type}\" data-instructions=\"{$smack_field_instruction}\" data-subfields='" . htmlspecialchars(json_encode($sub_field_array), ENT_QUOTES, 'UTF-8') . "'></div>";
+    // }
+
+    // Get the value for a specific sub-field, depending on its type and location.
+    private function get_field_value($sub_field, $screen, $postID, $group, $name, &$index)
     {
-        $clonefields = $field['fields'];
-        $label = array();
-        if (is_array($clonefields)) {
-            foreach ($clonefields as $value) {
-                $label[] = $value['label'];
-            }
+        // Construct the base meta key using group and field name
+        $meta_key = "wp-smack-{$group}_{$name}";
+
+        // If the field is not a 'relationship' type, fetch and return the meta directly
+        if ($sub_field['type'] !== 'relationship') {
+            return $this->get_meta_by_screen($screen, $postID, $meta_key);
         }
-        $fields_array = $this->smack_clone_fielddetails($label);
-        $extract_clone_name = explode('wp-smack-', $smack_field_name);
-        $sub_field_array = [];
-        $temp = 1;
-        $index = 0;
-        foreach ($fields_array as $sub_field) {
-            $sub_field['name'] = explode('[', $sub_field['name']);
-            $sub_field['name'] = substr(end($sub_field['name']), 0, -1);
-            $field_name = "wp-smack-cloneField--" . $extract_clone_name[1] . "--" . $sub_field['name'];
-            $field_meta_key =  "wp-smack-" . $extract_clone_name[1] . "_" . $sub_field['name'];
-            $display = $field['display'];
 
-            $display_value = $display['label'];
-            if ($display_value == 'Seamless(replace this fields with selected fields)') {
-                $sub_field['label'] = $field['label'] . $sub_field['label'];
-            } else {
-                $sub_field['label'] = $sub_field['label'];
-            }
+        // For 'relationship' fields, gather related metadata:
+        // - postType (e.g., related post type)
+        // - taxonomy (e.g., related taxonomy)
+        // - the actual relationship value (without suffix)
+        $meta = [];
+        foreach (['_postType', '_taxonomy', ''] as $suffix) {
+            $key = $meta_key . $suffix;
+            $meta[] = $this->get_meta_by_screen($screen, $postID, $key, false);
+        }
 
-            if ($screen == 'user') {
+        // Increment the index for handling multiple relationship fields
+        $index++;
+
+        // Return the full relationship-related meta array
+        return $meta;
+    }
+
+    // Helper function to fetch metadata based on screen type (post, user, or taxonomy term)
+    private function get_meta_by_screen($screen, $postID, $key, $single = true)
+    {
+        switch ($screen) {
+            case 'user':
+                // For user screen: get user meta using global user_id
                 global $user_id;
-                if ($sub_field['type'] == 'relationship') {
-                    $field_value[$index][] = get_user_meta($user_id, "wp-smack-" . $extract_clone_name[1] . "_" . $sub_field['name'] . "_postType", false);
-                    $field_value[$index][] = get_user_meta($user_id, "wp-smack-" . $extract_clone_name[1] . "_" . $sub_field['name'] . "_taxonomy", false);
-                    $field_value[$index][] = get_user_meta($user_id, "wp-smack-" . $extract_clone_name[1] . "_" . $sub_field['name'], false);
+                return get_user_meta($user_id, $key, $single);
 
-                    $index++;
-                } else {
-                    $field_value = get_user_meta($user_id, $field_meta_key, true);
-                }
-            } elseif ($screen == 'taxonomy') {
+            case 'taxonomy':
+                // For taxonomy screen: extract numeric term ID and get term meta
+                $term_id = (int) str_replace('term_', '', $postID);
+                return get_term_meta($term_id, $key, $single);
 
-                $get_term_id = explode('term_', $postID);
-                if ($sub_field['type'] == 'relationship') {
-                    $field_value[$index][] = get_term_meta($get_term_id[1], "wp-smack-" . $extract_clone_name[1] . "_" . $sub_field['name'] . "_postType", false);
-                    $field_value[$index][] = get_term_meta($get_term_id[1], "wp-smack-" . $extract_clone_name[1] . "_" . $sub_field['name'] . "_taxonomy", false);
-                    $field_value[$index][] = get_term_meta($get_term_id[1], "wp-smack-" . $extract_clone_name[1] . "_" . $sub_field['name'], false);
+            default:
+                // For post screen (default): get post meta using the current post ID
+                return get_post_meta(get_the_ID(), $key, $single);
+        }
+    }
 
-                    $index++;
-                } else {
-                    $field_value = get_term_meta($get_term_id[1], $field_meta_key, true);
-                }
-            } else {
-                if ($sub_field['type'] == 'relationship') {
-                    $field_value[$index][] = get_post_meta(get_the_ID(), "wp-smack-" . $extract_clone_name[1] . "_" . $sub_field['name'] . "_postType", false);
-                    $field_value[$index][] = get_post_meta(get_the_ID(), "wp-smack-" . $extract_clone_name[1] . "_" . $sub_field['name'] . "_taxonomy", false);
-                    $field_value[$index][] = get_post_meta(get_the_ID(), "wp-smack-" . $extract_clone_name[1] . "_" . $sub_field['name'], false);
 
-                    $index++;
-                } else {
-                    $field_value = get_post_meta(get_the_ID(), $field_meta_key, true);
-                }
+    public function render($field, $smack_field_name, $smack_field_label, $smack_field_value, $page_type, $source, $options)
+	{
+		global $wpdb;
+		$smack_field_prepend = $options['prepend'] ?? '';
+		$smack_field_append = $options['append'] ?? '';
+		$smack_field_instruction = $field['instructions'] ?? '';
+		$screen = $options['screen'] ?? '';
+		$current_screen = $options['current_screen']  ?? '';
+		$postID    = $options['postID'] ?? '';
+        $labels = array_column($field['fields'], 'label');
+        $fields_array = $this->smack_clone_fielddetails($labels);
+        $extract_name = explode('wp-smack-', $smack_field_name);
+        $sub_field_array = [];
+        $index = 0;
+
+        foreach ($fields_array as $sub_field) {
+            $base_name = substr(end(explode('[', $sub_field['name'])), 0, -1);
+            $field_name = "wp-smack-cloneField--{$extract_name[1]}--$base_name";
+            $field_meta_key = "wp-smack-{$extract_name[1]}_{$base_name}";
+
+            if ($field['display']['label'] === 'Seamless(replace this fields with selected fields)') {
+                $sub_field['label'] = $field['label'] . $sub_field['label'];
             }
 
-            //     $fieldval =array();
-            //     if($field_value != ''){
+            $field_value = $this->get_field_value($sub_field, $screen, $postID, $extract_name[1], $base_name, $index);
 
-            //         foreach($field_value as $key => $val){
-            //             $fieldval[] =$val;
-            //         }
-            //     }
-            //    else{
-            //      $fieldval[$temp] = '';  
-            //     }
-            $sub_field_array[$temp]['id'] = "tools-engine-innerclone-" . $sub_field['type'];
-            $sub_field_array[$temp]['data_params'] = self::$smackHelperInst->render_sub_fields($screen, $current_screen, $field_name, $sub_field['label'], $field_value, $postID, $sub_field, $page_type, 'via_group');
-
-
-            $temp++;
+            $sub_field_array[++$index] = [
+                'id' => "tools-engine-innerclone-{$sub_field['type']}",
+                'data_params' => self::$smackHelperInst->render_sub_fields(
+                    $screen,
+                    $current_screen,
+                    $field_name,
+                    $sub_field['label'],
+                    $field_value,
+                    $postID,
+                    $sub_field,
+                    $page_type,
+                    'via_group'
+                )
+            ];
         }
-        $clone_id = "tools-engine-" . $field['field_index'];
-?>
-        <div
-            id="<?php echo esc_attr($clone_id) ?>"
-            data-label="<?php echo esc_attr($smack_field_label) ?>"
-            data-display="<?php echo esc_attr(isset($display_value) ? $display_value : 'a') ?>"
-            data-name="<?php echo esc_attr($smack_field_name) ?>"
-            data-page-type="<?php echo esc_attr($page_type) ?>"
-            data-instructions="<?php echo esc_attr($smack_field_instruction) ?>"
-            data-subfields="<?php echo htmlspecialchars(json_encode($sub_field_array), ENT_QUOTES, 'UTF-8'); ?>">
-        </div>
 
-
-
-<?php
+        $clone_id = "tools-engine-{$field['field_index']}";
+        echo "<div id=\"{$clone_id}\" data-label=\"{$smack_field_label}\" data-display=\"{$field['display']['label']}\" data-name=\"{$smack_field_name}\" data-page-type=\"{$page_type}\" data-instructions=\"{$smack_field_instruction}\" data-subfields='" . htmlspecialchars(json_encode($sub_field_array), ENT_QUOTES, 'UTF-8') . "'></div>";   
     }
 }

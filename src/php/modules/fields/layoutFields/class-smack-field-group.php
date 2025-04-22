@@ -1,153 +1,162 @@
 <?php
+
 /**
-* Tools Engine plugin file. 
-*
-* Copyright (C) 2010-2020, Smackcoders Inc - info@smackcoders.com 
-*/
+ * Tools Engine plugin file. 
+ *
+ * Copyright (C) 2010-2020, Smackcoders Inc - info@smackcoders.com 
+ */
 
 namespace Smackcoders\TOOLSENGINE;
 // If this file is called directly, abort.
-if ( ! defined( 'ABSPATH' ) ) {
+if (! defined('ABSPATH')) {
 	die;
 }
 
-class SmackFieldGroup
+class SmackFieldGroup implements FieldRendererInterface
 {
 	protected static $instance = null;
 	protected static $smackHelperInst = null;
 
-	public static function getInstance() {
-		if ( null == self::$instance ) {
+	public static function getInstance()
+	{
+		if (null == self::$instance) {
 			self::$instance = new self;
 			self::$smackHelperInst = SmackFieldHelper::getInstance();
 		}
 		return self::$instance;
 	}
+	public function render($field, $smack_field_name, $smack_field_label, $smack_field_value, $page_type, $source, $options)
+	{
+		$smack_field_instructions = $field['instructions'] ?? '';
+		$screen = $options['screen'] ?? '';
+		$current_screen = $options['current_screen']  ?? '';
+		$postID    = $options['postID'] ?? '';
 
-	public function render_group_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $screen, $current_screen, $postID){
-		global $wpdb;
-		$sub_fields = $field['sub_fields'];
-		$extract_group_name = explode('wp-smack-', $smack_field_name);
-		if($page_type == "post"){
-			?>
-				<div class="mb-3">
-					
-						<?php
-							self::$instance->sub_group_fields_function($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions,$sub_fields,  $extract_group_name, $screen, $current_screen, $postID, $page_type);
-						?>
-				</div>
-			<?php 
-		} 	
+		$sub_fields = $field['sub_fields'] ?? [];
+		$group_name = str_replace('wp-smack-', '', $smack_field_name);
 
-		if($page_type == "user" || $page_type == "taxonomy-edit"){
-			?>
+		ob_start();
+
+		switch ($page_type) {
+			case 'post':
+			case 'taxonomy':
+				echo '<div class="mb-3">';
+				self::$instance->sub_group_fields_function($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $sub_fields, $group_name, $screen, $current_screen, $postID, $page_type);
+				echo '</div>';
+				break;
+
+			case 'user':
+			case 'taxonomy-edit':
+?>
 				<table class="form-table">
 					<tr>
-						<th>
-							<label><?php echo esc_html($smack_field_label) ?></label>
-						</th>
-						<td>	
+						<th><label><?php echo esc_html($smack_field_label); ?></label></th>
+						<td>
 							<div class="mb-3">
 								<?php
-									self::$instance->sub_group_fields_function($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions,$sub_fields,  $extract_group_name, $screen, $current_screen, $postID, $page_type);
+								self::$instance->sub_group_fields_function($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $sub_fields, $group_name, $screen, $current_screen, $postID, $page_type);
 								?>
 							</div>
 						</td>
 					</tr>
 				</table>
-			<?php 
+		<?php
+				break;
 		}
 
-		if($page_type == "taxonomy"){
-			?>
-				<div class="mb-3">
-					<?php
-						self::$instance->sub_group_fields_function($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions,$sub_fields,  $extract_group_name, $screen, $current_screen, $postID, $page_type);
-					?>
-				</div>
-			<?php
-		}
+		ob_end_flush();
 	}
 
-	public function sub_group_fields_function($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions,$sub_fields,  $extract_group_name, $screen, $current_screen, $postID, $page_type){
-
+	public function sub_group_fields_function($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $sub_fields, $group_name, $screen, $current_screen, $postID, $page_type)
+	{
 		$sub_field_array = [];
-		$temp = 1;
 		$index = 0;
-		foreach($sub_fields as $sub_field){
-			if(isset($sub_field['name'])){
-				$field_value = [];
-				$field_name = "wp-smack-groupField--". $extract_group_name[1] ."--". isset($sub_field['name']) ? isset($sub_field['name']) :'';
-				$field_meta_key =  "wp-smack-". $extract_group_name[1]  . "_" .  isset($sub_field['name']) ? $sub_field['name'] :'';
-				if($screen == 'user'){
+		$group_id = "tools-engine-" . $field['field_index'];
+
+		foreach ($sub_fields as $sub_field) {
+			if (empty($sub_field['name'])) continue;
+
+			$field_value = [];
+			$sub_name = $sub_field['name'];
+			$field_name = "wp-smack-groupField--{$group_name}--{$sub_name}";
+			$field_meta_key = "wp-smack-{$group_name}_{$sub_name}";
+
+			// Fetch values based on screen type
+			switch ($screen) {
+				case 'user':
 					global $user_id;
-					if ($sub_field['type'] == 'relationship'){
-						$field_value[$index][] = get_user_meta( $user_id, $smack_field_name."_".$sub_field['_name']."_postType", false );
-						$field_value[$index][] = get_user_meta( $user_id, $smack_field_name."_".$sub_field['_name']."_taxonomy", false );
-						$field_value[$index][] = get_user_meta( $user_id, $smack_field_name."_".$sub_field['_name'], false );
+					$field_value = $this->get_meta_value('user', $user_id, $smack_field_name, $sub_field);
+					break;
 
-						$index++;
+				case 'taxonomy':
+					$term_id = str_replace('term_', '', $postID);
+					$field_value = $this->get_meta_value('term', $term_id, $smack_field_name, $sub_field);
+					break;
 
-					}
-					else{
-						$field_value = get_user_meta( $user_id, $field_meta_key, true );
-					}
-				}
-				elseif($screen == 'taxonomy'){
-					$get_term_id = explode('term_', $postID);
-					if ($sub_field['type'] == 'relationship'){
-						$field_value[$index][] = get_term_meta( $get_term_id[1], $smack_field_name."_".$sub_field['_name']."_postType", false );
-						$field_value[$index][] = get_term_meta( $get_term_id[1], $smack_field_name."_".$sub_field['_name']."_taxonomy", false );
-						$field_value[$index][] = get_term_meta( $get_term_id[1], $smack_field_name."_".$sub_field['_name'], false );
-
-						$index++;
-
-					}
-					else{
-						$field_value = get_term_meta( $get_term_id[1], $field_meta_key, true );
-					}
-				}
-				else{
-					if ($sub_field['type'] == 'relationship'){
-						$field_value[$index][] = get_post_meta( get_the_ID(), $smack_field_name."_".$sub_field['_name']."_postType", false );
-						$field_value[$index][] = get_post_meta( get_the_ID(), $smack_field_name."_".$sub_field['_name']."_taxonomy", false );
-						$field_value[$index][] = get_post_meta( get_the_ID(), $smack_field_name."_".$sub_field['_name'], false );
-
-						$index++;
-
-					}
-					else{
-						$field_value = get_post_meta( get_the_ID(), $field_meta_key, true );
-					}
-				}	
-						
-				$sub_field_array[$temp]['id'] = "tools-engine-innergroup-" . $sub_field['field_index'];
-				$sub_field_array[$temp]['data_params'] = self::$smackHelperInst->render_sub_fields($screen, $current_screen, $field_name, $sub_field['label'], $field_value, $postID, $sub_field, $page_type, 'via_group');
-
-				// self::$smackHelperInst->render_sub_fields($screen, $current_screen, $field_name, $sub_field['label'], $field_value, $postID, $sub_field, $page_type, 'via_post');
-				$temp++;
+				default: // post
+					$post_id = get_the_ID();
+					$field_value = $this->get_meta_value('post', $post_id, $smack_field_name, $sub_field);
+					break;
 			}
-			$group_id = "tools-engine-" . $field['field_index'];
-		}
-		
-		if ($field['required'] === true && empty($smack_field_value)){
-			$required_message = true;
-		}
-		else{
-			$required_message = false;
+
+			$sub_field_array[] = [
+				'id' => "tools-engine-innergroup-" . $sub_field['field_index'],
+				'data_params' => self::$smackHelperInst->render_sub_fields($screen, $current_screen, $field_name, $sub_field['label'], $field_value, $postID, $sub_field, $page_type, 'via_group')
+			];
+
+			$index++;
 		}
 
-		?><div 
-				id="<?php echo isset($group_id) ? $group_id :'' ?>"
-				field_required="<?php echo $field['required'] ?>"
-				field_required_alert="<?php echo $required_message ?>" 
-				data-label="<?php echo $smack_field_label ?>" 
-				data-name="<?php echo $smack_field_name ?>" 
-				data-page-type="<?php echo $page_type ?>"	
-                data-instructions="<?php echo $smack_field_instructions ?>"
-				data-subfields="<?php echo htmlspecialchars(json_encode($sub_field_array), ENT_QUOTES, 'UTF-8'); ?>"
-			>
-			</div>
-		<?php
+		$is_required = $field['required'] === true;
+		$required_message = $is_required && empty($smack_field_value);
+
+		?>
+		<div
+			id="<?php echo esc_attr($group_id); ?>"
+			field_required="<?php echo esc_attr($is_required); ?>"
+			field_required_alert="<?php echo esc_attr($required_message); ?>"
+			data-label="<?php echo esc_attr($smack_field_label); ?>"
+			data-name="<?php echo esc_attr($smack_field_name); ?>"
+			data-page-type="<?php echo esc_attr($page_type); ?>"
+			data-instructions="<?php echo esc_attr($smack_field_instructions); ?>"
+			data-subfields="<?php echo esc_attr(json_encode($sub_field_array)); ?>">
+		</div>
+<?php
+	}
+
+	private function get_meta_value($type, $id, $base_key, $sub_field)
+	{
+		$key_base = "{$base_key}_{$sub_field['_name']}";
+		if ($sub_field['type'] === 'relationship') {
+			switch ($type) {
+				case 'user':
+					return [
+						get_user_meta($id, "{$key_base}_postType", false),
+						get_user_meta($id, "{$key_base}_taxonomy", false),
+						get_user_meta($id, $key_base, false)
+					];
+				case 'term':
+					return [
+						get_term_meta($id, "{$key_base}_postType", false),
+						get_term_meta($id, "{$key_base}_taxonomy", false),
+						get_term_meta($id, $key_base, false)
+					];
+				case 'post':
+					return [
+						get_post_meta($id, "{$key_base}_postType", false),
+						get_post_meta($id, "{$key_base}_taxonomy", false),
+						get_post_meta($id, $key_base, false)
+					];
+			}
+		} else {
+			switch ($type) {
+				case 'user':
+					return get_user_meta($id, "wp-smack-{$base_key}_{$sub_field['name']}", true);
+				case 'term':
+					return get_term_meta($id, "wp-smack-{$base_key}_{$sub_field['name']}", true);
+				case 'post':
+					return get_post_meta($id, "wp-smack-{$base_key}_{$sub_field['name']}", true);
+			}
+		}
 	}
 }

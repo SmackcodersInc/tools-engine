@@ -61,6 +61,8 @@ class FieldRendererFactory
         //layoutFields
         'clone'          => 'SmackFieldClone',
         'group'          => 'SmackFieldGroup',
+        'message'        => 'SmackFieldMessage',
+        'repeater'       => 'SmackFieldRepeater',
 
 
         //optionsFields
@@ -91,7 +93,6 @@ class FieldRendererFactory
     public static function getRenderer(string $type)
     {
         try {
-            error_log(print_r(['type' => $type], true), 3, '/var/www/html/antony.log');
 
             if (!isset(self::$map[$type])) {
                 throw new Exception("Renderer not mapped for field type: $type");

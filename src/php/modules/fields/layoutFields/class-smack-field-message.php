@@ -1,66 +1,66 @@
 <?php
+
 /**
-* Tools Engine plugin file. 
-*
-* Copyright (C) 2010-2020, Smackcoders Inc - info@smackcoders.com 
-*/
+ * Tools Engine plugin file. 
+ *
+ * Copyright (C) 2010-2020, Smackcoders Inc - info@smackcoders.com 
+ */
 
 namespace Smackcoders\TOOLSENGINE;
 // If this file is called directly, abort.
-if ( ! defined( 'ABSPATH' ) ) {
+if (! defined('ABSPATH')) {
 	die;
 }
 
-class SmackFieldMessage
+class SmackFieldMessage implements FieldRendererInterface
 {
 	protected static $instance = null;
 
-	public static function getInstance() {
-		if ( null == self::$instance ) {
+	public static function getInstance()
+	{
+		if (null == self::$instance) {
 			self::$instance = new self;
 		}
 		return self::$instance;
 	}
 
-	public function render_message_field($field, $smack_field_label, $page_type, $source){		
-		$message_id = "tools-engine-" . $field['field_index'];
-		$smack_field_message = $field['message'];
+	public function render($field, $smack_field_name, $smack_field_label, $smack_field_value, $page_type, $source, $options)
+	{
+		$message_id = 'tools-engine-' . $field['field_index'];
+		$message = $field['message'] ?? '';
+		$escape_html = empty($field['escape_html']) ? 'true' : 'false';
 
-		if($field['escape_html']){
-			$smack_field_escape_html = 'false';
-		}
-		else{
-			$smack_field_escape_html = 'true';
-		}
-		if(!empty($field['new_lines']) && is_array($field['new_lines'])) {
-
-           if($field['new_lines']['label'] == 'Automatically add <br>') 
-                    {
-                        $get_value = wpautop($field['message']);
-                        $smack_field_message = str_replace(array('<p>','</p>'),"",$get_value);
-                    }
-			if($field['new_lines']['label'] ==  'Automatically add paragraphs') 
-                    {
-						$get_value = $field['message'];
-                        $smack_field_message = wpautop($get_value);
-					}
-        }
-
-		$message_field_array = array(
-			'field_label' => $smack_field_label,
-			'field_value' => $smack_field_message,
-			'field_escapehtml' => $smack_field_escape_html,
-			'field_pagetype' => $page_type,
-		);
-
-		if($source == 'via_group'){
-			return $message_field_array;
+		// Handle newline formatting options
+		if (!empty($field['new_lines']['label'])) {
+			switch ($field['new_lines']['label']) {
+				case 'Automatically add <br>':
+					$message = str_replace(['<p>', '</p>'], '', wpautop($message));
+					break;
+				case 'Automatically add paragraphs':
+					$message = wpautop($message);
+					break;
+			}
 		}
 
-		?><div 
-				id="<?php echo esc_attr($message_id) ?>" 
-				data-params="<?php echo htmlspecialchars(json_encode($message_field_array), ENT_QUOTES, 'UTF-8'); ?>" >
-			</div>
-		<?php
+		// Prepare data for rendering
+		$message_data = [
+			'field_label'      => $smack_field_label,
+			'field_value'      => $message,
+			'field_escapehtml' => $escape_html,
+			'field_pagetype'   => $page_type,
+		];
+
+		// If rendering inside a group field, return array instead of HTML
+		if ($source === 'via_group') {
+			return $message_data;
+		}
+
+		// Output the container div with data attributes
+?>
+		<div
+			id="<?php echo esc_attr($message_id); ?>"
+			data-params="<?php echo esc_attr(json_encode($message_data)); ?>">
+		</div>
+<?php
 	}
 }
