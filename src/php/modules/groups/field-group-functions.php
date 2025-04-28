@@ -412,6 +412,19 @@ class FieldGroup
 					if (in_array($newField['type'], ['checkbox', 'radiobutton', 'select', 'buttongroup'])) {
 						$newField['choices'] = self::$instance->remove_duplicateChoice($newField['choices']);
 					}
+					foreach ($newField['fields'] as $i => $grp_field) {
+						if (isset($grp_field['label']) && strpos($grp_field['label'], 'All fields from') !== false) {
+							$group_name = self::$instance->extractGroupName($grp_field['label']);
+							if ($group_name) {
+								$group_fields = self::$instance->getFieldsFromGroup($group_name, $newField);
+								// Insert group fields after current field
+								array_splice($newField['fields'], $i + 1, 0, $group_fields);
+								// Remove the "All fields from..." item itself
+								unset($newField['fields'][$i]);
+								$newField['fields'] = array_values($newField['fields']); // reindex array keys properly
+							}
+						}
+					}
 					// Update the field using field instance logic
 					$updatedField = self::$fieldInst->updateField($newField, $specific, $action, $index);
 
@@ -469,6 +482,35 @@ class FieldGroup
 		echo wp_json_encode($result);
 		wp_die();
 	}
+	public static function getFieldsFromGroup($group_name, $newField)
+	{
+		global $wpdb;
+		$Id = $wpdb->get_var($wpdb->prepare("SELECT ID FROM {$wpdb->prefix}posts WHERE post_title = %s AND post_status != %s AND post_type = %s", $group_name, 'trash', 'tools-engine'));
+		$fieldGroup = self::$instance->getFieldGroup($Id);
+		$fields = self::$fieldInst->getFields($fieldGroup);
+
+		$output = [];
+		if (!empty($fields) && is_array($fields)) {
+			foreach ($fields as $field) {
+				$name = isset($field['name']) ? $field['name'] : '';
+				$type = isset($field['type']) ? $field['type'] : '';
+				if ($name && $type) {
+					$label_value = $name . ' (' . $type . ')';
+					$output[] = [
+						'label' => $label_value,
+						'value' => $label_value,
+					];
+				}
+			}
+		}
+		return $output;
+	}
+	// Extract group name from label
+	public static function extractGroupName($label)
+	{
+		preg_match('/All fields from (.+?) field group/', $label, $matches);
+		return $matches[1] ?? null;
+	}
 
 	public static function updateFieldGroup($field_group, $url, $id)
 	{
@@ -523,7 +565,6 @@ class FieldGroup
 
 	public static function editAction()
 	{
-		error_log(print_r(['editAction' => 'called'], true), 3, '/var/www/html/antony.log');
 		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		$id = intval($_POST['post_id']);
 		$action = sanitize_text_field($_POST['action_type']);
@@ -765,68 +806,68 @@ class FieldGroup
 		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		global $wpdb;
 
-		$group_name = sanitize_text_field($_POST['field_group_name']);
-		$Id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_title = '$group_name' ");
-		// $Id=$grp['ID'];
+		$response = ['success' => false];
 
-		if (!empty($_POST['ultimate_smack_fields'])) {
+		$group_name = isset($_POST['field_group_name']) ? sanitize_text_field(wp_unslash($_POST['field_group_name'])) : '';
+		if (empty($group_name)) {
+			$response['message'] = __('Field group name is missing.', 'text-domain');
+			wp_send_json($response);
+		}
 
-			$fields = sanitize_text_field($_POST['ultimate_smack_fields']);
-			$field = str_replace("\\", "", $fields);
-			$field = json_decode($field, true);
-			$check_fdlabel = self::$instance->CheckFieldLabelisempty($field);
-			if ($check_fdlabel != 'Not Empty') {
-				$response['success'] = false;
-				$response['message'] = $check_fdlabel;
-				echo wp_json_encode($response);
-				wp_die();
+		$Id = $wpdb->get_var($wpdb->prepare("SELECT ID FROM {$wpdb->prefix}posts WHERE post_title = %s AND post_status != %s AND post_type = %s", $group_name, 'trash', 'tools-engine'));
+
+		$fields = isset($_POST['ultimate_smack_fields']) ? wp_unslash($_POST['ultimate_smack_fields']) : '';
+		$fields = json_decode(sanitize_text_field($fields), true);
+
+		if (empty($fields) || ! is_array($fields)) {
+			$response['message'] = __('Invalid fields data.', 'text-domain');
+			wp_send_json($response);
+		}
+
+		$check_fdlabel = self::$instance->CheckFieldLabelisempty($fields);
+
+
+
+		if ('Not Empty' !== $check_fdlabel) {
+			$response['message'] = $check_fdlabel;
+			wp_send_json($response);
+		}
+
+		$keys = isset($_POST['key']) ? wp_unslash($_POST['key']) : '';
+		$keys = ! empty($keys) ? json_decode(sanitize_text_field($keys), true) : [];
+
+		foreach ($fields as $i => $field_items) {
+			if (empty($field_items) || ! is_array($field_items)) {
+				continue;
 			}
 
-			// $key=str_replace("\\","",sanitize_text_field($_POST['key']));
-			// $key=json_decode($key,true);
+			foreach ($field_items as $fieldkey1) {
+				$newArray = [];
 
-			if (isset($_POST['key'])) {
-				$key = str_replace("\\", "", sanitize_text_field($_POST['key']));
-				$key = json_decode($key, true);
-			} else {
-				$key = '';
-			}
-
-			for ($i = 0; $i < count($field); $i++) {
-				if (!empty($field[$i])) {
-					foreach ($field[$i] as $fieldkey1) {
-						$newArray = array();
-						foreach ($fieldkey1 as $key => $value) {
-
-							foreach ($value as $key2 => $value2) {
-								$newArray[$key2] = $value2;
-							}
-
-							$specific = false;
-							$save = self::$helperInst->formattedVar($newArray, 'save');
-
-							if ($save == 'meta') {
-								$specific = array(
-									'menu_order',
-									'post_parent',
-								);
-							}
-
-							if (!isset($newArray['parent'])) {
-								$newArray['parent'] = $Id;
-							}
-						}
-						$field1 = self::$fieldInst->updateField($newArray, $specific, 'edit', $i);
+				foreach ((array) $fieldkey1 as $value) {
+					foreach ((array) $value as $key2 => $value2) {
+						$newArray[$key2] = $value2;
 					}
 				}
+
+				$specific = false;
+				$save     = self::$helperInst->formattedVar($newArray, 'save');
+
+				if ('meta' === $save) {
+					$specific = ['menu_order', 'post_parent'];
+				}
+
+				if (! isset($newArray['parent'])) {
+					$newArray['parent'] = $Id;
+				}
+
+				self::$fieldInst->updateField($newArray, $specific, 'edit', i: $i);
 			}
 		}
 
-		$result['success'] = true;
-
-		echo wp_json_encode($result);
-		wp_die();
+		wp_send_json_success();
 	}
+
 
 	public function smack_add_groups()
 	{
