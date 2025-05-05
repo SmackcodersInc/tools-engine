@@ -412,16 +412,18 @@ class FieldGroup
 					if (in_array($newField['type'], ['checkbox', 'radiobutton', 'select', 'buttongroup'])) {
 						$newField['choices'] = self::$instance->remove_duplicateChoice($newField['choices']);
 					}
-					foreach ($newField['fields'] as $i => $grp_field) {
-						if (isset($grp_field['label']) && strpos($grp_field['label'], 'All fields from') !== false) {
-							$group_name = self::$instance->extractGroupName($grp_field['label']);
-							if ($group_name) {
-								$group_fields = self::$instance->getFieldsFromGroup($group_name, $newField);
-								// Insert group fields after current field
-								array_splice($newField['fields'], $i + 1, 0, $group_fields);
-								// Remove the "All fields from..." item itself
-								unset($newField['fields'][$i]);
-								$newField['fields'] = array_values($newField['fields']); // reindex array keys properly
+					if (in_array($newField['type'], ['clone'])) {
+						foreach ($newField['fields'] as $i => $grp_field) {
+							if (isset($grp_field['label']) && strpos($grp_field['label'], 'All fields from') !== false) {
+								$group_name = self::$instance->extractGroupName($grp_field['label']);
+								if ($group_name) {
+									$group_fields = self::$instance->getFieldsFromGroup($group_name, $field,$key);
+									// Insert group fields after current field
+									array_splice($newField['fields'], $i + 1, 0, $group_fields);
+									// Remove the "All fields from..." item itself
+									unset($newField['fields'][$i]);
+									$newField['fields'] = array_values($newField['fields']); // reindex array keys properly
+								}
 							}
 						}
 					}
@@ -482,24 +484,25 @@ class FieldGroup
 		echo wp_json_encode($result);
 		wp_die();
 	}
-	public static function getFieldsFromGroup($group_name, $newField)
+	public static function getFieldsFromGroup($group_name, $field ,$key)
 	{
 		global $wpdb;
 		$Id = $wpdb->get_var($wpdb->prepare("SELECT ID FROM {$wpdb->prefix}posts WHERE post_title = %s AND post_status != %s AND post_type = %s", $group_name, 'trash', 'tools-engine'));
-		$fieldGroup = self::$instance->getFieldGroup($Id);
-		$fields = self::$fieldInst->getFields($fieldGroup);
-
-		$output = [];
-		if (!empty($fields) && is_array($fields)) {
-			foreach ($fields as $field) {
-				$name = isset($field['name']) ? $field['name'] : '';
-				$type = isset($field['type']) ? $field['type'] : '';
-				if ($name && $type) {
-					$label_value = $name . ' (' . $type . ')';
-					$output[] = [
-						'label' => $label_value,
-						'value' => $label_value,
-					];
+		if(!empty($Id)){
+			$fieldGroup = self::$instance->getFieldGroup($Id);
+			$fields = self::$fieldInst->getFields($fieldGroup);
+			$output = [];
+			if (!empty($fields) && is_array($fields)) {
+				foreach ($fields as $field) {
+					$name = isset($field['name']) ? $field['name'] : '';
+					$type = isset($field['type']) ? $field['type'] : '';
+					if ($name && $type) {
+						$label_value = $name . ' (' . $type . ')';
+						$output[] = [
+							'label' => $label_value,
+							'value' => $label_value,
+						];
+					}
 				}
 			}
 		}

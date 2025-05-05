@@ -47,9 +47,14 @@ class SmackThemeCode
         // Fetch fields belonging to the given group ID
         $fields = $wpdb->get_results(
             $wpdb->prepare(
-                "SELECT * FROM {$wpdb->prefix}posts WHERE post_parent = %d AND post_type = %s ORDER BY menu_order ASC",
+                "SELECT * FROM {$wpdb->prefix}posts 
+                 WHERE post_parent = %d 
+                 AND post_type = %s 
+                 AND post_status != %s 
+                 ORDER BY menu_order ASC",
                 $grp_id,
-                'smack-field'
+                'smack-field',
+                'trash'
             ),
             ARRAY_A
         );
@@ -449,36 +454,41 @@ class SmackThemeCode
             foreach ($get_content_details['fields'] as $subfields) {
                 foreach ($subfields as $clone_fields) {
                     $clonefd_array[$temp] = explode(" ", $clone_fields);
-
                     // Handle Field (2 elements: post_excerpt + type)
                     if (count($clonefd_array[$temp]) == 2) {
                         $clone_postexcerpt = $clonefd_array[$temp][0];
                         $clone_fieldtype = str_replace(['(', ')'], '', $clonefd_array[$temp][1]);
-
                         $getfield_data = $wpdb->get_results(
-                            "SELECT * FROM {$wpdb->prefix}posts WHERE post_excerpt = '$clone_postexcerpt' AND post_type = 'smack-field' ORDER BY menu_order ASC",
+                            "SELECT * FROM {$wpdb->prefix}posts 
+                             WHERE post_excerpt = '{$clone_postexcerpt}' 
+                             AND post_type = 'smack-field' 
+                             AND post_status != 'trash' 
+                             ORDER BY menu_order ASC",
                             ARRAY_A
                         );
-
                         foreach ($getfield_data as $get_field) {
                             $clone_field_code[$clone_index] = self::$instance->smack_field_code($get_field, $get_function_name, $the_function_name, $clone_index);
                             $clone_index++;
                         }
                     }
-
                     // Handle Group (6 elements - contains group meta data)
                     elseif (count($clonefd_array[$temp]) == 6) {
                         $clone_postexcerpt = $clonefd_array[$temp][3];
 
                         $groupid = $wpdb->get_var(
-                            "SELECT ID FROM {$wpdb->prefix}posts WHERE post_excerpt = '$clone_postexcerpt' AND post_type = 'tools-engine'"
+                            "SELECT ID FROM {$wpdb->prefix}posts WHERE post_excerpt = '$clone_postexcerpt' AND post_status != 'trash' AND post_type = 'tools-engine'"
                         );
 
                         if (!empty($groupid)) {
                             $subfields = $wpdb->get_results(
-                                "SELECT * FROM {$wpdb->prefix}posts WHERE post_parent = $groupid AND post_type = 'smack-field' ORDER BY menu_order ASC",
+                                "SELECT * FROM {$wpdb->prefix}posts 
+                                 WHERE post_parent = $groupid 
+                                 AND post_type = 'smack-field' 
+                                 AND post_status != 'trash' 
+                                 ORDER BY menu_order ASC",
                                 ARRAY_A
                             );
+                            
 
                             foreach ($subfields as $get_field) {
                                 $clone_field_code[$clone_index] = self::$instance->smack_field_code($get_field, $get_function_name, $the_function_name, $clone_index);
@@ -491,13 +501,11 @@ class SmackThemeCode
                     break; // Only one field/group per $subfields expected?
                 }
             }
-
             // Combine the theme code for all selected clone fields
             foreach ($clone_field_code as $data) {
                 $field_code['theme_code'] .= "  " . $data['theme_code'] . "\n";
             }
         }
-
         return $field_code;
     }
 }
