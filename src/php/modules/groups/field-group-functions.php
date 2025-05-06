@@ -819,8 +819,7 @@ class FieldGroup
 
 		$Id = $wpdb->get_var($wpdb->prepare("SELECT ID FROM {$wpdb->prefix}posts WHERE post_title = %s AND post_status != %s AND post_type = %s", $group_name, 'trash', 'tools-engine'));
 
-		$fields = isset($_POST['ultimate_smack_fields']) ? wp_unslash($_POST['ultimate_smack_fields']) : '';
-		$fields = json_decode(sanitize_text_field($fields), true);
+		$fields = json_decode(stripslashes(wp_kses_post($_POST['ultimate_smack_fields'])), true);
 
 		if (empty($fields) || ! is_array($fields)) {
 			$response['message'] = __('Invalid fields data.', 'text-domain');
@@ -863,7 +862,6 @@ class FieldGroup
 				if (! isset($newArray['parent'])) {
 					$newArray['parent'] = $Id;
 				}
-
 				self::$fieldInst->updateField($newArray, $specific, 'edit', i: $i);
 			}
 		}
