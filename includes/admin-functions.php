@@ -358,6 +358,7 @@ class Admin
      */
     public function enqueueAdminScripts()
     {
+        // Load the WordPress editor
         wp_enqueue_editor();
 
         if (!isset($this->pluginScreenHookSuffix)) {
@@ -366,8 +367,8 @@ class Admin
 
         $screen = get_current_screen();
 
-        // Default acceptable screens
-        $acceptable_screens = array(
+        // Base acceptable screens
+        $acceptable_screens = [
             'tools-engine',
             'edit-tools-engine',
             'post',
@@ -378,19 +379,20 @@ class Admin
             'edit-category',
             'edit-post_tag',
             'product'
-        );
+        ];
 
-        // Determine post types from field groups
+        // Dynamically add screens from field groups
+        $groupInst = FieldGroup::getInstance();
+        $fieldGroups = $groupInst->getFieldGroupsView([]);
         $posttype = [];
-        //$fieldGroups = FieldGroup::getInstance()->getFieldGroupsView([]);
 
         if (!empty($fieldGroups)) {
             foreach ($fieldGroups as $fieldGroup) {
                 if ($fieldGroup['type_rule'] === 'basic') {
-                    foreach ($fieldGroup['location'] as $location_group) {
-                        foreach ($location_group as $key => $values) {
+                    foreach ($fieldGroup['location'] as $locations) {
+                        foreach ($locations as $key => $values) {
                             foreach ($values as $value) {
-                                if (!empty($value['selected'])) {
+                                if ($value['selected']) {
                                     if ($key === 'postTypes') {
                                         if ($value['label'] === 'All') {
                                             $posttype = array_merge($posttype, LocationRule::getInstance()->getAllPostTypes([]));
@@ -405,48 +407,47 @@ class Admin
                         }
                     }
                 } elseif ($fieldGroup['type_rule'] === 'advanced') {
-                    foreach ($fieldGroup['location']['group_0'][0] as $rule) {
-                        if (!empty($rule[2]['value'])) {
-                            $posttype[] = ($rule[0]['param'] === 'Post Type')
-                                ? $rule[2]['value']
-                                : 'edit-' . $rule[2]['value'];
+                    foreach ($fieldGroup['location']['group_0'][0] as $ruleGroup) {
+                        if ($ruleGroup[0]['param'] === 'Post Type') {
+                            $posttype[] = $ruleGroup[2]['value'];
+                        } else {
+                            $posttype[] = 'edit-' . $ruleGroup[2]['value'];
                         }
                     }
                 }
             }
         }
 
-        $acceptable_screens_arr = array_merge($acceptable_screens, $posttype);
+        // Merge allowed screens
+        $acceptable_screens = array_merge($acceptable_screens, $posttype);
+		error_log(print_r(['pluginScreenHookSuffix'=>$this->pluginScreenHookSuffix,'screen_id' => $screen->id , 'acceptable_screens' => $acceptable_screens , 'posttype' => $posttype],true),3,'/var/www/html/antony.log');
+        if ($this->pluginScreenHookSuffix === $screen->id || in_array($screen->id, $acceptable_screens)) {
 
-        // Enqueue only for matching screens
-        if ($this->pluginScreenHookSuffix === $screen->id || in_array($screen->id, $acceptable_screens_arr)) {
-            $plugin_slug = self::$plugin->getPluginSlug();
-            wp_register_script(
-                $plugin_slug . 'smack_react_script',
-                plugins_url('assets/js/tools-engine.js', __DIR__),
-                array('jquery')
-            );
-            wp_enqueue_script($plugin_slug . 'smack_react_script');
+            // Enqueue scripts
+            wp_register_script(self::$plugin->getPluginSlug() . 'smack_react_script', plugins_url('assets/js/tools-engine.js', __DIR__), ['jquery']);
+            wp_enqueue_script(self::$plugin->getPluginSlug() . 'smack_react_script');
 
             // Enqueue styles
-            wp_enqueue_style($plugin_slug . 'boostrap-css', plugins_url('assets/css/bootstrap.min.css', __DIR__));
-            wp_enqueue_style($plugin_slug . 'font-awesome-css', plugins_url('assets/css/font-awesome.min.css', __DIR__));
-            wp_enqueue_style($plugin_slug . 'react-datepicker-css', plugins_url('assets/css/react-datepicker.css', __DIR__));
-            wp_enqueue_style($plugin_slug . 'react-datetimepicker-css', plugins_url('assets/css/react-datetime.css', __DIR__));
-            wp_enqueue_style($plugin_slug . 'react-timepicker-css', plugins_url('assets/css/react-timepicker.css', __DIR__));
-            wp_enqueue_style($plugin_slug . 'react-toastify-css', plugins_url('assets/css/ReactToastify.css', __DIR__));
-            wp_enqueue_style($plugin_slug . 'ultimate-fields-css', plugins_url('assets/css/ultimate_fields.css', __DIR__));
-            wp_enqueue_style($plugin_slug . 'rc-timepicker-css', plugins_url('assets/css/rc-timepicker.css', __DIR__));
+            $slug = self::$plugin->getPluginSlug();
+            wp_enqueue_style($slug . 'boostrap-css', plugins_url('assets/css/bootstrap.min.css', __DIR__));
+            wp_enqueue_style($slug . 'font-awesome-css', plugins_url('assets/css/font-awesome.min.css', __DIR__));
+            wp_enqueue_style($slug . 'react-datepicker-css', plugins_url('assets/css/react-datepicker.css', __DIR__));
+            wp_enqueue_style($slug . 'react-datetimepicker-css', plugins_url('assets/css/react-datetime.css', __DIR__));
+            wp_enqueue_style($slug . 'react-timepicker-css', plugins_url('assets/css/react-timepicker.css', __DIR__));
+            wp_enqueue_style($slug . 'react-toastify-css', plugins_url('assets/css/ReactToastify.css', __DIR__));
+            wp_enqueue_style($slug . 'ultimate-fields-css', plugins_url('assets/css/ultimate_fields.css', __DIR__));
+            wp_enqueue_style($slug . 'rc-timepicker-css', plugins_url('assets/css/rc-timepicker.css', __DIR__));
 
-            wp_localize_script($plugin_slug . 'admin-script', 'wpr_object', array(
+            // Localize script with asset path
+            wp_localize_script($slug . 'admin-script', 'wpr_object', [
                 'imagePath' => 'assets/images/'
-            ));
+            ]);
         }
 
-        // Localize script for secure AJAX handling
-        wp_localize_script(self::$plugin->getPluginSlug() . 'smack_react_script', 'smack_tools_engine_object', array(
-            'url' => admin_url('admin-ajax.php'),
-            'nonce' => wp_create_nonce('smack-tools-engine-key')
-        ));
+        // Localize script with AJAX nonce
+        wp_localize_script(self::$plugin->getPluginSlug() . 'smack_react_script', 'smack_tools_engine_object', [
+            'url'   => admin_url('admin-ajax.php'),
+            'nonce' => wp_create_nonce('smack-tools-engine-key'),
+        ]);
     }
 }

@@ -24,6 +24,9 @@ export default class LocationIndex extends Component {
             // this.sendPostIdAction(page.post, page.action);
             // this.getLocationTypes();
         }
+        if (page && typeof page.post_type !== 'undefined' && page.post_type === 'tools-engine') {
+            this.getOptionsTypeRule();
+        }
     }
 
     parseQueryString(splitOne, query) {
@@ -76,39 +79,50 @@ export default class LocationIndex extends Component {
     }
 
     handleLocationRule(selectedValue, indexRuleArray, indexTableArray) {
-        console.log('selecyedlocation',this.state.locationRule,selectedValue,indexRuleArray,indexTableArray);
         this.setState({locationRule: selectedValue});
         this.selectedOption = selectedValue;
         this.getOptionsTypeRule(indexRuleArray, indexTableArray);        
     }
 
     async getOptionsTypeRule(indexRuleArray, indexTableArray) {
-        var formData = new FormData();
-        
-        formData.set('action', (this.selectedOption === "Post Type") ? 'getPostTypeRule' :
-        (this.selectedOption === "Post Template") ? 'getPostTemplateRule' :
-        (this.selectedOption === 'Post Status') ? 'getPostStatusRule' :
-        (this.selectedOption === 'Post Format') ? 'getPostFormatRule' :
-        (this.selectedOption === 'Post') ? 'getallPosts' :
-        (this.selectedOption === 'Post Category') ? 'getPostCategoryRule' :
-        (this.selectedOption === 'Post Taxonomy') ? 'getPostTaxonomy' : 
-        (this.selectedOption === 'Page Template') ? 'getPageTemplate' : 
-        (this.selectedOption === 'Page Type') ? 'getPageTypeRule' : 
-        (this.selectedOption === 'Page Parent') ? 'getparentPages' : 
-        (this.selectedOption === 'Page') ? 'getPages' : 
-        (this.selectedOption === 'Current User') ? 'getCurrentUsers' :
-        (this.selectedOption === 'Current User Role') ? 'getCurrentUserRole' :
-        (this.selectedOption === 'User Form') ? 'getUserForm' :
-        (this.selectedOption === 'User Role') ?  'getUserRole' :
-        (this.selectedOption === 'Taxonomy') ?  'getTaxonomy' :
-        (this.selectedOption === 'Attachment') ? 'getAttachmentRules' : 
-        (this.selectedOption === 'Widget') ? 'getWidget' :
-        (this.selectedOption === 'Menu') ? 'getMenu' :
-        (this.selectedOption === 'Comment') ? 'getComment' : 
-        (this.selectedOption === 'Menu Item') ? 'getMenuItem' : "");
-             
-        formData.set("securekey", window.smack_tools_engine_object.nonce);
 
+        if (!this.selectedOption || typeof this.selectedOption !== 'string') {
+            this.selectedOption = "Post Type";
+            indexRuleArray = 0;
+            indexTableArray = 0;
+        }
+    
+        const formData = new FormData();
+    
+        const actionMap = {
+            "Post Type": "getPostTypeRule",
+            "Post Template": "getPostTemplateRule",
+            "Post Status": "getPostStatusRule",
+            "Post Format": "getPostFormatRule",
+            "Post": "getallPosts",
+            "Post Category": "getPostCategoryRule",
+            "Post Taxonomy": "getPostTaxonomy",
+            "Page Template": "getPageTemplate",
+            "Page Type": "getPageTypeRule",
+            "Page Parent": "getparentPages",
+            "Page": "getPages",
+            "Current User": "getCurrentUsers",
+            "Current User Role": "getCurrentUserRole",
+            "User Form": "getUserForm",
+            "User Role": "getUserRole",
+            "Taxonomy": "getTaxonomy",
+            "Attachment": "getAttachmentRules",
+            "Widget": "getWidget",
+            "Menu": "getMenu",
+            "Comment": "getComment",
+            "Menu Item": "getMenuItem"
+        };
+    
+        const action = actionMap[this.selectedOption] || "";
+    
+        formData.set("action", action);
+        formData.set("securekey", window.smack_tools_engine_object.nonce);
+    
         try {
             const response = await axios({
                 method: 'post',
@@ -116,32 +130,108 @@ export default class LocationIndex extends Component {
                 data: formData,
                 config: { headers: { 'Content-Type': 'multipart/form-data' } }
             });
-            
-            if(response.status === 200) {
+    
+            if (response.status === 200) {
                 const newLocationRuleArray = [...this.context.locationRuleArray];
-
-                // Assuming indexRuleArray and indexTableArray are valid indices within the arrays
-                
-                // Create a copy of the target typeOptions
-                const updatedTypeOptions = { ...newLocationRuleArray[indexRuleArray].typeOptions[indexTableArray] };
-                
-                // Update the options of the copied typeOptions
-                updatedTypeOptions.options = response.data;
-                
-                // Update the typeOptions at the specified index
-                newLocationRuleArray[indexRuleArray].typeOptions[indexTableArray] = updatedTypeOptions;
-                
-                // Optionally, update other properties if needed
-                newLocationRuleArray[indexRuleArray].typeRule[indexTableArray] = response.data[0];
-                
-                // Set the updated array in the context
-                this.context.setLocationRuleArray(newLocationRuleArray);    
+    
+                // Validate that indices exist
+                if (
+                    newLocationRuleArray[indexRuleArray] &&
+                    newLocationRuleArray[indexRuleArray].typeOptions &&
+                    newLocationRuleArray[indexRuleArray].typeOptions[indexTableArray]
+                ) {
+                    const updatedTypeOptions = {
+                        ...newLocationRuleArray[indexRuleArray].typeOptions[indexTableArray],
+                        options: response.data
+                    };
+    
+                    newLocationRuleArray[indexRuleArray].typeOptions[indexTableArray] = updatedTypeOptions;
+    
+                    // Optionally update the typeRule too
+                    if (Array.isArray(newLocationRuleArray[indexRuleArray].typeRule)) {
+                        newLocationRuleArray[indexRuleArray].typeRule[indexTableArray] = response.data[0];
+                    }
+    
+                    this.context.setLocationRuleArray(newLocationRuleArray);
+                } else {
+                    console.warn("Invalid indices for typeOptions or typeRule.");
+                }
             }
-        }        
-        catch (e) {
-            console.log(e)
+        } catch (e) {
+            console.error("Error in getOptionsTypeRule:", e);
         }
-    }    
+    }
+    
+
+    // async getOptionsTypeRule(indexRuleArray, indexTableArray) {
+    //     console.log('getOptionsTypeRule' , 'callled');
+    //     var formData = new FormData();
+    //     console.log('indexRuleArray' , indexRuleArray);
+    //     console.log('indexTableArray' , indexTableArray);
+    //     console.log('selectedOption' , this.selectedOption );
+    //     if (!selectedOption) {
+    //         this.selectedOption = "Post Type";
+    //         indexRuleArray = 0;
+    //         indexTableArray = 0;
+    //     }
+    //     console.log('selectedOption_after' , this.selectedOption );
+    //     formData.set('action', (this.selectedOption === "Post Type") ? 'getPostTypeRule' :
+    //     (this.selectedOption === "Post Template") ? 'getPostTemplateRule' :
+    //     (this.selectedOption === 'Post Status') ? 'getPostStatusRule' :
+    //     (this.selectedOption === 'Post Format') ? 'getPostFormatRule' :
+    //     (this.selectedOption === 'Post') ? 'getallPosts' :
+    //     (this.selectedOption === 'Post Category') ? 'getPostCategoryRule' :
+    //     (this.selectedOption === 'Post Taxonomy') ? 'getPostTaxonomy' : 
+    //     (this.selectedOption === 'Page Template') ? 'getPageTemplate' : 
+    //     (this.selectedOption === 'Page Type') ? 'getPageTypeRule' : 
+    //     (this.selectedOption === 'Page Parent') ? 'getparentPages' : 
+    //     (this.selectedOption === 'Page') ? 'getPages' : 
+    //     (this.selectedOption === 'Current User') ? 'getCurrentUsers' :
+    //     (this.selectedOption === 'Current User Role') ? 'getCurrentUserRole' :
+    //     (this.selectedOption === 'User Form') ? 'getUserForm' :
+    //     (this.selectedOption === 'User Role') ?  'getUserRole' :
+    //     (this.selectedOption === 'Taxonomy') ?  'getTaxonomy' :
+    //     (this.selectedOption === 'Attachment') ? 'getAttachmentRules' : 
+    //     (this.selectedOption === 'Widget') ? 'getWidget' :
+    //     (this.selectedOption === 'Menu') ? 'getMenu' :
+    //     (this.selectedOption === 'Comment') ? 'getComment' : 
+    //     (this.selectedOption === 'Menu Item') ? 'getMenuItem' : "");
+             
+    //     formData.set("securekey", window.smack_tools_engine_object.nonce);
+
+    //     try {
+    //         const response = await axios({
+    //             method: 'post',
+    //             url: ajaxurl,
+    //             data: formData,
+    //             config: { headers: { 'Content-Type': 'multipart/form-data' } }
+    //         });
+            
+    //         if(response.status === 200) {
+    //             const newLocationRuleArray = [...this.context.locationRuleArray];
+
+    //             // Assuming indexRuleArray and indexTableArray are valid indices within the arrays
+                
+    //             // Create a copy of the target typeOptions
+    //             const updatedTypeOptions = { ...newLocationRuleArray[indexRuleArray].typeOptions[indexTableArray] };
+                
+    //             // Update the options of the copied typeOptions
+    //             updatedTypeOptions.options = response.data;
+                
+    //             // Update the typeOptions at the specified index
+    //             newLocationRuleArray[indexRuleArray].typeOptions[indexTableArray] = updatedTypeOptions;
+                
+    //             // Optionally, update other properties if needed
+    //             newLocationRuleArray[indexRuleArray].typeRule[indexTableArray] = response.data[0];
+                
+    //             // Set the updated array in the context
+    //             this.context.setLocationRuleArray(newLocationRuleArray);    
+    //         }
+    //     }        
+    //     catch (e) {
+    //         console.log(e)
+    //     }
+    // }    
 
     
     render() {
