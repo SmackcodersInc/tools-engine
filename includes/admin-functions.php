@@ -86,6 +86,7 @@ class Admin
         add_action('admin_menu', [$this, 'addpluginAdminmenu']);
         add_action('current_screen', [$this, 'current_screen']);
         add_action('admin_enqueue_scripts', [$this, 'enqueueAdminScripts']);
+        add_action('admin_enqueue_scripts', [$this, 'enqueue_conditional_fields_js']);
 
         // Editor & Scripts
         // This hook runs before WordPress loads default scripts (like jQuery)
@@ -420,7 +421,6 @@ class Admin
 
         // Merge allowed screens
         $acceptable_screens = array_merge($acceptable_screens, $posttype);
-		error_log(print_r(['pluginScreenHookSuffix'=>$this->pluginScreenHookSuffix,'screen_id' => $screen->id , 'acceptable_screens' => $acceptable_screens , 'posttype' => $posttype],true),3,'/var/www/html/antony.log');
         if ($this->pluginScreenHookSuffix === $screen->id || in_array($screen->id, $acceptable_screens)) {
 
             // Enqueue scripts
@@ -449,5 +449,57 @@ class Admin
             'url'   => admin_url('admin-ajax.php'),
             'nonce' => wp_create_nonce('smack-tools-engine-key'),
         ]);
+    }
+
+    function enqueue_conditional_fields_js() {
+        global $wpdb;
+        $handle     = 'toolsengine-conditional-fields';
+        $src        = TOOLS_ENGINE_URL . 'assets/js/conditional-fields.js';
+        $deps       = ['jquery'];
+        $ver        = '1.0.0';
+        $in_footer  = true;
+
+        $postContent = $wpdb->get_results("SELECT post_content , post_name FROM {$wpdb->prefix}posts WHERE (post_type = 'smack-field') AND post_title <> 'Auto Draft' AND post_status != 'trash'",ARRAY_A);
+
+        $content_array = array();
+        $conditional_rules = [];
+
+        foreach ($postContent as $post) {
+            $content_array = unserialize($post['post_content']);
+          //  error_log(print_r(['content_array' => $content_array], true), 3, '/var/www/html/antony.log');
+        
+            if (!empty($content_array['conditional_logic']['status']) && !empty($content_array['conditional_logic']['rules'])) {
+                $target_field = $post['post_name']; // The field this condition applies to
+        
+                $rules = [];
+                foreach ($content_array['conditional_logic']['rules'] as $rule) {
+                    $rules[] = [
+                        'field'    => $rule['field'],
+                        'operator' => $rule['operator'],
+                        'value'    => $rule['value'],
+                        'type'     => $rule['type'] ?? 'text',
+                    ];
+                }
+        
+                // Use logic_type from data or fallback to 'and'
+                $logic_type = $content_array['conditional_logic']['logic_type'] ?? 'and';
+        
+                $conditional_rules[$target_field] = [
+                    'status' => true,
+                    'logic_type' => $logic_type,
+                    'rules'  => $rules,
+                ];
+            }
+        }
+    
+
+       // error_log(print_r(['conditional_rules' => $conditional_rules],true),3,'/var/www/html/antony.log');
+        // Only enqueue if rules exist
+        if (!empty($conditional_rules)) {
+            wp_enqueue_script($handle, $src, $deps, $ver, $in_footer);
+            wp_localize_script($handle, 'toolsEngineLogic', [
+                'rules' => $conditional_rules
+            ]);
+        }
     }
 }

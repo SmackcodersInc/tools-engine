@@ -85,9 +85,10 @@ class SmackFieldText  implements FieldRendererInterface
 			return $text_field_array;
 		}
 		// 🔸 Render the field placeholder container with data attributes
-	?>
+?>
 		<div
 			id="<?php echo esc_attr($text_id); ?>"
+			class="<?php echo esc_attr($smack_field_name); ?>"
 			data-params="<?php echo htmlspecialchars(json_encode($text_field_array), ENT_QUOTES, 'UTF-8'); ?>">
 		</div>
 <?php

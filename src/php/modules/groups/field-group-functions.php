@@ -370,6 +370,8 @@ class FieldGroup
 		// Handle fields
 		if (!empty(wp_kses_post($_POST['ultimate_smack_fields']))) {
 			$field = json_decode(stripslashes(wp_kses_post($_POST['ultimate_smack_fields'])), true);
+			$field = self::$instance->inject_conditional_logic_types($field);
+
 			if (!empty($field)) {
 				$grp = self::$instance->updateFieldGroup($fieldGroup, $url, $id);
 				$Id = $grp['ID'];
@@ -417,7 +419,7 @@ class FieldGroup
 							if (isset($grp_field['label']) && strpos($grp_field['label'], 'All fields from') !== false) {
 								$group_name = self::$instance->extractGroupName($grp_field['label']);
 								if ($group_name) {
-									$group_fields = self::$instance->getFieldsFromGroup($group_name, $field,$key);
+									$group_fields = self::$instance->getFieldsFromGroup($group_name, $field, $key);
 									// Insert group fields after current field
 									array_splice($newField['fields'], $i + 1, 0, $group_fields);
 									// Remove the "All fields from..." item itself
@@ -484,11 +486,11 @@ class FieldGroup
 		echo wp_json_encode($result);
 		wp_die();
 	}
-	public static function getFieldsFromGroup($group_name, $field ,$key)
+	public static function getFieldsFromGroup($group_name, $field, $key)
 	{
 		global $wpdb;
 		$Id = $wpdb->get_var($wpdb->prepare("SELECT ID FROM {$wpdb->prefix}posts WHERE post_title = %s AND post_status != %s AND post_type = %s", $group_name, 'trash', 'tools-engine'));
-		if(!empty($Id)){
+		if (!empty($Id)) {
 			$fieldGroup = self::$instance->getFieldGroup($Id);
 			$fields = self::$fieldInst->getFields($fieldGroup);
 			$output = [];
@@ -514,6 +516,43 @@ class FieldGroup
 		preg_match('/All fields from (.+?) field group/', $label, $matches);
 		return $matches[1] ?? null;
 	}
+	public static function inject_conditional_logic_types($fields)
+	{
+		// Step 1: Create a map of field names to their types
+		$field_type_map = [];
+
+		foreach ($fields as $group) {
+			foreach ($group as $field_key => $field_items) {
+				$flattened = [];
+				foreach ($field_items as $item) {
+					$flattened = array_merge($flattened, $item);
+				}
+
+				if (!empty($flattened['name']) && !empty($flattened['type'])) {
+					$field_type_map[$flattened['name']] = $flattened['type'];
+				}
+			}
+		}
+
+		// Step 2: Inject `type` into each conditional_logic rule
+		foreach ($fields as &$group) {
+			foreach ($group as &$field_items) {
+				foreach ($field_items as &$item) {
+					if (!empty($item['conditional_logic']['rules'])) {
+						foreach ($item['conditional_logic']['rules'] as &$rule) {
+							$target_field = $rule['field'] ?? '';
+							if (isset($field_type_map[$target_field])) {
+								$rule['type'] = $field_type_map[$target_field];
+							}
+						}
+					}
+				}
+			}
+		}
+
+		return $fields;
+	}
+
 
 	public static function updateFieldGroup($field_group, $url, $id)
 	{
