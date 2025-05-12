@@ -451,7 +451,8 @@ class Admin
         ]);
     }
 
-    function enqueue_conditional_fields_js() {
+    function enqueue_conditional_fields_js()
+    {
         global $wpdb;
         $handle     = 'toolsengine-conditional-fields';
         $src        = TOOLS_ENGINE_URL . 'assets/js/conditional-fields.js';
@@ -459,21 +460,31 @@ class Admin
         $ver        = '1.0.0';
         $in_footer  = true;
 
-        $postContent = $wpdb->get_results("SELECT post_content , post_name FROM {$wpdb->prefix}posts WHERE (post_type = 'smack-field') AND post_title <> 'Auto Draft' AND post_status != 'trash'",ARRAY_A);
+        $postContent = $wpdb->get_results("SELECT post_content , post_name FROM {$wpdb->prefix}posts WHERE (post_type = 'smack-field') AND post_title <> 'Auto Draft' AND post_status != 'trash'", ARRAY_A);
 
         $content_array = array();
+        $conditional_rules = [];
+
         $conditional_rules = [];
 
         foreach ($postContent as $post) {
             $content_array = unserialize($post['post_content']);
           //  error_log(print_r(['content_array' => $content_array], true), 3, '/var/www/html/antony.log');
         
-            if (!empty($content_array['conditional_logic']['status']) && !empty($content_array['conditional_logic']['rules'])) {
-                $target_field = $post['post_name']; // The field this condition applies to
+            // Ensure conditional_logic is a valid non-empty array with rules
+            if (
+                isset($content_array['conditional_logic']) &&
+                is_array($content_array['conditional_logic']) &&
+                isset($content_array['conditional_logic']['status']) &&
+                isset($content_array['conditional_logic']['rules']) &&
+                is_array($content_array['conditional_logic']['rules']) &&
+                count($content_array['conditional_logic']['rules']) > 0
+            ) {
+                $target_field = $post['post_name']; // This is the field the condition applies to
         
-                $rules = [];
+                $rules_group = [];
                 foreach ($content_array['conditional_logic']['rules'] as $rule) {
-                    $rules[] = [
+                    $rules_group[] = [
                         'field'    => $rule['field'],
                         'operator' => $rule['operator'],
                         'value'    => $rule['value'],
@@ -481,19 +492,76 @@ class Admin
                     ];
                 }
         
-                // Use logic_type from data or fallback to 'and'
-                $logic_type = $content_array['conditional_logic']['logic_type'] ?? 'and';
-        
+                // Wrap the group in another array to match expected format
                 $conditional_rules[$target_field] = [
-                    'status' => true,
-                    'logic_type' => $logic_type,
-                    'rules'  => $rules,
+                    'status'     => true,
+                    'logic_type' => $content_array['conditional_logic']['logic_type'] ?? 'and',
+                    'rules'      => [
+                        ['rules' => $rules_group]
+                    ],
                 ];
             }
         }
-    
+        
 
-       // error_log(print_r(['conditional_rules' => $conditional_rules],true),3,'/var/www/html/antony.log');
+
+        // $conditional_rules = array(
+        //     'first_name' => array(
+        //         'status' => 1,
+        //         'logic_type' => 'and',
+        //         'rules' => array(
+        //             array(
+        //                 'rules' => array(
+        //                     array(
+        //                         'field'    => 'country',
+        //                         'operator' => '==',
+        //                         'value'    => 'ind',
+        //                         'type'     => 'checkbox',
+        //                     ),
+        //                 ),
+        //             ),
+        //             array(
+        //                 'rules' => array(
+        //                     array(
+        //                         'field'    => 'country',
+        //                         'operator' => '==',
+        //                         'value'    => 'uk',
+        //                         'type'     => 'checkbox',
+        //                     ),
+        //                 ),
+        //             ),
+        //         ),
+        //     ),
+        // );
+
+        // $conditional_rules = [
+        //     'first_name' => [
+        //         'status' => 1,
+        //         'logic_type' => 'and',
+        //         'rules' => [
+        //             [
+        //                 'rules' => [
+        //                     ['field' => 'pin_number', 'operator' => '>', 'value' => 10, 'type' => 'number']
+        //                 ]
+        //             ]
+        //         ]
+        //     ],
+        //     'last_name' => [
+        //         'status' => 1,
+        //         'logic_type' => 'and',
+        //         'rules' => [
+        //             [
+        //                 'rules' => [
+        //                     ['field' => 'code', 'operator' => '>', 'value' => 10, 'type' => 'number']
+        //                 ]
+        //             ]
+        //         ]
+        //     ]
+        // ];
+
+
+
+        //error_log(print_r(['conditional_rules' => $conditional_rules], true), 3, '/var/www/html/antony.log');
         // Only enqueue if rules exist
         if (!empty($conditional_rules)) {
             wp_enqueue_script($handle, $src, $deps, $ver, $in_footer);
@@ -503,3 +571,21 @@ class Admin
         }
     }
 }
+
+
+// $conditional_rules = [
+//     'first_name' => [
+//         'status' => 1,
+//         'logic_type' => 'and',
+//         'rules' => [
+//             ['field' => 'pin_number', 'operator' => '>', 'value' => 10, 'type' => 'number']
+//         ]
+//     ],
+//     'last_name' => [
+//         'status' => 1,
+//         'logic_type' => 'and',
+//         'rules' => [
+//             ['field' => 'code', 'operator' => '>', 'value' => 10, 'type' => 'number']
+//         ]
+//     ]
+// ];

@@ -148,6 +148,7 @@ class SmackFieldRadioButton implements FieldRendererInterface
 	?>
 		<div
 			id="<?php echo esc_attr($radiobutton_id); ?>"
+			class="<?php echo esc_attr($smack_field_name); ?>"
 			data-params="<?php echo htmlspecialchars(json_encode($radio_field_array), ENT_QUOTES, 'UTF-8'); ?>">
 		</div>
 <?php

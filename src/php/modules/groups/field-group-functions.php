@@ -370,6 +370,67 @@ class FieldGroup
 		// Handle fields
 		if (!empty(wp_kses_post($_POST['ultimate_smack_fields']))) {
 			$field = json_decode(stripslashes(wp_kses_post($_POST['ultimate_smack_fields'])), true);
+			// $field = [
+			// 	[
+			// 		"ZKqqn" => [
+			// 			["ID" => 0],
+			// 			["field_index" => "textfield-Qhv5T"],
+			// 			["flagclone" => ""],
+			// 			["cloneIndex" => 0],
+			// 			["field_name" => "textfield"],
+			// 			["label" => "first_name"],
+			// 			["name" => "first_name"],
+			// 			["type" => "textfield"],
+			// 			["instructions" => ""],
+			// 			["required" => ""],
+			// 			["default_value" => ""],
+			// 			["placeholder" => ""],
+			// 			["prepend" => ""],
+			// 			["append" => ""],
+			// 			["maxlength" => ""],
+			// 			['conditional_logic' => [
+			// 				'status' => 1,
+			// 				'rules' => [
+			// 					['field' => 'gender', 'operator' => '==', 'value' => 'female']
+			// 				],
+			// 				'logic_type' => 'and'
+			// 			]]
+			// 		]
+			// 	],
+			// 	[
+			// 		"Eczjl" => [
+			// 			["ID" => 1],
+			// 			["field_index" => "radiobutton-SiSzB"],
+			// 			["field_name" => "radiobutton"],
+			// 			["flagclone" => ""],
+			// 			["cloneIndex" => 0],
+			// 			["label" => "gender"],
+			// 			["name" => "gender"],
+			// 			["type" => "radiobutton"],
+			// 			["instructions" => ""],
+			// 			["required" => ""],
+			// 			["choices" => "male<br />female"],
+			// 			["allow_null" => ""],
+			// 			["other" => ""],
+			// 			["default_value" => ""],
+			// 			[
+			// 				"layout" => [
+			// 					["vertical" => 1],
+			// 					["horizontal" => ""]
+			// 				]
+			// 			],
+			// 			[
+			// 				"return_format" => [
+			// 					["return_value" => 1],
+			// 					["return_label" => ""],
+			// 					["return_both" => ""]
+			// 				]
+			// 			]
+			// 		]
+			// 	]
+			// ];
+
+			//error_log(print_r(['field' => $field], true), 3, '/var/www/html/antony.log');
 			$field = self::$instance->inject_conditional_logic_types($field);
 
 			if (!empty($field)) {

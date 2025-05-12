@@ -13,13 +13,15 @@ document.addEventListener('DOMContentLoaded', () => {
         const operator = rule.operator;
         const expectedVal = rule.value;
         const type = rule.type || 'text';
-
         let values = [];
 
         if (type === 'checkbox') {
             inputs.forEach(input => {
                 if (input.checked) values.push(input.value.trim());
             });
+        } else if (type === 'radio') {
+            const selected = Array.from(inputs).find(input => input.checked);
+            if (selected) values = [selected.value.trim()];
         } else if (inputs[0].tagName === 'SELECT' && inputs[0].multiple) {
             Array.from(inputs[0].selectedOptions).forEach(opt => {
                 values.push(opt.value.trim());
@@ -42,13 +44,25 @@ document.addEventListener('DOMContentLoaded', () => {
                 }
                 break;
             }
-
             default: {
+                const parsedValues = values.flatMap(val => {
+                    try {
+                        const parsed = JSON.parse(val);
+                        return Array.isArray(parsed) ? parsed : [parsed];
+                    } catch (e) {
+                        return [val];
+                    }
+                });
+
                 switch (operator) {
-                    case 'has_value': return values.some(v => v !== '');
-                    case 'no_value': return values.every(v => v === '');
-                    case '==': return values.includes(expectedVal);
-                    case '!=': return !values.includes(expectedVal);
+                    case 'has_value': return parsedValues.some(v => v !== '');
+                    case 'no_value': return parsedValues.every(v => v === '');
+                    case '==': return parsedValues.some(v => {
+                        return typeof v === 'object' ? v.value === expectedVal : v === expectedVal;
+                    });
+                    case '!=': return parsedValues.every(v => {
+                        return typeof v === 'object' ? v.value !== expectedVal : v !== expectedVal;
+                    });
                 }
             }
         }
@@ -56,14 +70,27 @@ document.addEventListener('DOMContentLoaded', () => {
         return false;
     };
 
+    const evaluateConditionGroups = (condition) => {
+        if (!condition.status || !Array.isArray(condition.rules)) return false;
+
+        const logic = condition.logic_type || 'and';
+        const groupResults = condition.rules.map(group => {
+            if (Array.isArray(group.rules)) {
+                const ruleResults = group.rules.map(evaluateRule);
+                return ruleResults.every(Boolean);
+            }
+            return false;
+        });
+
+        return logic === 'and'
+            ? groupResults.every(Boolean)
+            : groupResults.some(Boolean);
+    };
+
     const evaluateAllConditions = () => {
+        console.log('evaluateAllConditions called');
         Object.entries(rules).forEach(([targetField, condition]) => {
-            if (!condition.status || !Array.isArray(condition.rules)) return;
-
-            const logic = condition.logic_type || 'and';
-            const results = condition.rules.map(evaluateRule);
-            const isVisible = logic === 'and' ? results.every(Boolean) : results.some(Boolean);
-
+            const isVisible = evaluateConditionGroups(condition);
             const targetWrapper = document.querySelector(`.wp-smack-${targetField}`);
             if (targetWrapper) {
                 targetWrapper.style.display = isVisible ? 'block' : 'none';
@@ -71,11 +98,30 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     };
 
+    const observeHiddenInput = (input) => {
+        let lastVal = input.value;
+        const observer = new MutationObserver(() => {
+            if (input.value !== lastVal) {
+                lastVal = input.value;
+                evaluateAllConditions();
+            }
+        });
+
+        observer.observe(input, {
+            attributes: true,
+            attributeFilter: ['value']
+        });
+    };
+
     const attachListeners = () => {
         const fieldsToWatch = new Set();
 
         Object.values(rules).forEach(condition => {
-            condition.rules.forEach(rule => fieldsToWatch.add(rule.field));
+            condition.rules.forEach(group => {
+                if (Array.isArray(group.rules)) {
+                    group.rules.forEach(rule => fieldsToWatch.add(rule.field));
+                }
+            });
         });
 
         fieldsToWatch.forEach(field => {
@@ -83,9 +129,14 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!wrapper) return;
 
             const inputs = wrapper.querySelectorAll('input, select, textarea');
+
             inputs.forEach(input => {
                 input.addEventListener('change', evaluateAllConditions);
-                input.addEventListener('keyup', evaluateAllConditions);
+                input.addEventListener('input', evaluateAllConditions);
+
+                if (input.type === 'hidden' && input.value.includes('label') && input.name.includes(field)) {
+                    observeHiddenInput(input); // For React Select
+                }
             });
         });
     };

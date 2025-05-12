@@ -301,6 +301,7 @@ class SmackFieldSelect implements FieldRendererInterface
 	?>
 		<div
 			id="<?php echo esc_attr($select_id); ?>"
+			class="<?php echo esc_attr($smack_field_name); ?>"
 			data-params="<?php echo htmlspecialchars(json_encode($select_field_array), ENT_QUOTES, 'UTF-8'); ?>">
 		</div>
 <?php
