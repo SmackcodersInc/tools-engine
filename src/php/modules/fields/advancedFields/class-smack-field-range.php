@@ -74,9 +74,9 @@ class SmackFieldRange implements FieldRendererInterface
 	public function render($field, $smack_field_name, $smack_field_label, $smack_field_value, $page_type, $source, $options)
 	{
 		global $wpdb;
-	
+
 		$range_id = "tools-engine-" . ($field['field_index'] ?? uniqid());
-	
+
 		$range_field_array = array(
 			'field_name' => $smack_field_name,
 			'field_label' => $smack_field_label,
@@ -93,16 +93,16 @@ class SmackFieldRange implements FieldRendererInterface
 			'field_stepsize' => $options['step_size'] ?? '',
 			'field_pagetype' => $page_type,
 		);
-	
+
 		if ($source === 'via_group') {
 			return $range_field_array;
 		}
-		?>
+	?>
 		<div
 			id="<?php echo esc_attr($range_id); ?>"
+			class="<?php echo esc_attr($smack_field_name); ?>"
 			data-params="<?php echo htmlspecialchars(json_encode($range_field_array), ENT_QUOTES, 'UTF-8'); ?>">
 		</div>
-		<?php
+<?php
 	}
-	
 }

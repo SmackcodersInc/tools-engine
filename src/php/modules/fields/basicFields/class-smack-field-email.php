@@ -203,6 +203,7 @@ class SmackFieldEmail implements FieldRendererInterface
 	?>
 		<div
 			id="<?php echo esc_attr($email_id); ?>"
+			class="<?php echo esc_attr($smack_field_name); ?>"
 			data-params="<?php echo htmlspecialchars(json_encode($email_field_array), ENT_QUOTES, 'UTF-8'); ?>">
 		</div>
 <?php

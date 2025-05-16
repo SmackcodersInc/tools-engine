@@ -114,6 +114,7 @@ class SmackFieldLink implements FieldRendererInterface
 	?>
 		<div
 			id="<?php echo esc_attr($link_id); ?>"
+			class="<?php echo esc_attr($smack_field_name); ?>"
 			data-name="<?php echo esc_attr($smack_field_name); ?>"
 			data-label="<?php echo esc_attr($smack_field_label); ?>"
 			data-value="<?php echo htmlspecialchars(json_encode($smack_field_value), ENT_QUOTES, 'UTF-8'); ?>"

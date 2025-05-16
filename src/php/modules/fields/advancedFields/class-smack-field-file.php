@@ -131,10 +131,10 @@ class SmackFieldFile implements FieldRendererInterface
 	public function render($field, $smack_field_name, $smack_field_label, $smack_field_value, $page_type, $source, $options)
 	{
 		global $wpdb;
-	
+
 		// Get instructions from the field configuration
 		$smack_field_instructions = isset($field['instructions']) ? $field['instructions'] : '';
-	
+
 		// Initialize variables
 		$get_file_guid = '';
 		$get_file_name = '';
@@ -143,12 +143,12 @@ class SmackFieldFile implements FieldRendererInterface
 		$get_file_path = '';
 		$get_filesize_kb = '';
 		$get_file_size = [];
-	
+
 		// Handle allowed file types
 		if (!empty($field['allowed_file_types'])) {
 			$file_types = array_column($field['allowed_file_types'], 'value');
 		}
-	
+
 		// If there's an existing value in the field, retrieve file information
 		if (!empty($smack_field_value)) {
 			if (is_array($smack_field_value)) {
@@ -159,14 +159,14 @@ class SmackFieldFile implements FieldRendererInterface
 				$get_file_path = [];
 				$get_file_size = [];
 				$get_filesize_kb = [];
-	
+
 				foreach ($smack_field_value as $repkey => $id) {
 					if (is_numeric($id)) {
 						// Get file URL and other info from the post ID
 						$get_file_guid[$repkey] = $wpdb->get_var($wpdb->prepare("SELECT guid FROM {$wpdb->prefix}posts WHERE ID = %d", $id));
 						$get_file_title[$repkey] = $wpdb->get_var($wpdb->prepare("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = %d", $id));
 						$get_file_path[$repkey] = get_attached_file($id);
-	
+
 						if (file_exists($get_file_path[$repkey])) {
 							$get_file_size[$repkey] = filesize($get_file_path[$repkey]);
 							$get_filesize_kb[$repkey] = round($get_file_size[$repkey] / 1024) . ' KB';
@@ -180,7 +180,7 @@ class SmackFieldFile implements FieldRendererInterface
 				$get_file_guid = $wpdb->get_var($wpdb->prepare("SELECT guid FROM {$wpdb->prefix}posts WHERE ID = %d", $id));
 				$get_file_title = $wpdb->get_var($wpdb->prepare("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = %d", $id));
 				$get_file_path = get_attached_file($id);
-	
+
 				if (file_exists($get_file_path)) {
 					$get_file_size = filesize($get_file_path);
 					$get_filesize_kb = round($get_file_size / 1024) . ' KB';
@@ -188,25 +188,25 @@ class SmackFieldFile implements FieldRendererInterface
 				}
 			}
 		}
-	
+
 		// HTML element ID for the field
 		$file_id = "tools-engine-" . $field['field_index'];
-	
+
 		// Restrict files based on file size (min and max check)
 		$file_sizes = [];
 		$required_minimum_size = isset($field['minimum']) ? (int) $field['minimum'] : null;
 		$required_maximum_size = isset($field['maximum']) ? (int) $field['maximum'] : null;
-	
+
 		if ($required_minimum_size !== null || $required_maximum_size !== null) {
 			$get_all_file_ids = $wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_type = 'attachment' AND post_status != 'trash'", ARRAY_A);
-	
+
 			foreach ($get_all_file_ids as $file_ids) {
 				$fileId = (int) $file_ids['ID'];
 				$get_filePath = get_attached_file($fileId);
-	
+
 				if (file_exists($get_filePath)) {
 					$get_fileSize = round(filesize($get_filePath) / 1024); // size in KB
-	
+
 					if (
 						($required_minimum_size !== null && $get_fileSize < $required_minimum_size) ||
 						($required_maximum_size !== null && $get_fileSize > $required_maximum_size)
@@ -216,10 +216,10 @@ class SmackFieldFile implements FieldRendererInterface
 				}
 			}
 		}
-	
+
 		// Determine if field is required but empty
 		$required_message = ($field['required'] === true && empty($smack_field_value));
-	
+
 		// Prepare data array for rendering or return
 		$file_field_array = array(
 			'field_name' => $smack_field_name,
@@ -236,19 +236,19 @@ class SmackFieldFile implements FieldRendererInterface
 			'field_pagetype' => $page_type,
 			'file_sizes' => $file_sizes // IDs of files that don't match the size requirement
 		);
-	
+
 		// Return early if the field is rendered via group layout
 		if ($source === 'via_group') {
 			return $file_field_array;
 		}
-		?>
-	
+	?>
+
 		<!-- Render the field as a hidden div with parameters encoded in a data attribute -->
 		<div
 			id="<?php echo esc_attr($file_id); ?>"
+			class="<?php echo esc_attr($smack_field_name); ?>"
 			data-params="<?php echo htmlspecialchars(json_encode($file_field_array), ENT_QUOTES, 'UTF-8'); ?>">
 		</div>
-	<?php
+<?php
 	}
-	
 }

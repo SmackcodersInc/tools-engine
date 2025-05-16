@@ -372,65 +372,68 @@ class FieldGroup
 			$field = json_decode(stripslashes(wp_kses_post($_POST['ultimate_smack_fields'])), true);
 			// $field = [
 			// 	[
-			// 		"ZKqqn" => [
-			// 			["ID" => 0],
-			// 			["field_index" => "textfield-Qhv5T"],
-			// 			["flagclone" => ""],
-			// 			["cloneIndex" => 0],
-			// 			["field_name" => "textfield"],
-			// 			["label" => "first_name"],
-			// 			["name" => "first_name"],
-			// 			["type" => "textfield"],
-			// 			["instructions" => ""],
-			// 			["required" => ""],
-			// 			["default_value" => ""],
-			// 			["placeholder" => ""],
-			// 			["prepend" => ""],
-			// 			["append" => ""],
-			// 			["maxlength" => ""],
+			// 		'N4bXt' => [
+			// 			['ID' => 736],
+			// 			['field_index' => 'textfield-QqTof'],
+			// 			['flagclone' => ''],
+			// 			['cloneIndex' => 0],
+			// 			['field_name' => 'textfield'],
+			// 			['label' => 'first name'],
+			// 			['name' => 'first_name'],
+			// 			['type' => 'textfield'],
+			// 			['instructions' => ''],
+			// 			['required' => ''],
+			// 			['default_value' => ''],
+			// 			['placeholder' => ''],
+			// 			['prepend' => ''],
+			// 			['append' => ''],
+			// 			['maxlength' => ''],
 			// 			['conditional_logic' => [
 			// 				'status' => 1,
 			// 				'rules' => [
-			// 					['field' => 'gender', 'operator' => '==', 'value' => 'female']
+			// 					['field' => 'tax', 'operator' => '>', 'value' => 2]
 			// 				],
 			// 				'logic_type' => 'and'
 			// 			]]
 			// 		]
 			// 	],
 			// 	[
-			// 		"Eczjl" => [
-			// 			["ID" => 1],
-			// 			["field_index" => "radiobutton-SiSzB"],
-			// 			["field_name" => "radiobutton"],
-			// 			["flagclone" => ""],
-			// 			["cloneIndex" => 0],
-			// 			["label" => "gender"],
-			// 			["name" => "gender"],
-			// 			["type" => "radiobutton"],
-			// 			["instructions" => ""],
-			// 			["required" => ""],
-			// 			["choices" => "male<br />female"],
-			// 			["allow_null" => ""],
-			// 			["other" => ""],
-			// 			["default_value" => ""],
-			// 			[
-			// 				"layout" => [
-			// 					["vertical" => 1],
-			// 					["horizontal" => ""]
-			// 				]
-			// 			],
-			// 			[
-			// 				"return_format" => [
-			// 					["return_value" => 1],
-			// 					["return_label" => ""],
-			// 					["return_both" => ""]
-			// 				]
-			// 			]
+			// 		'EJj2a' => [
+			// 			['ID' => 1],
+			// 			['field_index' => 'taxonomy-erShM'],
+			// 			['flagclone' => ''],
+			// 			['cloneIndex' => 0],
+			// 			['field_name' => 'taxonomy'],
+			// 			['label' => 'tax'],
+			// 			['name' => 'tax'],
+			// 			['type' => 'taxonomy'],
+			// 			['instructions' => ''],
+			// 			['required' => ''],
+			// 			['taxonomy' => [
+			// 				'label' => 'category',
+			// 				'value' => 'category'
+			// 			]],
+			// 			['appearance' => [
+			// 				'label' => 'Checkbox',
+			// 				'value' => 'Checkbox'
+			// 			]],
+			// 			['create_terms' => ''],
+			// 			['return_value' => [
+			// 				['termobject' => 1],
+			// 				['termid' => '']
+			// 			]]
 			// 		]
 			// 	]
 			// ];
 
 			//error_log(print_r(['field' => $field], true), 3, '/var/www/html/antony.log');
+			// ['conditional_logic' => [
+			// 	'status' => 1,
+			// 	'rules' => [
+			// 		['field' => 'date', 'operator' => 'has_value', 'value' => true]
+			// 	],
+			// 	'logic_type' => 'and'
+			// ]]
 			$field = self::$instance->inject_conditional_logic_types($field);
 
 			if (!empty($field)) {

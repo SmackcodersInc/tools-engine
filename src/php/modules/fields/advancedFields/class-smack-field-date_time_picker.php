@@ -218,7 +218,6 @@ class SmackFieldDateTime implements FieldRendererInterface
 	public function render($field, $smack_field_name, $smack_field_label, $smack_field_value, $page_type, $source, $options)
 	{
 		global $wpdb;
-
 		// Get field instructions
 		$smack_field_instructions = $field['instructions'] ?? '';
 
@@ -328,6 +327,7 @@ class SmackFieldDateTime implements FieldRendererInterface
 			$datetimepicker_id = "tools-engine-datetimepicker-" . $index[0];
 		?>
 			<div id="<?php echo esc_attr($datetimepicker_id) ?>"
+			class="<?php echo esc_attr($smack_field_name); ?>"
 				data-params="<?php echo htmlspecialchars(json_encode($datetime_field_array), ENT_QUOTES, 'UTF-8'); ?>">
 			</div>
 		<?php
@@ -344,6 +344,7 @@ class SmackFieldDateTime implements FieldRendererInterface
 			$datepicker_id = "tools-engine-datepicker-" . $index[0];
 		?>
 			<div id="<?php echo esc_attr($datepicker_id) ?>"
+				class="<?php echo esc_attr($smack_field_name); ?>"
 				data-params="<?php echo htmlspecialchars(json_encode($date_field_array), ENT_QUOTES, 'UTF-8'); ?>">
 			</div>
 		<?php
@@ -363,8 +364,11 @@ class SmackFieldDateTime implements FieldRendererInterface
 			}
 
 			$timepicker_id = "tools-engine-timepicker-" . $index[0];
+
 		?>
+
 			<div id="<?php echo esc_attr($timepicker_id) ?>"
+				class="<?php echo esc_attr($smack_field_name); ?>"
 				data-params="<?php echo htmlspecialchars(json_encode($time_field_array), ENT_QUOTES, 'UTF-8'); ?>">
 			</div>
 <?php

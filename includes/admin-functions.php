@@ -469,8 +469,8 @@ class Admin
 
         foreach ($postContent as $post) {
             $content_array = unserialize($post['post_content']);
-          //  error_log(print_r(['content_array' => $content_array], true), 3, '/var/www/html/antony.log');
-        
+            // error_log(print_r(['content_array' => $content_array], true), 3, '/var/www/html/antony.log');
+
             // Ensure conditional_logic is a valid non-empty array with rules
             if (
                 isset($content_array['conditional_logic']) &&
@@ -481,7 +481,7 @@ class Admin
                 count($content_array['conditional_logic']['rules']) > 0
             ) {
                 $target_field = $post['post_name']; // This is the field the condition applies to
-        
+
                 $rules_group = [];
                 foreach ($content_array['conditional_logic']['rules'] as $rule) {
                     $rules_group[] = [
@@ -491,7 +491,7 @@ class Admin
                         'type'     => $rule['type'] ?? 'text',
                     ];
                 }
-        
+
                 // Wrap the group in another array to match expected format
                 $conditional_rules[$target_field] = [
                     'status'     => true,
@@ -502,7 +502,7 @@ class Admin
                 ];
             }
         }
-        
+
 
 
         // $conditional_rules = array(
@@ -561,7 +561,7 @@ class Admin
 
 
 
-        //error_log(print_r(['conditional_rules' => $conditional_rules], true), 3, '/var/www/html/antony.log');
+        // error_log(print_r(['conditional_rules' => $conditional_rules], true), 3, '/var/www/html/antony.log');
         // Only enqueue if rules exist
         if (!empty($conditional_rules)) {
             wp_enqueue_script($handle, $src, $deps, $ver, $in_footer);

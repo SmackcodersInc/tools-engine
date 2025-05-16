@@ -59,6 +59,7 @@ class SmackFieldMessage implements FieldRendererInterface
 ?>
 		<div
 			id="<?php echo esc_attr($message_id); ?>"
+			class="<?php echo esc_attr($smack_field_name); ?>"
 			data-params="<?php echo esc_attr(json_encode($message_data)); ?>">
 		</div>
 <?php

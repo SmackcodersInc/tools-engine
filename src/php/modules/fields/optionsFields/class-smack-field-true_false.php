@@ -89,7 +89,7 @@ class SmackFieldTrueFalse implements FieldRendererInterface
 	<?php
 	}
 
-	public function render($field, $smack_field_name, $smack_field_label, $smack_field_value, $page_type, $source,$options)
+	public function render($field, $smack_field_name, $smack_field_label, $smack_field_value, $page_type, $source, $options)
 	{
 		// Retrieve instructions and message from the field definition
 		$smack_field_instructions = $field['instructions'];
@@ -141,6 +141,7 @@ class SmackFieldTrueFalse implements FieldRendererInterface
 	?>
 		<div
 			id="<?php echo esc_attr($truefalse_id); ?>"
+			class="<?php echo esc_attr($smack_field_name); ?>"
 			data-params="<?php echo htmlspecialchars(json_encode($truefalse_field_array), ENT_QUOTES, 'UTF-8'); ?>">
 		</div>
 <?php
