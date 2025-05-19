@@ -372,8 +372,50 @@ class FieldGroup
 			$field = json_decode(stripslashes(wp_kses_post($_POST['ultimate_smack_fields'])), true);
 			// $field = [
 			// 	[
-			// 		'N4bXt' => [
-			// 			['ID' => 736],
+			// 		'uJaHS' => [
+			// 			['ID' => 0],
+			// 			['field_index' => 'number-oKMZt'],
+			// 			['flagclone' => ''],
+			// 			['cloneIndex' => 0],
+			// 			['field_name' => 'pin_number'],
+			// 			['label' => 'pin_number'],
+			// 			['name' => 'pin_number'],
+			// 			['type' => 'number'],
+			// 			['instructions' => ''],
+			// 			['required' => ''],
+			// 			['default_value' => ''],
+			// 			['placeholder' => ''],
+			// 			['prepend' => ''],
+			// 			['append' => ''],
+			// 			['minimum_value' => ''],
+			// 			['maximum_value' => ''],
+			// 			['step_size' => ''],
+			// 		]
+			// 	],
+			// 	[
+			// 		'uJaHS' => [
+			// 			['ID' => 0],
+			// 			['field_index' => 'number-oJMZt'],
+			// 			['flagclone' => ''],
+			// 			['cloneIndex' => 0],
+			// 			['field_name' => 'code'],
+			// 			['label' => 'code'],
+			// 			['name' => 'code'],
+			// 			['type' => 'number'],
+			// 			['instructions' => ''],
+			// 			['required' => ''],
+			// 			['default_value' => ''],
+			// 			['placeholder' => ''],
+			// 			['prepend' => ''],
+			// 			['append' => ''],
+			// 			['minimum_value' => ''],
+			// 			['maximum_value' => ''],
+			// 			['step_size' => ''],
+			// 		]
+			// 	],
+			// 	[
+			// 		'x4hTf' => [
+			// 			['ID' => 1],
 			// 			['field_index' => 'textfield-QqTof'],
 			// 			['flagclone' => ''],
 			// 			['cloneIndex' => 0],
@@ -391,10 +433,64 @@ class FieldGroup
 			// 			['conditional_logic' => [
 			// 				'status' => 1,
 			// 				'rules' => [
-			// 					['field' => 'tax', 'operator' => '>', 'value' => 2]
+			// 					['field' => 'pin_number', 'operator' => '>', 'value' => '10']
 			// 				],
 			// 				'logic_type' => 'and'
 			// 			]]
+			// 		]
+			// 	],
+			// 	[
+			// 		'x4hTf' => [
+			// 			['ID' => 1],
+			// 			['field_index' => 'textfield-QqTif'],
+			// 			['flagclone' => ''],
+			// 			['cloneIndex' => 0],
+			// 			['field_name' => 'textfield'],
+			// 			['label' => 'last_name'],
+			// 			['name' => 'last_name'],
+			// 			['type' => 'textfield'],
+			// 			['instructions' => ''],
+			// 			['required' => ''],
+			// 			['default_value' => ''],
+			// 			['placeholder' => ''],
+			// 			['prepend' => ''],
+			// 			['append' => ''],
+			// 			['maxlength' => ''],
+			// 			['conditional_logic' => [
+			// 				'status' => 1,
+			// 				'rules' => [
+			// 					['field' => 'code', 'operator' => '>', 'value' => '10']
+			// 				],
+			// 				'logic_type' => 'and'
+			// 			]]
+			// 		]
+			// 	]
+			// ];
+			// $field = [
+			// 	[
+			// 		'N4bXt' => [
+			// 			['ID' => 736],
+			// 			['field_index' => 'textfield-QqTof'],
+			// 			['flagclone' => ''],
+			// 			['cloneIndex' => 0],
+			// 			['field_name' => 'textfield'],
+			// 			['label' => 'first name'],
+			// 			['name' => 'first_name'],
+			// 			['type' => 'textfield'],
+			// 			['instructions' => ''],
+			// 			['required' => ''],
+			// 			['default_value' => ''],
+			// 			['placeholder' => ''],
+			// 			['prepend' => ''],
+			// 			['append' => ''],
+			// 			['maxlength' => ''],
+						// ['conditional_logic' => [
+						// 	'status' => 1,
+						// 	'rules' => [
+						// 		['field' => 'tax', 'operator' => '>', 'value' => 2]
+						// 	],
+						// 	'logic_type' => 'and'
+						// ]]
 			// 		]
 			// 	],
 			// 	[
@@ -425,15 +521,6 @@ class FieldGroup
 			// 		]
 			// 	]
 			// ];
-
-			//error_log(print_r(['field' => $field], true), 3, '/var/www/html/antony.log');
-			// ['conditional_logic' => [
-			// 	'status' => 1,
-			// 	'rules' => [
-			// 		['field' => 'date', 'operator' => 'has_value', 'value' => true]
-			// 	],
-			// 	'logic_type' => 'and'
-			// ]]
 			$field = self::$instance->inject_conditional_logic_types($field);
 
 			if (!empty($field)) {

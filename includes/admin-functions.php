@@ -469,7 +469,6 @@ class Admin
 
         foreach ($postContent as $post) {
             $content_array = unserialize($post['post_content']);
-            // error_log(print_r(['content_array' => $content_array], true), 3, '/var/www/html/antony.log');
 
             // Ensure conditional_logic is a valid non-empty array with rules
             if (
@@ -502,66 +501,6 @@ class Admin
                 ];
             }
         }
-
-
-
-        // $conditional_rules = array(
-        //     'first_name' => array(
-        //         'status' => 1,
-        //         'logic_type' => 'and',
-        //         'rules' => array(
-        //             array(
-        //                 'rules' => array(
-        //                     array(
-        //                         'field'    => 'country',
-        //                         'operator' => '==',
-        //                         'value'    => 'ind',
-        //                         'type'     => 'checkbox',
-        //                     ),
-        //                 ),
-        //             ),
-        //             array(
-        //                 'rules' => array(
-        //                     array(
-        //                         'field'    => 'country',
-        //                         'operator' => '==',
-        //                         'value'    => 'uk',
-        //                         'type'     => 'checkbox',
-        //                     ),
-        //                 ),
-        //             ),
-        //         ),
-        //     ),
-        // );
-
-        // $conditional_rules = [
-        //     'first_name' => [
-        //         'status' => 1,
-        //         'logic_type' => 'and',
-        //         'rules' => [
-        //             [
-        //                 'rules' => [
-        //                     ['field' => 'pin_number', 'operator' => '>', 'value' => 10, 'type' => 'number']
-        //                 ]
-        //             ]
-        //         ]
-        //     ],
-        //     'last_name' => [
-        //         'status' => 1,
-        //         'logic_type' => 'and',
-        //         'rules' => [
-        //             [
-        //                 'rules' => [
-        //                     ['field' => 'code', 'operator' => '>', 'value' => 10, 'type' => 'number']
-        //                 ]
-        //             ]
-        //         ]
-        //     ]
-        // ];
-
-
-
-        // error_log(print_r(['conditional_rules' => $conditional_rules], true), 3, '/var/www/html/antony.log');
         // Only enqueue if rules exist
         if (!empty($conditional_rules)) {
             wp_enqueue_script($handle, $src, $deps, $ver, $in_footer);
@@ -571,21 +510,3 @@ class Admin
         }
     }
 }
-
-
-// $conditional_rules = [
-//     'first_name' => [
-//         'status' => 1,
-//         'logic_type' => 'and',
-//         'rules' => [
-//             ['field' => 'pin_number', 'operator' => '>', 'value' => 10, 'type' => 'number']
-//         ]
-//     ],
-//     'last_name' => [
-//         'status' => 1,
-//         'logic_type' => 'and',
-//         'rules' => [
-//             ['field' => 'code', 'operator' => '>', 'value' => 10, 'type' => 'number']
-//         ]
-//     ]
-// ];

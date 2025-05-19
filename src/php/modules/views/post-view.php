@@ -958,21 +958,48 @@ class PostView
 		$attributes_html = self::$instance->escAttrs($wrapper);
 
 		// Detect the current screen type (post/user/taxonomy/etc.)
-		$current_screen = get_current_screen();
-		if ($current_screen->base === 'post') {
-			$page_type = 'post';
-		} elseif ($current_screen->base === 'edit-tags') {
-			$page_type = 'taxonomy';
-		} elseif ($current_screen->base === 'term') {
-			$page_type = 'taxonomy-edit';
-		} elseif (
-			$current_screen->id === 'user' ||
-			$current_screen->id === 'user-edit' ||
-			$current_screen->id === 'profile'
-		) {
-			$page_type = 'user';
-		}
+		//$current_screen = get_current_screen();
 
+		// if ($current_screen->base === 'post') {
+		// 	$page_type = 'post';
+		// } elseif ($current_screen->base === 'edit-tags') {
+		// 	$page_type = 'taxonomy';
+		// } elseif ($current_screen->base === 'term') {
+		// 	$page_type = 'taxonomy-edit';
+		// } elseif (
+		// 	$current_screen->id === 'user' ||
+		// 	$current_screen->id === 'user-edit' ||
+		// 	$current_screen->id === 'profile'
+		// ) {
+		// 	$page_type = 'user';
+		// }
+		if (is_admin()) {
+			$current_screen = get_current_screen();
+			if ($current_screen) {
+				if ($current_screen->base === 'post') {
+					$page_type = 'post';
+				} elseif ($current_screen->base === 'edit-tags') {
+					$page_type = 'taxonomy';
+				} elseif ($current_screen->base === 'term') {
+					$page_type = 'taxonomy-edit';
+				} elseif (
+					$current_screen->id === 'user' ||
+					$current_screen->id === 'user-edit' ||
+					$current_screen->id === 'profile'
+				) {
+					$page_type = 'user';
+				}
+			}
+		} else {
+			// Frontend or registration form
+			if ($screen === 'user') {
+				$page_type = 'user';
+			} elseif ($screen === 'taxonomy') {
+				$page_type = 'taxonomy';
+			} else {
+				$page_type = 'post'; // Or 'user' if on register screen
+			}
+		}
 		// Begin field wrapper output (only for post pages)
 		if ($page_type === 'post') {
 			echo "<$element $attributes_html>\n";
