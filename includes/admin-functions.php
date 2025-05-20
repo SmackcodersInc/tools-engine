@@ -100,7 +100,111 @@ class Admin
         // Columns
         add_filter('manage_edit-tools-engine_columns', [$this, 'smack_group_columns'], 10);
         add_action('manage_tools-engine_posts_custom_column', [$this, 'smack_group_columns_html'], 10, 2);
+
+        add_action('wp_ajax_saveCPT', array($this, 'save_custom_post_type_payload'), 10, 2);
+        add_action('wp_ajax_nopriv_saveCPT', array($this, 'save_custom_post_type_payload'), 10, 2);
     }
+    function save_custom_post_type_payload()
+    {
+        $post_id   = isset($_POST['post_ID']) ? intval($_POST['post_ID']) : 0;
+        $post_type = isset($_POST['post_type']) ? sanitize_text_field(wp_unslash($_POST['post_type'])) : '';
+        $description = isset($_POST['description']) ? sanitize_textarea_field(wp_unslash($_POST['description'])) : '';
+
+        // Decode structured fields
+        $labels     = isset($_POST['labels']) ? json_decode(wp_unslash($_POST['labels']), true) : [];
+        $rewrite    = isset($_POST['rewrite']) ? json_decode(wp_unslash($_POST['rewrite']), true) : [];
+        $supports   = isset($_POST['supports']) ? json_decode(wp_unslash($_POST['supports']), true) : [];
+        $taxonomies = isset($_POST['taxonomies']) ? json_decode(wp_unslash($_POST['taxonomies']), true) : [];
+
+        $public = isset($_POST['public']) ? filter_var(wp_unslash($_POST['public']), FILTER_VALIDATE_BOOLEAN) : false;
+        $hierarchical           = isset($_POST['hierarchical']) ? filter_var(wp_unslash($_POST['hierarchical']), FILTER_VALIDATE_BOOLEAN) : false;
+        $show_ui                = isset($_POST['show_ui']) ? filter_var(wp_unslash($_POST['show_ui']), FILTER_VALIDATE_BOOLEAN) : false;
+        $show_in_menu           = isset($_POST['show_in_menu']) ? filter_var(wp_unslash($_POST['show_in_menu']), FILTER_VALIDATE_BOOLEAN) : false;
+        $menu_position          = !empty($_POST['menu_position']) ? intval(wp_unslash($_POST['menu_position'])) : null;
+        $menu_icon              = !empty($_POST['menu_icon']) ? sanitize_text_field(wp_unslash($_POST['menu_icon'])) : null;
+        $show_in_admin_bar      = isset($_POST['show_in_admin_bar']) ? filter_var(wp_unslash($_POST['show_in_admin_bar']), FILTER_VALIDATE_BOOLEAN) : false;
+        $show_in_nav_menus      = isset($_POST['show_in_nav_menus']) ? filter_var(wp_unslash($_POST['show_in_nav_menus']), FILTER_VALIDATE_BOOLEAN) : false;
+        $exclude_from_search    = isset($_POST['exclude_from_search']) ? filter_var(wp_unslash($_POST['exclude_from_search']), FILTER_VALIDATE_BOOLEAN) : false;
+        $has_archive            = isset($_POST['has_archive']) ? filter_var(wp_unslash($_POST['has_archive']), FILTER_VALIDATE_BOOLEAN) : false;
+        $publicly_queryable     = isset($_POST['publicly_queryable']) ? filter_var(wp_unslash($_POST['publicly_queryable']), FILTER_VALIDATE_BOOLEAN) : false;
+        $query_var              = !empty($_POST['query_var']) ? sanitize_text_field(wp_unslash($_POST['query_var'])) : null;
+        $can_export             = isset($_POST['can_export']) ? filter_var(wp_unslash($_POST['can_export']), FILTER_VALIDATE_BOOLEAN) : false;
+        $delete_with_user       = isset($_POST['delete_with_user']) ? filter_var(wp_unslash($_POST['delete_with_user']), FILTER_VALIDATE_BOOLEAN) : false;
+        $show_in_rest           = isset($_POST['show_in_rest']) ? filter_var(wp_unslash($_POST['show_in_rest']), FILTER_VALIDATE_BOOLEAN) : false;
+        $rest_base              = !empty($_POST['rest_base']) ? sanitize_text_field(wp_unslash($_POST['rest_base'])) : null;
+        $rest_namespace         = !empty($_POST['rest_namespace']) ? sanitize_text_field(wp_unslash($_POST['rest_namespace'])) : null;
+        $rest_controller_class  = !empty($_POST['rest_controller_class']) ? sanitize_text_field(wp_unslash($_POST['rest_controller_class'])) : null;
+
+
+        $payload = [
+            'description'             => $description,
+            'labels'                  => $labels,
+            'supports'                => $supports,
+            'taxonomies'              => $taxonomies,
+            'public'                  => $public,
+            'hierarchical'            => $hierarchical,
+            'show_ui'                 => $show_ui,
+            'show_in_menu'            => $show_in_menu,
+            'menu_position'           => $menu_position,
+            'menu_icon'               => $menu_icon,
+            'show_in_admin_bar'       => $show_in_admin_bar,
+            'show_in_nav_menus'       => $show_in_nav_menus,
+            'exclude_from_search'     => $exclude_from_search,
+            'has_archive'             => $has_archive,
+            'publicly_queryable'      => $publicly_queryable,
+            'query_var'               => $query_var,
+            'can_export'              => $can_export,
+            'delete_with_user'        => $delete_with_user,
+            'show_in_rest'            => $show_in_rest,
+            'rest_base'               => $rest_base,
+            'rest_namespace'          => $rest_namespace,
+            'rest_controller_class'   => $rest_controller_class,
+            'rewrite'                 => $rewrite,
+        ];
+
+        $post_data = [
+            'post_title'   => $post_type,
+            'post_type'    => 'tools-engine-cpt',
+            'post_status'  => 'publish',
+            'post_content' => serialize($payload),
+        ];
+
+        // Insert or update post
+        if ($post_id) {
+            $post_data['ID'] = $post_id;
+            $result = wp_update_post($post_data, true);
+        } else {
+            $result = wp_insert_post($post_data, true);
+            $post_id = $result;
+        }
+
+        if (is_wp_error($result)) {
+            wp_send_json_error([
+                'message' => 'Failed to save custom post type.',
+                'error'   => $result->get_error_message(),
+            ]);
+        } else {
+            wp_send_json_success(['post_id' => $post_id]);
+        }
+    }
+
+    private function registerDynamicCPTs()
+    {
+        $cpt_posts = get_posts([
+            'post_type'      => 'tools-engine-cpt',
+            'post_status'    => 'publish',
+            'posts_per_page' => -1,
+        ]);
+        foreach ($cpt_posts as $post) {
+            $post_type = $post->post_title;
+            $args = maybe_unserialize($post->post_content);
+            if (!post_type_exists($post_type)) {
+                register_post_type($post_type, $args);
+            }
+        }
+    }
+
+
 
     /**
      * Register both custom post types.
@@ -109,6 +213,7 @@ class Admin
     {
         $this->registerFieldGroupPostType();
         $this->registerFieldPostType();
+        $this->registerDynamicCPTs();
     }
 
     private function registerFieldGroupPostType()

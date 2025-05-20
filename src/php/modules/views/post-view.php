@@ -1143,9 +1143,9 @@ class PostView
 		self::$instance->saveFieldsMeta($post_id, 'post');
 		// self::$instamce->checkRequiredFields();
 
-		if (self::$instance->checkRequiredFields($post_id, 'post')) {
-			return;
-		}
+		// if (self::$instance->checkRequiredFields($post_id, 'post')) {
+		// 	return;
+		// }
 	}
 
 	public function checkRequiredFields()
