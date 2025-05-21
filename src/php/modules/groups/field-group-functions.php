@@ -229,8 +229,115 @@ class FieldGroup
 		// ajax for import and export Tools
 		add_action('wp_ajax_postToolsParamsRule', array(self::$instance, 'postToolsParamsRule'));
 		add_action('wp_ajax_importToolsParams', array(self::$instance, 'importToolsParams'));
-	}
 
+		add_action('wp_ajax_saveCPT', array(self::$instance, 'save_custom_post_type_payload'));
+		add_action('wp_ajax_nopriv_saveCPT', array(self::$instance, 'save_custom_post_type_payload'));
+
+		add_action('wp_ajax_sendCPTIdAction', array(self::$instance, 'editCPTAction'));
+		add_action('wp_ajax_nopriv_sendCPTIdAction', array(self::$instance, 'editCPTAction'));
+	}
+	public static function save_custom_post_type_payload()
+	{
+		$post_id     = isset($_POST['post_ID']) ? intval($_POST['post_ID']) : 0;
+		$post_type   = isset($_POST['post_type']) ? sanitize_text_field(wp_unslash($_POST['post_type'])) : '';
+		$description = isset($_POST['description']) ? sanitize_textarea_field(wp_unslash($_POST['description'])) : '';
+
+		// Decode structured fields
+		$labels     = isset($_POST['labels']) ? json_decode(wp_unslash($_POST['labels']), true) : [];
+		$rewrite    = isset($_POST['rewrite']) ? json_decode(wp_unslash($_POST['rewrite']), true) : [];
+		$supports   = isset($_POST['supports']) ? json_decode(wp_unslash($_POST['supports']), true) : [];
+		$taxonomies = isset($_POST['taxonomies']) ? json_decode(wp_unslash($_POST['taxonomies']), true) : [];
+
+		// Boolean fields
+		$public               = isset($_POST['public']) ? filter_var(wp_unslash($_POST['public']), FILTER_VALIDATE_BOOLEAN) : false;
+		$hierarchical         = isset($_POST['hierarchical']) ? filter_var(wp_unslash($_POST['hierarchical']), FILTER_VALIDATE_BOOLEAN) : false;
+		$show_ui              = isset($_POST['show_ui']) ? filter_var(wp_unslash($_POST['show_ui']), FILTER_VALIDATE_BOOLEAN) : false;
+		$show_in_menu         = isset($_POST['show_in_menu']) ? filter_var(wp_unslash($_POST['show_in_menu']), FILTER_VALIDATE_BOOLEAN) : false;
+		$show_in_admin_bar    = isset($_POST['show_in_admin_bar']) ? filter_var(wp_unslash($_POST['show_in_admin_bar']), FILTER_VALIDATE_BOOLEAN) : false;
+		$show_in_nav_menus    = isset($_POST['show_in_nav_menus']) ? filter_var(wp_unslash($_POST['show_in_nav_menus']), FILTER_VALIDATE_BOOLEAN) : false;
+		$exclude_from_search  = isset($_POST['exclude_from_search']) ? filter_var(wp_unslash($_POST['exclude_from_search']), FILTER_VALIDATE_BOOLEAN) : false;
+		$has_archive          = isset($_POST['has_archive']) ? filter_var(wp_unslash($_POST['has_archive']), FILTER_VALIDATE_BOOLEAN) : false;
+		$publicly_queryable   = isset($_POST['publicly_queryable']) ? filter_var(wp_unslash($_POST['publicly_queryable']), FILTER_VALIDATE_BOOLEAN) : false;
+		$can_export           = isset($_POST['can_export']) ? filter_var(wp_unslash($_POST['can_export']), FILTER_VALIDATE_BOOLEAN) : false;
+		$delete_with_user     = isset($_POST['delete_with_user']) ? filter_var(wp_unslash($_POST['delete_with_user']), FILTER_VALIDATE_BOOLEAN) : false;
+		$show_in_rest         = isset($_POST['show_in_rest']) ? filter_var(wp_unslash($_POST['show_in_rest']), FILTER_VALIDATE_BOOLEAN) : false;
+		$rename_capabilities  = isset($_POST['rename_capabilities']) ? filter_var(wp_unslash($_POST['rename_capabilities']), FILTER_VALIDATE_BOOLEAN) : false;
+		$active               = isset($_POST['active']) ? filter_var(wp_unslash($_POST['active']), FILTER_VALIDATE_BOOLEAN) : false;
+		$advanced_configuration = isset($_POST['advanced_configuration']) ? filter_var(wp_unslash($_POST['advanced_configuration']), FILTER_VALIDATE_BOOLEAN) : false;
+
+		// Optional string fields
+		$query_var              = !empty($_POST['query_var']) ? sanitize_text_field(wp_unslash($_POST['query_var'])) : null;
+		$menu_position          = isset($_POST['menu_position']) ? intval(wp_unslash($_POST['menu_position'])) : null;
+		$menu_icon              = !empty($_POST['menu_icon']) ? sanitize_text_field(wp_unslash($_POST['menu_icon'])) : null;
+		$rest_base              = !empty($_POST['rest_base']) ? sanitize_text_field(wp_unslash($_POST['rest_base'])) : null;
+		$rest_namespace         = !empty($_POST['rest_namespace']) ? sanitize_text_field(wp_unslash($_POST['rest_namespace'])) : null;
+		$rest_controller_class  = !empty($_POST['rest_controller_class']) ? sanitize_text_field(wp_unslash($_POST['rest_controller_class'])) : null;
+		$enter_title_here       = !empty($_POST['enter_title_here']) ? sanitize_text_field(wp_unslash($_POST['enter_title_here'])) : '';
+		$admin_menu_parent      = !empty($_POST['admin_menu_parent']) ? sanitize_text_field(wp_unslash($_POST['admin_menu_parent'])) : '';
+		$register_meta_box_cb   = !empty($_POST['register_meta_box_cb']) ? sanitize_text_field(wp_unslash($_POST['register_meta_box_cb'])) : '';
+		$import_source          = !empty($_POST['import_source']) ? sanitize_text_field(wp_unslash($_POST['import_source'])) : '';
+		$import_date            = !empty($_POST['import_date']) ? sanitize_text_field(wp_unslash($_POST['import_date'])) : '';
+		$key                    = !empty($_POST['key']) ? sanitize_text_field(wp_unslash($_POST['key'])) : '';
+
+		$payload = [
+			'post_type'               => $post_type,
+			'key'                     => $key,
+			'description'             => $description,
+			'labels'                  => $labels,
+			'supports'                => $supports,
+			'taxonomies'              => $taxonomies,
+			'public'                  => $public,
+			'hierarchical'            => $hierarchical,
+			'show_ui'                 => $show_ui,
+			'show_in_menu'            => $show_in_menu,
+			'menu_position'           => $menu_position,
+			'menu_icon'               => $menu_icon,
+			'show_in_admin_bar'       => $show_in_admin_bar,
+			'show_in_nav_menus'       => $show_in_nav_menus,
+			'exclude_from_search'     => $exclude_from_search,
+			'has_archive'             => $has_archive,
+			'publicly_queryable'      => $publicly_queryable,
+			'query_var'               => $query_var,
+			'can_export'              => $can_export,
+			'delete_with_user'        => $delete_with_user,
+			'show_in_rest'            => $show_in_rest,
+			'rest_base'               => $rest_base,
+			'rest_namespace'          => $rest_namespace,
+			'rest_controller_class'   => $rest_controller_class,
+			'rewrite'                 => $rewrite,
+			'enter_title_here'        => $enter_title_here,
+			'admin_menu_parent'       => $admin_menu_parent,
+			'register_meta_box_cb'    => $register_meta_box_cb,
+			'rename_capabilities'     => $rename_capabilities,
+			'active'                  => $active,
+			'advanced_configuration'  => $advanced_configuration,
+			'import_source'           => $import_source,
+			'import_date'             => $import_date,
+		];
+		$post_data = [
+			'post_title'   => $post_type,
+			'post_type'    => 'tools-engine-cpt',
+			'post_status'  => 'publish',
+			'post_content' => serialize($payload),
+		];
+		// Insert or update post
+		if ($post_id) {
+			$post_data['ID'] = $post_id;
+			$result = wp_update_post($post_data, true);
+		} else {
+			$result = wp_insert_post($post_data, true);
+			$post_id = $result;
+		}
+
+		if (is_wp_error($result)) {
+			wp_send_json_error([
+				'message' => 'Failed to save custom post type.',
+				'error'   => $result->get_error_message(),
+			]);
+		} else {
+			wp_send_json_success(['post_id' => $post_id]);
+		}
+	}
 	/**
 	 * Remove duplicate choices from a <br /> separated string
 	 *
@@ -370,159 +477,6 @@ class FieldGroup
 		// Handle fields
 		if (!empty(wp_kses_post($_POST['ultimate_smack_fields']))) {
 			$field = json_decode(stripslashes(wp_kses_post($_POST['ultimate_smack_fields'])), true);
-			// $field = [
-			// 	[
-			// 		'uJaHS' => [
-			// 			['ID' => 0],
-			// 			['field_index' => 'number-oKMZt'],
-			// 			['flagclone' => ''],
-			// 			['cloneIndex' => 0],
-			// 			['field_name' => 'pin_number'],
-			// 			['label' => 'pin_number'],
-			// 			['name' => 'pin_number'],
-			// 			['type' => 'number'],
-			// 			['instructions' => ''],
-			// 			['required' => ''],
-			// 			['default_value' => ''],
-			// 			['placeholder' => ''],
-			// 			['prepend' => ''],
-			// 			['append' => ''],
-			// 			['minimum_value' => ''],
-			// 			['maximum_value' => ''],
-			// 			['step_size' => ''],
-			// 		]
-			// 	],
-			// 	[
-			// 		'uJaHS' => [
-			// 			['ID' => 0],
-			// 			['field_index' => 'number-oJMZt'],
-			// 			['flagclone' => ''],
-			// 			['cloneIndex' => 0],
-			// 			['field_name' => 'code'],
-			// 			['label' => 'code'],
-			// 			['name' => 'code'],
-			// 			['type' => 'number'],
-			// 			['instructions' => ''],
-			// 			['required' => ''],
-			// 			['default_value' => ''],
-			// 			['placeholder' => ''],
-			// 			['prepend' => ''],
-			// 			['append' => ''],
-			// 			['minimum_value' => ''],
-			// 			['maximum_value' => ''],
-			// 			['step_size' => ''],
-			// 		]
-			// 	],
-			// 	[
-			// 		'x4hTf' => [
-			// 			['ID' => 1],
-			// 			['field_index' => 'textfield-QqTof'],
-			// 			['flagclone' => ''],
-			// 			['cloneIndex' => 0],
-			// 			['field_name' => 'textfield'],
-			// 			['label' => 'first name'],
-			// 			['name' => 'first_name'],
-			// 			['type' => 'textfield'],
-			// 			['instructions' => ''],
-			// 			['required' => ''],
-			// 			['default_value' => ''],
-			// 			['placeholder' => ''],
-			// 			['prepend' => ''],
-			// 			['append' => ''],
-			// 			['maxlength' => ''],
-			// 			['conditional_logic' => [
-			// 				'status' => 1,
-			// 				'rules' => [
-			// 					['field' => 'pin_number', 'operator' => '>', 'value' => '10']
-			// 				],
-			// 				'logic_type' => 'and'
-			// 			]]
-			// 		]
-			// 	],
-			// 	[
-			// 		'x4hTf' => [
-			// 			['ID' => 1],
-			// 			['field_index' => 'textfield-QqTif'],
-			// 			['flagclone' => ''],
-			// 			['cloneIndex' => 0],
-			// 			['field_name' => 'textfield'],
-			// 			['label' => 'last_name'],
-			// 			['name' => 'last_name'],
-			// 			['type' => 'textfield'],
-			// 			['instructions' => ''],
-			// 			['required' => ''],
-			// 			['default_value' => ''],
-			// 			['placeholder' => ''],
-			// 			['prepend' => ''],
-			// 			['append' => ''],
-			// 			['maxlength' => ''],
-			// 			['conditional_logic' => [
-			// 				'status' => 1,
-			// 				'rules' => [
-			// 					['field' => 'code', 'operator' => '>', 'value' => '10']
-			// 				],
-			// 				'logic_type' => 'and'
-			// 			]]
-			// 		]
-			// 	]
-			// ];
-			// $field = [
-			// 	[
-			// 		'N4bXt' => [
-			// 			['ID' => 736],
-			// 			['field_index' => 'textfield-QqTof'],
-			// 			['flagclone' => ''],
-			// 			['cloneIndex' => 0],
-			// 			['field_name' => 'textfield'],
-			// 			['label' => 'first name'],
-			// 			['name' => 'first_name'],
-			// 			['type' => 'textfield'],
-			// 			['instructions' => ''],
-			// 			['required' => ''],
-			// 			['default_value' => ''],
-			// 			['placeholder' => ''],
-			// 			['prepend' => ''],
-			// 			['append' => ''],
-			// 			['maxlength' => ''],
-						// ['conditional_logic' => [
-						// 	'status' => 1,
-						// 	'rules' => [
-						// 		['field' => 'tax', 'operator' => '>', 'value' => 2]
-						// 	],
-						// 	'logic_type' => 'and'
-						// ]]
-			// 		]
-			// 	],
-			// 	[
-			// 		'EJj2a' => [
-			// 			['ID' => 1],
-			// 			['field_index' => 'taxonomy-erShM'],
-			// 			['flagclone' => ''],
-			// 			['cloneIndex' => 0],
-			// 			['field_name' => 'taxonomy'],
-			// 			['label' => 'tax'],
-			// 			['name' => 'tax'],
-			// 			['type' => 'taxonomy'],
-			// 			['instructions' => ''],
-			// 			['required' => ''],
-			// 			['taxonomy' => [
-			// 				'label' => 'category',
-			// 				'value' => 'category'
-			// 			]],
-			// 			['appearance' => [
-			// 				'label' => 'Checkbox',
-			// 				'value' => 'Checkbox'
-			// 			]],
-			// 			['create_terms' => ''],
-			// 			['return_value' => [
-			// 				['termobject' => 1],
-			// 				['termid' => '']
-			// 			]]
-			// 		]
-			// 	]
-			// ];
-			$field = self::$instance->inject_conditional_logic_types($field);
-
 			if (!empty($field)) {
 				$grp = self::$instance->updateFieldGroup($fieldGroup, $url, $id);
 				$Id = $grp['ID'];
@@ -754,6 +708,34 @@ class FieldGroup
 			$field_group['ID'] = wp_insert_post($save);
 		}
 		return $field_group;
+	}
+	public static function editCPTAction()
+	{
+		// check_ajax_referer('smack-tools-engine-key', 'securekey');
+
+		$id     = intval($_POST['post_id']);
+		$action = sanitize_text_field($_POST['action_type']);
+
+		global $wpdb;
+		$result = ['success' => false];
+
+		if ($action === 'edit' && $id > 0) {
+			$post_content = $wpdb->get_var($wpdb->prepare(
+				"SELECT post_content FROM {$wpdb->prefix}posts WHERE ID = %d",
+				$id
+			));
+
+			if ($post_content !== null) {
+				$result['success'] = true;
+				$result['data']    = maybe_unserialize($post_content);
+			} else {
+				$result['message'] = 'Post content not found.';
+			}
+		} else {
+			$result['message'] = 'Invalid post ID.';
+		}
+
+		wp_send_json($result); // Sends JSON and dies automatically
 	}
 
 	public static function editAction()
