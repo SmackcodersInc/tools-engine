@@ -213,7 +213,34 @@ class Admin
     {
         $this->registerFieldGroupPostType();
         $this->registerFieldPostType();
+        $this->registerCustomPostTypePostType(); // ✅ add this
         $this->registerDynamicCPTs();
+    }
+    private function registerCustomPostTypePostType()
+    {
+        register_post_type('tools-engine-cpt', [
+            'labels' => [
+                'name' => 'Post Types',
+                'singular_name' => 'Post Type',
+                'add_new' => 'Add New',
+                'add_new_item' => 'Add New Post Type',
+                'edit_item' => 'Edit Post Type',
+                'new_item' => 'New Post Type',
+                'view_item' => 'View Post Type',
+                'search_items' => 'Search Post Types',
+                'not_found' => 'No Post Types found',
+                'not_found_in_trash' => 'No Post Types found in Trash',
+            ],
+            'public' => false,
+            'show_ui' => true,
+            'show_in_menu' => 'edit.php?post_type=tools-engine', // Nest under Tools Engine
+            'supports' => ['title'], // Title = post type slug, Editor = serialized args
+            'capability_type' => 'post',
+            'capabilities' => $this->getAdminCapabilities(),
+            'hierarchical' => false,
+            'rewrite' => false,
+            'query_var' => false,
+        ]);
     }
 
     private function registerFieldGroupPostType()
@@ -327,6 +354,13 @@ class Admin
 
         add_submenu_page('edit.php?post_type=tools-engine', 'Field Groups', 'Field Groups', 'administrator', 'edit.php?post_type=tools-engine');
         add_submenu_page('edit.php?post_type=tools-engine', 'Add New', 'Add New', 'administrator', 'post-new.php?post_type=tools-engine');
+        add_submenu_page(
+            'edit.php?post_type=tools-engine',
+            'Add New CPT',
+            'Add New CPT',
+            'manage_options',
+            'post-new.php?post_type=tools-engine-cpt'
+        );
         add_submenu_page('edit.php?post_type=tools-engine', 'Tools', 'Tools', 'administrator', 'tools', [$this, 'importExport']);
     }
 
@@ -427,6 +461,9 @@ class Admin
     {
         add_meta_box('tools-engine-options', "Tools Engine", array(self::$instance, 'rootDiv'), 'tools-engine', 'normal', 'high');
         remove_meta_box('metabox_id', 'post_type', 'default_position');
+
+        add_meta_box('tools-engine-options', "Tools Engine CPT", array(self::$instance, 'rootDivTest'), 'tools-engine-cpt', 'normal', 'high');
+        remove_meta_box('metabox_id', 'post_type', 'default_position');
     }
 
 
@@ -440,6 +477,51 @@ class Admin
             }
         }
     }
+    public function rootDivTest($post)
+    {
+    ?>
+        <div id="tools-engine-cpt-box">
+            <label><strong>CPT Name:</strong></label><br>
+            <input type="text" id="cpt_name" value="" style="width: 100%;"><br><br>
+
+            <label><strong>CPT Fields:</strong></label>
+            <div id="cpt_fields_container">
+                <input type="text" class="cpt_field" name="cpt_fields[]" style="width: 100%; margin-bottom: 5px;">
+            </div>
+
+            <button type="button" class="button button-primary" id="save_cpt_button">Save CPT</button>
+            <span id="save_status" style="margin-left:10px;"></span>
+        </div>
+
+        <script>
+            jQuery(document).ready(function($) {
+                $('#add_cpt_field').click(function() {
+                    $('#cpt_fields_container').append('<input type="text" class="cpt_field" name="cpt_fields[]" style="width: 100%; margin-bottom: 5px;">');
+                });
+
+                $('#save_cpt_button').click(function() {
+                    const cpt_name = $('#cpt_name').val();
+                    const fields = $('.cpt_field').map(function() {
+                        return $(this).val();
+                    }).get();
+
+                    $('#save_status').text('Saving...');
+
+                    $.post(ajaxurl, {
+                        action: 'saveCPT',
+                        cpt_name: cpt_name,
+                        cpt_fields: fields,
+                        post_id: <?php echo $post->ID; ?>,
+                        nonce: '<?php echo wp_create_nonce('save_cpt_nonce'); ?>'
+                    }, function(response) {
+                        $('#save_status').text(response.success ? 'Saved!' : 'Error!');
+                    });
+                });
+            });
+        </script>
+    <?php
+    }
+
 
     public function rootDiv()
     {
