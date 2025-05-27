@@ -65,6 +65,7 @@ class SmackFieldHelper
 
     public static function render_sub_fields($screen, $current_screen, $smack_field_name, $smack_field_label, $smack_field_value, $postID, $field, $page_type, $source)
     {
+       // error_log(print_r(['field_type' => $field['type']], true), 3, '/var/www/html/antony.log');
         if (isset($field['type'])) {
             $field_type = $field['type'];
             // Field types that use default value if field value is empty

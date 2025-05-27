@@ -46,6 +46,7 @@ class SmackFieldText  implements FieldRendererInterface
 
 	public function render($field, $smack_field_name, $smack_field_label, $smack_field_value, $page_type, $source, $options)
 	{
+		// error_log(print_r(['text type' => 'call'], true), 3, '/var/www/html/antony.log');
 		$smack_field_placeholder = $options['placeholder'] ?? '';
 		$smack_field_prepend = $options['prepend'] ?? '';
 		$smack_field_append = $options['append'] ?? '';

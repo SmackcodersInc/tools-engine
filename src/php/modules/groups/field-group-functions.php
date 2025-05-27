@@ -477,6 +477,276 @@ class FieldGroup
 		// Handle fields
 		if (!empty(wp_kses_post($_POST['ultimate_smack_fields']))) {
 			$field = json_decode(stripslashes(wp_kses_post($_POST['ultimate_smack_fields'])), true);
+			// $field = [
+			// 	[
+			// 		'BAmc0' => [
+			// 			[
+			// 				'ID' => 0
+			// 			],
+			// 			[
+			// 				'field_index' => 'group-RlHZH'
+			// 			],
+			// 			[
+			// 				'field_name' => 'group'
+			// 			],
+			// 			[
+			// 				'label' => 'parent_grp'
+			// 			],
+			// 			[
+			// 				'name' => 'parent_grp'
+			// 			],
+			// 			[
+			// 				'type' => 'group'
+			// 			],
+			// 			[
+			// 				'required' => ''
+			// 			],
+			// 			[
+			// 				'sub_fields' => [
+			// 					[
+			// 						'XYz12' => [
+			// 							[
+			// 								'ID' => 0
+			// 							],
+			// 							[
+			// 								'field_index' => 'group-Xyz12'
+			// 							],
+			// 							[
+			// 								'field_name' => 'group'
+			// 							],
+			// 							[
+			// 								'label' => 'child_grp'
+			// 							],
+			// 							[
+			// 								'name' => 'child_grp'
+			// 							],
+			// 							[
+			// 								'type' => 'group'
+			// 							],
+			// 							[
+			// 								'required' => ''
+			// 							],
+			// 							[
+			// 								'sub_fields' => [
+			// 									[
+			// 										'AbCd1' => [
+			// 											[
+			// 												'ID' => 0
+			// 											],
+			// 											[
+			// 												'field_index' => 'textfield-AbCd1'
+			// 											],
+			// 											[
+			// 												'flagclone' => ''
+			// 											],
+			// 											[
+			// 												'cloneIndex' => 0
+			// 											],
+			// 											[
+			// 												'field_name' => 'textfield'
+			// 											],
+			// 											[
+			// 												'label' => 'first_name'
+			// 											],
+			// 											[
+			// 												'name' => 'first_name'
+			// 											],
+			// 											[
+			// 												'type' => 'textfield'
+			// 											],
+			// 											[
+			// 												'instructions' => ''
+			// 											],
+			// 											[
+			// 												'required' => ''
+			// 											],
+			// 											[
+			// 												'default_value' => ''
+			// 											],
+			// 											[
+			// 												'placeholder' => ''
+			// 											],
+			// 											[
+			// 												'prepend' => ''
+			// 											],
+			// 											[
+			// 												'append' => ''
+			// 											],
+			// 											[
+			// 												'maxlength' => ''
+			// 											],
+			// 										]
+			// 									],
+			// 									[
+			// 										'TxAr2' => [
+			// 											[
+			// 												'ID' => 0
+			// 											],
+			// 											[
+			// 												'field_index' => 'textarea-TxAr2'
+			// 											],
+			// 											[
+			// 												'flagclone' => ''
+			// 											],
+			// 											[
+			// 												'cloneIndex' => 0
+			// 											],
+			// 											[
+			// 												'field_name' => 'textarea'
+			// 											],
+			// 											[
+			// 												'label' => 'bio'
+			// 											],
+			// 											[
+			// 												'name' => 'bio'
+			// 											],
+			// 											[
+			// 												'type' => 'textarea'
+			// 											],
+			// 											[
+			// 												'instructions' => 'Add a short biography'
+			// 											],
+			// 											[
+			// 												'required' => ''
+			// 											],
+			// 											[
+			// 												'default_value' => ''
+			// 											],
+			// 											[
+			// 												'placeholder' => ''
+			// 											],
+			// 											[
+			// 												'prepend' => ''
+			// 											],
+			// 											[
+			// 												'append' => ''
+			// 											],
+			// 											[
+			// 												'maxlength' => ''
+			// 											],
+			// 										]
+			// 									]
+			// 								]
+			// 							]
+			// 						]
+			// 					]
+			// 				]
+			// 			]
+			// 		]
+			// 	]
+			// ];
+			$field = [
+				[
+					'zzyG0' => [
+						[
+							'ID' => 0
+						],
+						[
+							'field_index' => 'repeater-zzyG0'
+						],
+						[
+							'field_name' => 'repeater'
+						],
+						[
+							'label' => 'parent_rep'
+						],
+						[
+							'name' => 'parent_rep'
+						],
+						[
+							'type' => 'repeater'
+						],
+						[
+							'instructions' => ''
+						],
+						[
+							'required' => ''
+						],
+						[
+							'sub_fields' => [
+								[
+									'cH1Ld' => [
+										[
+											'ID' => 0
+										],
+										[
+											'field_index' => 'repeater-cH1Ld'
+										],
+										[
+											'field_name' => 'repeater'
+										],
+										[
+											'label' => 'child_rep'
+										],
+										[
+											'name' => 'child_rep'
+										],
+										[
+											'type' => 'repeater'
+										],
+										[
+											'instructions' => ''
+										],
+										[
+											'required' => ''
+										],
+										[
+											'sub_fields' => [
+												[
+													'TXfd1' => [
+														[
+															'ID' => 0
+														],
+														[
+															'field_index' => 'textfield-TXfd1'
+														],
+														[
+															'field_name' => 'textfield'
+														],
+														[
+															'label' => 'first_name'
+														],
+														[
+															'name' => 'first_name'
+														],
+														[
+															'type' => 'textfield'
+														],
+														[
+															'instructions' => ''
+														],
+														[
+															'required' => ''
+														],
+														[
+															'default_value' => ''
+														],
+														[
+															'placeholder' => ''
+														],
+														[
+															'prepend' => ''
+														],
+														[
+															'append' => ''
+														],
+														[
+															'maxlength' => ''
+														]
+													]
+												]
+											]
+										]
+									]
+								]
+							]
+						]
+					]
+				]
+			];
+
+
+			//error_log(print_r(['field' => $field], true), 3, '/var/www/html/antony.log');
 			if (!empty($field)) {
 				$grp = self::$instance->updateFieldGroup($fieldGroup, $url, $id);
 				$Id = $grp['ID'];

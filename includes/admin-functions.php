@@ -405,8 +405,8 @@ class Admin
         add_meta_box('tools-engine-options', "Tools Engine", array(self::$instance, 'rootDiv'), 'tools-engine', 'normal', 'high');
         remove_meta_box('metabox_id', 'post_type', 'default_position');
 
-        add_meta_box('tools-engine-options', "Tools Engine CPT", array(self::$instance, 'rootDivTest'), 'tools-engine-cpt', 'normal', 'high');
-        remove_meta_box('metabox_id', 'post_type', 'default_position');
+        // add_meta_box('tools-engine-options', "Tools Engine CPT", array(self::$instance, 'rootDivTest'), 'tools-engine-cpt', 'normal', 'high');
+        // remove_meta_box('metabox_id', 'post_type', 'default_position');
     }
 
 

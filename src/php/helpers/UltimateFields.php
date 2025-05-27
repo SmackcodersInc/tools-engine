@@ -115,7 +115,28 @@ class UltimateFields
         }
         // Handle subfields if the field is a group or repeater
         if (in_array($field['type'], ['group', 'repeater'])) {
-            self::$instance->insertGroupFields($field, $action);
+            $hasNestedGroup = false;
+
+            foreach ($field['sub_fields'] as $subFieldSet) {
+                foreach ($subFieldSet as $subField) {
+                    $flatSubField = [];
+
+                    foreach ($subField as $subPart) {
+                        $flatSubField = array_merge($flatSubField, $subPart);
+                    }
+
+                    $flatSubField['parent'] = $field['ID'];
+                    if (in_array($flatSubField['type'], ['group', 'repeater'])) {
+                        self::$instance->updateField($flatSubField, [], $action);
+                        $hasNestedGroup = true;
+                    }
+                }
+            }
+
+            // Insert only if this group doesn't contain any nested group/repeater
+            if (!$hasNestedGroup) {
+                self::$instance->insertGroupFields($field, $action);
+            }
         }
         // Return the updated field array
         return $field;
@@ -128,7 +149,7 @@ class UltimateFields
         $group_name = $field['name'];
         $get_group_id = $wpdb->get_var(
             $wpdb->prepare(
-                "SELECT ID FROM {$wpdb->prefix}posts WHERE post_name = %s AND post_type = 'smack-field'",
+                "SELECT ID FROM {$wpdb->prefix}posts WHERE post_name = %s AND post_status != 'trash' AND post_type = 'smack-field'",
                 $group_name
             )
         );
@@ -286,29 +307,6 @@ class UltimateFields
         return is_string($id) && substr($id, 0, 6) === 'field_';
     }
 
-    public static function getField($id = 0)
-    {
-        if (is_object($id)) {
-            $id = $id->ID;
-        }
-
-        $field = self::$instance->getRawField($id);
-        $field = self::$validateField->validateField($field);
-        $field['prefix'] = 'smack-field';
-
-        if ($field['type'] == 'group' || $field['type'] == 'repeater') {
-            global $wpdb;
-            $sub_fields = [];
-            $get_id = $wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_parent = $id AND post_type = 'smack-field' ", ARRAY_A);
-            foreach ($get_id as $ids) {
-                $sub_fields[] = self::$instance->getField($ids['ID']);
-            }
-
-            $field['sub_fields'] = $sub_fields;
-        }
-        return $field;
-    }
-
     public static function smackGetSetting($name, $value = null)
     {
 
@@ -446,7 +444,28 @@ class UltimateFields
         }
         return $fields;
     }
+    public static function getField($id = 0)
+    {
+        if (is_object($id)) {
+            $id = $id->ID;
+        }
 
+        $field = self::$instance->getRawField($id);
+        $field = self::$validateField->validateField($field);
+        $field['prefix'] = 'smack-field';
+
+        if ($field['type'] == 'group' || $field['type'] == 'repeater') {
+            global $wpdb;
+            $sub_fields = [];
+            $get_id = $wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_parent = $id AND post_type = 'smack-field' ", ARRAY_A);
+            foreach ($get_id as $ids) {
+                $sub_fields[] = self::$instance->getField($ids['ID']);
+            }
+
+            $field['sub_fields'] = $sub_fields;
+        }
+        return $field;
+    }
     public static function getRawFields($id = 0)
     {
 
