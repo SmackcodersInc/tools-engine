@@ -110,7 +110,6 @@ class SmackFieldGroup implements FieldRendererInterface
 					$nested_sub_name = $nested_sub_field['name'];
 					$nested_field_name = "wp-smack-groupField--{$nested_group_name}--{$nested_sub_name}";
 					$nested_field_value = $this->get_meta_value('post', $postID, $nested_field_name, $nested_sub_field);
-					error_log(print_r(['nested_field_value' => $nested_field_value], true), 3, '/var/www/html/antony.log');
 					// ✅ Nested group within group (recursive call if needed)
 					if ($nested_sub_field['type'] === 'group' && !empty($nested_sub_field['sub_fields'])) {
 						$nested_data = $this->sub_group_fields_function(
@@ -208,7 +207,6 @@ class SmackFieldGroup implements FieldRendererInterface
 
 			$meta_key = "wp-smack-" . $group_key . "_" . $field_name;
 		} else {
-			//error_log(print_r(['else' => 'true'], true), 3, '/var/www/html/antony.log');
 			// For non-group fields or normal groups
 			$meta_key = $base_key . '_' . $sub_field['name'];
 		}
