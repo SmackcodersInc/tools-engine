@@ -27,62 +27,62 @@ export default class ImageComponent extends Component {
 wp.media.view.MediaFrame.CustomMediaFrame = wp.media.view.MediaFrame.Post.extend({
     createStates: function () {
         this.states.add([
-            // The base insert state
             new wp.media.controller.Library({
                 id: 'insert',
                 title: 'Insert Media',
                 priority: 20,
                 toolbar: 'main-insert',
                 filterable: 'all',
-            /**/
                 multiple: false,
-               // editable: false,
                 allowLocalEdits: true,
                 displaySettings: true,
                 displayUserSettings: true,
             }),
         ]);
-        this.states.forEach(function( state ) {
-            var library = state.get( 'library' );
-            if ( library ) {
-                if (test.state.imageFieldData.field_library == 'UploadToPost'){
-                    library.props.set( 'uploadedTo', wp.media.view.settings.post.id );
-                    library.props.set( 'orderby', 'menuOrder' );
-                    library.props.set( 'order', 'ASC' );
-                }
-                else {
-                    library.props.set( 'orderby', 'menuOrder' );
-                    library.props.set( 'order', 'ASC' );
-                    library.props.set('type',imageTypes);
+
+        this.states.forEach(function (state) {
+            var library = state.get('library');
+            if (library) {
+                if (test.state.imageFieldData.field_library === 'UploadToPost') {
+                    library.props.set('uploadedTo', wp.media.view.settings.post.id);
+                    library.props.set('orderby', 'menuOrder');
+                    library.props.set('order', 'ASC');
+                } else {
+                    library.props.set('orderby', 'menuOrder');
+                    library.props.set('order', 'ASC');
+                    library.props.set('type', imageTypes);
                 }
             }
         });
     },
-    
- })
-
- frame = new wp.media.view.MediaFrame.CustomMediaFrame({
-    // Some options
-   /* library: {
-        type: test.state.imageFieldData.file_types,
-    },*/
-  /*  filters: {
-        uploaded: {
-            text : "Uploaded to this post",
-        }
-    }*/
 });
 
-frame.on('insert', function() {
-   /* toolbar = frame.content.get().toolbar;
-    var filters = toolbar.get('filters');
-    */
-            //attachment = frame.state().get('selection').first().toJSON();
-            var attachment = frame.state().get('selection').toJSON();
-            test.state.imageFieldData.field_url = attachment[0].url;
-            test.state.imageFieldData.field_id = attachment[0].id;
-            test.setState({imageFieldData: test.state.imageFieldData});
-        });
+ frame = new wp.media.view.MediaFrame.CustomMediaFrame({
+});
+
+
+    frame.on('insert', function () {
+        var attachment = frame.state().get('selection').toJSON();
+
+        // Get allowed file types and trim whitespace
+        const fileTypesRaw = test.state.imageFieldData.file_types || '';
+        const allowedTypes = fileTypesRaw
+            .split(',')
+            .map(type => type.trim())
+            .filter(type => type !== '');
+
+        // If file types are specified and selected mime is not in the list, block it
+        if (allowedTypes.length > 0 && !allowedTypes.includes(attachment[0].mime)) {
+            alert('Only these file types are allowed: ' + allowedTypes.join(', '));
+            return;
+        }
+
+        test.state.imageFieldData.field_url = attachment[0].url;
+        test.state.imageFieldData.field_id = attachment[0].id;
+        test.setState({ imageFieldData: test.state.imageFieldData });
+    });
+
+
         // Finally, open the modal on click
         frame.open()
     }
