@@ -107,7 +107,7 @@ class SmackFieldEmail implements FieldRendererInterface
 		);
 
 		// Return early if used in group logic
-		if ($source == 'via_group') {
+		if ($source == 'via_group' || $source === 'via_flexible') {
 			return $email_field_array;
 		}
 		// Output HTML wrapper for frontend rendering
@@ -196,7 +196,7 @@ class SmackFieldEmail implements FieldRendererInterface
 		);
 
 		// Return early if used in group logic
-		if ($source == 'via_group') {
+		if ($source == 'via_group' || $source === 'via_flexible') {
 			return $email_field_array;
 		}
 		// Output HTML wrapper for frontend rendering

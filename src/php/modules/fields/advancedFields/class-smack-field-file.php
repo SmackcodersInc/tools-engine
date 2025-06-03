@@ -116,7 +116,7 @@ class SmackFieldFile implements FieldRendererInterface
 			'file_sizes' => $file_sizes
 		);
 
-		if ($source == 'via_group') {
+		if ($source == 'via_group' || $source === 'via_flexible') {
 			return $file_field_array;
 		}
 
@@ -238,7 +238,7 @@ class SmackFieldFile implements FieldRendererInterface
 		);
 
 		// Return early if the field is rendered via group layout
-		if ($source === 'via_group') {
+		if ($source === 'via_group' || $source === 'via_flexible') {
 			return $file_field_array;
 		}
 	?>

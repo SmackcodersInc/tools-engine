@@ -65,7 +65,7 @@ class SmackFieldGoogleMap implements FieldRendererInterface
 			'field_height' => $field['height']
 		);
 
-		if ($source == 'via_group') {
+		if ($source == 'via_group' || $source === 'via_flexible') {
 			return $googlemap_array;
 		}
 
@@ -119,7 +119,7 @@ class SmackFieldGoogleMap implements FieldRendererInterface
 			'field_height' => $field['height']
 		);
 
-		if ($source == 'via_group') {
+		if ($source == 'via_group' || $source === 'via_flexible') {
 			return $googlemap_array;
 		}
 

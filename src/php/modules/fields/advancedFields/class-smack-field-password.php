@@ -48,7 +48,7 @@ class SmackFieldPassword implements FieldRendererInterface
 			'field_pagetype' => $page_type,
 		);
 
-		if ($source == 'via_group') {
+		if ($source == 'via_group' || $source === 'via_flexible') {
 			return $password_field_array;
 		}
 
@@ -91,7 +91,7 @@ class SmackFieldPassword implements FieldRendererInterface
 		);
 
 		// Return config array when called from within a group (e.g., repeater field)
-		if ($source === 'via_group') {
+		if ($source === 'via_group' || $source === 'via_flexible') {
 			return $password_field_array;
 		}
 

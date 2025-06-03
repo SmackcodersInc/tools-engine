@@ -123,7 +123,7 @@ class SmackFieldRelationship implements FieldRendererInterface
 			'field_options' => json_encode($post_types),
 		);
 
-		if ($source == 'via_group') {
+		if ($source == 'via_group' || $source === 'via_flexible') {
 			return $relational_field_array;
 		}
 
@@ -251,7 +251,7 @@ class SmackFieldRelationship implements FieldRendererInterface
 		];
 
 		// Return data array if used internally
-		if ($source === 'via_group') {
+		if ($source === 'via_group' || $source === 'via_flexible') {
 			return $relational_field_array;
 		}
 

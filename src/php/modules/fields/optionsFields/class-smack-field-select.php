@@ -176,7 +176,7 @@ class SmackFieldSelect implements FieldRendererInterface
 			'field_pagetype' => $page_type
 		);
 
-		if ($source == 'via_group') {
+		if ($source == 'via_group' || $source === 'via_flexible') {
 			return $select_field_array;
 		}
 
@@ -293,7 +293,7 @@ class SmackFieldSelect implements FieldRendererInterface
 		);
 
 		// Return array directly if used in a group call
-		if ($source === 'via_group') {
+		if ($source === 'via_group' || $source === 'via_flexible') {
 			return $select_field_array;
 		}
 

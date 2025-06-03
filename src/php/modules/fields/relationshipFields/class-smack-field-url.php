@@ -52,7 +52,7 @@ class SmackFieldUrl implements FieldRendererInterface
 			'field_pagetype' => $page_type,
 		);
 
-		if ($source == 'via_group') {
+		if ($source == 'via_group' || $source === 'via_flexible') {
 			return $url_field_array;
 		}
 ?><div
@@ -93,7 +93,7 @@ class SmackFieldUrl implements FieldRendererInterface
 		];
 
 		// Return field array if used internally (e.g., inside a group field)
-		if ($source === 'via_group') {
+		if ($source === 'via_group' || $source === 'via_flexible') {
 			return $url_field_array;
 		}
 

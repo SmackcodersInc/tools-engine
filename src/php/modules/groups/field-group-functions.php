@@ -881,6 +881,217 @@ class FieldGroup
 			// 		]
 			// 	]
 			// ];
+
+			/********************************** Flexible Content  ************************/
+
+			// $field = [
+			// 	[
+			// 		'zzyG0' => [
+			// 			[
+			// 				'ID' => 0
+			// 			],
+			// 			[
+			// 				'field_index' => 'flexible-zzyG0'
+			// 			],
+			// 			[
+			// 				'field_name' => 'flexible'
+			// 			],
+			// 			[
+			// 				'label' => 'parent_flexible'
+			// 			],
+			// 			[
+			// 				'name' => 'parent_flexible'
+			// 			],
+			// 			[
+			// 				'type' => 'flexible_content'
+			// 			],
+			// 			[
+			// 				'instructions' => ''
+			// 			],
+			// 			[
+			// 				'required' => ''
+			// 			],
+			// 			[
+			// 				'layouts' => [
+			// 					'cH1Ld' => [
+			// 						[
+			// 							'label' => 'cricket'
+			// 						],
+			// 						[
+			// 							'name' => 'cricket'
+			// 						],
+			// 						[
+			// 							'display' => 'block'
+			// 						],
+			// 						[
+			// 							'min' => 1
+			// 						],
+			// 						[
+			// 							'max' => 3
+			// 						],
+			// 						[
+			// 							'sub_fields' => [
+			// 								[
+			// 									'TXfd1' => [
+			// 										[
+			// 											'ID' => 0
+			// 										],
+			// 										[
+			// 											'field_index' => 'textfield-TXfd1'
+			// 										],
+			// 										[
+			// 											'field_name' => 'textfield'
+			// 										],
+			// 										[
+			// 											'label' => 'cricket_player'
+			// 										],
+			// 										[
+			// 											'name' => 'cricket_player'
+			// 										],
+			// 										[
+			// 											'type' => 'textfield'
+			// 										],
+			// 										[
+			// 											'instructions' => ''
+			// 										],
+			// 										[
+			// 											'required' => ''
+			// 										],
+			// 										[
+			// 											'default_value' => ''
+			// 										],
+			// 										[
+			// 											'placeholder' => ''
+			// 										],
+			// 										[
+			// 											'prepend' => ''
+			// 										],
+			// 										[
+			// 											'append' => ''
+			// 										],
+			// 										[
+			// 											'maxlength' => ''
+			// 										]
+			// 									]
+			// 								],
+			// 								[
+			// 									'EML01' => [
+			// 										[
+			// 											'ID' => 0
+			// 										],
+			// 										[
+			// 											'field_index' => 'email-EML01'
+			// 										],
+			// 										[
+			// 											'field_name' => 'player_email'
+			// 										],
+			// 										[
+			// 											'label' => 'Player Email'
+			// 										],
+			// 										[
+			// 											'name' => 'email'
+			// 										],
+			// 										[
+			// 											'type' => 'email'
+			// 										],
+			// 										[
+			// 											'instructions' => ''
+			// 										],
+			// 										[
+			// 											'required' => ''
+			// 										],
+			// 										[
+			// 											'default_value' => ''
+			// 										],
+			// 										[
+			// 											'placeholder' => ''
+			// 										],
+			// 										[
+			// 											'prepend' => ''
+			// 										],
+			// 										[
+			// 											'append' => ''
+			// 										],
+			// 										[
+			// 											'maxlength' => ''
+			// 										]
+			// 									]
+			// 								]
+			// 							]
+			// 						]
+			// 					],
+			// 					'f00tB4' => [
+			// 						[
+			// 							'label' => 'football'
+			// 						],
+			// 						[
+			// 							'name' => 'football'
+			// 						],
+			// 						[
+			// 							'display' => 'block'
+			// 						],
+			// 						[
+			// 							'min' => 1
+			// 						],
+			// 						[
+			// 							'max' => 3
+			// 						],
+			// 						[
+			// 							'sub_fields' => [
+			// 								[
+			// 									'TXfd2' => [
+			// 										[
+			// 											'ID' => 0
+			// 										],
+			// 										[
+			// 											'field_index' => 'textfield-TXfd2'
+			// 										],
+			// 										[
+			// 											'field_name' => 'textfield'
+			// 										],
+			// 										[
+			// 											'label' => 'football_player'
+			// 										],
+			// 										[
+			// 											'name' => 'football_player'
+			// 										],
+			// 										[
+			// 											'type' => 'textfield'
+			// 										],
+			// 										[
+			// 											'instructions' => ''
+			// 										],
+			// 										[
+			// 											'required' => ''
+			// 										],
+			// 										[
+			// 											'default_value' => ''
+			// 										],
+			// 										[
+			// 											'placeholder' => ''
+			// 										],
+			// 										[
+			// 											'prepend' => ''
+			// 										],
+			// 										[
+			// 											'append' => ''
+			// 										],
+			// 										[
+			// 											'maxlength' => ''
+			// 										]
+			// 									]
+			// 								]
+			// 							]
+			// 						]
+			// 					]
+			// 				]
+			// 			]
+			// 		]
+			// 	]
+			// ];
+
+
+			//error_log(print_r(['field' => $field], true), 3, '/var/www/html/antony.log');
 			if (!empty($field)) {
 				$grp = self::$instance->updateFieldGroup($fieldGroup, $url, $id);
 				$Id = $grp['ID'];

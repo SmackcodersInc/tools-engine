@@ -150,7 +150,7 @@ class SmackFieldGallery implements FieldRendererInterface
 		];
 
 		// Return as array if rendering inside a group
-		if ($source === 'via_group') {
+		if ($source === 'via_group' || $source === 'via_flexible') {
 			return $gallery_field_array;
 		}
 		// Render field container with parameters in HTML
@@ -286,7 +286,7 @@ class SmackFieldGallery implements FieldRendererInterface
 		];
 
 		// Return as array if rendering inside a group
-		if ($source === 'via_group') {
+		if ($source === 'via_group' || $source === 'via_flexible') {
 			return $gallery_field_array;
 		}
 		// Render field container with parameters in HTML

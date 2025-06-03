@@ -68,7 +68,7 @@ class SmackFieldEmbed implements FieldRendererInterface
 			'field_pagetype' => $page_type,
 		);
 
-		if ($source == 'via_group') {
+		if ($source == 'via_group' || $source === 'via_flexible') {
 			return $oembed_field_array;
 		}
 
@@ -150,7 +150,7 @@ class SmackFieldEmbed implements FieldRendererInterface
 		);
 
 		// If rendering as a group field (e.g., ACF repeater), return data instead of outputting HTML
-		if ($source === 'via_group') {
+		if ($source === 'via_group' || $source === 'via_flexible') {
 			return $oembed_field_array;
 		}
 

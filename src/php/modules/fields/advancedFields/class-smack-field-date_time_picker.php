@@ -101,7 +101,7 @@ class SmackFieldDateTime implements FieldRendererInterface
 				'field_pagetype' => $page_type,
 			);
 
-			if ($source == 'via_group') {
+			if ($source == 'via_group' || $source === 'via_flexible') {
 				return $datetime_field_array;
 			}
 
@@ -154,7 +154,7 @@ class SmackFieldDateTime implements FieldRendererInterface
 				'field_pagetype' => $page_type,
 			);
 
-			if ($source == 'via_group') {
+			if ($source == 'via_group' || $source === 'via_flexible') {
 				return $date_field_array;
 			}
 
@@ -203,7 +203,7 @@ class SmackFieldDateTime implements FieldRendererInterface
 				'field_pagetype' => $page_type,
 			);
 
-			if ($source == 'via_group') {
+			if ($source == 'via_group' || $source === 'via_flexible') {
 				return $time_field_array;
 			}
 
@@ -319,7 +319,7 @@ class SmackFieldDateTime implements FieldRendererInterface
 			));
 
 			// Return array for group context
-			if ($source == 'via_group') {
+			if ($source == 'via_group' || $source === 'via_flexible') {
 				return $datetime_field_array;
 			}
 
@@ -337,7 +337,7 @@ class SmackFieldDateTime implements FieldRendererInterface
 				'field_display_format' => $datepicker_display_format,
 			));
 
-			if ($source == 'via_group') {
+			if ($source == 'via_group' || $source === 'via_flexible') {
 				return $date_field_array;
 			}
 
@@ -359,7 +359,7 @@ class SmackFieldDateTime implements FieldRendererInterface
 				'field_display_format' => $timepicker_display_format,
 			));
 
-			if ($source == 'via_group') {
+			if ($source == 'via_group' || $source === 'via_flexible') {
 				return $time_field_array;
 			}
 

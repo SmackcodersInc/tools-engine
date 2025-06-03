@@ -63,6 +63,7 @@ class FieldRendererFactory
         'group'          => 'SmackFieldGroup',
         'message'        => 'SmackFieldMessage',
         'repeater'       => 'SmackFieldRepeater',
+        'flexible_content'       => 'SmackFieldFlexible',
 
 
         //optionsFields
@@ -76,7 +77,7 @@ class FieldRendererFactory
 
         //relationshipFields
         'link'           => 'SmackFieldLink',
-        'pagelink'      => 'SmackFieldPageLink',       
+        'pagelink'      => 'SmackFieldPageLink',
         'postobject'           => 'SmackFieldPostObject',
         'url'           => 'SmackFieldUrl',
         'relationship'           => 'SmackFieldRelationship',

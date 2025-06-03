@@ -149,7 +149,7 @@ class SmackFieldButtonGroup implements FieldRendererInterface
 			'field_pagetype' => $page_type
 		);
 
-		if ($source == 'via_group') {
+		if ($source == 'via_group' || $source === 'via_flexible') {
 			return $button_group_field_array;
 		}
 
@@ -257,7 +257,7 @@ class SmackFieldButtonGroup implements FieldRendererInterface
 		);
 
 		// Return data array if used via group
-		if ($source == 'via_group') {
+		if ($source == 'via_group' || $source === 'via_flexible') {
 			return $button_group_field_array;
 		}
 	?>

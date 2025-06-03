@@ -55,7 +55,7 @@ class SmackFieldLink implements FieldRendererInterface
 			'field_options' => json_encode($get_titles),
 		);
 
-		if ($source == 'via_group') {
+		if ($source == 'via_group' || $source === 'via_flexible') {
 			return $link_field_array;
 		}
 ?><div
@@ -106,7 +106,7 @@ class SmackFieldLink implements FieldRendererInterface
 		);
 
 		// If rendering within a group, return the data array instead of printing HTML
-		if ($source == 'via_group') {
+		if ($source == 'via_group' || $source === 'via_flexible') {
 			return $link_field_array;
 		}
 

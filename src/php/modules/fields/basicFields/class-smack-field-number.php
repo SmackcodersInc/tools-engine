@@ -68,7 +68,7 @@ class SmackFieldNumber implements FieldRendererInterface
 		);
 
 		// 🔹 If the source is from a group, return config array instead of rendering
-		if ($source == 'via_group') {
+		if ($source == 'via_group' || $source === 'via_flexible') {
 			return $number_field_array;
 		}
 
@@ -119,7 +119,7 @@ class SmackFieldNumber implements FieldRendererInterface
 		);
 
 		// 🔹 If the source is from a group, return config array instead of rendering
-		if ($source == 'via_group') {
+		if ($source == 'via_group' || $source === 'via_flexible') {
 			return $number_field_array;
 		}
 

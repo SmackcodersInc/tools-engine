@@ -52,7 +52,7 @@ class SmackFieldSiwyg implements FieldRendererInterface
 			'field_required_alert' => $required_message,
 			'field_pagetype' => $page_type,
 		);
-		if ($source == 'via_group') {
+		if ($source == 'via_group' || $source === 'via_flexible') {
 			return $siwyg_field_array;
 		}
 
@@ -93,7 +93,7 @@ class SmackFieldSiwyg implements FieldRendererInterface
 			'field_required_alert' => $required_message,
 			'field_pagetype' => $page_type,
 		);
-		if ($source == 'via_group') {
+		if ($source == 'via_group' || $source === 'via_flexible') {
 			return $siwyg_field_array;
 		}
 

@@ -60,7 +60,7 @@ class SmackFieldRange implements FieldRendererInterface
 			'field_pagetype' => $page_type,
 		);
 
-		if ($source == 'via_group') {
+		if ($source == 'via_group' || $source === 'via_flexible') {
 			return $range_field_array;
 		}
 
@@ -94,7 +94,7 @@ class SmackFieldRange implements FieldRendererInterface
 			'field_pagetype' => $page_type,
 		);
 
-		if ($source === 'via_group') {
+		if ($source === 'via_group' || $source === 'via_flexible') {
 			return $range_field_array;
 		}
 	?>

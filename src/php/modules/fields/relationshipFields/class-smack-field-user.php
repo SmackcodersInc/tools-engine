@@ -68,7 +68,7 @@ class SmackFieldUser implements FieldRendererInterface
 			'field_pagetype' => $page_type,
 		);
 
-		if ($source == 'via_group') {
+		if ($source == 'via_group' || $source === 'via_flexible') {
 			return $user_field_array;
 		}
 
@@ -168,7 +168,7 @@ class SmackFieldUser implements FieldRendererInterface
 		];
 
 		// Return array if rendering via group logic
-		if ($source == 'via_group') {
+		if ($source == 'via_group' || $source === 'via_flexible') {
 			return $user_field_array;
 		}
 

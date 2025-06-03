@@ -101,6 +101,11 @@ class SmackFieldHelper
             if (in_array($field_type, ['textfield', 'textarea', 'number', 'email', 'url', 'password'], true)) {
                 $options['placeholder'] = $field['placeholder'] ?? '';
             }
+            if (in_array($field_type, ['flexible'], true)) {
+                $options['screen'] = $screen  ?? '';
+                $options['current_screen'] = $current_screen ?? '';
+                $options['postID'] = $postID ?? '';
+            }
 
             if (in_array($field_type, ['textfield', 'range', 'number', 'email', 'password', 'clone'], true)) {
                 $options['prepend']              = $field['prepend'] ?? '';
@@ -232,7 +237,7 @@ class SmackFieldHelper
                 $options
             );
         }
-        if ($source == 'via_group') {
+        if ($source == 'via_group' || $source == 'via_flexible') {
             return $field_result;
         }
     }

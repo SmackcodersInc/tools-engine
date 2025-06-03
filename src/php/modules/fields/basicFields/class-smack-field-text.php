@@ -81,7 +81,7 @@ class SmackFieldText  implements FieldRendererInterface
 			'field_limit'           => $character_limit,
 		];
 		// 🔸 If used inside a group, return the array instead of rendering HTML
-		if ($source === 'via_group') {
+		if ($source === 'via_group' || $source === 'via_flexible') {
 			return $text_field_array;
 		}
 		// 🔸 Render the field placeholder container with data attributes

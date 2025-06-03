@@ -51,7 +51,7 @@ class SmackFieldMessage implements FieldRendererInterface
 		];
 
 		// If rendering inside a group field, return array instead of HTML
-		if ($source === 'via_group') {
+		if ($source === 'via_group' || $source === 'via_flexible') {
 			return $message_data;
 		}
 

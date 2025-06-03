@@ -264,7 +264,7 @@ class SmackFieldTaxonomy implements FieldRendererInterface
 			'appearance' => $field['appearance']['label']
 		);
 
-		if ($source == 'via_group') {
+		if ($source == 'via_group' || $source === 'via_flexible') {
 			return $taxo_field_array;
 		}
 
@@ -538,7 +538,7 @@ class SmackFieldTaxonomy implements FieldRendererInterface
 			'appearance' => $field['appearance']['label']
 		);
 
-		if ($source == 'via_group') {
+		if ($source == 'via_group' || $source === 'via_flexible') {
 			return $taxo_field_array;
 		}
 

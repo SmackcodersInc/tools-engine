@@ -134,7 +134,7 @@ class SmackFieldImage implements FieldRendererInterface
 			$image_field_array['field_library'] = $library_value;
 		}
 		// Return array for group rendering
-		if ($source === 'via_group') {
+		if ($source === 'via_group' || $source === 'via_flexible') {
 			return $image_field_array;
 		}
 
@@ -149,7 +149,6 @@ class SmackFieldImage implements FieldRendererInterface
 
 	public function render($field, $smack_field_name, $smack_field_label, $smack_field_value, $page_type, $source, $options)
 	{
-		//error_log(print_r(['field' => $field], true), 3, '/var/www/html/antony.log');
 		global $wpdb;
 
 		$smack_field_instructions = $field['instructions'];
@@ -257,14 +256,9 @@ class SmackFieldImage implements FieldRendererInterface
 			$image_field_array['field_library'] = $library_value;
 		}
 		// Return array for group rendering
-		if ($source === 'via_group') {
+		if ($source === 'via_group' || $source === 'via_flexible') {
 			return $image_field_array;
 		}
-
-		// Output image field markup
-		error_log(print_r(['image_id' => $image_id], true), 3, '/var/www/html/antony.log');
-		error_log(print_r(['smack_field_name' => $smack_field_name], true), 3, '/var/www/html/antony.log');
-		error_log(print_r(['image_field_array' => $image_field_array], true), 3, '/var/www/html/antony.log');
 	?>
 		<div
 			id="<?php echo esc_attr($image_id); ?>"

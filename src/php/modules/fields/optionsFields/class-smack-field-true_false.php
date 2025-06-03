@@ -78,7 +78,7 @@ class SmackFieldTrueFalse implements FieldRendererInterface
 			'field_pagetype' => $page_type
 		);
 
-		if ($source == 'via_group') {
+		if ($source == 'via_group' || $source === 'via_flexible') {
 			return $truefalse_field_array;
 		}
 
@@ -133,7 +133,7 @@ class SmackFieldTrueFalse implements FieldRendererInterface
 		);
 
 		// Return field array if it's used in a group context
-		if ($source === 'via_group') {
+		if ($source === 'via_group' || $source === 'via_flexible') {
 			return $truefalse_field_array;
 		}
 

@@ -75,7 +75,7 @@ class SmackFieldRadioButton implements FieldRendererInterface
 			$radio_field_array['checked'] = $field['allow_null'] ? 'Yes' : 'No';
 		}
 
-		if ($source == 'via_group') {
+		if ($source == 'via_group' || $source === 'via_flexible') {
 			return $radio_field_array;
 		}
 
@@ -140,7 +140,7 @@ class SmackFieldRadioButton implements FieldRendererInterface
 		}
 
 		// If used within a grouped field, return the array directly
-		if ($source === 'via_group') {
+		if ($source === 'via_group' || $source === 'via_flexible') {
 			return $radio_field_array;
 		}
 

@@ -87,7 +87,7 @@ class SmackFieldCheckbox implements FieldRendererInterface
 			'field_pagetype' => $page_type
 		);
 
-		if ($source == 'via_group') {
+		if ($source == 'via_group' || $source === 'via_flexible') {
 			return $checkbox_field_array;
 		}
 
@@ -154,7 +154,7 @@ class SmackFieldCheckbox implements FieldRendererInterface
 		];
 
 		// If used in a grouped field context, return config
-		if ($source === 'via_group') {
+		if ($source === 'via_group' || $source === 'via_flexible') {
 			return $checkbox_field_array;
 		}
 

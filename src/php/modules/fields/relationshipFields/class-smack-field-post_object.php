@@ -69,7 +69,7 @@ class SmackFieldPostObject  implements FieldRendererInterface
 			'field_params' => $get_titles,
 			'field_pagetype' => $page_type
 		);
-		if ($source == 'via_group') {
+		if ($source == 'via_group' || $source === 'via_flexible') {
 			return $postobject_field_array;
 		}
 
@@ -132,7 +132,7 @@ class SmackFieldPostObject  implements FieldRendererInterface
 		);
 
 		// If rendering via group field (e.g. ACF Group Field), return array instead of outputting HTML
-		if ($source === 'via_group') {
+		if ($source === 'via_group' || $source === 'via_flexible') {
 			return $postobject_field_array;
 		}
 

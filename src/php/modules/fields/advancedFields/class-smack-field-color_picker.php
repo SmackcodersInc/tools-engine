@@ -55,7 +55,7 @@ class SmackFieldColor implements FieldRendererInterface
 			'field_pagetype' => $page_type,
 		);
 
-		if ($source == 'via_group') {
+		if ($source == 'via_group' || $source === 'via_flexible') {
 			return $color_field_array;
 		}
 
@@ -89,7 +89,7 @@ class SmackFieldColor implements FieldRendererInterface
 			'field_pagetype'        => $page_type,
 		);
 
-		if ($source === 'via_group') {
+		if ($source === 'via_group' || $source === 'via_flexible') {
 			return $color_field_array;
 		}
 
