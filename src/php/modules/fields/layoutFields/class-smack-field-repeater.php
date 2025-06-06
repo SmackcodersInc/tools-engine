@@ -25,21 +25,15 @@ class SmackFieldRepeater implements FieldRendererInterface
 		}
 		return self::$instance;
 	}
-
 	public function render($field, $smack_field_name, $smack_field_label, $smack_field_value, $page_type, $source, $options)
 	{
-		error_log(print_r(['field' => $field], true), 3, '/var/www/html/antony.log');
-
 		$instructions = $field['instructions'] ?? '';
 		$screen = $options['screen'] ?? '';
 		$current_screen = $options['current_screen'] ?? '';
 		$postID = $options['postID'] ?? '';
 		$sub_fields = $field['sub_fields'] ?? [];
 
-		// Extract top-level repeater key: 'wp-smack-parent_rep' => 'parent_rep'
 		$repeater_key = explode('wp-smack-', $smack_field_name)[1] ?? '';
-
-		// Get entity ID and repeater row count
 		$entity_id = 0;
 		$repeater_rows = 0;
 
@@ -56,12 +50,11 @@ class SmackFieldRepeater implements FieldRendererInterface
 			$repeater_rows = get_post_meta($entity_id, $smack_field_name, true);
 		}
 
+		// Fallback to 1 if no data found (new post)
 		$repeater_rows = intval($repeater_rows);
 		$repeater_rows = $repeater_rows > 0 ? $repeater_rows : 1;
 		$repeater_row_array = array_fill(0, $repeater_rows, 0);
 
-
-		// Updated: use new sub_repeater_fields() with nested index tracking
 		$sub_field_array = $this->sub_repeater_fields(
 			$sub_fields,
 			$repeater_key,
@@ -71,10 +64,8 @@ class SmackFieldRepeater implements FieldRendererInterface
 			$entity_id,
 			$postID,
 			$page_type,
-			[] // start with empty indices
+			[]
 		);
-
-		error_log(print_r(['sub_field_array' => $sub_field_array], true), 3, '/var/www/html/antony.log');
 
 		$repeater_id = "tools-engine-" . $field['field_index'];
 ?>
@@ -93,117 +84,150 @@ class SmackFieldRepeater implements FieldRendererInterface
 
 <?php
 	}
-	private function sub_repeater_fields($sub_fields, $repeater_key, $repeater_rows, $screen, $current_screen, $entity_id, $postID, $page_type, $nested_indices = [])
+
+	private function sub_repeater_fields($sub_fields, $repeater_key, $repeater_rows, $screen, $current_screen, $entity_id, $postID, $page_type, $parent_indexes = [])
 	{
 		$sub_field_array = [];
-		$sub_field_array[] = [];
-		//error_log(print_r(['repeater_rows' => $repeater_rows], true), 3, '/var/www/html/antony.log');
-		for ($row_index = 0; $row_index < $repeater_rows; $row_index++) {
-			foreach ($sub_fields as $sub_field) {
-				$sub_field_name = $sub_field['name'];
-				$field_index = $sub_field['field_index'];
-				$field_id = "tools-engine-innerrepeater-{$field_index}";
 
-				// Build current path
-				$current_indices = array_merge($nested_indices, [$repeater_key => $row_index]);
-				error_log(print_r(['sub_field_type' => $sub_field['type']], true), 3, '/var/www/html/antony.log');
-				if ($sub_field['type'] === 'repeater') {
-					$nested_repeater_key = $sub_field_name;
-					$meta_key_path = implode('_', array_keys($current_indices)) . "_{$sub_field_name}";
-					$meta_key = "wp-smack-{$meta_key_path}";
-					$nested_repeater_rows = intval($this->get_meta_value($screen, $entity_id, $meta_key, $sub_field));
-					$nested_repeater_rows = $nested_repeater_rows > 0 ? $nested_repeater_rows : 1;
+		foreach ($sub_fields as $sub_field) {
+			$sub_field_name = $sub_field['name'];
+			$field_type     = $sub_field['type'];
+			$field_index    = $sub_field['field_index'];
+			$field_label    = $sub_field['label'];
 
-					$nested_sub_fields = $sub_field['sub_fields'] ?? [];
+			$field_values = [];
+			$row_array    = [];
 
-					$nested_sub_field_data = $this->sub_repeater_fields(
-						$nested_sub_fields,
-						$sub_field_name,
-						$nested_repeater_rows,
+			for ($i = 0; $i < $repeater_rows; $i++) {
+				$current_indexes = array_merge($parent_indexes, [$i]);
+
+				// DB meta key path (with underscores)
+				$meta_key_path = implode('_', array_merge([$repeater_key], $current_indexes));
+
+				// HTML field name path (with double dashes)
+				$html_name_path = implode('--', array_merge([$repeater_key], $current_indexes));
+				if ($field_type === 'relationship') {
+					$meta_key = "wp-smack-{$meta_key_path}_{$sub_field_name}";
+					$field_values[$i] = $this->format_relationship_field($repeater_key, $sub_field_name, $i, $screen, $entity_id, $meta_key);
+				}
+				if ($field_type === 'repeater') {
+					$nested_repeater_key = "wp-smack-{$repeater_key}_" . implode('_', $current_indexes) . "_{$sub_field_name}";
+					$nested_rows = $this->get_meta_value($screen, $entity_id, $nested_repeater_key);
+					$row_array   = range(0, $nested_rows - 1);
+
+					$nested_fields = $this->sub_repeater_fields(
+						$sub_field['sub_fields'],
+						"{$repeater_key}_{$i}_{$sub_field_name}", // safe for meta keys
+						$nested_rows,
 						$screen,
 						$current_screen,
 						$entity_id,
 						$postID,
 						$page_type,
-						$current_indices
+						[] // reset indexes here
 					);
-					//error_log(print_r(['nested_sub_field_data' => $nested_sub_field_data], true), 3, '/var/www/html/antony.log');
+
 					$sub_field_array[] = [
-						'id' => $field_id,
-						'data_params' => $nested_sub_field_data
+						'id'         => 'tools-engine-innerrepeater-' . $field_index,
+						'type'       => 'repeater',
+						'name'       => "wp-smack-repeaterField--{$repeater_key}--{$sub_field_name}",
+						'rowArray'   => $row_array,
+						'data_params' => $nested_fields,
 					];
 				} else {
-					// Build field_name like: parent_rep__0__child_rep__1__inner_rep__2__deep_rep__0__name
-					$field_path = '';
-					$field_values = [];
-					foreach ($current_indices as $key => $index) {
-						$field_path .= "{$key}__{$index}__";
-					}
-					$field_path .= $sub_field_name;
+					// Correct meta key for DB
+					$meta_key = "wp-smack-{$meta_key_path}_{$sub_field_name}";
+					$field_values[] = $this->get_meta_value($screen, $entity_id, $meta_key);
+				}
+			}
 
-					$field_name = "wp-smack-repeaterField--{$field_path}";
+			if ($field_type !== 'repeater') {
+				// Fix HTML field name using -- format, excluding numeric indexes
+				$field_name = "wp-smack-repeaterField--" . implode('--', array_merge(
+					[$repeater_key],
+					$current_indexes,
+					[$sub_field_name]
+				));
+				$sub_field_array[] = [
+					'id'         => 'tools-engine-innerrepeater-' . $field_index,
+					'type'       => $field_type,
+					'name'       => $field_name,
+					'data_params' => self::$smackHelperInst->render_sub_fields(
+						$screen,
+						$current_screen,
+						$field_name,
+						$field_label,
+						$field_values,
+						$postID,
+						$sub_field,
+						$page_type,
+						'via_group'
+					)
+				];
+			}
+		}
+
+		return $sub_field_array;
+	}
+
+	private function format_relationship_field($repeater_key, $sub_field_name, $index, $screen, $entity_id, $meta_key)
+	{
+
+		$post_type_key = "{$meta_key}_postType";
+		$taxonomy_key  = "{$meta_key}_taxonomy";
+		$base_key      = $meta_key;
+
+		$post_type_val = $this->get_meta_value($screen, $entity_id, $post_type_key);
+		$taxonomy_val  = $this->get_meta_value($screen, $entity_id, $taxonomy_key);
+		$related_ids   = $this->get_meta_value($screen, $entity_id, $base_key);
 
 
-					if ($sub_field['type'] === 'relationship') {
-						$post_type_key = "wp-smack-{$repeater_key}_{$row_index}_postType_{$sub_field_name}";
-						$taxonomy_key = "wp-smack-{$repeater_key}_{$row_index}_taxonomy_{$sub_field_name}";
+		$post_type_array = [];
+		if (is_array($post_type_val) && isset($post_type_val['label'], $post_type_val['value'])) {
+			$post_type_array[] = [
+				'label' => $post_type_val['label'],
+				'value' => $post_type_val['value'],
+			];
+		}
 
-						$field_values[$row_index] = [
-							$this->get_meta_value($screen, $entity_id, $post_type_key, $sub_field),
-							$this->get_meta_value($screen, $entity_id, $taxonomy_key, $sub_field),
-							$this->get_meta_value($screen, $entity_id, $field_name, $sub_field),
-						];
-					} else {
-						$field_values[] = $this->get_meta_value($screen, $entity_id, $field_name, $sub_field);
-						$field_values  = !empty($field_values) ? $field_values : '';
-					}
-
-					$sub_field_array[] = [
-						'id' => $field_id,
-						'data_params' => self::$smackHelperInst->render_sub_fields(
-							$screen,
-							$current_screen,
-							$field_name,
-							$sub_field['label'],
-							$field_values,
-							$postID,
-							$sub_field,
-							$page_type,
-							'via_group'
-						)
-					];
+		$taxonomy_array = [];
+		if (is_array($taxonomy_val)) {
+			foreach ($taxonomy_val as $item) {
+				if (is_array($item)) {
+					$taxonomy_array = array_merge($taxonomy_array, $item);
+				} else {
+					$taxonomy_array[] = $item;
 				}
 			}
 		}
 
-		$sub_field_array[] = [];
-		return $sub_field_array;
+		$related_ids_array = [];
+		if (is_array($related_ids)) {
+			foreach ($related_ids as $item) {
+				if (is_array($item)) {
+					$related_ids_array = array_merge($related_ids_array, $item);
+				} else {
+					$related_ids_array[] = $item;
+				}
+			}
+		}
+
+		$final_array = [
+			$post_type_array,     // e.g. [['label' => 'page', 'value' => 'page']]
+			[$taxonomy_array],    // wrap in array to match expected structure: [ [ ... ] ]
+			[$related_ids_array], // wrap in array to match expected structure: [ [ ... ] ]
+		];
+
+		return $final_array;
 	}
 
-
-	private function get_meta_value($screen, $id, $key, $sub_field)
+	private function get_meta_value($screen, $id, $key)
 	{
-		error_log(print_r(['key' => $key], true), 3, '/var/www/html/antony.log');
-		if (strpos($key, 'wp-smack-repeaterField--') !== false) {
-			// Handle nested groups dynamically
-			$stripped = str_replace('wp-smack-repeaterField--', 'wp-smack-', $key);
-
-			// Split the rest by '__'
-			$parts = explode('__', $stripped);
-
-			// Join with underscores
-			$meta_key = implode('_', $parts);
-		} else {
-			// For non-group fields or normal groups
-			$meta_key = $key;
-		}
-
-		error_log(print_r(['meta_key' => $meta_key], true), 3, '/var/www/html/antony.log');
 		if ($screen === 'user') {
-			return get_user_meta($id, $meta_key, true);
+			return get_user_meta($id, $key, true);
 		} elseif ($screen === 'taxonomy') {
-			return get_term_meta($id, $meta_key, true);
+			return get_term_meta($id, $key, true);
 		}
-		return get_post_meta($id, $meta_key, true);
+		return get_post_meta($id, $key, true);
 	}
 }
