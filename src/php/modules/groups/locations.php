@@ -97,7 +97,11 @@ class LocationRule
 			// append
 			$taxonomies[] = $i;
 		}
-		wp_send_json_success(['taxonomies' => $taxonomies]);
+		$response = array(
+			'success' => true,
+			'data'    => $taxonomies
+		);
+		echo wp_json_encode($response);
 	}
 
 	public function getToolsParams()
@@ -179,6 +183,12 @@ class LocationRule
 
 		$postTypeList = self::$instance->labelNameFormat($postTypeLabel);
 
+		// $response = array(
+		// 	'success' => true,
+		// 	'data'    => $postTypeList
+		// );
+		// echo wp_json_encode($response);
+
 		echo wp_json_encode($postTypeList);
 		wp_die();
 	}
@@ -193,6 +203,12 @@ class LocationRule
 		$posttemplates = get_page_templates();
 		$posttem = array_merge($choices, $posttemplates);
 		$postTemplateList = self::$instance->labelNameFormat($posttem);
+
+		// $response = array(
+		// 	'success' => true,
+		// 	'data'    => $postTemplateList
+		// );
+		// echo wp_json_encode($response);
 
 		echo wp_json_encode($postTemplateList);
 		wp_die();
@@ -213,6 +229,11 @@ class LocationRule
 				$i++;
 			}
 		}
+		// $response = array(
+		// 	'success' => true,
+		// 	'data'    => $postStatuses
+		// );
+		// echo wp_json_encode($response);
 		echo wp_json_encode($postStatuses);
 		wp_die();
 	}
@@ -222,6 +243,11 @@ class LocationRule
 		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		$formatChoices = get_post_format_strings();
 		$postFormat = self::$instance->labelNameFormat($formatChoices);
+		// $response = array(
+		// 	'success' => true,
+		// 	'data'    => $postFormat
+		// );
+		// echo wp_json_encode($response);
 		echo wp_json_encode($postFormat);
 		wp_die();
 	}
@@ -238,6 +264,11 @@ class LocationRule
 			$formatChoicess[$i]['value'] = $pValues->slug;
 			$i++;
 		}
+		// $response = array(
+		// 	'success' => true,
+		// 	'data'    => $formatChoicess
+		// );
+		// echo wp_json_encode($response);
 		echo wp_json_encode($formatChoicess);
 		wp_die();
 	}
@@ -252,6 +283,12 @@ class LocationRule
 		$posttem = array_merge($choices, $posttemplates);
 
 		$postTemplateList = self::$instance->labelNameFormat($posttem);
+
+		// $response = array(
+		// 	'success' => true,
+		// 	'data'    => $postTemplateList
+		// );
+		// echo wp_json_encode($response);
 
 		echo wp_json_encode($postTemplateList);
 		wp_die();
@@ -303,6 +340,12 @@ class LocationRule
 		$page_titles = wp_list_pluck(get_pages(), 'post_title');
 		$pageLabel = self::$instance->getPostLabel($page_titles);
 		$pages = self::$instance->labelNameFormat($pageLabel);
+
+		// $response = array(
+		// 	'success' => true,
+		// 	'data'    => $pages
+		// );
+		// echo wp_json_encode($response);
 		echo wp_json_encode($pages);
 		wp_die();
 	}
@@ -316,6 +359,12 @@ class LocationRule
 		$parent = wp_list_pluck($parentpage, 'post_title');
 		$parentLabel = self::$instance->getPostLabel($parent);
 		$parents = self::$instance->labelNameFormat($parentLabel);
+		// $response = array(
+		// 	'success' => true,
+		// 	'data'    => $parents
+		// );
+		// echo wp_json_encode($response);
+
 		echo wp_json_encode($parents);
 		wp_die();
 	}
@@ -328,6 +377,11 @@ class LocationRule
 		$post = wp_list_pluck($posts, 'post_title');
 		$pageLabel = self::$instance->getPostLabel($post);
 		$posts1 = self::$instance->labelNameFormat($pageLabel);
+		// $response = array(
+		// 	'success' => true,
+		// 	'data'    => $posts1
+		// );
+		// echo wp_json_encode($response);
 		echo wp_json_encode($posts1);
 		wp_die();
 	}
@@ -343,6 +397,13 @@ class LocationRule
 			'Child Page' => 'child_page'
 		);
 		$pageTypeValues = self::$instance->labelNameFormat($pageType);
+
+		// $response = array(
+		// 	'success' => true,
+		// 	'data'    => $pageTypeValues
+		// );
+		// echo wp_json_encode($response);
+
 		echo wp_json_encode($pageTypeValues);
 		wp_die();
 	}
@@ -353,6 +414,13 @@ class LocationRule
 		global $wp_roles;
 		$currentUser = $wp_roles->get_names();
 		$currentUserRole = self::$instance->labelNameFormat($currentUser);
+
+		// $response = array(
+		// 	'success' => true,
+		// 	'data'    => $currentUserRole
+		// );
+		// echo wp_json_encode($response);
+
 		echo wp_json_encode($currentUserRole);
 		wp_die();
 	}
@@ -365,6 +433,13 @@ class LocationRule
 		$array = array("All" => 'all');
 		$currentUsers = array_merge($array, $currentUser);
 		$currentUserRole = self::$instance->labelNameFormat($currentUsers);
+
+		// $response = array(
+		// 	'success' => true,
+		// 	'data'    => $currentUserRole
+		// );
+		// echo wp_json_encode($response);
+
 		echo wp_json_encode($currentUserRole);
 		wp_die();
 	}
@@ -378,6 +453,13 @@ class LocationRule
 			'Viewing back end' => 'viewing_back'
 		);
 		$currentUsers = self::$instance->labelNameFormat($currentUser);
+
+		// $response = array(
+		// 	'success' => true,
+		// 	'data'    => $currentUsers
+		// );
+		// echo wp_json_encode($response);
+
 		echo wp_json_encode($currentUsers);
 		wp_die();
 	}
@@ -392,6 +474,13 @@ class LocationRule
 			'Register' => 'register'
 		);
 		$userForms = self::$instance->labelNameFormat($userForm);
+
+		// $response = array(
+		// 	'success' => true,
+		// 	'data'    => $userForms
+		// );
+		// echo wp_json_encode($response);
+
 		echo wp_json_encode($userForms);
 		wp_die();
 	}
@@ -401,6 +490,11 @@ class LocationRule
 		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		$helperInstance = SmackFieldHelper::getInstance();
 		$postTaxonomyList = $helperInstance->smack_get_taxonomies();
+		// $response = array(
+		// 	'success' => true,
+		// 	'data'    => $postTaxonomyList
+		// );
+		// echo wp_json_encode($response);
 		echo wp_json_encode($postTaxonomyList);
 		wp_die();
 	}
@@ -410,6 +504,11 @@ class LocationRule
 		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		$taxonomies = self::$instance->getTaxonomies();
 		$taxonomylabel = self::$instance->labelNameFormat($taxonomies);
+		// $response = array(
+		// 	'success' => true,
+		// 	'data'    => $taxonomylabel
+		// );
+		// echo wp_json_encode($response);
 		echo wp_json_encode($taxonomylabel);
 		wp_die();
 	}
@@ -446,6 +545,11 @@ class LocationRule
 				$widgets = self::$instance->labelNameFormat($choices);
 			}
 		}
+		// $response = array(
+		// 	'success' => true,
+		// 	'data'    => $widgets
+		// );
+		// echo wp_json_encode($response);
 		echo wp_json_encode($widgets);
 		wp_die();
 	}
@@ -476,6 +580,11 @@ class LocationRule
 
 		$posttemplateLabel = self::$instance->getPostLabel($choices);
 		$postTemplateList = self::$instance->labelNameFormat($posttemplateLabel);
+		// $response = array(
+		// 	'success' => true,
+		// 	'data'    => $postTemplateList
+		// );
+		// echo wp_json_encode($response);
 		echo wp_json_encode($postTemplateList);
 		wp_die();
 	}
@@ -520,6 +629,11 @@ class LocationRule
 
 		$posttemplateLabel = self::$instance->getPostLabel($choices);
 		$postTemplateList = self::$instance->labelNameFormat($posttemplateLabel);
+		// $response = array(
+		// 	'success' => true,
+		// 	'data'    => $postTemplateList
+		// );
+		// echo wp_json_encode($response);
 		echo wp_json_encode($postTemplateList);
 		wp_die();
 	}
@@ -538,6 +652,11 @@ class LocationRule
 
 		$attachment = self::$instance->getPostLabel($choices);
 		$attachmentlist = self::$instance->labelNameFormat($attachment);
+		// $response = array(
+		// 	'success' => true,
+		// 	'data'    => $attachmentlist
+		// );
+		// echo wp_json_encode($response);
 		echo wp_json_encode($attachmentlist);
 		wp_die();
 	}
@@ -559,7 +678,11 @@ class LocationRule
 
 		$commentlabel = self::$instance->getPostLabel($comments);
 		$commentlist = self::$instance->labelNameFormat($commentlabel);
-
+		// $response = array(
+		// 	'success' => true,
+		// 	'data'    => $commentlist
+		// );
+		// echo wp_json_encode($response);
 		echo wp_json_encode($commentlist);
 		wp_die();
 	}
@@ -569,6 +692,11 @@ class LocationRule
 		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		$posttypelabel = self::$instance->getAllPostTypes($args);
 		$posttypelist = self::$instance->labelNameFormat($posttypelabel);
+		// $response = array(
+		// 	'success' => true,
+		// 	'data'    => $posttypelist
+		// );
+		// echo wp_json_encode($response);
 		echo wp_json_encode($posttypelist);
 		wp_die();
 	}
@@ -617,7 +745,11 @@ class LocationRule
 		$result['success'] = true;
 		$result['group_names'] = $get_group_names;
 		$result['field_names'] = $get_field_names;
-
+		// $response = array(
+		// 	'success' => true,
+		// 	'data'    => $result
+		// );
+		// echo wp_json_encode($response);
 		echo wp_json_encode($result);
 		wp_die();
 	}
@@ -638,6 +770,11 @@ class LocationRule
 				'selected' => ($sValue === 'Post')
 			);
 		}
+		// $response = array(
+		// 	'success' => true,
+		// 	'data'    => $labelName
+		// );
+		// echo wp_json_encode($response);
 		echo wp_json_encode($labelName);
 		wp_die();
 	}
@@ -653,6 +790,11 @@ class LocationRule
 				'selected' => false
 			);
 		}
+		// $response = array(
+		// 	'success' => true,
+		// 	'data'    => $labelName
+		// );
+		// echo wp_json_encode($response);
 		echo wp_json_encode($labelName);
 		wp_die();
 	}
@@ -667,6 +809,11 @@ class LocationRule
 				'selected' => false
 			);
 		}
+		// $response = array(
+		// 	'success' => true,
+		// 	'data'    => $taxonomylabel
+		// );
+		// echo wp_json_encode($response);
 		echo wp_json_encode($taxonomylabel);
 		wp_die();
 	}
