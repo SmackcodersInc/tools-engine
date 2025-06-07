@@ -1255,7 +1255,6 @@ class PostView
 		} else if (strpos($all_post_values, 'wp-smack-repeaterField--') !== false) {
 			// Remove the 'wp-smack-repeaterField--' prefix
 			//$all_post_values = 'wp-smack-repeaterField--parent_rep__0__first_name';
-			//error_log(print_r(['all_post_values' => $all_post_values], true), 3, '/var/www/html/antony.log');
 			$stripped = str_replace('wp-smack-repeaterField--', '', $all_post_values);
 
 			// Split the rest by '__'
@@ -1263,7 +1262,6 @@ class PostView
 
 			// Join with underscores
 			$all_post_values = 'wp-smack-' . implode('_', $parts);
-			//error_log(print_r(['return_all_post_values' => $all_post_values], true), 3, '/var/www/html/antony.log');
 		}
 		// elseif (strpos($all_post_values, 'wp-smack-repeaterField--') !== false) {
 		// 	$get_repeater_names = explode('--', $all_post_values);

@@ -145,7 +145,6 @@ class SmackFieldFlexible implements FieldRendererInterface
                 'fields' => $sub_field_array,
             ];
         }
-        //error_log(print_r(['layout_array' => $layout_array], true), 3, '/var/www/html/antony.log');
         ?>
         <div
             id="<?php echo esc_attr($group_id); ?>"
