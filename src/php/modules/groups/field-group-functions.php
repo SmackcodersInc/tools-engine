@@ -1015,7 +1015,7 @@ class FieldGroup
 			// 				'instructions' => ''
 			// 			],
 			// 			[
-			// 				'required' => ''
+			// 				'required' => true
 			// 			],
 			// 			[
 			// 				'layouts' => [
@@ -1061,7 +1061,7 @@ class FieldGroup
 			// 											'instructions' => ''
 			// 										],
 			// 										[
-			// 											'required' => ''
+			// 											'required' => true
 			// 										],
 			// 										[
 			// 											'default_value' => ''
@@ -1081,47 +1081,47 @@ class FieldGroup
 			// 									]
 			// 								],
 			// 								[
-			// 									'EML01' => [
-			// 										[
-			// 											'ID' => 0
-			// 										],
-			// 										[
-			// 											'field_index' => 'email-EML01'
-			// 										],
-			// 										[
-			// 											'field_name' => 'player_email'
-			// 										],
-			// 										[
-			// 											'label' => 'Player Email'
-			// 										],
-			// 										[
-			// 											'name' => 'email'
-			// 										],
-			// 										[
-			// 											'type' => 'email'
-			// 										],
-			// 										[
-			// 											'instructions' => ''
-			// 										],
-			// 										[
-			// 											'required' => ''
-			// 										],
-			// 										[
-			// 											'default_value' => ''
-			// 										],
-			// 										[
-			// 											'placeholder' => ''
-			// 										],
-			// 										[
-			// 											'prepend' => ''
-			// 										],
-			// 										[
-			// 											'append' => ''
-			// 										],
-			// 										[
-			// 											'maxlength' => ''
-			// 										]
-			// 									]
+			// 									// 'EML01' => [
+			// 									// 	[
+			// 									// 		'ID' => 0
+			// 									// 	],
+			// 									// 	[
+			// 									// 		'field_index' => 'email-EML01'
+			// 									// 	],
+			// 									// 	[
+			// 									// 		'field_name' => 'player_email'
+			// 									// 	],
+			// 									// 	[
+			// 									// 		'label' => 'Player Email'
+			// 									// 	],
+			// 									// 	[
+			// 									// 		'name' => 'email'
+			// 									// 	],
+			// 									// 	[
+			// 									// 		'type' => 'email'
+			// 									// 	],
+			// 									// 	[
+			// 									// 		'instructions' => ''
+			// 									// 	],
+			// 									// 	[
+			// 									// 		'required' => ''
+			// 									// 	],
+			// 									// 	[
+			// 									// 		'default_value' => ''
+			// 									// 	],
+			// 									// 	[
+			// 									// 		'placeholder' => ''
+			// 									// 	],
+			// 									// 	[
+			// 									// 		'prepend' => ''
+			// 									// 	],
+			// 									// 	[
+			// 									// 		'append' => ''
+			// 									// 	],
+			// 									// 	[
+			// 									// 		'maxlength' => ''
+			// 									// 	]
+			// 									// ]
 			// 								]
 			// 							]
 			// 						]
@@ -1966,48 +1966,101 @@ class FieldGroup
 	// 	return 'Not Empty';
 	// }
 
+	// public static function CheckFieldLabelisempty($fields)
+	// {
+	// 	error_log(print_r(['fields' => $fields], true), 3, '/var/www/html/antony.log');
+	// 	$missingLabels = [];
+
+	// 	// Recursive function to check for missing labels at all depths
+	// 	$checkFields = function ($fieldGroup, $prefix = '') use (&$checkFields, &$missingLabels) {
+	// 		foreach ($fieldGroup as $fieldKey => $fieldParts) {
+	// 			if (!is_array($fieldParts)) continue;
+
+	// 			// Get label and type (safe checks)
+	// 			$label = $fieldParts[3]['label'] ?? '';
+	// 			$type = $fieldParts[5]['type'] ?? 'unknown';
+
+	// 			// If label is empty, log it with prefix
+	// 			if (empty($label)) {
+	// 				$missingLabels[] = $prefix . $type;
+	// 			}
+
+	// 			// If this field has sub_fields, recurse
+	// 			if (!empty($fieldParts[8]['sub_fields'])) {
+	// 				foreach ($fieldParts[8]['sub_fields'] as $subGroup) {
+	// 					$checkFields($subGroup, $prefix . 'rep_'); // Repeater
+	// 				}
+	// 			} elseif (!empty($fieldParts[7]['sub_fields'])) {
+	// 				foreach ($fieldParts[7]['sub_fields'] as $subGroup) {
+	// 					$checkFields($subGroup, $prefix . 'gp_'); // Group
+	// 				}
+	// 			}
+	// 		}
+	// 	};
+
+	// 	// Start recursion for each top-level group
+	// 	foreach ($fields as $fieldGroup) {
+	// 		$checkFields($fieldGroup);
+	// 	}
+
+	// 	error_log(print_r(['missingLabels' => $missingLabels], true), 3, '/var/www/html/antony.log');
+
+	// 	if (!empty($missingLabels)) {
+	// 		return "Field Label is mandatory for " . implode(', ', array_unique($missingLabels)) . " field";
+	// 	}
+	// 	// If no missing labels, return 'Not Empty'
+	// 	return 'Not Empty';
+	// }
+
 	public static function CheckFieldLabelisempty($fields)
 	{
+		// error_log(print_r(['fields' => $fields], true), 3, '/var/www/html/antony.log');
 		$missingLabels = [];
 
-		// Recursive function to check for missing labels at all depths
-		$checkFields = function ($fieldGroup, $prefix = '') use (&$checkFields, &$missingLabels) {
+		// Helper to get a key by field name (label, type, etc.)
+		$getKeyBySubKey = function ($fieldParts, $keyName) {
+			foreach ($fieldParts as $part) {
+				if (is_array($part) && array_key_exists($keyName, $part)) {
+					return $part[$keyName];
+				}
+			}
+			return null;
+		};
+
+		// Recursive function to check all fields
+		$checkFields = function ($fieldGroup, $prefix = '') use (&$checkFields, &$missingLabels, $getKeyBySubKey) {
 			foreach ($fieldGroup as $fieldKey => $fieldParts) {
 				if (!is_array($fieldParts)) continue;
 
-				// Get label and type (safe checks)
-				$label = $fieldParts[3]['label'] ?? '';
-				$type = $fieldParts[5]['type'] ?? 'unknown';
+				$label = $getKeyBySubKey($fieldParts, 'label');
+				$type  = $getKeyBySubKey($fieldParts, 'type') ?? 'unknown';
 
-				// If label is empty, log it with prefix
 				if (empty($label)) {
 					$missingLabels[] = $prefix . $type;
 				}
 
-				// If this field has sub_fields, recurse
-				if (!empty($fieldParts[8]['sub_fields'])) {
-					foreach ($fieldParts[8]['sub_fields'] as $subGroup) {
-						$checkFields($subGroup, $prefix . 'rep_'); // Repeater
-					}
-				} elseif (!empty($fieldParts[7]['sub_fields'])) {
-					foreach ($fieldParts[7]['sub_fields'] as $subGroup) {
-						$checkFields($subGroup, $prefix . 'gp_'); // Group
+				// Look for sub_fields dynamically in any key
+				foreach ($fieldParts as $part) {
+					if (isset($part['sub_fields']) && is_array($part['sub_fields'])) {
+						foreach ($part['sub_fields'] as $subGroup) {
+							$checkFields($subGroup, $prefix . $type . '_');
+						}
 					}
 				}
 			}
 		};
 
-		// Start recursion for each top-level group
+		// Start the recursion for each top-level group
 		foreach ($fields as $fieldGroup) {
 			$checkFields($fieldGroup);
 		}
 
-		error_log(print_r(['missingLabels' => $missingLabels], true), 3, '/var/www/html/antony.log');
+		// error_log(print_r(['missingLabels' => $missingLabels], true), 3, '/var/www/html/antony.log');
 
 		if (!empty($missingLabels)) {
 			return "Field Label is mandatory for " . implode(', ', array_unique($missingLabels)) . " field";
 		}
-		// If no missing labels, return 'Not Empty'
+
 		return 'Not Empty';
 	}
 }

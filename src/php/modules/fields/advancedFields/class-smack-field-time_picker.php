@@ -72,7 +72,16 @@ class SmackFieldTime implements FieldRendererInterface
 		} else {
 			$timepicker_display_format = 'h:mm a';
 		}
-
+		$required_message = ($field['required'] === true && empty($smack_field_value));
+		$time_field_array = array(
+			'field_name'           => $smack_field_name,
+			'field_label'          => $smack_field_label,
+			'field_value'          => $smack_field_value,
+			'field_instructions'   => $smack_field_instructions,
+			'field_required'       => $field['required'],
+			'field_required_alert' => $required_message,
+			'field_pagetype'       => $page_type,
+		);
 		$timepicker_id = "tools-engine-" . ($field['field_index'] ?? uniqid());
 	?>
 		<div
@@ -82,7 +91,8 @@ class SmackFieldTime implements FieldRendererInterface
 			data-value="<?php echo esc_attr($smack_field_value); ?>"
 			data-instructions="<?php echo esc_attr($smack_field_instructions); ?>"
 			data-display-format="<?php echo esc_attr($timepicker_display_format); ?>"
-			data-page-type="<?php echo esc_attr($page_type); ?>">
+			data-page-type="<?php echo esc_attr($page_type); ?>"
+			data-params="<?php echo htmlspecialchars(json_encode($time_field_array), ENT_QUOTES, 'UTF-8'); ?>">
 		</div>
 <?php
 	}

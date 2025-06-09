@@ -31,7 +31,7 @@ class SmackFieldFlexible implements FieldRendererInterface
         $screen = $options['screen'] ?? '';
         $current_screen = $options['current_screen'] ?? '';
         $postID = $options['postID'] ?? '';
-
+        $is_required = $field['required'] === true ? true : false;
         $type = $field['type'] ?? '';
         $is_flexible = $type === 'flexible_content';
         ob_start();
@@ -95,6 +95,9 @@ class SmackFieldFlexible implements FieldRendererInterface
         $sub_field_array = [];
         $group_name = str_replace('wp-smack-', '', $smack_field_name); // Extract just group name
         $group_id = "tools-engine-flexible-" . $field['field_index'];
+        $is_required = $field['required'] === true;
+        $required_message = $is_required && empty($smack_field_value);
+
         foreach ($field['layouts'] as $layout_name => $layout) {
             $layout_label = $layout['label'] ?? ucfirst($layout_name);
             $layout_display = $layout['display'] ?? 'block';
@@ -148,9 +151,12 @@ class SmackFieldFlexible implements FieldRendererInterface
         ?>
         <div
             id="<?php echo esc_attr($group_id); ?>"
+            field_required="<?php echo esc_attr($is_required); ?>"
+            field_required_alert="<?php echo esc_attr($required_message); ?>"
             data-type="flexible"
             data-label="<?php echo esc_attr($smack_field_label); ?>"
             data-name="<?php echo esc_attr($smack_field_name); ?>"
+            data-required="<?php echo esc_attr($field['required'] ? 1 : 0); ?>"
             data-instructions="<?php echo esc_attr($smack_field_instructions); ?>"
             data-page-type="<?php echo esc_attr($page_type); ?>"
             data-button-label="<?php echo esc_attr($field['button_label'] ?? 'Add Row'); ?>"

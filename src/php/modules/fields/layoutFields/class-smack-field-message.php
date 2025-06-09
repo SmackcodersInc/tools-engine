@@ -29,6 +29,8 @@ class SmackFieldMessage implements FieldRendererInterface
 		$message_id = 'tools-engine-' . $field['field_index'];
 		$message = $field['message'] ?? '';
 		$escape_html = empty($field['escape_html']) ? 'true' : 'false';
+		$is_required = $field['required'] === true;
+		$required_message = $is_required && empty($smack_field_value);
 
 		// Handle newline formatting options
 		if (!empty($field['new_lines']['label'])) {
@@ -59,6 +61,8 @@ class SmackFieldMessage implements FieldRendererInterface
 ?>
 		<div
 			id="<?php echo esc_attr($message_id); ?>"
+			field_required="<?php echo esc_attr($is_required); ?>"
+			field_required_alert="<?php echo esc_attr($required_message); ?>"
 			class="<?php echo esc_attr($smack_field_name); ?>"
 			data-params="<?php echo esc_attr(json_encode($message_data)); ?>">
 		</div>
