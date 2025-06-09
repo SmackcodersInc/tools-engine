@@ -477,6 +477,59 @@ class FieldGroup
 		// Handle fields
 		if (!empty(wp_kses_post($_POST['ultimate_smack_fields']))) {
 			$field = json_decode(stripslashes(wp_kses_post($_POST['ultimate_smack_fields'])), true);
+			/************************Condition Logic ***************/
+			// $field = [
+			// 	[
+			// 		'yyp08' => [ 
+			// 			['ID' => 1118],
+			// 			['field_index' => 'textfield-ZfMKk'],
+			// 			['flagclone' => false],
+			// 			['cloneIndex' => 0],
+			// 			['field_name' => 'textfield'],
+			// 			['label' => 'first_name'],
+			// 			['name' => 'first_name'],
+			// 			['type' => 'textfield'],
+			// 			['instructions' => ''],
+			// 			['required' => ''],
+			// 			['default_value' => ''],
+			// 			['placeholder' => ''],
+			// 			['prepend' => ''],
+			// 			['append' => ''],
+			// 			['maxlength' => ''],
+			// 		]
+			// 	],
+			// 	[
+
+			// 		'Q0Foj' => [
+			// 			['ID' => 1119],
+			// 			['field_index' => 'number-6jfIM'],
+			// 			['flagclone' => false],
+			// 			['cloneIndex' => 0],
+			// 			['field_name' => 'number'],
+			// 			['label' => 'number'],
+			// 			['name' => 'number'],
+			// 			['type' => 'number'],
+			// 			['instructions' => ''],
+			// 			['required' => ''],
+			// 			['default_value' => ''],
+			// 			['placeholder' => ''],
+			// 			['prepend' => ''],
+			// 			['append' => ''],
+			// 			['minimum_value' => ''],
+			// 			['maximum_value' => ''],
+			// 			['step_size' => ''],
+			// 			['conditional_logic' => [
+			// 				'status' => 1,
+			// 				'rules' => [
+			// 					['field' => 'first_name', 'operator' => '>', 'value' => '100']
+			// 				],
+			// 				'logic_type' => 'and'
+			// 			]]
+
+			// 		]
+			// 	]
+			// ];
+
 
 			/************************Normal group ***************/
 			// $field = [
@@ -1851,61 +1904,108 @@ class FieldGroup
 		wp_die();
 	}
 
+	// public static function CheckFieldLabelisempty($fields)
+	// {
+	// 	error_log(print_r(['fields' => $fields], true), 3, '/var/www/html/antony.log');
+	// 	$missingLabels = [];
+
+	// 	// Step 1: Loop through all field groups
+	// 	foreach ($fields as $fieldGroup) {
+	// 		// Skip empty field groups
+	// 		if (empty($fieldGroup)) {
+	// 			continue;
+	// 		}
+
+	// 		// Step 2: Loop through each field item inside this group
+	// 		foreach ($fieldGroup as $fieldKey => $fieldParts) {
+	// 			// Step 3: Get the label value safely (either from index 5 or 3)
+	// 			$label = $fieldParts[5]['label'] ?? ($fieldParts[3]['label'] ?? '');
+
+	// 			// Step 4: If label is missing, capture the type (e.g., textfield, checkbox, etc.)
+	// 			if (empty($label)) {
+	// 				// Try to get the field type from index 7 or 5
+	// 				$type = $fieldParts[7]['type'] ?? ($fieldParts[5]['type'] ?? 'unknown');
+	// 				$missingLabels[] = $type;
+	// 			}
+
+	// 			// Step 5: Check if the field is of type "repeater" or "group" to check sub-fields
+	// 			$mainType = $fieldParts[5]['type'] ?? '';
+	// 			if (in_array($mainType, ['repeater', 'group'])) {
+	// 				// Set the index for sub-fields based on the field type
+	// 				$subFieldsIndex = ($mainType === 'repeater') ? 8 : 7;
+
+	// 				// Proceed if sub-fields exist
+	// 				if (!empty($fieldParts[$subFieldsIndex]['sub_fields'])) {
+	// 					// Loop through each sub-field group
+	// 					foreach ($fieldParts[$subFieldsIndex]['sub_fields'] as $subFieldGroup) {
+	// 						foreach ($subFieldGroup as $subField) {
+	// 							// Determine label and type indexes based on mainType (repeater or group)
+	// 							$subLabel = ($mainType === 'repeater') ? $subField[3]['label'] ?? '' : $subField[5]['label'] ?? '';
+	// 							$subType = ($mainType === 'repeater') ? $subField[5]['type'] ?? 'unknown' : $subField[7]['type'] ?? 'unknown';
+
+	// 							// If the sub-field label is missing, add to missingLabels with appropriate prefix
+	// 							if (empty($subLabel)) {
+	// 								$prefix = ($mainType === 'repeater') ? 'rep_' : 'gp_';
+	// 								$missingLabels[] = $prefix . $subType;
+	// 							}
+	// 						}
+	// 					}
+	// 				}
+	// 			}
+	// 		}
+	// 	}
+	// 	error_log(print_r(['missingLabels' => $missingLabels], true), 3, '/var/www/html/antony.log');
+	// 	// Step 6: If missing labels are found, return an error message
+	// 	if (!empty($missingLabels)) {
+	// 		// Remove duplicates from the missing labels list
+	// 		$uniqueMissing = array_unique($missingLabels);
+	// 		// Return the error message with a list of missing field types
+	// 		return "Field Label is mandatory for " . implode(', ', $uniqueMissing) . " field";
+	// 	}
+	// 	// If no missing labels, return 'Not Empty'
+	// 	return 'Not Empty';
+	// }
+
 	public static function CheckFieldLabelisempty($fields)
 	{
 		$missingLabels = [];
 
-		// Step 1: Loop through all field groups
-		foreach ($fields as $fieldGroup) {
-			// Skip empty field groups
-			if (empty($fieldGroup)) {
-				continue;
-			}
-
-			// Step 2: Loop through each field item inside this group
+		// Recursive function to check for missing labels at all depths
+		$checkFields = function ($fieldGroup, $prefix = '') use (&$checkFields, &$missingLabels) {
 			foreach ($fieldGroup as $fieldKey => $fieldParts) {
-				// Step 3: Get the label value safely (either from index 5 or 3)
-				$label = $fieldParts[5]['label'] ?? ($fieldParts[3]['label'] ?? '');
+				if (!is_array($fieldParts)) continue;
 
-				// Step 4: If label is missing, capture the type (e.g., textfield, checkbox, etc.)
+				// Get label and type (safe checks)
+				$label = $fieldParts[3]['label'] ?? '';
+				$type = $fieldParts[5]['type'] ?? 'unknown';
+
+				// If label is empty, log it with prefix
 				if (empty($label)) {
-					// Try to get the field type from index 7 or 5
-					$type = $fieldParts[7]['type'] ?? ($fieldParts[5]['type'] ?? 'unknown');
-					$missingLabels[] = $type;
+					$missingLabels[] = $prefix . $type;
 				}
 
-				// Step 5: Check if the field is of type "repeater" or "group" to check sub-fields
-				$mainType = $fieldParts[5]['type'] ?? '';
-				if (in_array($mainType, ['repeater', 'group'])) {
-					// Set the index for sub-fields based on the field type
-					$subFieldsIndex = ($mainType === 'repeater') ? 8 : 7;
-
-					// Proceed if sub-fields exist
-					if (!empty($fieldParts[$subFieldsIndex]['sub_fields'])) {
-						// Loop through each sub-field group
-						foreach ($fieldParts[$subFieldsIndex]['sub_fields'] as $subFieldGroup) {
-							foreach ($subFieldGroup as $subField) {
-								// Determine label and type indexes based on mainType (repeater or group)
-								$subLabel = ($mainType === 'repeater') ? $subField[3]['label'] ?? '' : $subField[5]['label'] ?? '';
-								$subType = ($mainType === 'repeater') ? $subField[5]['type'] ?? 'unknown' : $subField[7]['type'] ?? 'unknown';
-
-								// If the sub-field label is missing, add to missingLabels with appropriate prefix
-								if (empty($subLabel)) {
-									$prefix = ($mainType === 'repeater') ? 'rep_' : 'gp_';
-									$missingLabels[] = $prefix . $subType;
-								}
-							}
-						}
+				// If this field has sub_fields, recurse
+				if (!empty($fieldParts[8]['sub_fields'])) {
+					foreach ($fieldParts[8]['sub_fields'] as $subGroup) {
+						$checkFields($subGroup, $prefix . 'rep_'); // Repeater
+					}
+				} elseif (!empty($fieldParts[7]['sub_fields'])) {
+					foreach ($fieldParts[7]['sub_fields'] as $subGroup) {
+						$checkFields($subGroup, $prefix . 'gp_'); // Group
 					}
 				}
 			}
+		};
+
+		// Start recursion for each top-level group
+		foreach ($fields as $fieldGroup) {
+			$checkFields($fieldGroup);
 		}
-		// Step 6: If missing labels are found, return an error message
+
+		error_log(print_r(['missingLabels' => $missingLabels], true), 3, '/var/www/html/antony.log');
+
 		if (!empty($missingLabels)) {
-			// Remove duplicates from the missing labels list
-			$uniqueMissing = array_unique($missingLabels);
-			// Return the error message with a list of missing field types
-			return "Field Label is mandatory for " . implode(', ', $uniqueMissing) . " field";
+			return "Field Label is mandatory for " . implode(', ', array_unique($missingLabels)) . " field";
 		}
 		// If no missing labels, return 'Not Empty'
 		return 'Not Empty';
