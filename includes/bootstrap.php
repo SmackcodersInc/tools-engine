@@ -105,7 +105,8 @@ function smack_field_shortcode_function($atts)
 
     global $post;
     $theme_obj = TEFunctions::getInstance();
-    return $theme_obj->returnFieldValues($post->ID, $field, 'string', 'basic');
+    $value = $theme_obj->returnFieldValues($post->ID, $field, 'string', 'basic');
+    return $value;
 }
 
 function smack_duplicate()

@@ -1904,120 +1904,12 @@ class FieldGroup
 		wp_die();
 	}
 
-	// public static function CheckFieldLabelisempty($fields)
-	// {
-	// 	error_log(print_r(['fields' => $fields], true), 3, '/var/www/html/antony.log');
-	// 	$missingLabels = [];
-
-	// 	// Step 1: Loop through all field groups
-	// 	foreach ($fields as $fieldGroup) {
-	// 		// Skip empty field groups
-	// 		if (empty($fieldGroup)) {
-	// 			continue;
-	// 		}
-
-	// 		// Step 2: Loop through each field item inside this group
-	// 		foreach ($fieldGroup as $fieldKey => $fieldParts) {
-	// 			// Step 3: Get the label value safely (either from index 5 or 3)
-	// 			$label = $fieldParts[5]['label'] ?? ($fieldParts[3]['label'] ?? '');
-
-	// 			// Step 4: If label is missing, capture the type (e.g., textfield, checkbox, etc.)
-	// 			if (empty($label)) {
-	// 				// Try to get the field type from index 7 or 5
-	// 				$type = $fieldParts[7]['type'] ?? ($fieldParts[5]['type'] ?? 'unknown');
-	// 				$missingLabels[] = $type;
-	// 			}
-
-	// 			// Step 5: Check if the field is of type "repeater" or "group" to check sub-fields
-	// 			$mainType = $fieldParts[5]['type'] ?? '';
-	// 			if (in_array($mainType, ['repeater', 'group'])) {
-	// 				// Set the index for sub-fields based on the field type
-	// 				$subFieldsIndex = ($mainType === 'repeater') ? 8 : 7;
-
-	// 				// Proceed if sub-fields exist
-	// 				if (!empty($fieldParts[$subFieldsIndex]['sub_fields'])) {
-	// 					// Loop through each sub-field group
-	// 					foreach ($fieldParts[$subFieldsIndex]['sub_fields'] as $subFieldGroup) {
-	// 						foreach ($subFieldGroup as $subField) {
-	// 							// Determine label and type indexes based on mainType (repeater or group)
-	// 							$subLabel = ($mainType === 'repeater') ? $subField[3]['label'] ?? '' : $subField[5]['label'] ?? '';
-	// 							$subType = ($mainType === 'repeater') ? $subField[5]['type'] ?? 'unknown' : $subField[7]['type'] ?? 'unknown';
-
-	// 							// If the sub-field label is missing, add to missingLabels with appropriate prefix
-	// 							if (empty($subLabel)) {
-	// 								$prefix = ($mainType === 'repeater') ? 'rep_' : 'gp_';
-	// 								$missingLabels[] = $prefix . $subType;
-	// 							}
-	// 						}
-	// 					}
-	// 				}
-	// 			}
-	// 		}
-	// 	}
-	// 	error_log(print_r(['missingLabels' => $missingLabels], true), 3, '/var/www/html/antony.log');
-	// 	// Step 6: If missing labels are found, return an error message
-	// 	if (!empty($missingLabels)) {
-	// 		// Remove duplicates from the missing labels list
-	// 		$uniqueMissing = array_unique($missingLabels);
-	// 		// Return the error message with a list of missing field types
-	// 		return "Field Label is mandatory for " . implode(', ', $uniqueMissing) . " field";
-	// 	}
-	// 	// If no missing labels, return 'Not Empty'
-	// 	return 'Not Empty';
-	// }
-
-	// public static function CheckFieldLabelisempty($fields)
-	// {
-	// 	error_log(print_r(['fields' => $fields], true), 3, '/var/www/html/antony.log');
-	// 	$missingLabels = [];
-
-	// 	// Recursive function to check for missing labels at all depths
-	// 	$checkFields = function ($fieldGroup, $prefix = '') use (&$checkFields, &$missingLabels) {
-	// 		foreach ($fieldGroup as $fieldKey => $fieldParts) {
-	// 			if (!is_array($fieldParts)) continue;
-
-	// 			// Get label and type (safe checks)
-	// 			$label = $fieldParts[3]['label'] ?? '';
-	// 			$type = $fieldParts[5]['type'] ?? 'unknown';
-
-	// 			// If label is empty, log it with prefix
-	// 			if (empty($label)) {
-	// 				$missingLabels[] = $prefix . $type;
-	// 			}
-
-	// 			// If this field has sub_fields, recurse
-	// 			if (!empty($fieldParts[8]['sub_fields'])) {
-	// 				foreach ($fieldParts[8]['sub_fields'] as $subGroup) {
-	// 					$checkFields($subGroup, $prefix . 'rep_'); // Repeater
-	// 				}
-	// 			} elseif (!empty($fieldParts[7]['sub_fields'])) {
-	// 				foreach ($fieldParts[7]['sub_fields'] as $subGroup) {
-	// 					$checkFields($subGroup, $prefix . 'gp_'); // Group
-	// 				}
-	// 			}
-	// 		}
-	// 	};
-
-	// 	// Start recursion for each top-level group
-	// 	foreach ($fields as $fieldGroup) {
-	// 		$checkFields($fieldGroup);
-	// 	}
-
-	// 	error_log(print_r(['missingLabels' => $missingLabels], true), 3, '/var/www/html/antony.log');
-
-	// 	if (!empty($missingLabels)) {
-	// 		return "Field Label is mandatory for " . implode(', ', array_unique($missingLabels)) . " field";
-	// 	}
-	// 	// If no missing labels, return 'Not Empty'
-	// 	return 'Not Empty';
-	// }
-
 	public static function CheckFieldLabelisempty($fields)
 	{
-		// error_log(print_r(['fields' => $fields], true), 3, '/var/www/html/antony.log');
 		$missingLabels = [];
+		$allNames = [];
+		$duplicateName = null;
 
-		// Helper to get a key by field name (label, type, etc.)
 		$getKeyBySubKey = function ($fieldParts, $keyName) {
 			foreach ($fieldParts as $part) {
 				if (is_array($part) && array_key_exists($keyName, $part)) {
@@ -2027,35 +1919,45 @@ class FieldGroup
 			return null;
 		};
 
-		// Recursive function to check all fields
-		$checkFields = function ($fieldGroup, $prefix = '') use (&$checkFields, &$missingLabels, $getKeyBySubKey) {
+		$checkFields = function ($fieldGroup, $prefix = '') use (&$checkFields, &$missingLabels, &$allNames, &$duplicateName, $getKeyBySubKey) {
 			foreach ($fieldGroup as $fieldKey => $fieldParts) {
 				if (!is_array($fieldParts)) continue;
 
 				$label = $getKeyBySubKey($fieldParts, 'label');
 				$type  = $getKeyBySubKey($fieldParts, 'type') ?? 'unknown';
+				$name  = $getKeyBySubKey($fieldParts, 'name');
 
 				if (empty($label)) {
 					$missingLabels[] = $prefix . $type;
 				}
 
-				// Look for sub_fields dynamically in any key
+				if (!empty($name)) {
+					if (in_array($name, $allNames)) {
+						$duplicateName = $name;
+						return true;
+					}
+					$allNames[] = $name;
+				}
+
 				foreach ($fieldParts as $part) {
 					if (isset($part['sub_fields']) && is_array($part['sub_fields'])) {
 						foreach ($part['sub_fields'] as $subGroup) {
-							$checkFields($subGroup, $prefix . $type . '_');
+							if ($checkFields($subGroup, $prefix . $type . '_')) {
+								return true;
+							}
 						}
 					}
 				}
 			}
+			return false;
 		};
 
-		// Start the recursion for each top-level group
 		foreach ($fields as $fieldGroup) {
-			$checkFields($fieldGroup);
+			if ($checkFields($fieldGroup)) {
+				// Duplicate name found — exit early
+				return "Duplicate name found in '{$duplicateName}' field";
+			}
 		}
-
-		// error_log(print_r(['missingLabels' => $missingLabels], true), 3, '/var/www/html/antony.log');
 
 		if (!empty($missingLabels)) {
 			return "Field Label is mandatory for " . implode(', ', array_unique($missingLabels)) . " field";
