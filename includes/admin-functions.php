@@ -82,6 +82,11 @@ class Admin
         add_action('init', [$this, 'register_post_types'], 5);
         add_action('init', [$this, 'register_post_status'], 5);
 
+        // Replace anonymous function with method
+        add_action('edit_form_after_title', [$this, 'render_tools_engine_react_root']);
+        add_action('init', [$this, 'remove_tools_engine_title_support'], 100);
+
+
         // Admin UI
         add_action('admin_menu', [$this, 'addpluginAdminmenu']);
         add_action('current_screen', [$this, 'current_screen']);
@@ -89,8 +94,6 @@ class Admin
         add_action('admin_enqueue_scripts', [$this, 'enqueue_conditional_fields_js']);
 
         // Editor & Scripts
-        // This hook runs before WordPress loads default scripts (like jQuery)
-        // -1 means: run this very early
         add_action('wp_default_scripts', [__CLASS__, 'replace_scripts'], -1);
         if (!class_exists('_WP_Editors', false)) {
             require ABSPATH . WPINC . '/class-wp-editor.php';
@@ -101,6 +104,28 @@ class Admin
         add_filter('manage_edit-tools-engine_columns', [$this, 'smack_group_columns'], 10);
         add_action('manage_tools-engine_posts_custom_column', [$this, 'smack_group_columns_html'], 10, 2);
     }
+    // Function to remove 'title' support
+    public function remove_tools_engine_title_support()
+    {
+        remove_post_type_support('tools-engine', 'title');
+        remove_post_type_support('tools-engine-cpt', 'title');
+    }
+    public function render_tools_engine_react_root()
+    {
+        global $post;
+
+        if (!isset($post) || !is_object($post)) {
+            return;
+        }
+
+        error_log(print_r(['render_tools_engine_react_root' => 'triggered'], true), 3, '/var/www/html/antony.log');
+
+        error_log(print_r(['post_type' => $post->post_type], true), 3, '/var/www/html/antony.log');
+        if ($post->post_type === 'tools-engine' || $post->post_type === 'tools-engine-cpt') {
+            echo '<div id="root"></div>';
+        }
+    }
+
     private function registerDynamicCPTs()
     {
         $cpt_posts = get_posts([
@@ -202,6 +227,7 @@ class Admin
         ]);
     }
 
+
     private function registerFieldPostType()
     {
         register_post_type('smack-field', [
@@ -213,10 +239,11 @@ class Admin
             'hierarchical' => true,
             'rewrite' => false,
             'query_var' => false,
-            'supports' => ['title'],
+            'supports' => [],
             'show_in_menu' => false,
         ]);
     }
+
     /**
      * Field group post type labels.
      */
@@ -318,7 +345,7 @@ class Admin
         wp_enqueue_style(self::$plugin->getPluginSlug() . 'ultimate-tools-css', plugins_url('assets/css/ultimate_tools.css', __DIR__));
 ?>
         <div id="tools" class="tools"></div>
-    <?php
+<?php
     }
 
     /**
@@ -402,11 +429,12 @@ class Admin
      */
     public static function admin_head()
     {
-        add_meta_box('tools-engine-options', "Tools Engine", array(self::$instance, 'rootDiv'), 'tools-engine', 'normal', 'high');
-        remove_meta_box('metabox_id', 'post_type', 'default_position');
-
-        // add_meta_box('tools-engine-options', "Tools Engine CPT", array(self::$instance, 'rootDivTest'), 'tools-engine-cpt', 'normal', 'high');
+        // add_meta_box('tools-engine-options', "Tools Engine", array(self::$instance, 'rootDiv'), 'tools-engine', 'normal', 'high');
         // remove_meta_box('metabox_id', 'post_type', 'default_position');
+        add_action('add_meta_boxes', function () {
+            remove_meta_box('submitdiv', 'tools-engine-cpt', 'side');
+            remove_meta_box('submitdiv', 'tools-engine', 'side');
+        });
     }
 
 
@@ -420,62 +448,22 @@ class Admin
             }
         }
     }
-    public function rootDivTest($post)
-    {
-    ?>
-        <div id="tools-engine-cpt-box">
-            <label><strong>CPT Name:</strong></label><br>
-            <input type="text" id="cpt_name" value="" style="width: 100%;"><br><br>
-
-            <label><strong>CPT Fields:</strong></label>
-            <div id="cpt_fields_container">
-                <input type="text" class="cpt_field" name="cpt_fields[]" style="width: 100%; margin-bottom: 5px;">
-            </div>
-
-            <button type="button" class="button button-primary" id="save_cpt_button">Save CPT</button>
-            <span id="save_status" style="margin-left:10px;"></span>
-        </div>
-
-        <script>
-            jQuery(document).ready(function($) {
-                $('#add_cpt_field').click(function() {
-                    $('#cpt_fields_container').append('<input type="text" class="cpt_field" name="cpt_fields[]" style="width: 100%; margin-bottom: 5px;">');
-                });
-
-                $('#save_cpt_button').click(function() {
-                    const cpt_name = $('#cpt_name').val();
-                    const fields = $('.cpt_field').map(function() {
-                        return $(this).val();
-                    }).get();
-
-                    $('#save_status').text('Saving...');
-
-                    $.post(ajaxurl, {
-                        action: 'saveCPT',
-                        cpt_name: cpt_name,
-                        cpt_fields: fields,
-                        post_id: <?php echo $post->ID; ?>,
-                        nonce: '<?php echo wp_create_nonce('save_cpt_nonce'); ?>'
-                    }, function(response) {
-                        $('#save_status').text(response.success ? 'Saved!' : 'Error!');
-                    });
-                });
-            });
-        </script>
-    <?php
-    }
 
 
     public function rootDiv()
     {
-    ?>
-        <div id="root" class="root">
-            <div id="wp-ultimate-field-display"></div>
-            <div id="wp-ultimate-location-display"></div>
-            <div id="wp-ultimate-setting-display"></div>
-        </div>
-<?php
+
+        error_log(print_r(["RootDiv" => "Triggered"], true));
+
+        global $post;
+
+        echo ' <div id="root" class="root">
+                <div id="wp-ultimate-field-display"></div>
+                <div id="wp-ultimate-location-display"></div>
+                <div id="wp-ultimate-setting-display"></div>
+            </div>';
     }
+
     /**
      * Placeholder for saving custom fields.
      */
@@ -489,18 +477,21 @@ class Admin
      */
     public function enqueueAdminScripts()
     {
-        // Load the WordPress editor
-        wp_enqueue_editor();
 
-        if (!isset($this->pluginScreenHookSuffix)) {
-            return;
-        }
+        error_log(print_r(['Enque' => 'Triggered'], true));
+
+        wp_enqueue_editor();
+        if (!isset($this->pluginScreenHookSuffix)) return;
+
+        $screen = get_current_screen();
+        $dev_mode = true; // ✅ Set to true when in development
 
         $screen = get_current_screen();
 
         // Base acceptable screens
         $acceptable_screens = [
             'tools-engine',
+            'tools-engine-cpt',
             'edit-tools-engine',
             'post',
             'page',
@@ -511,6 +502,7 @@ class Admin
             'edit-post_tag',
             'product'
         ];
+
 
         // Dynamically add screens from field groups
         $groupInst = FieldGroup::getInstance();
@@ -553,24 +545,48 @@ class Admin
         $acceptable_screens = array_merge($acceptable_screens, $posttype);
         if ($this->pluginScreenHookSuffix === $screen->id || in_array($screen->id, $acceptable_screens)) {
 
-            // Enqueue scripts
-            wp_register_script(self::$plugin->getPluginSlug() . 'smack_react_script', plugins_url('assets/js/tools-engine.js', __DIR__), ['jquery']);
-            wp_enqueue_script(self::$plugin->getPluginSlug() . 'smack_react_script');
-
-            // Enqueue styles
             $slug = self::$plugin->getPluginSlug();
-            wp_enqueue_style($slug . 'boostrap-css', plugins_url('assets/css/bootstrap.min.css', __DIR__));
-            wp_enqueue_style($slug . 'font-awesome-css', plugins_url('assets/css/font-awesome.min.css', __DIR__));
-            wp_enqueue_style($slug . 'react-datepicker-css', plugins_url('assets/css/react-datepicker.css', __DIR__));
-            wp_enqueue_style($slug . 'react-datetimepicker-css', plugins_url('assets/css/react-datetime.css', __DIR__));
-            wp_enqueue_style($slug . 'react-timepicker-css', plugins_url('assets/css/react-timepicker.css', __DIR__));
-            wp_enqueue_style($slug . 'react-toastify-css', plugins_url('assets/css/ReactToastify.css', __DIR__));
-            wp_enqueue_style($slug . 'ultimate-fields-css', plugins_url('assets/css/ultimate_fields.css', __DIR__));
-            wp_enqueue_style($slug . 'rc-timepicker-css', plugins_url('assets/css/rc-timepicker.css', __DIR__));
 
-            // Localize script with asset path
-            wp_localize_script($slug . 'admin-script', 'wpr_object', [
+            if (in_array($screen->id, $acceptable_screens)) {
+                if ($dev_mode) {
+                    error_log(print_r(['devmode' => $screen->id, 'Acceptable Screen' => $acceptable_screens], true));
+
+                    //  Load from React dev server
+                    wp_enqueue_script($slug . 'smack_react_script', 'http://localhost:3000/static/js/bundle.js', [], null, true);
+                }
+                // else {
+                //     // Load built JS
+                //     wp_enqueue_script(
+                //         'smack-react-prod',
+                //         plugins_url('assets/js/tools-engine.js', __DIR__),
+                //         ['jquery'],
+                //         null,
+                //         true
+                //     );
+                // }
+
+            }
+
+            // // Enqueue scripts
+            // wp_register_script(self::$plugin->getPluginSlug() . 'smack_react_script', plugins_url('assets/js/tools-engine.js', __DIR__), ['jquery']);
+            // wp_enqueue_script(self::$plugin->getPluginSlug() . 'smack_react_script');
+
+            // // Enqueue styles
+            // wp_enqueue_style($slug . 'boostrap-css', plugins_url('assets/css/bootstrap.min.css', __DIR__));
+            // wp_enqueue_style($slug . 'font-awesome-css', plugins_url('assets/css/font-awesome.min.css', __DIR__));
+            // wp_enqueue_style($slug . 'react-datepicker-css', plugins_url('assets/css/react-datepicker.css', __DIR__));
+            // wp_enqueue_style($slug . 'react-datetimepicker-css', plugins_url('assets/css/react-datetime.css', __DIR__));
+            // wp_enqueue_style($slug . 'react-timepicker-css', plugins_url('assets/css/react-timepicker.css', __DIR__));
+            // wp_enqueue_style($slug . 'react-toastify-css', plugins_url('assets/css/ReactToastify.css', __DIR__));
+            // wp_enqueue_style($slug . 'ultimate-fields-css', plugins_url('assets/css/ultimate_fields.css', __DIR__));
+            // wp_enqueue_style($slug . 'rc-timepicker-css', plugins_url('assets/css/rc-timepicker.css', __DIR__));
+
+
+            wp_localize_script($slug . 'smack_react_script', 'smack_tools_engine_object', [
+                'url'   => admin_url('admin-ajax.php'),
+                'nonce' => wp_create_nonce('smack-tools-engine-key'),
                 'imagePath' => 'assets/images/'
+
             ]);
         }
 

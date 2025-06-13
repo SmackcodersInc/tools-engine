@@ -1,0 +1,11 @@
+.css-113d811-MuiFormLabel-root-MuiInputLabel-root {
+
+  top: -10px;
+
+}
+#root{
+  width: calc(100vw - 200px);
+}
+#submitdiv.postbox {
+  display: none;
+}
