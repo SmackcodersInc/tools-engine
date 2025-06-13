@@ -203,7 +203,6 @@ export default function Accordion() {
                                                                         </Typography>
                                                                         <TextField
                                                                             fullWidth
-                                                                            multiline
                                                                             minRows={2}
                                                                             size="small"
                                                                             value={field.description || ""}
