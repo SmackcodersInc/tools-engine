@@ -130,10 +130,8 @@ class SmackThemeCode
             $field_code['theme_code_name'] = $get_field['post_title'];
             $field_code['theme_code'] = $rep_code;
         }
-
-        if ($get_content_details['type'] == 'group') {
-            $group_code = '';
-            $group_code .= "<?php if ( \\Smackcoders\\TOOLSENGINE\\TEFunctions::check_rows('" . esc_attr($get_field['post_name']) . "') ) : ?>\n";
+        if ($type === 'group') {
+            $group_code = "<?php if ( \\Smackcoders\\TOOLSENGINE\\TEFunctions::check_rows('" . esc_attr($get_field['post_name']) . "') ) : ?>\n";
 
             $final_result = self::$instance->smack_theme_code($get_field['ID'], 'group');
             foreach ($final_result as $final_value) {
@@ -145,7 +143,6 @@ class SmackThemeCode
             $field_code['theme_code_name'] = $get_field['post_title'];
             $field_code['theme_code'] = $group_code;
         }
-
         if ($get_content_details['type'] == 'clone') {
             $clone_index = 0; // Used for sub fields
             $temp = 0;        // Used for total number of fields selected in clone

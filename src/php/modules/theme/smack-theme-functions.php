@@ -190,22 +190,29 @@ class TEFunctions
             }
 
             return $values;
-        } elseif ($source == 'group') {
-            $group_id = $wpdb->get_var("SELECT post_parent FROM {$wpdb->prefix}posts WHERE post_name = '$field' AND post_type = 'smack-field' ");
-            $get_group_name = $wpdb->get_var("SELECT post_name FROM {$wpdb->prefix}posts WHERE ID = $group_id AND post_type = 'smack-field' ");
-            $field_meta_key = 'wp-smack-' . $get_group_name . '_' . $field;
-            // error_log(print_r(['field_meta_key' => $field_meta_key], true), 3, '/var/www/html/antony.log');
-            if ($post_type == 'term') {
-                $get_value = get_term_meta($post_id, $field_meta_key, true);
-            } elseif ($post_type == 'user') {
-                $get_value = get_user_meta($post_id, $field_meta_key, true);
-            } elseif ($post_type == 'comment') {
-                $get_value = get_comment_meta($post_id, $field_meta_key, true);
+        } elseif ($source === 'group') {
+            $group_id = $wpdb->get_var(
+                $wpdb->prepare("SELECT post_parent FROM {$wpdb->prefix}posts WHERE post_name = %s AND post_type = 'smack-field'", $field)
+            );
+            if (!$group_id) return '';
+
+            $group_name = $wpdb->get_var(
+                $wpdb->prepare("SELECT post_name FROM {$wpdb->prefix}posts WHERE ID = %d AND post_type = 'smack-field'", $group_id)
+            );
+            if (!$group_name) return '';
+
+            $meta_key = 'wp-smack-' . $group_name . '_' . $field;
+
+            if ($post_type === 'term') {
+                return get_term_meta($post_id, $meta_key, true);
+            } elseif ($post_type === 'user') {
+                return get_user_meta($post_id, $meta_key, true);
+            } elseif ($post_type === 'comment') {
+                return get_comment_meta($post_id, $meta_key, true);
             } else {
-                $get_value = get_post_meta($post_id, $field_meta_key, true);
+                return get_post_meta($post_id, $meta_key, true);
             }
         }
-
         if (empty($get_value)) {
             return;
         }
@@ -543,16 +550,15 @@ class TEFunctions
         }
     }
 
-    public static function get_te_sub_field($field_name, $post_id = null)
+    public static function get_te_sub_field($fieldname, $post_id = null)
     {
         $get_post_id_type = self::$instance->get_post_id_type($post_id);
         $post_id = $get_post_id_type['post_id'];
         $post_type = $get_post_id_type['post_type'];
 
-        $result = self::$instance->returnFieldValues($post_id, $field_name, 'array', 'group', $post_type);
-
-        return $result;
+        return self::$instance->returnFieldValues($post_id, $fieldname, 'array', 'group', $post_type);
     }
+
     public static function get_te_repsub_field($field_name, $index = null, $post_id = null)
     {
         $get_post_id_type = self::$instance->get_post_id_type($post_id);
