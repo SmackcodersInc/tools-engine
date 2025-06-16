@@ -188,8 +188,6 @@ class SmackThemeCode
             foreach ($clone_field_code as $data) {
                 $field_code['theme_code'] .= "  " . $data['theme_code'] . "\n";
             }
-
-            error_log(print_r(['clone_field_code' => $clone_field_code], true), 3, '/var/www/html/antony.log');
         }
         // oEmbed
         elseif ($type === 'oEmbed') {

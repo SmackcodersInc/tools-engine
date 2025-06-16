@@ -136,81 +136,14 @@ class TEFunctions
         if ($source === 'basic') {
             $meta_key = 'wp-smack-' . $field;
 
-            if ($post_type === 'term') {
-                return get_term_meta($post_id, $meta_key, true);
-            } elseif ($post_type === 'user') {
-                return get_user_meta($post_id, $meta_key, true);
-            } elseif ($post_type === 'comment') {
-                return get_comment_meta($post_id, $meta_key, true);
+            if ($post_type == 'term') {
+                $get_value = get_term_meta($post_id, $meta_key, true);
+            } elseif ($post_type == 'user') {
+                $get_value = get_user_meta($post_id, $meta_key, true);
+            } elseif ($post_type == 'comment') {
+                $get_value = get_comment_meta($post_id, $meta_key, true);
             } else {
-                return get_post_meta($post_id, $meta_key, true);
-            }
-        }
-        if ($source === 'repeater') {
-            $values = [];
-
-            $group_id = $wpdb->get_var(
-                $wpdb->prepare("SELECT post_parent FROM {$wpdb->prefix}posts WHERE post_name = %s AND post_type = 'smack-field'", $field)
-            );
-            if (!$group_id) return [];
-
-            $group_name = $wpdb->get_var(
-                $wpdb->prepare("SELECT post_name FROM {$wpdb->prefix}posts WHERE ID = %d AND post_type = 'smack-field'", $group_id)
-            );
-            if (!$group_name) return [];
-
-            $row_count = (int)get_post_meta($post_id, 'wp-smack-' . $group_name, true);
-            if ($row_count <= 0) return [];
-            // ✅ If index is passed, get only one item
-            if (is_numeric($index)) {
-                $meta_key = 'wp-smack-' . $group_name . '_' . $index . '_' . $field;
-                if ($post_type === 'term') {
-                    return get_term_meta($post_id, $meta_key, true);
-                } elseif ($post_type === 'user') {
-                    return get_user_meta($post_id, $meta_key, true);
-                } elseif ($post_type === 'comment') {
-                    return get_comment_meta($post_id, $meta_key, true);
-                } else {
-                    return get_post_meta($post_id, $meta_key, true);
-                }
-            }
-
-            // If no index, return full array
-            for ($i = 0; $i < $row_count; $i++) {
-                $meta_key = 'wp-smack-' . $group_name . '_' . $i . '_' . $field;
-                if ($post_type === 'term') {
-                    $values[$i] = get_term_meta($post_id, $meta_key, true);
-                } elseif ($post_type === 'user') {
-                    $values[$i] = get_user_meta($post_id, $meta_key, true);
-                } elseif ($post_type === 'comment') {
-                    $values[$i] = get_comment_meta($post_id, $meta_key, true);
-                } else {
-                    $values[$i] = get_post_meta($post_id, $meta_key, true);
-                }
-            }
-
-            return $values;
-        } elseif ($source === 'group') {
-            $group_id = $wpdb->get_var(
-                $wpdb->prepare("SELECT post_parent FROM {$wpdb->prefix}posts WHERE post_name = %s AND post_type = 'smack-field'", $field)
-            );
-            if (!$group_id) return '';
-
-            $group_name = $wpdb->get_var(
-                $wpdb->prepare("SELECT post_name FROM {$wpdb->prefix}posts WHERE ID = %d AND post_type = 'smack-field'", $group_id)
-            );
-            if (!$group_name) return '';
-
-            $meta_key = 'wp-smack-' . $group_name . '_' . $field;
-
-            if ($post_type === 'term') {
-                return get_term_meta($post_id, $meta_key, true);
-            } elseif ($post_type === 'user') {
-                return get_user_meta($post_id, $meta_key, true);
-            } elseif ($post_type === 'comment') {
-                return get_comment_meta($post_id, $meta_key, true);
-            } else {
-                return get_post_meta($post_id, $meta_key, true);
+                $get_value = get_post_meta($post_id, $meta_key, true);
             }
         }
         if (empty($get_value)) {
@@ -235,8 +168,7 @@ class TEFunctions
                         return $get_value;
                     }
             }
-        }
-        if ($get_type == 'image') {
+        } else if ($get_type == 'image') {
             if (!empty($get_content['return_format'])) {
                 if (is_array($get_value)) {
                     $get_value = $get_value[0];
@@ -525,6 +457,72 @@ class TEFunctions
                 } else {
                     $get_value = explode(',', $get_value);
                 }
+            }
+        } else if ($source === 'repeater') {
+            $values = [];
+
+            $group_id = $wpdb->get_var(
+                $wpdb->prepare("SELECT post_parent FROM {$wpdb->prefix}posts WHERE post_name = %s AND post_type = 'smack-field'", $field)
+            );
+            if (!$group_id) return [];
+
+            $group_name = $wpdb->get_var(
+                $wpdb->prepare("SELECT post_name FROM {$wpdb->prefix}posts WHERE ID = %d AND post_type = 'smack-field'", $group_id)
+            );
+            if (!$group_name) return [];
+
+            $row_count = (int)get_post_meta($post_id, 'wp-smack-' . $group_name, true);
+            if ($row_count <= 0) return [];
+            // ✅ If index is passed, get only one item
+            if (is_numeric($index)) {
+                $meta_key = 'wp-smack-' . $group_name . '_' . $index . '_' . $field;
+                if ($post_type === 'term') {
+                    return get_term_meta($post_id, $meta_key, true);
+                } elseif ($post_type === 'user') {
+                    return get_user_meta($post_id, $meta_key, true);
+                } elseif ($post_type === 'comment') {
+                    return get_comment_meta($post_id, $meta_key, true);
+                } else {
+                    return get_post_meta($post_id, $meta_key, true);
+                }
+            }
+
+            // If no index, return full array
+            for ($i = 0; $i < $row_count; $i++) {
+                $meta_key = 'wp-smack-' . $group_name . '_' . $i . '_' . $field;
+                if ($post_type === 'term') {
+                    $values[$i] = get_term_meta($post_id, $meta_key, true);
+                } elseif ($post_type === 'user') {
+                    $values[$i] = get_user_meta($post_id, $meta_key, true);
+                } elseif ($post_type === 'comment') {
+                    $values[$i] = get_comment_meta($post_id, $meta_key, true);
+                } else {
+                    $values[$i] = get_post_meta($post_id, $meta_key, true);
+                }
+            }
+
+            return $values;
+        } elseif ($source === 'group') {
+            $group_id = $wpdb->get_var(
+                $wpdb->prepare("SELECT post_parent FROM {$wpdb->prefix}posts WHERE post_name = %s AND post_type = 'smack-field'", $field)
+            );
+            if (!$group_id) return '';
+
+            $group_name = $wpdb->get_var(
+                $wpdb->prepare("SELECT post_name FROM {$wpdb->prefix}posts WHERE ID = %d AND post_type = 'smack-field'", $group_id)
+            );
+            if (!$group_name) return '';
+
+            $meta_key = 'wp-smack-' . $group_name . '_' . $field;
+
+            if ($post_type === 'term') {
+                return get_term_meta($post_id, $meta_key, true);
+            } elseif ($post_type === 'user') {
+                return get_user_meta($post_id, $meta_key, true);
+            } elseif ($post_type === 'comment') {
+                return get_comment_meta($post_id, $meta_key, true);
+            } else {
+                return get_post_meta($post_id, $meta_key, true);
             }
         } else {
             if (is_array($get_value)) {
