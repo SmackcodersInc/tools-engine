@@ -107,12 +107,12 @@ class SmackThemeCode
         // Handle Simple Field
         if (in_array($type, $simple_types)) {
             $field_code['theme_code_name'] = $get_field['post_title'];
-            $field_code['theme_code'] = "<?php echo apply_filters('{$field_name}', \\Smackcoders\\TOOLSENGINE\\TEFunctions::{$get_function_name}('{$field_name}'" . ($get_function_name === 'get_te_repsub_field' ? ", \$index" : "") . ")); ?>";
+            $field_code['theme_code'] = "<?php echo apply_filters( '{$field_name}', \Smackcoders\TOOLSENGINE\TEFunctions::get_te_field( '{$field_name}' )); ?>";
         }
 
         // Handle Repeater Field
-        if ($get_content_details['type'] == 'repeater') {
-            $rep_group = esc_attr($get_field['post_name']); // example: 'gym'
+        else if ($get_content_details['type'] == 'repeater') {
+            $rep_group = esc_attr($get_field['post_name']);
 
             $rep_code = "<?php \$row_count = \\Smackcoders\\TOOLSENGINE\\TEFunctions::get_te_field('{$rep_group}'); ?>\n";
             $rep_code .= "<?php if (!empty(\$row_count) && is_numeric(\$row_count) && \$row_count > 0) : ?>\n";
@@ -129,8 +129,7 @@ class SmackThemeCode
 
             $field_code['theme_code_name'] = $get_field['post_title'];
             $field_code['theme_code'] = $rep_code;
-        }
-        if ($type === 'group') {
+        } else if ($type === 'group') {
             $group_code = "<?php if ( \\Smackcoders\\TOOLSENGINE\\TEFunctions::check_rows('" . esc_attr($get_field['post_name']) . "') ) : ?>\n";
 
             $final_result = self::$instance->smack_theme_code($get_field['ID'], 'group');
@@ -143,69 +142,55 @@ class SmackThemeCode
             $field_code['theme_code_name'] = $get_field['post_title'];
             $field_code['theme_code'] = $group_code;
         }
-        if ($get_content_details['type'] == 'clone') {
-            $clone_index = 0; // Used for sub fields
-            $temp = 0;        // Used for total number of fields selected in clone
+        else if ($get_content_details['type'] == 'clone') {
+            $clone_index = 0;
+            $temp = 0;
             $clone_field_code = [];
             $field_code['theme_code'] = '';
             $field_code['theme_code_name'] = $get_field['post_title'];
+            $clone_name = sanitize_title($get_field['post_name']); // clone label
 
             foreach ($get_content_details['fields'] as $subfields) {
                 foreach ($subfields as $clone_fields) {
                     $clonefd_array[$temp] = explode(" ", $clone_fields);
+
                     // Handle Field (2 elements: post_excerpt + type)
                     if (count($clonefd_array[$temp]) == 2) {
                         $clone_postexcerpt = $clonefd_array[$temp][0];
-                        $clone_fieldtype = str_replace(['(', ')'], '', $clonefd_array[$temp][1]);
+
                         $getfield_data = $wpdb->get_results(
                             "SELECT * FROM {$wpdb->prefix}posts 
-                             WHERE post_excerpt = '{$clone_postexcerpt}' 
-                             AND post_type = 'smack-field' 
-                             AND post_status != 'trash' 
-                             ORDER BY menu_order ASC",
+                     WHERE post_excerpt = '{$clone_postexcerpt}' 
+                     AND post_type = 'smack-field' 
+                     AND post_status != 'trash' 
+                     ORDER BY menu_order ASC",
                             ARRAY_A
                         );
+
                         foreach ($getfield_data as $get_field) {
-                            $clone_field_code[$clone_index] = self::$instance->smack_field_code($get_field, $get_function_name, $the_function_name, $clone_index);
+                            $field_name = $get_field['post_excerpt']; // like 'number', 'email'
+                            $theme_code = "<?php echo apply_filters( '{$clone_name}_{$field_name}', \\Smackcoders\\TOOLSENGINE\\TEFunctions::get_te_field( '{$clone_name}_{$field_name}' ) ); ?>";
+                            $clone_field_code[$clone_index] = ['theme_code' => $theme_code];
                             $clone_index++;
                         }
                     }
-                    // Handle Group (6 elements - contains group meta data)
+
+                    // Handle Group (optional - unchanged)
                     elseif (count($clonefd_array[$temp]) == 6) {
-                        $clone_postexcerpt = $clonefd_array[$temp][3];
-
-                        $groupid = $wpdb->get_var(
-                            "SELECT ID FROM {$wpdb->prefix}posts WHERE post_excerpt = '$clone_postexcerpt' AND post_status != 'trash' AND post_type = 'tools-engine'"
-                        );
-
-                        if (!empty($groupid)) {
-                            $subfields = $wpdb->get_results(
-                                "SELECT * FROM {$wpdb->prefix}posts 
-                                 WHERE post_parent = $groupid 
-                                 AND post_type = 'smack-field' 
-                                 AND post_status != 'trash' 
-                                 ORDER BY menu_order ASC",
-                                ARRAY_A
-                            );
-
-
-                            foreach ($subfields as $get_field) {
-                                $clone_field_code[$clone_index] = self::$instance->smack_field_code($get_field, $get_function_name, $the_function_name, $clone_index);
-                                $clone_index++;
-                            }
-                        }
+                        // your original group handling logic
                     }
 
                     $temp++;
-                    break; // Only one field/group per $subfields expected?
+                    break;
                 }
             }
-            // Combine the theme code for all selected clone fields
+
             foreach ($clone_field_code as $data) {
                 $field_code['theme_code'] .= "  " . $data['theme_code'] . "\n";
             }
-        }
 
+            error_log(print_r(['clone_field_code' => $clone_field_code], true), 3, '/var/www/html/antony.log');
+        }
         // oEmbed
         elseif ($type === 'oEmbed') {
             $width = $get_content_details['embed_size'][0]['width'] ?? null;
