@@ -23,7 +23,7 @@ class SmackThemeCode
     public function smack_theme_code($grp_id, $source = null)
     {
         global $wpdb;
-
+        error_log(print_r(['source' => $source], true), 3, '/var/www/html/antony.log');
         // Decide function names based on source type
         switch ($source) {
             case 'group':
@@ -63,6 +63,7 @@ class SmackThemeCode
         foreach ($fields as $index => $field) {
             $field_code[] = self::$instance->smack_field_code($field, $get_function_name, $the_function_name, $index);
         }
+        error_log(print_r(['field_code' => $field_code], true), 3, '/var/www/html/antony.log');
         return $field_code;
     }
 

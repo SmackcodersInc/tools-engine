@@ -135,7 +135,7 @@ class TEFunctions
 
     public function returnFieldValues($post_id, $field, $return_type, $source = null, $post_type = null)
     {
-        error_log(print_r(['post_id' => $post_id, 'field' => $field], true), 3, '/var/www/html/antony.log');
+        error_log(print_r(['source' => $source, 'post_id' => $post_id, 'field' => $field], true), 3, '/var/www/html/antony.log');
         global $wpdb;
         if ($source == 'basic') {
             if ($post_type == 'term') {
@@ -148,7 +148,7 @@ class TEFunctions
                 $get_value = get_post_meta($post_id, 'wp-smack-' . $field, true);
             }
         } elseif ($source == 'repeater') {
-
+            $get_value = [];
             $group_id = $wpdb->get_var("SELECT post_parent FROM {$wpdb->prefix}posts WHERE post_name = '$field' AND post_type = 'smack-field' ");
 
             $get_group_name = $wpdb->get_var("SELECT post_name FROM {$wpdb->prefix}posts WHERE ID = $group_id AND post_type = 'smack-field' ");
@@ -173,7 +173,7 @@ class TEFunctions
             $group_id = $wpdb->get_var("SELECT post_parent FROM {$wpdb->prefix}posts WHERE post_name = '$field' AND post_type = 'smack-field' ");
             $get_group_name = $wpdb->get_var("SELECT post_name FROM {$wpdb->prefix}posts WHERE ID = $group_id AND post_type = 'smack-field' ");
             $field_meta_key = 'wp-smack-' . $get_group_name . '_' . $field;
-
+           // error_log(print_r(['field_meta_key' => $field_meta_key], true), 3, '/var/www/html/antony.log');
             if ($post_type == 'term') {
                 $get_value = get_term_meta($post_id, $field_meta_key, true);
             } elseif ($post_type == 'user') {
