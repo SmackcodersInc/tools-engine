@@ -23,8 +23,8 @@ class SmackThemeCode
     public function smack_theme_code($grp_id, $source = null)
     {
         global $wpdb;
-        error_log(print_r(['source' => $source], true), 3, '/var/www/html/antony.log');
-        // Decide function names based on source type
+
+        // Determine function names based on source
         switch ($source) {
             case 'group':
                 $get_function_name = 'get_te_sub_field';
@@ -44,26 +44,26 @@ class SmackThemeCode
                 break;
         }
 
-        // Fetch fields belonging to the given group ID
+        // Get fields inside the group
         $fields = $wpdb->get_results(
             $wpdb->prepare(
                 "SELECT * FROM {$wpdb->prefix}posts 
-                 WHERE post_parent = %d 
-                 AND post_type = %s 
-                 AND post_status != %s 
-                 ORDER BY menu_order ASC",
+             WHERE post_parent = %d 
+             AND post_type = %s 
+             AND post_status != %s 
+             ORDER BY menu_order ASC",
                 $grp_id,
                 'smack-field',
                 'trash'
             ),
             ARRAY_A
         );
-        // Loop through each field and generate field code
+
         $field_code = [];
         foreach ($fields as $index => $field) {
             $field_code[] = self::$instance->smack_field_code($field, $get_function_name, $the_function_name, $index);
         }
-        error_log(print_r(['field_code' => $field_code], true), 3, '/var/www/html/antony.log');
+
         return $field_code;
     }
 
@@ -74,7 +74,7 @@ class SmackThemeCode
         $field_code = [];
 
         $field_name = sanitize_title($get_field['post_name']);
-        $field_title = preg_replace('/[^a-zA-Z0-9_]/', '_', $get_field['post_title']); // sanitize for use in variable
+        $field_title = preg_replace('/[^a-zA-Z0-9_]/', '_', $get_field['post_title']);
         $get_content_details = @unserialize($get_field['post_content']);
 
         if (!is_array($get_content_details) || empty($get_content_details['type'])) {
@@ -104,9 +104,109 @@ class SmackThemeCode
             'checkbox'
         ];
 
+        // Handle Simple Field
         if (in_array($type, $simple_types)) {
             $field_code['theme_code_name'] = $get_field['post_title'];
-            $field_code['theme_code'] = "<?php echo apply_filters( '{$field_name}', \Smackcoders\TOOLSENGINE\TEFunctions::get_te_field( '{$field_name}' )); ?>";
+            $field_code['theme_code'] = "<?php echo apply_filters('{$field_name}', \\Smackcoders\\TOOLSENGINE\\TEFunctions::{$get_function_name}('{$field_name}'" . ($get_function_name === 'get_te_repsub_field' ? ", \$index" : "") . ")); ?>";
+        }
+
+        // Handle Repeater Field
+        if ($get_content_details['type'] == 'repeater') {
+            $rep_group = esc_attr($get_field['post_name']); // example: 'gym'
+
+            $rep_code = "<?php \$row_count = \\Smackcoders\\TOOLSENGINE\\TEFunctions::get_te_field('{$rep_group}'); ?>\n";
+            $rep_code .= "<?php if (!empty(\$row_count) && is_numeric(\$row_count) && \$row_count > 0) : ?>\n";
+            $rep_code .= "<?php for (\$i = 0; \$i < \$row_count; \$i++) : ?>\n";
+
+            $final_result = self::$instance->smack_theme_code($get_field['ID'], 'repeater');
+            foreach ($final_result as $final_value) {
+                $rep_code .= "  <?php echo apply_filters('" . sanitize_title($final_value['theme_code_name']) . "', ";
+                $rep_code .= "\\Smackcoders\\TOOLSENGINE\\TEFunctions::get_te_repsub_field('" . sanitize_title($final_value['theme_code_name']) . "', \$i) ); ?>\n";
+            }
+
+            $rep_code .= "<?php endfor; ?>\n";
+            $rep_code .= "<?php endif; ?>";
+
+            $field_code['theme_code_name'] = $get_field['post_title'];
+            $field_code['theme_code'] = $rep_code;
+        }
+
+        if ($get_content_details['type'] == 'group') {
+            $group_code = '';
+            $group_code .= "<?php if ( \\Smackcoders\\TOOLSENGINE\\TEFunctions::check_rows('" . esc_attr($get_field['post_name']) . "') ) : ?>\n";
+
+            $final_result = self::$instance->smack_theme_code($get_field['ID'], 'group');
+            foreach ($final_result as $final_value) {
+                $group_code .= "  " . $final_value['theme_code'] . "\n";
+            }
+
+            $group_code .= "<?php endif; ?>";
+
+            $field_code['theme_code_name'] = $get_field['post_title'];
+            $field_code['theme_code'] = $group_code;
+        }
+
+        if ($get_content_details['type'] == 'clone') {
+            $clone_index = 0; // Used for sub fields
+            $temp = 0;        // Used for total number of fields selected in clone
+            $clone_field_code = [];
+            $field_code['theme_code'] = '';
+            $field_code['theme_code_name'] = $get_field['post_title'];
+
+            foreach ($get_content_details['fields'] as $subfields) {
+                foreach ($subfields as $clone_fields) {
+                    $clonefd_array[$temp] = explode(" ", $clone_fields);
+                    // Handle Field (2 elements: post_excerpt + type)
+                    if (count($clonefd_array[$temp]) == 2) {
+                        $clone_postexcerpt = $clonefd_array[$temp][0];
+                        $clone_fieldtype = str_replace(['(', ')'], '', $clonefd_array[$temp][1]);
+                        $getfield_data = $wpdb->get_results(
+                            "SELECT * FROM {$wpdb->prefix}posts 
+                             WHERE post_excerpt = '{$clone_postexcerpt}' 
+                             AND post_type = 'smack-field' 
+                             AND post_status != 'trash' 
+                             ORDER BY menu_order ASC",
+                            ARRAY_A
+                        );
+                        foreach ($getfield_data as $get_field) {
+                            $clone_field_code[$clone_index] = self::$instance->smack_field_code($get_field, $get_function_name, $the_function_name, $clone_index);
+                            $clone_index++;
+                        }
+                    }
+                    // Handle Group (6 elements - contains group meta data)
+                    elseif (count($clonefd_array[$temp]) == 6) {
+                        $clone_postexcerpt = $clonefd_array[$temp][3];
+
+                        $groupid = $wpdb->get_var(
+                            "SELECT ID FROM {$wpdb->prefix}posts WHERE post_excerpt = '$clone_postexcerpt' AND post_status != 'trash' AND post_type = 'tools-engine'"
+                        );
+
+                        if (!empty($groupid)) {
+                            $subfields = $wpdb->get_results(
+                                "SELECT * FROM {$wpdb->prefix}posts 
+                                 WHERE post_parent = $groupid 
+                                 AND post_type = 'smack-field' 
+                                 AND post_status != 'trash' 
+                                 ORDER BY menu_order ASC",
+                                ARRAY_A
+                            );
+
+
+                            foreach ($subfields as $get_field) {
+                                $clone_field_code[$clone_index] = self::$instance->smack_field_code($get_field, $get_function_name, $the_function_name, $clone_index);
+                                $clone_index++;
+                            }
+                        }
+                    }
+
+                    $temp++;
+                    break; // Only one field/group per $subfields expected?
+                }
+            }
+            // Combine the theme code for all selected clone fields
+            foreach ($clone_field_code as $data) {
+                $field_code['theme_code'] .= "  " . $data['theme_code'] . "\n";
+            }
         }
 
         // oEmbed
@@ -412,100 +512,6 @@ class SmackThemeCode
             $message_code .= "<?php endif; ?>";
             $field_code['theme_code_name'] = $get_field['post_title'];
             $field_code['theme_code'] = $message_code;
-        }
-        if ($get_content_details['type'] == 'repeater') {
-            $rep_code = '';
-            $rep_code .= "<?php if ( \\Smackcoders\\TOOLSENGINE\\TEFunctions::check_rows('" . esc_attr($get_field['post_name']) . "') ) : ?>\n";
-            $rep_code .= "<?php foreach ( \\Smackcoders\\TOOLSENGINE\\TEFunctions::get_te_field('" . esc_attr($get_field['post_name']) . "') as \$index => \$row ) : ?>\n";
-
-            $final_result = self::$instance->smack_theme_code($get_field['ID'], 'repeater');
-            foreach ($final_result as $final_value) {
-                $rep_code .= "  " . $final_value['theme_code'] . "\n";
-            }
-
-            $rep_code .= "<?php endforeach; ?>\n";
-            $rep_code .= "<?php endif; ?>";
-
-            $field_code['theme_code_name'] = $get_field['post_title'];
-            $field_code['theme_code'] = $rep_code;
-        }
-
-        if ($get_content_details['type'] == 'group') {
-            $group_code = '';
-            $group_code .= "<?php if ( \\Smackcoders\\TOOLSENGINE\\TEFunctions::check_rows('" . esc_attr($get_field['post_name']) . "') ) : ?>\n";
-
-            $final_result = self::$instance->smack_theme_code($get_field['ID'], 'group');
-            foreach ($final_result as $final_value) {
-                $group_code .= "  " . $final_value['theme_code'] . "\n";
-            }
-
-            $group_code .= "<?php endif; ?>";
-
-            $field_code['theme_code_name'] = $get_field['post_title'];
-            $field_code['theme_code'] = $group_code;
-        }
-
-        if ($get_content_details['type'] == 'clone') {
-            $clone_index = 0; // Used for sub fields
-            $temp = 0;        // Used for total number of fields selected in clone
-            $clone_field_code = [];
-            $field_code['theme_code'] = '';
-            $field_code['theme_code_name'] = $get_field['post_title'];
-
-            foreach ($get_content_details['fields'] as $subfields) {
-                foreach ($subfields as $clone_fields) {
-                    $clonefd_array[$temp] = explode(" ", $clone_fields);
-                    // Handle Field (2 elements: post_excerpt + type)
-                    if (count($clonefd_array[$temp]) == 2) {
-                        $clone_postexcerpt = $clonefd_array[$temp][0];
-                        $clone_fieldtype = str_replace(['(', ')'], '', $clonefd_array[$temp][1]);
-                        $getfield_data = $wpdb->get_results(
-                            "SELECT * FROM {$wpdb->prefix}posts 
-                             WHERE post_excerpt = '{$clone_postexcerpt}' 
-                             AND post_type = 'smack-field' 
-                             AND post_status != 'trash' 
-                             ORDER BY menu_order ASC",
-                            ARRAY_A
-                        );
-                        foreach ($getfield_data as $get_field) {
-                            $clone_field_code[$clone_index] = self::$instance->smack_field_code($get_field, $get_function_name, $the_function_name, $clone_index);
-                            $clone_index++;
-                        }
-                    }
-                    // Handle Group (6 elements - contains group meta data)
-                    elseif (count($clonefd_array[$temp]) == 6) {
-                        $clone_postexcerpt = $clonefd_array[$temp][3];
-
-                        $groupid = $wpdb->get_var(
-                            "SELECT ID FROM {$wpdb->prefix}posts WHERE post_excerpt = '$clone_postexcerpt' AND post_status != 'trash' AND post_type = 'tools-engine'"
-                        );
-
-                        if (!empty($groupid)) {
-                            $subfields = $wpdb->get_results(
-                                "SELECT * FROM {$wpdb->prefix}posts 
-                                 WHERE post_parent = $groupid 
-                                 AND post_type = 'smack-field' 
-                                 AND post_status != 'trash' 
-                                 ORDER BY menu_order ASC",
-                                ARRAY_A
-                            );
-                            
-
-                            foreach ($subfields as $get_field) {
-                                $clone_field_code[$clone_index] = self::$instance->smack_field_code($get_field, $get_function_name, $the_function_name, $clone_index);
-                                $clone_index++;
-                            }
-                        }
-                    }
-
-                    $temp++;
-                    break; // Only one field/group per $subfields expected?
-                }
-            }
-            // Combine the theme code for all selected clone fields
-            foreach ($clone_field_code as $data) {
-                $field_code['theme_code'] .= "  " . $data['theme_code'] . "\n";
-            }
         }
         return $field_code;
     }
