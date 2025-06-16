@@ -12,7 +12,6 @@ import {
     Switch,
 } from "@mui/material";
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
-
 import { Tooltip } from "@mui/material";
 interface Field {
     type: string;
