@@ -1,3 +1,6 @@
+import { Label, LibraryAdd } from "@mui/icons-material";
+import { placeholderCSS } from "react-select/dist/declarations/src/components/Placeholder";
+
 export const FIELD_TEMPLATES: Record<string, any> = {
   // ===== Basic =====
   Text: {
@@ -5,22 +8,18 @@ export const FIELD_TEMPLATES: Record<string, any> = {
     placeholder: {
       type: "text",
       label: "Placeholder",
-      placeholder: "Enter the placeholder"
     },
     defaultvalue: {
       type: "text",
       label: "Default Value ",
-      placeholder: "Enter the Default Value"
     },
     Prepend: {
       type: "text",
       label: "Prepend",
-      placeholder: "Enter the Prepend Value"
     },
     Append: {
       type: "text",
       label: "Append",
-      placeholder: "Enter the Append Value"
     }
 
   },
@@ -31,13 +30,11 @@ export const FIELD_TEMPLATES: Record<string, any> = {
     placeholder: {
       type: "text",
       label: "Placeholder",
-      placeholder: "Enter the placeholder"
     },
 
     defaultvalue: {
       type: "text",
       label: "Default Value ",
-      placeholder: "Enter the Default Value"
     },
     characterlimit: {
       type: "number",
@@ -46,18 +43,17 @@ export const FIELD_TEMPLATES: Record<string, any> = {
     },
     rows: {
       type: "number",
-      label: "rows",
+      label: "Rows",
       default: 0
     },
     newlines: {
       type: "dropdown",
       label: "New Lines",
       options: [
-        "Automatically Add Paragraphs",
         "Automatically Add <br>",
         "No Formatting"
       ],
-      default: '--Select---'
+      default: 'Automatically Add Paragraphs'
     }
   },
 
@@ -67,11 +63,11 @@ export const FIELD_TEMPLATES: Record<string, any> = {
     defaultvalue: {
       type: "text",
       label: "Default Value ",
-      placeholder: "Enter the Default Value"
     },
     showmedia: {
       type: "toogle",
       label: "Media Upload",
+      default: false
     },
 
   },
@@ -85,22 +81,18 @@ export const FIELD_TEMPLATES: Record<string, any> = {
     placeholder: {
       type: "text",
       label: "Placeholder",
-      placeholder: "Enter the placeholder"
     },
     defaultvalue: {
       type: "text",
       label: "Default Value ",
-      placeholder: "Enter the Default Value"
     },
     Prepend: {
       type: "text",
       label: "Prepend",
-      placeholder: "Enter the Prepend Value"
     },
     Append: {
       type: "text",
       label: "Append",
-      placeholder: "Enter the Append Value"
     },
     min: {
       type: "number",
@@ -129,116 +121,244 @@ export const FIELD_TEMPLATES: Record<string, any> = {
     placeholder: {
       type: "text",
       label: "Placeholder",
-      placeholder: "Enter the placeholder"
     },
     Prepend: {
       type: "text",
       label: "Prepend",
-      placeholder: "Enter the Prepend Value"
     },
     Append: {
       type: "text",
       label: "Append",
-      placeholder: "Enter the Append Value"
     },
-    showthisfield: {
-      type: "group", // custom grouping type
+    showFields: {
+      type: "inline-dual-dropdown", // custom layout type
       label: "Show Fields",
-      fields: {
-        fieldA: {
-          type: "dropdown",
-          label: "Show Field A",
-          options: ["Yes", "No"],
-          default: "Yes"
-        },
-        fieldB: {
-          type: "dropdown",
-          label: "Show Field B",
-          options: ["Yes", "No"],
-          default: "No"
-        }
+      leftDropdown: {
+        type: "dropdown",
+        options: ["Dropdown", "Checkbox", "Radio"],
+      },
+      rightDropdown: {
+        type: "dropdown",
+        options: ["Yes", "No"],
       }
     }
+
   },
 
 
   Image: {
     type: "Image",
-    label: "",
-    name: "",
-    allowedTypes: ["jpg", "png"],
-    maxSizeMB: 5,
+    returnformat: {
+      type: "radio",
+      label: "Return Format",
+      options: ["Image Array", "Image URL", "Image ID"],
+      default: "Image URL"
+    },
+    previewsize: {
+      type: "dropdown",
+      Label: "PreviewSize",
+      options: ["Thumbnail(150*150)", "Medium(300*300)", "Large(1024*1024)", "Medium_large", "Post Thumbnail(1200*9999)"],
+    },
+    library: {
+      type: "radio",
+      label: "Library",
+      options: ["All", "Upload to post"],
+      default: "All"
+    },
+    allowedfiletypes: {
+      type: "dropdown",
+      label: "Allowed File Types",
+      options: ["jpeg/jpg", "png"],
+    },
   },
 
 
   Gallery: {
     type: "Gallery",
-    label: "",
-    name: "",
-    maxImages: 10,
+    returnformat: {
+      type: "radio",
+      label: "Return Format",
+      options: ["Image Array", "Image URL", "Image ID"],
+      default: "Image URL"
+    },
+    previewsize: {
+      type: "dropdown",
+      Label: "PreviewSize",
+      options: ["Thumbnail(150*150)", "Medium(300*300)", "Large(1024*1024)", "Medium_large", "Post Thumbnail(1200*9999)"],
+    },
+    library: {
+      type: "radio",
+      label: "Library",
+      options: ["All", "Upload to post"],
+      default: "All"
+    },
+    allowedfiletypes: {
+      type: "dropdown",
+      label: "Allowed File Types",
+      options: ["jpeg/jpg", "png"],
+    },
   },
 
   // ===== Advanced =====
   File: {
     type: "File",
-    label: "",
-    name: "",
-    accept: "*/*",
+    returnformat: {
+      type: "radio",
+      label: "Return Format",
+      options: ["File Array", "File URL", "File ID"],
+      default: "File URL"
+    },
+    library: {
+      type: "radio",
+      label: "Library",
+      options: ["All", "Uploaded to Post"],
+      default: "All"
+    },
+    minimumfilesize: {
+      type: "number",
+      label: "Minimum File Size",
+      unit: "KB",
+      default: 0
+    },
+    maximumfilesize: {
+      type: "number",
+      label: "Maximum File Size",
+      unit: "KB",
+      default: 0
+    },
+    allowedfiletypes: {
+      type: "dropdown",
+      label: "Allowed File Types",
+      options: ["csv", "txt", "pdf"],
+    },
+
   },
 
 
-  Embedded: {
-    type: "Embedded",
-    label: "",
-    name: "",
-    embedCode: "",
+  oEmbed: {
+    type: "oEmbed",
+    embedwidth: {
+      type: "number",
+      label: "Embed Width",
+      unit: "PX",
+      default: 0
+    },
+    embedheight: {
+      type: "number",
+      label: "Embed Height",
+      unit: "PX",
+      default: 0
+    },
   },
 
 
   ColorPicker: {
     type: "ColorPicker",
-    label: "",
-    name: "",
-    default: "#ffffff",
+    defaultvalue: {
+      type: "text",
+      label: "Default Value ",
+      placeholder: "#FFFF"
+    },
   },
 
 
   DateTimePicker: {
     type: "DateTimePicker",
-    label: "",
-    name: "",
-    format: "yyyy-MM-dd HH:mm",
-    default: "",
+    displaytype: {
+      type: "radio",
+      label: "Display Type",
+      options: ["Date", "Time", "Date & Time"],
+      default: "Date"
+    },
+    displayformat: {
+      type: "radio",
+      label: "Display Format",
+      options: [
+        "d/m/y g:i a",
+        "m/d/y g:i a",
+        "F j, Y g:i a",
+        "Y-m-d H:i s"
+      ],
+      tooltips: {
+        "d/m/y g:i a": "16/04/2025 3:56 PM",
+        "m/d/y g:i a": "04/16/2025 3:56 PM",
+        "F j, Y g:i a": "April 16, 2025 3:56 PM",
+        "Y-m-d H:i s": "2025-04-16 15:56:00"
+      },
+      default: "d/m/y g:i a"
+    },
+    returnformat: {
+      type: "radio",
+      label: "Return Format",
+      options: [
+        "F j, Y g:i a",
+        "Y-m-d H:i s"
+      ],
+      tooltips: {
+        "F j, Y g:i a": "April 16, 2025 3:56 PM",
+        "Y-m-d H:i s": "2025-04-16 15:56:00"
+      },
+      default: "F j, Y g:i a"
+    }
   },
 
 
   Range: {
     type: "Range",
-    label: "",
-    name: "",
-    min: 0,
-    max: 100,
-    step: 1,
-    default: 50,
+    defaultvalue: {
+      type: "text",
+      label: "Default Value "
+    },
+    minimumvalue: {
+      type: "number",
+      label: "Minimum Value",
+      default: 0
+    },
+    maximumvalue: {
+      type: "number",
+      label: "Maximum Value",
+      default: 0
+    },
+    stepsize: {
+      type: "number",
+      label: "Step Size",
+      default: 0
+    },
+    Prepend: {
+      type: "text",
+      label: "Prepend",
+    },
+    Append: {
+      type: "text",
+      label: "Append",
+    }
   },
 
 
   Password: {
     type: "Password",
-    label: "",
-    name: "",
-    placeholder: "Enter password",
-    default: "",
+    placeholder: {
+      type: "text",
+      label: "Placeholder",
+    },
+    Prepend: {
+      type: "text",
+      label: "Prepend",
+    },
+    Append: {
+      type: "text",
+      label: "Append",
+    }
+
   },
 
   // ===== Option =====
   Select: {
     type: "Select",
-    label: "",
-    name: "",
-    options: [],
-    multiple: false,
-    default: "",
+    chocies: {
+      type: "textarea",
+      label: "Chocies",
+    }
   },
 
 

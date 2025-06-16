@@ -32,6 +32,23 @@ type Field = {
     [key: string]: any;
 };
 
+
+const applyTemplateDefaults = (type: string): Partial<Field> => {
+    const template = FIELD_TEMPLATES[type];
+    if (!template) return {};
+
+    const defaultValues: Record<string, any> = {};
+
+    Object.entries(template).forEach(([key, cfg]: any) => {
+        if (["type", "label", "name"].includes(key)) return;
+        if (cfg.default !== undefined) {
+            defaultValues[key] = cfg.default;
+        }
+    });
+
+    return defaultValues;
+};
+
 export default function Accordion() {
 
     const dispatch = useDispatch();
@@ -53,12 +70,31 @@ export default function Accordion() {
 
     const updateField = (index: number, key: keyof Field, value: any) => {
         const updated = [...fields];
-        updated[index] = { ...updated[index], [key]: value };
+
+        if (key === "type") {
+            // If changing type, remove old keys, apply new defaults
+            const newDefaults = applyTemplateDefaults(value);
+            const cleanField: Field = {
+                type: value,
+                label: updated[index].label || "",
+                name: updated[index].name || "",
+                ...newDefaults,
+            };
+
+            updated[index] = cleanField;
+        } else {
+            updated[index] = { ...updated[index], [key]: value };
+        }
+
         syncToRedux(updated);
     };
 
+
     const addField = () => {
-        const updated = [...fields, { type: "Text", label: "", name: "" }];
+        const type = "Text";
+        const defaultValues = applyTemplateDefaults(type);
+        const updated = [...fields, { type, label: "", name: "", ...defaultValues }];
+
         syncToRedux(updated);
     };
 
@@ -146,7 +182,7 @@ export default function Accordion() {
                                                             <Collapse in={expandedIndex === idx} timeout="auto" unmountOnExit>
                                                                 <Box p={3} bgcolor="#f9f9f9" borderTop="1px solid #ccc">
                                                                     {/* Field Type selector */}
-                                                                    <Box display="flex" alignItems="center" mb={1.5}>
+                                                                    <Box display="flex" alignItems="center" mb={3}>
                                                                         <Typography sx={{ width: 160, fontWeight: "bold" }}>
                                                                             Field Type
                                                                         </Typography>
@@ -162,7 +198,7 @@ export default function Accordion() {
                                                                             ))}
 
                                                                             <ListSubheader>Advanced</ListSubheader>
-                                                                            {["File", "Embedded", "ColorPicker", "DateTimePicker", "Range", "Password"].map((type) => (
+                                                                            {["File", "oEmbed", "ColorPicker", "DateTimePicker", "Range", "Password"].map((type) => (
                                                                                 <MenuItem key={type} value={type}>{type}</MenuItem>
                                                                             ))}
 
@@ -185,7 +221,7 @@ export default function Accordion() {
 
                                                                     {/* Label and Name inputs */}
                                                                     {["label", "name"].map((key) => (
-                                                                        <Box key={key} display="flex" alignItems="center" mb={1.5}>
+                                                                        <Box key={key} display="flex" alignItems="center" mb={3}>
                                                                             <Typography sx={{ width: 160, fontWeight: "bold" }}>
                                                                                 {key.charAt(0).toUpperCase() + key.slice(1)}
                                                                             </Typography>
@@ -197,7 +233,7 @@ export default function Accordion() {
                                                                             />
                                                                         </Box>
                                                                     ))}
-                                                                    <Box display="flex" alignItems="flex-start" mb={1.5}>
+                                                                    <Box display="flex" alignItems="flex-start" mb={3}>
                                                                         <Typography sx={{ width: 160, fontWeight: "bold", mt: 1 }}>
                                                                             Description
                                                                         </Typography>
@@ -207,7 +243,6 @@ export default function Accordion() {
                                                                             size="small"
                                                                             value={field.description || ""}
                                                                             onChange={(e) => updateField(idx, "description", e.target.value)}
-                                                                            placeholder="Enter a short description..."
                                                                         />
                                                                     </Box>
 

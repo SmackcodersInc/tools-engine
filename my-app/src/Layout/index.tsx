@@ -21,7 +21,7 @@ const Layout: React.FC = () => {
 
   return (
     <div style={{ backgroundColor: '#fff', height: '100vh', display: 'flex', flexDirection: 'column' }}>
-      <Card
+      {/* <Card
         sx={{
           marginBottom: '20px',
           boxShadow: '0px 4px 10px rgba(0, 0, 0, 0.2)',
@@ -59,7 +59,7 @@ const Layout: React.FC = () => {
             <Tab label="Marketplace" />
           </Tabs>
         </AppBar>
-      </Card>
+      </Card> */}
 
       <Card
         sx={{
