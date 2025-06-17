@@ -98,7 +98,7 @@ class SmackThemeCode
             'datepicker',
             'datetimepicker',
             'timepicker',
-            'colorpicker',
+            //'colorpicker',
             'googlemap',
             'select',
             'checkbox'
@@ -108,8 +108,21 @@ class SmackThemeCode
         if (in_array($type, $simple_types)) {
             $field_code['theme_code_name'] = $get_field['post_title'];
             $field_code['theme_code'] = "<?php echo apply_filters( '{$field_name}', \Smackcoders\TOOLSENGINE\TEFunctions::get_te_field( '{$field_name}' )); ?>";
-        }
+        } else if ($get_content_details['type'] == 'colorpicker') {
+            $post_title = $get_field['post_title'];
+            $field_name = $get_field['post_name'];
 
+            $color_code  = "<?php \${$field_name} = \\Smackcoders\\TOOLSENGINE\\TEFunctions::get_te_field('{$field_name}'); ?>\n";
+            $color_code .= "<?php if ( \${$field_name} ) : ?>\n";
+            $color_code .= "    <div class=\"color-field\">\n";
+            $color_code .= "        <strong>{$post_title}:</strong> <?php echo esc_html(\${$field_name}); ?>\n";
+            $color_code .= "        <div style=\"width: 20px; height: 20px; background-color: <?php echo esc_attr(\${$field_name}); ?>; display: inline-block; margin-left: 10px;\"></div>\n";
+            $color_code .= "    </div>\n";
+            $color_code .= "<?php endif; ?>";
+
+            $field_code['theme_code_name'] = $post_title;
+            $field_code['theme_code'] = apply_filters('smack_filter_colorpicker_code', $color_code);
+        }
         // Handle Repeater Field
         else if ($get_content_details['type'] == 'repeater') {
             $rep_group = esc_attr($get_field['post_name']);
@@ -141,8 +154,7 @@ class SmackThemeCode
 
             $field_code['theme_code_name'] = $get_field['post_title'];
             $field_code['theme_code'] = $group_code;
-        }
-        else if ($get_content_details['type'] == 'clone') {
+        } else if ($get_content_details['type'] == 'clone') {
             $clone_index = 0;
             $temp = 0;
             $clone_field_code = [];
@@ -245,25 +257,31 @@ class SmackThemeCode
             $post_name = $get_field['post_name'];
             $post_title = $get_field['post_title'];
 
+            $field_code['theme_code_name'] = $post_title;
+
+            // Case 1: Return format is an array with file details
             if (!empty($get_content_details['return_format'][0]['fileArray'])) {
-                $file_code .= "<?php {$post_title_var} = \\Smackcoders\\TOOLSENGINE\\TEFunctions::get_te_field( '{$post_name}' ); ?>\n";
-                $file_code .= "<?php if ( {$post_title_var} ) : ?>\n";
+                $file_code .= "<?php {$post_title_var} = \\Smackcoders\\TOOLSENGINE\\TEFunctions::get_te_field('{$post_name}'); ?>\n";
+                $file_code .= "<?php if ({$post_title_var}) : ?>\n";
                 $file_code .= "    <a href=\"<?php echo esc_url({$post_title_var}['url']); ?>\"><?php echo esc_html({$post_title_var}['filename']); ?></a>\n";
                 $file_code .= "<?php endif; ?>\n";
+
+                // Case 2: Return format is just the file URL string
             } elseif (!empty($get_content_details['return_format'][1]['fileUrl'])) {
-                $file_code .= "<?php \$file_url = \\Smackcoders\\TOOLSENGINE\\TEFunctions::get_te_field( '{$post_name}' ); ?>\n";
-                $file_code .= "<?php if ( \$file_url ) : ?>\n";
+                $file_code .= "<?php \$file_url = \\Smackcoders\\TOOLSENGINE\\TEFunctions::get_te_field('{$post_name}'); ?>\n";
+                $file_code .= "<?php if (\$file_url) : ?>\n";
                 $file_code .= "    <a href=\"<?php echo esc_url(\$file_url); ?>\">Download File</a>\n";
                 $file_code .= "<?php endif; ?>\n";
+
+                // Case 3: Assume it's an attachment ID
             } else {
-                $file_code .= "<?php {$post_title_var} = \\Smackcoders\\TOOLSENGINE\\TEFunctions::get_te_field( '{$post_name}' ); ?>\n";
-                $file_code .= "<?php if ( {$post_title_var} ) : ?>\n";
+                $file_code .= "<?php {$post_title_var} = \\Smackcoders\\TOOLSENGINE\\TEFunctions::get_te_field('{$post_name}'); ?>\n";
+                $file_code .= "<?php if ({$post_title_var}) : ?>\n";
                 $file_code .= "    <?php \$url = apply_filters('wp_get_attachment_url', wp_get_attachment_url({$post_title_var})); ?>\n";
                 $file_code .= "    <a href=\"<?php echo esc_url(\$url); ?>\">Download File</a>\n";
                 $file_code .= "<?php endif; ?>\n";
             }
 
-            $field_code['theme_code_name'] = $post_title;
             $field_code['theme_code'] = apply_filters('smack_filter_file_code', $file_code);
         }
 
