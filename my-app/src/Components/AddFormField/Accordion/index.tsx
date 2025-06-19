@@ -1,30 +1,15 @@
 import React, { useEffect, useState } from "react";
-import {
-    Box,
-    Typography,
-    TextField,
-    Button,
-    Table,
-    TableHead,
-    TableRow,
-    TableCell,
-    TableBody,
-    Paper,
-    Select,
-    MenuItem,
-    Collapse,
-} from "@mui/material";
-import {
-    DragDropContext,
-    Droppable,
-    Draggable,
-    DropResult,
-} from "@hello-pangea/dnd";
+import { Box, Typography, TextField, Button, Table, TableHead, TableRow, TableCell, TableBody, Paper, Select, MenuItem, Collapse, Switch, SelectChangeEvent, IconButton } from "@mui/material";
+import { DragDropContext, Droppable, Draggable, DropResult, } from "@hello-pangea/dnd";
 import { useSelector, useDispatch } from "react-redux";
 import { FIELD_TEMPLATES } from "../../../FieldJson";
 import FormField from "../FormField";
 import { setFieldData } from "../../../Store/Slice/addFormFieldSlice";
 import ListSubheader from "@mui/material/ListSubheader"
+import DeleteIcon from '@mui/icons-material/Delete';
+import FormControlLabel from '@mui/material/FormControlLabel';
+
+
 type Field = {
     type: string;
     label: string;
@@ -32,6 +17,14 @@ type Field = {
     [key: string]: any;
 };
 
+type DropdownGroup = {
+    d1: string;
+    d2: string;
+    d3: string;
+    conditionOperator: 'And' | 'Or' | '';
+}
+
+type DropdownKey = keyof DropdownGroup;
 
 const applyTemplateDefaults = (type: string): Partial<Field> => {
     const template = FIELD_TEMPLATES[type];
@@ -56,14 +49,18 @@ export default function Accordion() {
     console.log('reduxFields', 'color: #00e600', reduxFields);
     const [fields, setFields] = useState<Field[]>(reduxFields);
     const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
+    const [showCondition, setShowCondition] = useState(false);
+    const [dropdownGroups, setDropdownGroups] = useState<DropdownGroup[]>([
+        { d1: '', d2: '', d3: '', conditionOperator: '' }
+    ]);
 
-
-
+    console.log('dropdownGroups', 'color: #00e600', dropdownGroups);
     const syncToRedux = (updatedFields: Field[]) => {
-        const structured = updatedFields.map((f, i) => ({ position: i + 1, ...f }));
+        const structured = updatedFields.map((f, i) => ({ ...f, position: i + 1 }));
         dispatch(setFieldData(structured));
         setFields(updatedFields);
     };
+
 
     const toggleExpand = (index: number) =>
         setExpandedIndex(expandedIndex === index ? null : index);
@@ -72,7 +69,6 @@ export default function Accordion() {
         const updated = [...fields];
 
         if (key === "type") {
-            // If changing type, remove old keys, apply new defaults
             const newDefaults = applyTemplateDefaults(value);
             const cleanField: Field = {
                 type: value,
@@ -91,7 +87,7 @@ export default function Accordion() {
 
 
     const addField = () => {
-        const type = "Text";
+        const type = "";
         const defaultValues = applyTemplateDefaults(type);
         const updated = [...fields, { type, label: "", name: "", ...defaultValues }];
 
@@ -129,6 +125,84 @@ export default function Accordion() {
     useEffect(() => {
         setFields(reduxFields); // restore from Redux
     }, [reduxFields]);
+
+
+    const DISPLAY_TO_TYPE_MAP: Record<string, string> = {
+        Text: "textfield",
+        Textarea: "textarea",
+        Wysiwyg: "wysiwyg",
+        Number: "number",
+        Email: "email",
+        Image: "image",
+        Gallery: "gallery",
+
+        File: "file",
+        oEmbed: "oembed",
+        ColorPicker: "colorpicker",
+        DateTimePicker: "datetimepicker",
+        Range: "range",
+        Password: "password",
+
+        Select: "select",
+        Checkbox: "checkbox",
+        Radio: "radio",
+        ButtonGroup: "buttongroup",
+        TrueFalse: "truefalse",
+        GoogleMap: "googlemap",
+
+        Link: "link",
+        PostObject: "postobject",
+        Url: "url",
+        Relationship: "relationship",
+        Taxonomy: "taxonomy",
+        User: "user",
+
+        Message: "message",
+        Group: "group",
+        Repeater: "repeater",
+        Clone: "clone"
+    };
+
+    const TYPE_TO_DISPLAY_MAP: Record<string, string> = Object.fromEntries(
+        Object.entries(DISPLAY_TO_TYPE_MAP).map(([label, type]) => [type, label])
+    );
+    const handleAddRuleGroup = () => {
+        setDropdownGroups([...dropdownGroups, { d1: '', d2: '', d3: '', conditionOperator: 'And' }]); // Default to 'And' for new groups
+    };
+
+    const handleDropdownChange = (
+        index: number,
+        key: DropdownKey,
+        event: SelectChangeEvent<string>
+    ) => {
+        const updated = [...dropdownGroups];
+        updated[index] = {
+            ...updated[index],
+            [key]: event.target.value
+        };
+        setDropdownGroups(updated);
+    };
+
+    const handleConditionOperatorChange = (
+        index: number,
+        event: SelectChangeEvent<'And' | 'Or'>
+    ) => {
+        const updated = [...dropdownGroups];
+        updated[index] = {
+            ...updated[index],
+            conditionOperator: event.target.value as 'And' | 'Or'
+        };
+        setDropdownGroups(updated);
+    };
+    const handleDeleteRuleGroup = (indexToDelete: number) => {
+        if (dropdownGroups.length === 1) {
+            alert("Cannot delete the last rule group.");
+            return;
+        }
+
+        const updatedGroups = dropdownGroups.filter((_, index) => index !== indexToDelete);
+        setDropdownGroups(updatedGroups);
+    };
 
     return (
         <>
@@ -172,7 +246,7 @@ export default function Accordion() {
                                                                     deleteField(idx);
                                                                 }}
                                                             >
-                                                                🗑️
+                                                                <DeleteIcon />
                                                             </Button>
                                                         </TableCell>
                                                     </TableRow>
@@ -189,34 +263,40 @@ export default function Accordion() {
                                                                         <Select
                                                                             fullWidth
                                                                             size="small"
-                                                                            value={field.type}
-                                                                            onChange={(e) => updateField(idx, "type", e.target.value)}
+                                                                            value={TYPE_TO_DISPLAY_MAP[field.type] || field.type}
+                                                                            onChange={(e) => {
+                                                                                const selectedLabel = e.target.value;
+                                                                                const internalType = DISPLAY_TO_TYPE_MAP[selectedLabel] || selectedLabel;
+                                                                                updateField(idx, "type", internalType);
+                                                                            }}
                                                                         >
+
                                                                             <ListSubheader>Basic</ListSubheader>
-                                                                            {["Text", "Textarea", "Wysiwyg", "Number", "Email", "Image", "Gallery"].map((type) => (
-                                                                                <MenuItem key={type} value={type}>{type}</MenuItem>
+                                                                            {["Text", "Textarea", "Wysiwyg", "Number", "Email", "Image", "Gallery"].map((label) => (
+                                                                                <MenuItem key={label} value={label}>{label}</MenuItem>
                                                                             ))}
 
                                                                             <ListSubheader>Advanced</ListSubheader>
-                                                                            {["File", "oEmbed", "ColorPicker", "DateTimePicker", "Range", "Password"].map((type) => (
-                                                                                <MenuItem key={type} value={type}>{type}</MenuItem>
+                                                                            {["File", "oEmbed", "ColorPicker", "DateTimePicker", "Range", "Password"].map((label) => (
+                                                                                <MenuItem key={label} value={label}>{label}</MenuItem>
                                                                             ))}
 
                                                                             <ListSubheader>Option</ListSubheader>
-                                                                            {["Select", "Checkbox", "Radio", "ButtonGroup", "TrueFalse", "GoogleMap"].map((type) => (
-                                                                                <MenuItem key={type} value={type}>{type}</MenuItem>
+                                                                            {["Select", "Checkbox", "Radio", "ButtonGroup", "TrueFalse", "GoogleMap"].map((label) => (
+                                                                                <MenuItem key={label} value={label}>{label}</MenuItem>
                                                                             ))}
 
                                                                             <ListSubheader>Relationship</ListSubheader>
-                                                                            {["Link", "PostObject", "Url", "Relationship", "Taxonomy", "User"].map((type) => (
-                                                                                <MenuItem key={type} value={type}>{type}</MenuItem>
+                                                                            {["Link", "PostObject", "Url", "Relationship", "Taxonomy", "User"].map((label) => (
+                                                                                <MenuItem key={label} value={label}>{label}</MenuItem>
                                                                             ))}
 
                                                                             <ListSubheader>Layout</ListSubheader>
-                                                                            {["Message", "Group", "Repeater", "Clone"].map((type) => (
-                                                                                <MenuItem key={type} value={type}>{type}</MenuItem>
+                                                                            {["Message", "Group", "Repeater", "Clone"].map((label) => (
+                                                                                <MenuItem key={label} value={label}>{label}</MenuItem>
                                                                             ))}
                                                                         </Select>
+
                                                                     </Box>
 
                                                                     {/* Label and Name inputs */}
@@ -235,16 +315,18 @@ export default function Accordion() {
                                                                     ))}
                                                                     <Box display="flex" alignItems="flex-start" mb={3}>
                                                                         <Typography sx={{ width: 160, fontWeight: "bold", mt: 1 }}>
-                                                                            Description
+                                                                            Instructions
                                                                         </Typography>
                                                                         <TextField
                                                                             fullWidth
-                                                                            minRows={2}
                                                                             size="small"
-                                                                            value={field.description || ""}
-                                                                            onChange={(e) => updateField(idx, "description", e.target.value)}
+                                                                            multiline
+                                                                            rows={3} // use rows instead of minRows if you want a fixed height
+                                                                            value={field.instructions || ""}
+                                                                            onChange={(e) => updateField(idx, "instructions", e.target.value)}
                                                                         />
                                                                     </Box>
+
 
                                                                     {/* Extra fields */}
                                                                     <FormField
@@ -253,7 +335,82 @@ export default function Accordion() {
                                                                         template={FIELD_TEMPLATES[field.type]}
                                                                         updateField={updateField}
                                                                     />
+                                                                    <Box display="flex" alignItems="flex-start" mb={3}>
+                                                                        <Typography sx={{ width: 160, fontWeight: "bold", mt: 1 }}>
+                                                                            Condition
+                                                                        </Typography>
+                                                                        <Box>
+                                                                            <FormControlLabel
+                                                                                control={
+                                                                                    <Switch
+                                                                                        checked={showCondition}
+                                                                                        onChange={(e) => setShowCondition(e.target.checked)}
+                                                                                    />
+                                                                                }
+                                                                                label=""
+                                                                            />
+                                                                            {showCondition && (
+                                                                                <Box>
+                                                                                    {dropdownGroups.map((group, index) => (
+                                                                                        <React.Fragment key={index}>
+                                                                                            {index > 0 && (
+                                                                                                <Box sx={{ mb: 2, width: '120px' }}> {/* Kept original width or slightly adjusted for 'And/Or' */}
+                                                                                                    <Select
+                                                                                                        value={group.conditionOperator}
+                                                                                                        onChange={(e) => handleConditionOperatorChange(index, e as SelectChangeEvent<'And' | 'Or'>)}
+                                                                                                        displayEmpty
+                                                                                                        size="small"
+                                                                                                        fullWidth
+                                                                                                    >
+                                                                                                        <MenuItem value="And">And</MenuItem>
+                                                                                                        <MenuItem value="Or">Or</MenuItem>
+                                                                                                    </Select>
+                                                                                                </Box>
+                                                                                            )}
+                                                                                            <Box
+                                                                                                display="flex"
+                                                                                                gap={3} // Increased space between dropdowns (from 2 to 3)
+                                                                                                mb={2}
+                                                                                                alignItems="center"
+                                                                                            >
+                                                                                                {(['d1', 'd2', 'd3'] as DropdownKey[]).map((key) => (
+                                                                                                    <Select
+                                                                                                        key={key}
+                                                                                                        value={group[key]}
+                                                                                                        onChange={(e) => handleDropdownChange(index, key, e)}
+                                                                                                        displayEmpty
+                                                                                                        size="small"
+                                                                                                        // fullWidth // Removed fullWidth to use specific minWidth
+                                                                                                        sx={{
+                                                                                                            // flex: 1, // Can remove if minWidth is used
+                                                                                                            minWidth: '200px' // Increased minimum width for each field
+                                                                                                        }}
+                                                                                                    >
+                                                                                                        <MenuItem value="">Select</MenuItem>
+                                                                                                        <MenuItem value="Post Type">Post Type</MenuItem>
+                                                                                                        <MenuItem value="is equal to">is equal to</MenuItem>
+                                                                                                        <MenuItem value="Post">Post</MenuItem>
+                                                                                                    </Select>
+                                                                                                ))}
 
+                                                                                                <IconButton
+                                                                                                    aria-label="delete"
+                                                                                                    onClick={() => handleDeleteRuleGroup(index)}
+                                                                                                    disabled={dropdownGroups.length === 1}
+                                                                                                >
+                                                                                                    <DeleteIcon />
+                                                                                                </IconButton>
+                                                                                            </Box>
+                                                                                        </React.Fragment>
+                                                                                    ))}
+
+                                                                                    <Button variant="outlined" onClick={handleAddRuleGroup}>
+                                                                                        Add Rule Group
+                                                                                    </Button>
+                                                                                </Box>
+                                                                            )}
+                                                                        </Box>
+                                                                    </Box>
                                                                 </Box>
                                                             </Collapse>
                                                         </TableCell>

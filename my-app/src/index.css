@@ -1,11 +1,20 @@
-.css-113d811-MuiFormLabel-root-MuiInputLabel-root {
+/* .css-113d811-MuiFormLabel-root-MuiInputLabel-root {
 
   top: -10px;
 
-}
+} */
 #root{
   width: calc(100vw - 200px);
 }
-#submitdiv.postbox {
+/* #submitdiv.postbox {
   display: none;
+} */
+.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+    border-color: transparent; /* optional: remove blue border */
+    box-shadow: none;
 }
+.css-msbelq-MuiInputBase-input-MuiOutlinedInput-input:focus {
+    outline: none;
+    box-shadow: none; /* Optional: removes blue glow */
+}
+

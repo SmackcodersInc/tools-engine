@@ -10,9 +10,11 @@ import {
     FormControlLabel,
     Radio,
     Switch,
+    Checkbox,
 } from "@mui/material";
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import { Tooltip } from "@mui/material";
+import Textarea from '@mui/joy/Textarea';
 interface Field {
     type: string;
     label: string;
@@ -27,6 +29,10 @@ interface Props {
     template: any;
     updateField: (index: number, key: keyof Field, value: any) => void;
 }
+const normalizeOptions = (options: any[]): { label: string; value: any }[] =>
+    options.map((opt) =>
+        typeof opt === "string" ? { label: opt, value: opt } : opt
+    );
 
 const renderDropdown = (key: string, cfg: any, value: any, update: any) => (
     <Box key={key} display="flex" alignItems="center" mb={3}>
@@ -39,12 +45,15 @@ const renderDropdown = (key: string, cfg: any, value: any, update: any) => (
             onChange={(e) => update(e.target.value)}
         >
             {cfg.default && <MenuItem value="">{cfg.default}</MenuItem>}
-            {(cfg.options || []).map((opt: string) => (
-                <MenuItem key={opt} value={opt}>{opt}</MenuItem>
+            {normalizeOptions(cfg.options || []).map((opt) => (
+                <MenuItem key={opt.value} value={opt.value}>
+                    {opt.label}
+                </MenuItem>
             ))}
         </Select>
     </Box>
 );
+
 
 const renderRadio = (key: string, cfg: any, value: any, update: any) => (
     <Box key={key} display="flex" alignItems="center" mb={3}>
@@ -58,15 +67,15 @@ const renderRadio = (key: string, cfg: any, value: any, update: any) => (
                 value={value || cfg.default || ""}
                 onChange={(e) => update(e.target.value)}
             >
-                {(cfg.options || []).map((opt: string) => (
-                    <Box key={opt} display="flex" alignItems="center" mr={2}>
+                {normalizeOptions(cfg.options || []).map((opt) => (
+                    <Box key={opt.value} display="flex" alignItems="center" mr={2}>
                         <FormControlLabel
-                            value={opt}
+                            value={opt.value}
                             control={<Radio size="small" />}
-                            label={opt}
+                            label={opt.label}
                         />
-                        {cfg.tooltips?.[opt] && (
-                            <Tooltip title={cfg.tooltips[opt]} arrow>
+                        {cfg.tooltips?.[opt.value] && (
+                            <Tooltip title={cfg.tooltips[opt.value]} arrow>
                                 <InfoOutlinedIcon fontSize="small" color="action" sx={{ ml: -1 }} />
                             </Tooltip>
                         )}
@@ -76,6 +85,7 @@ const renderRadio = (key: string, cfg: any, value: any, update: any) => (
         </FormControl>
     </Box>
 );
+
 const renderNumber = (key: string, cfg: any, value: any, update: any) => (
     <Box key={key} display="flex" alignItems="center" mb={3}>
         <Typography sx={{ width: 160, fontWeight: "bold" }}>{cfg.label || key}</Typography>
@@ -110,43 +120,37 @@ const renderToggle = (key: string, cfg: any, value: any, update: any) => (
     </Box>
 );
 
-const renderDualDropdown = (key: string, cfg: any, value: any, update: any) => (
+
+const renderTextArea = (key: string, cfg: any, value: any, update: any) => (
     <Box key={key} display="flex" alignItems="center" mb={3}>
-        <Typography sx={{ width: 120, fontWeight: "bold", mr: 2 }}>{cfg.label}</Typography>
-        <Select
-            size="small"
-            value={value?.left || cfg.leftDropdown.default || ""}
-            onChange={(e) => update({ ...value, left: e.target.value })}
-            sx={{ minWidth: 120, mr: 1 }}
-        >
-            {(cfg.leftDropdown.options || []).map((opt: string) => (
-                <MenuItem key={opt} value={opt}>{opt}</MenuItem>
-            ))}
-        </Select>
-        <Typography sx={{ mx: 1 }}>Has a</Typography>
-        <Select
-            size="small"
-            value={value?.right || cfg.rightDropdown.default || ""}
-            onChange={(e) => update({ ...value, right: e.target.value })}
-            sx={{ minWidth: 120 }}
-        >
-            {(cfg.rightDropdown.options || []).map((opt: string) => (
-                <MenuItem key={opt} value={opt}>{opt}</MenuItem>
-            ))}
-        </Select>
+        <Typography sx={{ width: 160, fontWeight: "bold", pt: 1 }}>
+            {cfg.label || key}
+        </Typography>
+        <Box display="flex" alignItems="center" width="100%">
+            <TextField
+                fullWidth
+                size="small"
+                multiline
+                rows={3}
+                placeholder={cfg.placeholder || ""}
+                value={value || ""}
+                onChange={(e) => update(e.target.value)}
+            />
+        </Box>
     </Box>
 );
-const renderTextArea = (key: string, cfg: any, value: any, update: any) => (
-    <Box key={key} display="flex" alignItems="flex-start" mb={3}>
-        <Typography sx={{ width: 160, fontWeight: "bold", pt: 1 }}>{cfg.label || key}</Typography>
-        <TextField
-            multiline
-            fullWidth
-            minRows={3}
-            size="small"
-            placeholder={cfg.placeholder || ""}
-            value={value || ""}
-            onChange={(e) => update(e.target.value)}
+const renderCheckbox = (key: string, cfg: any, value: any, update: any) => (
+    <Box key={key} display="flex" alignItems="center" mb={3}>
+        <Typography sx={{ width: 160, fontWeight: "bold" }}>{cfg.label || key}</Typography>
+        <FormControlLabel
+            control={
+                <Checkbox
+                    size="small"
+                    checked={!!value}
+                    onChange={(e) => update(e.target.checked)}
+                />
+            }
+            label=""
         />
     </Box>
 );
@@ -169,8 +173,8 @@ const FormField: React.FC<Props> = ({ field, index, template, updateField }) => 
                         case "radio": return renderRadio(key, cfg, value, update);
                         case "number": return renderNumber(key, cfg, value, update);
                         case "toogle": return renderToggle(key, cfg, value, update);
-                        case "inline-dual-dropdown": return renderDualDropdown(key, cfg, value, update);
                         case "textarea": return renderTextArea(key, cfg, value, update);
+                        case "checkbox": return renderCheckbox(key, cfg, value, update);
 
                         default:
                             return (

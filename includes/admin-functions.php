@@ -94,7 +94,7 @@ class Admin
         add_action('admin_enqueue_scripts', [$this, 'enqueue_conditional_fields_js']);
 
         // Editor & Scripts
-        add_action('wp_default_scripts', [__CLASS__, 'replace_scripts'], -1);
+        // add_action('wp_default_scripts', [__CLASS__, 'replace_scripts'], -1);
         if (!class_exists('_WP_Editors', false)) {
             require ABSPATH . WPINC . '/class-wp-editor.php';
         }
