@@ -8,7 +8,8 @@ import { setFieldData } from "../../../Store/Slice/addFormFieldSlice";
 import ListSubheader from "@mui/material/ListSubheader"
 import DeleteIcon from '@mui/icons-material/Delete';
 import FormControlLabel from '@mui/material/FormControlLabel';
-
+import ConditionField from "../Condition";
+import Settings from "../Settings";
 
 type Field = {
     type: string;
@@ -17,14 +18,12 @@ type Field = {
     [key: string]: any;
 };
 
-type DropdownGroup = {
-    d1: string;
-    d2: string;
-    d3: string;
-    conditionOperator: 'And' | 'Or' | '';
-}
-
-type DropdownKey = keyof DropdownGroup;
+type RuleGroup = {
+    field: string;
+    operator: string;
+    value: string;
+    logicOperator: 'And' | 'Or' | '';
+};
 
 const applyTemplateDefaults = (type: string): Partial<Field> => {
     const template = FIELD_TEMPLATES[type];
@@ -49,12 +48,11 @@ export default function Accordion() {
     console.log('reduxFields', 'color: #00e600', reduxFields);
     const [fields, setFields] = useState<Field[]>(reduxFields);
     const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
-    const [showCondition, setShowCondition] = useState(false);
-    const [dropdownGroups, setDropdownGroups] = useState<DropdownGroup[]>([
-        { d1: '', d2: '', d3: '', conditionOperator: '' }
+    const [rules, setRules] = useState<RuleGroup[]>([
+        { field: '', operator: '', value: '', logicOperator: '' }
     ]);
 
-    console.log('dropdownGroups', 'color: #00e600', dropdownGroups);
+    console.log('rules', 'color: #00a3cc', rules);
     const syncToRedux = (updatedFields: Field[]) => {
         const structured = updatedFields.map((f, i) => ({ ...f, position: i + 1 }));
         dispatch(setFieldData(structured));
@@ -166,43 +164,11 @@ export default function Accordion() {
     const TYPE_TO_DISPLAY_MAP: Record<string, string> = Object.fromEntries(
         Object.entries(DISPLAY_TO_TYPE_MAP).map(([label, type]) => [type, label])
     );
-    const handleAddRuleGroup = () => {
-        setDropdownGroups([...dropdownGroups, { d1: '', d2: '', d3: '', conditionOperator: 'And' }]); // Default to 'And' for new groups
+
+    const handleRulesChange = (updatedRules: typeof rules) => {
+        setRules(updatedRules);
     };
 
-    const handleDropdownChange = (
-        index: number,
-        key: DropdownKey,
-        event: SelectChangeEvent<string>
-    ) => {
-        const updated = [...dropdownGroups];
-        updated[index] = {
-            ...updated[index],
-            [key]: event.target.value
-        };
-        setDropdownGroups(updated);
-    };
-
-    const handleConditionOperatorChange = (
-        index: number,
-        event: SelectChangeEvent<'And' | 'Or'>
-    ) => {
-        const updated = [...dropdownGroups];
-        updated[index] = {
-            ...updated[index],
-            conditionOperator: event.target.value as 'And' | 'Or'
-        };
-        setDropdownGroups(updated);
-    };
-    const handleDeleteRuleGroup = (indexToDelete: number) => {
-        if (dropdownGroups.length === 1) {
-            alert("Cannot delete the last rule group.");
-            return;
-        }
-
-        const updatedGroups = dropdownGroups.filter((_, index) => index !== indexToDelete);
-        setDropdownGroups(updatedGroups);
-    };
 
     return (
         <>
@@ -340,75 +306,13 @@ export default function Accordion() {
                                                                             Condition
                                                                         </Typography>
                                                                         <Box>
-                                                                            <FormControlLabel
-                                                                                control={
-                                                                                    <Switch
-                                                                                        checked={showCondition}
-                                                                                        onChange={(e) => setShowCondition(e.target.checked)}
-                                                                                    />
-                                                                                }
-                                                                                label=""
+                                                                            {/* Pass props to ConditionField */}
+                                                                            <ConditionField
+                                                                                conditionGroups={field.conditionGroups || [{ d1: '', d2: '', d3: '', conditionOperator: '' }]} // Default empty array if not set
+                                                                                onUpdateConditionGroups={(newGroups) => updateField(idx, "conditionGroups", newGroups)}
+                                                                                showCondition={field.showCondition || false}
+                                                                                onToggleShowCondition={(checked) => updateField(idx, "showCondition", checked)}
                                                                             />
-                                                                            {showCondition && (
-                                                                                <Box>
-                                                                                    {dropdownGroups.map((group, index) => (
-                                                                                        <React.Fragment key={index}>
-                                                                                            {index > 0 && (
-                                                                                                <Box sx={{ mb: 2, width: '120px' }}> {/* Kept original width or slightly adjusted for 'And/Or' */}
-                                                                                                    <Select
-                                                                                                        value={group.conditionOperator}
-                                                                                                        onChange={(e) => handleConditionOperatorChange(index, e as SelectChangeEvent<'And' | 'Or'>)}
-                                                                                                        displayEmpty
-                                                                                                        size="small"
-                                                                                                        fullWidth
-                                                                                                    >
-                                                                                                        <MenuItem value="And">And</MenuItem>
-                                                                                                        <MenuItem value="Or">Or</MenuItem>
-                                                                                                    </Select>
-                                                                                                </Box>
-                                                                                            )}
-                                                                                            <Box
-                                                                                                display="flex"
-                                                                                                gap={3} // Increased space between dropdowns (from 2 to 3)
-                                                                                                mb={2}
-                                                                                                alignItems="center"
-                                                                                            >
-                                                                                                {(['d1', 'd2', 'd3'] as DropdownKey[]).map((key) => (
-                                                                                                    <Select
-                                                                                                        key={key}
-                                                                                                        value={group[key]}
-                                                                                                        onChange={(e) => handleDropdownChange(index, key, e)}
-                                                                                                        displayEmpty
-                                                                                                        size="small"
-                                                                                                        // fullWidth // Removed fullWidth to use specific minWidth
-                                                                                                        sx={{
-                                                                                                            // flex: 1, // Can remove if minWidth is used
-                                                                                                            minWidth: '200px' // Increased minimum width for each field
-                                                                                                        }}
-                                                                                                    >
-                                                                                                        <MenuItem value="">Select</MenuItem>
-                                                                                                        <MenuItem value="Post Type">Post Type</MenuItem>
-                                                                                                        <MenuItem value="is equal to">is equal to</MenuItem>
-                                                                                                        <MenuItem value="Post">Post</MenuItem>
-                                                                                                    </Select>
-                                                                                                ))}
-
-                                                                                                <IconButton
-                                                                                                    aria-label="delete"
-                                                                                                    onClick={() => handleDeleteRuleGroup(index)}
-                                                                                                    disabled={dropdownGroups.length === 1}
-                                                                                                >
-                                                                                                    <DeleteIcon />
-                                                                                                </IconButton>
-                                                                                            </Box>
-                                                                                        </React.Fragment>
-                                                                                    ))}
-
-                                                                                    <Button variant="outlined" onClick={handleAddRuleGroup}>
-                                                                                        Add Rule Group
-                                                                                    </Button>
-                                                                                </Box>
-                                                                            )}
                                                                         </Box>
                                                                     </Box>
                                                                 </Box>
@@ -435,6 +339,36 @@ export default function Accordion() {
                     Save
                 </Button>
             </Box>
+
+            <Box p={3} bgcolor="#f9f9f9">
+                <Box
+                    sx={{
+                        mb: 1,
+                        mt: 1,
+                        pb: 1
+                    }}
+                >
+                    <Typography variant="h6" sx={{ fontWeight: "bold" }}>
+                        Settings
+                    </Typography>
+                </Box>
+                <Box
+                    sx={{
+                        p: 2,
+                        bgcolor: '#fff',
+                        border: '1px solid #ccc',
+                        borderRadius: 2,
+                        boxShadow: 1,
+                        ml: 5
+                    }}
+                >
+                    <Settings
+                        rules={rules}
+                        onRulesChange={handleRulesChange}
+                    />
+                </Box>
+            </Box>
+
         </>
     );
 }

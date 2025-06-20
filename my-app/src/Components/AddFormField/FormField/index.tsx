@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
     Box,
     Typography,
@@ -14,7 +14,6 @@ import {
 } from "@mui/material";
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import { Tooltip } from "@mui/material";
-import Textarea from '@mui/joy/Textarea';
 interface Field {
     type: string;
     label: string;
@@ -29,6 +28,8 @@ interface Props {
     template: any;
     updateField: (index: number, key: keyof Field, value: any) => void;
 }
+
+
 const normalizeOptions = (options: any[]): { label: string; value: any }[] =>
     options.map((opt) =>
         typeof opt === "string" ? { label: opt, value: opt } : opt
