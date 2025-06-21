@@ -610,4 +610,26 @@ class UltimateFields
 
         return $fields;
     }
+    public static function getFieldByKey($field_key, $post_id = null)
+    {
+        $post_id = $post_id ?: get_the_ID();
+
+        $groupInst    = FieldGroup::getInstance();
+        $field_groups = $groupInst->getFieldGroupsView(['post_id' => $post_id]);
+
+        if (empty($field_groups)) {
+            return null;
+        }
+
+        foreach ($field_groups as $group) {
+            $fields = self::$instance->getFields($group);
+            foreach ($fields as $field) {
+                if (isset($field['name']) && $field['name'] === $field_key) {
+                    return $field;
+                }
+            }
+        }
+
+        return null;
+    }
 }

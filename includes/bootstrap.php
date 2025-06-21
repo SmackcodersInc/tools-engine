@@ -15,7 +15,7 @@ require_once TOOLS_ENGINE_PATH . 'src/php/modules/theme/SmackThemeCode.php';
 
 //Load Interface
 require_once TOOLS_ENGINE_PATH . 'src/php/Interfaces/FieldRendererInterface.php';
-require_once TOOLS_ENGINE_PATH . 'src/php/modules/views/widget/elementor-widget.php';
+require_once TOOLS_ENGINE_PATH . 'src/php/modules/views/elementor-widget/elementor-widget.php';
 
 // Load helpers
 $folders = [

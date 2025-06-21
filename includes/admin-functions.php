@@ -91,7 +91,7 @@ class Admin
         // Editor & Scripts
         // This hook runs before WordPress loads default scripts (like jQuery)
         // -1 means: run this very early
-       // add_action('wp_default_scripts', [__CLASS__, 'replace_scripts'], -1);
+        // add_action('wp_default_scripts', [__CLASS__, 'replace_scripts'], -1);
         if (!class_exists('_WP_Editors', false)) {
             require ABSPATH . WPINC . '/class-wp-editor.php';
         }

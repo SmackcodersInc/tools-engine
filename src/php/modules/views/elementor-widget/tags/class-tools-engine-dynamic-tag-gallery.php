@@ -2,20 +2,26 @@
 
 namespace Smackcoders\TOOLSENGINE;
 
-use Elementor\Core\DynamicTags\Tag;
+if (!defined('ABSPATH')) {
+    exit;
+}
+
 use Elementor\Controls_Manager;
+use ElementorPro\Modules\DynamicTags\Module;
+use ElementorPro\Modules\DynamicTags\Tags\Base\Data_Tag;
 use Elementor\Plugin as ElementorPlugin;
 
-class Tools_Engine_Dynamic_Tag extends Tag
+class Tools_Engine_Dynamic_Tag_Gallery extends Data_Tag
 {
+
     public function get_name()
     {
-        return 'toolsengine_field';
+        return 'tools-engine-gallery';
     }
 
     public function get_title()
     {
-        return __('Tools Engine Field', 'tools-engine');
+        return esc_html__('Tools Engine Gallery', 'tools-engine');
     }
 
     public function get_group()
@@ -25,7 +31,9 @@ class Tools_Engine_Dynamic_Tag extends Tag
 
     public function get_categories()
     {
-        return ['text'];
+        return [
+            Module::GALLERY_CATEGORY
+        ];
     }
 
     protected function register_controls()
@@ -46,6 +54,10 @@ class Tools_Engine_Dynamic_Tag extends Tag
                     $options = [];
 
                     foreach ($all_fields as $field) {
+                        if ($field['type'] !== 'gallery') {
+                            continue;
+                        }
+
                         $key = $field['name'];
                         $label = !empty($field['label']) ? $field['label'] : $key;
                         $options[$key] = $label;
@@ -60,75 +72,73 @@ class Tools_Engine_Dynamic_Tag extends Tag
                 }
             }
         }
-
         $this->add_control(
             'tools_engine_field_key',
             [
-                'label' => esc_html__('Select Field', 'tools-engine'),
-                'type'  => \Elementor\Controls_Manager::SELECT,
+                'label' => esc_html__('Select Gallery Field', 'tools-engine'),
+                'type'  => Controls_Manager::SELECT,
                 'groups' => $grouped_fields,
                 'label_block' => true,
                 'frontend_available' => true,
             ]
         );
+
+        $this->add_control(
+            'fallback',
+            [
+                'label' => esc_html__('Fallback Images', 'tools-engine'),
+                'type'  => Controls_Manager::GALLERY,
+            ]
+        );
     }
 
-
-
-
-    public function render()
+    public function get_value(array $options = [])
     {
-        $field_key = $this->get_settings('field_key');
+        $field_key = $this->get_settings('tools_engine_field_key');
         $post_id   = $this->get_current_post_id();
-        $meta_key  = 'wp-smack-' . $field_key;
 
-        $field_type = 'text';
-        $fieldInst  = UltimateFields::getInstance();
-        $groupInst  = FieldGroup::getInstance();
-        $field_groups = $groupInst->getFieldGroupsView(['post_id' => $post_id]);
+        $gallery_data = [];
 
-        foreach ($field_groups as $group) {
-            $all_fields = $fieldInst->getFields($group);
-            foreach ($all_fields as $field) {
-                if ($field['name'] === $field_key) {
-                    $field_type = $field['type'];
-                    break 2;
-                }
-            }
+        if (!$field_key || !$post_id) {
+            return $gallery_data;
         }
 
-        $value = get_post_meta($post_id, $meta_key, true);
+        $image_ids = get_post_meta($post_id, 'wp-smack-' . $field_key, true);
 
-        if ($field_type === 'image' && is_numeric($value)) {
-            $url = wp_get_attachment_url($value);
-            if ($url) {
-                echo '<img src="' . esc_url($url) . '" style="max-width:100%;" />';
-                return;
-            }
+        // Normalize format
+        if (is_string($image_ids)) {
+            $image_ids = array_map('trim', explode(',', $image_ids));
         }
 
-        if ($field_type === 'gallery' && is_array($value)) {
-            foreach ($value as $image_id) {
-                $url = wp_get_attachment_url($image_id);
+        if (is_array($image_ids)) {
+            foreach ($image_ids as $id) {
+                $id = (int) $id;
+                $url = wp_get_attachment_url($id);
                 if ($url) {
-                    echo '<img src="' . esc_url($url) . '" style="max-width:100px;margin:5px;" />';
+                    $gallery_data[] = [
+                        'id'  => $id
+                    ];
                 }
             }
-            return;
         }
 
-        if ($field_type === 'repeater' && is_array($value)) {
-            echo '<ul>';
-            foreach ($value as $row) {
-                echo '<li>' . esc_html(json_encode($row)) . '</li>'; // Customize as needed
+        // Fallback images if gallery is empty
+        if (empty($gallery_data)) {
+            $fallback = $this->get_settings('fallback');
+            if (is_array($fallback)) {
+                foreach ($fallback as $image) {
+                    if (!empty($image['url'])) {
+                        $gallery_data[] = [
+                            'id'  => isset($image['id']) ? $image['id'] : null,
+                        ];
+                    }
+                }
             }
-            echo '</ul>';
-            return;
         }
 
-        // Default fallback
-        echo esc_html($value);
+        return $gallery_data;
     }
+
 
     private function get_current_post_id()
     {
