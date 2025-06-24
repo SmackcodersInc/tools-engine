@@ -312,6 +312,7 @@ export default function Accordion() {
                                                                                 onUpdateConditionGroups={(newGroups) => updateField(idx, "conditionGroups", newGroups)}
                                                                                 showCondition={field.showCondition || false}
                                                                                 onToggleShowCondition={(checked) => updateField(idx, "showCondition", checked)}
+                                                                                excludeLabels={[field.label]}
                                                                             />
                                                                         </Box>
                                                                     </Box>

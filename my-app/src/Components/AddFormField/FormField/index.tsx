@@ -11,9 +11,13 @@ import {
     Radio,
     Switch,
     Checkbox,
+    Autocomplete,
+    Chip
 } from "@mui/material";
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import { Tooltip } from "@mui/material";
+
+
 interface Field {
     type: string;
     label: string;
@@ -55,7 +59,46 @@ const renderDropdown = (key: string, cfg: any, value: any, update: any) => (
     </Box>
 );
 
+const renderMultiSelect = (
+    key: string,
+    cfg: any,
+    value: string[], // value should be an array of strings
+    update: (val: string[]) => void
+) => {
+    // Ensure options are in a consistent format for Autocomplete
+    const options = (cfg.options || []).map((opt: any) =>
+        typeof opt === 'string' ? opt : opt.value
+    );
 
+    return (
+        <Box key={key} display="flex" alignItems="center" mb={3}>
+            <Typography sx={{ width: 160, fontWeight: 'bold' }}>{cfg.label || key}</Typography>
+            <Autocomplete
+                multiple
+                options={options}
+                value={value || []} // Ensure value is an array
+                onChange={(_, newValue) => update(newValue)}
+                renderTags={(selected, getTagProps) =>
+                    selected.map((option: string, index: number) => (
+                        <Chip
+                            label={option}
+                            {...getTagProps({ index })} // This already provides the 'key' prop
+                        />
+                    ))
+                }
+                renderInput={(params) => (
+                    <TextField
+                        {...params}
+                        size="small"
+                        placeholder={cfg.placeholder || 'Select options'}
+                        fullWidth
+                    />
+                )}
+                fullWidth
+            />
+        </Box>
+    );
+};
 const renderRadio = (key: string, cfg: any, value: any, update: any) => (
     <Box key={key} display="flex" alignItems="center" mb={3}>
         <Typography sx={{ width: 160, fontWeight: "bold" }}>
@@ -176,7 +219,7 @@ const FormField: React.FC<Props> = ({ field, index, template, updateField }) => 
                         case "toogle": return renderToggle(key, cfg, value, update);
                         case "textarea": return renderTextArea(key, cfg, value, update);
                         case "checkbox": return renderCheckbox(key, cfg, value, update);
-
+                        case "multiselect": return renderMultiSelect(key, cfg, value, update);
                         default:
                             return (
                                 <Box key={key} display="flex" alignItems="center" mb={3}>

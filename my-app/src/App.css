@@ -1,0 +1,10 @@
+.css-1jhnv8w-MuiAutocomplete-root .MuiAutocomplete-inputRoot .MuiAutocomplete-input {
+    width: 0;
+    min-width: 30px;
+    display: none;
+}
+
+.MuiAutocomplete-hasPopupIcon.css-1jhnv8w-MuiAutocomplete-root .MuiAutocomplete-inputRoot,
+.MuiAutocomplete-hasClearIcon.css-1jhnv8w-MuiAutocomplete-root .MuiAutocomplete-inputRoot {
+    height: 45px;
+}

@@ -170,7 +170,7 @@ export const FIELD_TEMPLATES: Record<string, any> = {
       default: "all" // Corrected default
     },
     allowed_file_types: {
-      type: "dropdown",
+      type: "multiselect",
       label: "Allowed File Types",
       options: [
         { label: "jpeg/jpg", value: "jpeg_jpg" },
@@ -396,6 +396,7 @@ export const FIELD_TEMPLATES: Record<string, any> = {
     chocies: {
       type: "textarea",
       label: "Chocies",
+      placeholder: 'Enter the chocies using (,)'
     },
     default_value: {
       type: "textarea",
@@ -429,6 +430,7 @@ export const FIELD_TEMPLATES: Record<string, any> = {
     chocies: {
       type: "textarea",
       label: "Chocies",
+      placeholder: 'Enter the chocies using (,)'
     },
     createdynamicoption: {
       type: "toogle",
@@ -471,6 +473,7 @@ export const FIELD_TEMPLATES: Record<string, any> = {
     chocies: {
       type: "textarea",
       label: "Chocies",
+      placeholder: 'Enter the chocies using (,)'
     },
     allownull: {
       type: "toogle",
@@ -513,6 +516,7 @@ export const FIELD_TEMPLATES: Record<string, any> = {
     chocies: {
       type: "textarea",
       label: "Chocies",
+      placeholder: 'Enter the chocies using (,)'
     },
     allownull: {
       type: "toogle",
