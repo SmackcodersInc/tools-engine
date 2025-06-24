@@ -429,6 +429,67 @@ class FieldGroup
 		// Validate presence of custom fields
 		if (!empty(wp_kses_post($_POST['ultimate_smack_fields']))) {
 			$fields = json_decode(stripslashes(wp_kses_post($_POST['ultimate_smack_fields'])), true);
+			// $fields = [
+			// 	[
+			// 		'id' => 0,
+			// 		'field_index' => 'group-main',
+			// 		'field_name' => 'group',
+			// 		'label' => 'main_group',
+			// 		'name' => 'main_group',
+			// 		'type' => 'group',
+			// 		'required' => false,
+			// 		'sub_fields' => [
+			// 			[
+			// 				'id' => 0,
+			// 				'field_index' => 'group-sub',
+			// 				'field_name' => 'group',
+			// 				'label' => 'sub_group',
+			// 				'name' => 'sub_group',
+			// 				'type' => 'group',
+			// 				'required' => false,
+			// 				'sub_fields' => [
+			// 					[
+			// 						'id' => 0,
+			// 						'field_index' => 'textfield-nested1',
+			// 						'flagclone' => false,
+			// 						'cloneIndex' => 0,
+			// 						'field_name' => 'textfield',
+			// 						'label' => 'nested_first_name',
+			// 						'name' => 'nested_first_name',
+			// 						'type' => 'textfield',
+			// 						'instructions' => '',
+			// 						'required' => false,
+			// 						'default_value' => '',
+			// 						'placeholder' => '',
+			// 						'prepend' => '',
+			// 						'append' => '',
+			// 						'maxlength' => ''
+			// 					],
+			// 					[
+			// 						'id' => 0,
+			// 						'field_index' => 'textarea-nested2',
+			// 						'flagclone' => false,
+			// 						'cloneIndex' => 0,
+			// 						'field_name' => 'textarea',
+			// 						'label' => 'nested_first_name',
+			// 						'name' => 'nested_first_name',
+			// 						'type' => 'textarea',
+			// 						'instructions' => '',
+			// 						'required' => false,
+			// 						'default_value' => '',
+			// 						'placeholder' => '',
+			// 						'character_limit' => '',
+			// 						'rows' => '',
+			// 						'textAreaNewLines' => ''
+			// 					]
+			// 				]
+			// 			]
+			// 		]
+			// 	]
+			// ];
+
+
+
 			$check_fdlabel = self::$instance->CheckFieldLabelisempty($fields);
 			if ($check_fdlabel !== 'Not Empty') {
 				echo wp_json_encode([
@@ -1196,7 +1257,6 @@ class FieldGroup
 			// 	]
 			// ];
 
-
 			//error_log(print_r(['field' => $field], true), 3, '/var/www/html/antony.log');
 			if (!empty($field)) {
 				$grp = self::$instance->updateFieldGroup($fieldGroup, $url, $id);
@@ -1209,63 +1269,115 @@ class FieldGroup
 				wp_die();
 			}
 			$key = json_decode(stripslashes(sanitize_text_field($_POST['key'])), true);
-			foreach ($field as $index => $fieldGroup) {
-				foreach ($fieldGroup as $fieldKey => $fieldEntries) {
 
-					$newField = array();
+			/****old format */
 
-					// Flatten the field entries into one array [] instead of [[]]
-					foreach ($fieldEntries as $entry) {
-						foreach ($entry as $key => $value) {
-							$newField[$key] = $value;
-						}
-					}
+			// foreach ($field as $index => $fieldGroup) {
+			// 	foreach ($fieldGroup as $fieldKey => $fieldEntries) {
 
-					// Default value for specific fields
-					$specific = false;
+			// 		$newField = array();
 
-					//Returns the value of 'save' from $newField and removes it; if not found, returns 'meta'
-					$save = self::$helperInst->formattedVar($newField, 'save');
+			// 		// Flatten the field entries into one array [] instead of [[]]
+			// 		foreach ($fieldEntries as $entry) {
+			// 			foreach ($entry as $key => $value) {
+			// 				$newField[$key] = $value;
+			// 			}
+			// 		}
 
-					if ($save === 'meta') {
-						$specific = ['menu_order', 'post_parent'];
-					}
+			// 		// Default value for specific fields
+			// 		$specific = false;
 
-					// Set default parent if not already defined
-					if (!isset($newField['parent'])) {
-						$newField['parent'] = $Id;
-					}
+			// 		//Returns the value of 'save' from $newField and removes it; if not found, returns 'meta'
+			// 		$save = self::$helperInst->formattedVar($newField, 'save');
 
-					// Clean up choices if field type requires unique options
-					if (in_array($newField['type'], ['checkbox', 'radiobutton', 'select', 'buttongroup'])) {
-						$newField['choices'] = self::$instance->remove_duplicateChoice($newField['choices']);
-					}
-					if (in_array($newField['type'], ['clone'])) {
-						foreach ($newField['fields'] as $i => $grp_field) {
-							if (isset($grp_field['label']) && strpos($grp_field['label'], 'All fields from') !== false) {
-								$group_name = self::$instance->extractGroupName($grp_field['label']);
-								if ($group_name) {
-									$group_fields = self::$instance->getFieldsFromGroup($group_name, $field, $key);
-									// Insert group fields after current field
-									array_splice($newField['fields'], $i + 1, 0, $group_fields);
-									// Remove the "All fields from..." item itself
-									unset($newField['fields'][$i]);
-									$newField['fields'] = array_values($newField['fields']); // reindex array keys properly
-								}
+			// 		if ($save === 'meta') {
+			// 			$specific = ['menu_order', 'post_parent'];
+			// 		}
+
+			// 		// Set default parent if not already defined
+			// 		if (!isset($newField['parent'])) {
+			// 			$newField['parent'] = $Id;
+			// 		}
+
+			// 		// Clean up choices if field type requires unique options
+			// 		if (in_array($newField['type'], ['checkbox', 'radiobutton', 'select', 'buttongroup'])) {
+			// 			$newField['choices'] = self::$instance->remove_duplicateChoice($newField['choices']);
+			// 		}
+			// 		if (in_array($newField['type'], ['clone'])) {
+			// 			foreach ($newField['fields'] as $i => $grp_field) {
+			// 				if (isset($grp_field['label']) && strpos($grp_field['label'], 'All fields from') !== false) {
+			// 					$group_name = self::$instance->extractGroupName($grp_field['label']);
+			// 					if ($group_name) {
+			// 						$group_fields = self::$instance->getFieldsFromGroup($group_name, $field, $key);
+			// 						// Insert group fields after current field
+			// 						array_splice($newField['fields'], $i + 1, 0, $group_fields);
+			// 						// Remove the "All fields from..." item itself
+			// 						unset($newField['fields'][$i]);
+			// 						$newField['fields'] = array_values($newField['fields']); // reindex array keys properly
+			// 					}
+			// 				}
+			// 			}
+			// 		}
+			// 		// Update the field using field instance logic
+
+			// 		//error_log(print_r(['newField' => $newField], true), 3, '/var/www/html/antony.log');
+			// 		$updatedField = self::$fieldInst->updateField($newField, $specific, $action, $index);
+
+			// 		// Track required fields for validation/UI
+			// 		if (!empty($updatedField['required'])) {
+			// 			$required_fields[] = 'wp-smack-' . $updatedField['_name'];
+			// 		}
+			// 	}
+			// }
+			//error_log(print_r(['updatedField' => $newField], true), 3, '/var/www/html/antony.log');
+			/****new format */
+
+			foreach ($field as $index => $newField) {
+				// Default value for specific fields
+				$specific = false;
+
+				// Returns the value of 'save' from $newField and removes it; if not found, returns 'meta'
+				$save = self::$helperInst->formattedVar($newField, 'save');
+
+				if ($save === 'meta') {
+					$specific = ['menu_order', 'post_parent'];
+				}
+
+				// Set default parent if not already defined
+				if (!isset($newField['parent'])) {
+					$newField['parent'] = $Id;
+				}
+
+				// Clean up choices if field type requires unique options
+				if (in_array($newField['type'], ['checkbox', 'radiobutton', 'select', 'buttongroup'])) {
+					$newField['choices'] = self::$instance->remove_duplicateChoice($newField['choices']);
+				}
+
+				// Handle clone fields with group injection logic
+				if (in_array($newField['type'], ['clone']) && isset($newField['fields'])) {
+					foreach ($newField['fields'] as $i => $grp_field) {
+						if (isset($grp_field['label']) && strpos($grp_field['label'], 'All fields from') !== false) {
+							$group_name = self::$instance->extractGroupName($grp_field['label']);
+							if ($group_name) {
+								$group_fields = self::$instance->getFieldsFromGroup($group_name, $field, $key);
+								array_splice($newField['fields'], $i + 1, 0, $group_fields);
+								unset($newField['fields'][$i]);
+								$newField['fields'] = array_values($newField['fields']);
 							}
 						}
 					}
-					// Update the field using field instance logic
-					$updatedField = self::$fieldInst->updateField($newField, $specific, $action, $index);
+				}
+				error_log(print_r(['newField' => $newField], true), 3, '/var/www/html/antony.log');
+				// Update the field using field instance logic
+				$updatedField = self::$fieldInst->updateField($newField, $specific, $action, $index);
 
-					// Track required fields for validation/UI
-					if (!empty($updatedField['required'])) {
-						$required_fields[] = 'wp-smack-' . $updatedField['_name'];
-					}
+				// Track required fields for validation/UI
+				if (!empty($updatedField['required'])) {
+					$required_fields[] = 'wp-smack-' . $updatedField['_name'];
 				}
 			}
 		}
-
+		//error_log(print_r(['updatedField' => $updatedField], true), 3, '/var/www/html/antony.log');
 		// Save required field list to options
 		update_option('wp_smack_required_fields', $required_fields);
 
@@ -1380,56 +1492,108 @@ class FieldGroup
 	}
 
 
+	// public static function updateFieldGroup($field_group, $url, $id)
+	// {
+	// 	error_log(print_r(['field_group' => $field_group], true), 3, '/var/www/html/antony.log');
+	// 	$field_group = self::$instance->validateFieldGroup($field_group);
+
+	// 	$field_group = wp_unslash($field_group);
+	// 	$field_group = self::$instance->parseType($field_group);
+	// 	$_field_group = $field_group;
+
+	// 	self::$instance->extractVars($_field_group, array('ID', 'key', 'title', 'menu_order', 'fields', 'active', '_valid'));
+
+	// 	if (is_numeric($id)) {
+	// 		$save = array(
+	// 			'ID'			=> $id,
+	// 			'post_status'	=> $field_group['active'] == 'Publish' ? 'publish' : 'smack-disabled',
+	// 			'post_type'		=> 'tools-engine',
+	// 			'post_title'	=> $field_group['title'],
+	// 			'post_name'		=> $field_group['key'],
+	// 			'post_excerpt'	=> sanitize_title($field_group['title']),
+	// 			'post_content'	=> maybe_serialize($_field_group),
+	// 			'menu_order'	=> $field_group['menu_order'],
+	// 			'comment_status' => 'closed',
+	// 			'ping_status'	=> 'closed',
+	// 		);
+	// 	} else {
+	// 		$save = array(
+	// 			'ID'			=> $field_group['ID'],
+	// 			'post_status'	=> $field_group['active'] == 'Publish' ? 'publish' : 'smack-disabled',
+	// 			'post_type'		=> 'tools-engine',
+	// 			'post_title'	=> $field_group['title'],
+	// 			'post_name'		=> $field_group['key'],
+	// 			'post_excerpt'	=> sanitize_title($field_group['title']),
+	// 			'post_content'	=> maybe_serialize($_field_group),
+	// 			'menu_order'	=> $field_group['menu_order'],
+	// 			'comment_status' => 'closed',
+	// 			'ping_status'	=> 'closed',
+	// 		);
+	// 	}
+	// 	$save = wp_slash($save);
+
+	// 	if ($field_group['ID'] != 0) {
+	// 		wp_update_post($save);
+	// 	} else {
+	// 		$field_group['ID'] = wp_insert_post($save);
+	// 	}
+	// 	return $field_group;
+	// }
+
 	public static function updateFieldGroup($field_group, $url, $id)
 	{
+		//error_log(print_r(['field_group' => $field_group], true), 3, '/var/www/html/antony.log');
 
+		// Validate and normalize the field group
 		$field_group = self::$instance->validateFieldGroup($field_group);
-
 		$field_group = wp_unslash($field_group);
-		$field_group = self::$instance->parseType($field_group);
-		$_field_group = $field_group;
 
-		self::$instance->extractVars($_field_group, array('ID', 'key', 'title', 'menu_order', 'fields', 'active', '_valid'));
-
-		if (is_numeric($id)) {
-			$save = array(
-				'ID'			=> $id,
-				//'post_status'	=> $field_group['active'] == 'true' ? 'publish' : 'smack-disabled',
-				'post_status'	=> $field_group['active'] == 'Publish' ? 'publish' : 'smack-disabled',
-				'post_type'		=> 'tools-engine',
-				'post_title'	=> $field_group['title'],
-				'post_name'		=> $field_group['key'],
-				'post_excerpt'	=> sanitize_title($field_group['title']),
-				'post_content'	=> maybe_serialize($_field_group),
-				'menu_order'	=> $field_group['menu_order'],
-				'comment_status' => 'closed',
-				'ping_status'	=> 'closed',
-			);
-		} else {
-			$save = array(
-				'ID'			=> $field_group['ID'],
-				// 'post_status'	=> $field_group['active'] ? 'publish' : 'smack-disabled',
-				'post_status'	=> $field_group['active'] == 'Publish' ? 'publish' : 'smack-disabled',
-				'post_type'		=> 'tools-engine',
-				'post_title'	=> $field_group['title'],
-				'post_name'		=> $field_group['key'],
-				'post_excerpt'	=> sanitize_title($field_group['title']),
-				'post_content'	=> maybe_serialize($_field_group),
-				'menu_order'	=> $field_group['menu_order'],
-				'comment_status' => 'closed',
-				'ping_status'	=> 'closed',
-			);
+		// Fix stringified numeric values
+		foreach ($field_group as $key => $val) {
+			$field_group[$key] = self::$instance->parseType($val);
 		}
+
+		// Extract core post values
+		$_field_group = $field_group;
+		self::$instance->extractVars($_field_group, [
+			'ID',
+			'key',
+			'title',
+			'menu_order',
+			'fields',
+			'active',
+			'_valid'
+		]);
+
+		// Prepare post content (serialize the full structure)
+		$serialized_group = maybe_serialize($_field_group);
+
+		// Handle ID condition (update vs insert)
+		$save = [
+			'ID'             => is_numeric($id) ? $id : $field_group['ID'],
+			'post_status'    => ($field_group['active'] === 'Publish') ? 'publish' : 'smack-disabled',
+			'post_type'      => 'tools-engine',
+			'post_title'     => $field_group['title'],
+			'post_name'      => $field_group['key'],
+			'post_excerpt'   => sanitize_title($field_group['title']),
+			'post_content'   => $serialized_group,
+			'menu_order'     => $field_group['menu_order'],
+			'comment_status' => 'closed',
+			'ping_status'    => 'closed',
+		];
+
 		$save = wp_slash($save);
 
-		if ($field_group['ID'] != 0) {
-			//	$field_group['ID'] = wp_insert_post( $save );
+		// Insert or update post
+		if ((int)$field_group['ID'] !== 0) {
 			wp_update_post($save);
 		} else {
 			$field_group['ID'] = wp_insert_post($save);
 		}
+
 		return $field_group;
 	}
+
 	public static function editCPTAction()
 	{
 		// check_ajax_referer('smack-tools-engine-key', 'securekey');
@@ -1903,6 +2067,57 @@ class FieldGroup
 		echo wp_json_encode($result);
 		wp_die();
 	}
+
+	// public static function CheckFieldLabelisempty($fields)
+	// {
+
+	// 	$missingLabels = [];
+	// 	$allNames = [];
+	// 	$duplicateName = null;
+
+	// 	$checkFields = function ($fieldGroup, $prefix = '') use (&$checkFields, &$missingLabels, &$allNames, &$duplicateName) {
+	// 		foreach ($fieldGroup as $field) {
+	// 			if (!is_array($field)) continue;
+
+	// 			$label = isset($field['label']) ? trim($field['label']) : '';
+	// 			$type  = isset($field['type']) ? $field['type'] : 'unknown';
+	// 			$name  = isset($field['name']) ? trim($field['name']) : '';
+
+	// 			if (empty($label)) {
+	// 				$missingLabels[] = $prefix . $type;
+	// 			}
+
+	// 			if (!empty($name)) {
+	// 				if (in_array($name, $allNames)) {
+	// 					$duplicateName = $name;
+	// 					return true; // exit early
+	// 				}
+	// 				$allNames[] = $name;
+	// 			}
+
+	// 			// Recursively check sub_fields
+	// 			if (!empty($field['sub_fields']) && is_array($field['sub_fields'])) {
+	// 				if ($checkFields($field['sub_fields'], $prefix . $type . '_')) {
+	// 					return true;
+	// 				}
+	// 			}
+	// 		}
+	// 		return false;
+	// 	};
+
+	// 	// Pass the whole field array
+	// 	if ($checkFields($fields)) {
+	// 		error_log(print_r(['Duplicate fount' => $duplicateName], true), 3, '/var/www/html/antony.log');
+	// 		return "Duplicate name found in '{$duplicateName}' field";
+	// 	}
+
+	// 	if (!empty($missingLabels)) {
+	// 		error_log(print_r(['Label missing' => $missingLabels], true), 3, '/var/www/html/antony.log');
+	// 		return "Field Label is mandatory for " . implode(', ', array_unique($missingLabels)) . " field";
+	// 	}
+	// 	return 'Not Empty';
+	// }
+
 
 	public static function CheckFieldLabelisempty($fields)
 	{

@@ -217,28 +217,104 @@ class UltimateFields
     /**
      * Process and save subfields
      */
+    // private static function processSubFields($subfields, $parent_id, $action, &$temp)
+    // {
+    //     error_log(print_r(['subfields' => $subfields], true), 3, '/var/www/html/antony.log');
+    //     foreach ($subfields as $sub_field) {
+
+    //         $fields_array = [];
+
+    //         // Flatten the nested sub_field array [] instead with [[]]
+    //         foreach ($sub_field as $sub_field_value) {
+    //             foreach ($sub_field_value as $key => $value) {
+    //                 $fields_array[$key] = $value;
+    //             }
+    //         }
+
+    //         // Validate, sanitize, and parse the field data
+    //         $fields_array = self::$validateField->validateField($fields_array);
+    //         $fields_array = wp_unslash($fields_array);
+    //         $fields_array = self::$validateField->parseType($fields_array);
+
+    //         // Set parent to the group ID found earlier
+    //         $fields_array['parent'] = $parent_id;
+
+    //         // Remove unnecessary keys from field content before saving to post_content
+    //         $_field = $fields_array;
+    //         self::$groupInst->extractVars($_field, [
+    //             'ID',
+    //             'key',
+    //             'label',
+    //             'name',
+    //             'prefix',
+    //             'value',
+    //             'menu_order',
+    //             'id',
+    //             'class',
+    //             'parent',
+    //             '_name',
+    //             '_prepare',
+    //             '_valid'
+    //         ]);
+    //        // error_log(print_r(['fields_array' => $fields_array], true), 3, '/var/www/html/antony.log');
+    //         // Build the excerpt for the field
+    //         if (preg_match('/copy(\d+)$/', $fields_array['label'])) {
+    //             // Label ends with 'copy' + number → it's a clone field, don't add 'copy' again
+    //             $excerpt = $fields_array['name'];
+    //         } else {
+    //             $excerpt = $fields_array['name'];
+    //         }
+    //         // Build the field post data to insert/update
+    //         $save_field = [
+    //             'ID'            => $fields_array['ID'],
+    //             'post_status'   => 'publish',
+    //             'post_type'     => 'smack-field',
+    //             'post_title'    => $fields_array['label'],
+    //             'post_name'     => $fields_array['name'],
+    //             'post_excerpt'  => $excerpt,
+    //             'post_content'  => maybe_serialize($_field),
+    //             'post_parent'   => $fields_array['parent'],
+    //             'menu_order'    => $temp,
+    //         ];
+    //         // Insert or update logic based on action
+    //         if ($action === 'edit') {
+    //             if (!empty($fields_array['ID'])) {
+    //                 // Try updating post
+    //                 $update_result = wp_update_post($save_field);
+    //                 if ($update_result === 0) {
+    //                     // If update failed, insert as new
+    //                     unset($save_field['ID']);
+    //                     $fields_array['ID'] = wp_insert_post($save_field);
+    //                 }
+    //             } else {
+    //                 unset($save_field['ID']);
+    //                 $fields_array['ID'] = wp_insert_post($save_field);
+    //             }
+    //         } else {
+    //             unset($save_field['ID']);
+    //             $fields_array['ID'] = wp_insert_post($save_field);
+    //         }
+    //     }
+    //     $temp++; // Increment menu order
+    // }
+
     private static function processSubFields($subfields, $parent_id, $action, &$temp)
     {
-        foreach ($subfields as $sub_field) {
+        // Normalize: If it's a single field (associative array), wrap it into an array
+        if (isset($subfields['name'])) {
+            $subfields = [$subfields];
+        }
 
-            $fields_array = [];
+        foreach ($subfields as $fields_array) {
+            if (!is_array($fields_array)) continue;
 
-            // Flatten the nested sub_field array [] instead with [[]]
-            foreach ($sub_field as $sub_field_value) {
-                foreach ($sub_field_value as $key => $value) {
-                    $fields_array[$key] = $value;
-                }
-            }
-
-            // Validate, sanitize, and parse the field data
+            // Validate and sanitize
             $fields_array = self::$validateField->validateField($fields_array);
             $fields_array = wp_unslash($fields_array);
             $fields_array = self::$validateField->parseType($fields_array);
 
-            // Set parent to the group ID found earlier
             $fields_array['parent'] = $parent_id;
 
-            // Remove unnecessary keys from field content before saving to post_content
             $_field = $fields_array;
             self::$groupInst->extractVars($_field, [
                 'ID',
@@ -256,14 +332,8 @@ class UltimateFields
                 '_valid'
             ]);
 
-            // Build the excerpt for the field
-            if (preg_match('/copy(\d+)$/', $fields_array['label'])) {
-                // Label ends with 'copy' + number → it's a clone field, don't add 'copy' again
-                $excerpt = $fields_array['name'];
-            } else {
-                $excerpt = $fields_array['name'];
-            }
-            // Build the field post data to insert/update
+            $excerpt = $fields_array['name'];
+
             $save_field = [
                 'ID'            => $fields_array['ID'],
                 'post_status'   => 'publish',
@@ -275,13 +345,11 @@ class UltimateFields
                 'post_parent'   => $fields_array['parent'],
                 'menu_order'    => $temp,
             ];
-            // Insert or update logic based on action
+
             if ($action === 'edit') {
                 if (!empty($fields_array['ID'])) {
-                    // Try updating post
                     $update_result = wp_update_post($save_field);
                     if ($update_result === 0) {
-                        // If update failed, insert as new
                         unset($save_field['ID']);
                         $fields_array['ID'] = wp_insert_post($save_field);
                     }
@@ -293,8 +361,9 @@ class UltimateFields
                 unset($save_field['ID']);
                 $fields_array['ID'] = wp_insert_post($save_field);
             }
+
+            $temp++;
         }
-        $temp++; // Increment menu order
     }
 
     /**
