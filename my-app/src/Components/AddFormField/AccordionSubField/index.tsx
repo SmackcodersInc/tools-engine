@@ -1,0 +1,237 @@
+import React, { useEffect, useState } from "react";
+import {
+    Box,
+    TextField,
+    Select,
+    MenuItem,
+    Typography,
+    Button,
+} from "@mui/material";
+import DeleteIcon from "@mui/icons-material/Delete";
+import { FIELD_TEMPLATES } from "../../../FieldJson";
+import FormField from "../FormField";
+
+type Field = {
+    type: string;
+    label: string;
+    name: string;
+    instruction?: string;
+    subfields?: Field[];
+    [key: string]: any;
+};
+
+const DISPLAY_TO_TYPE_MAP: Record<string, string> = {
+    Text: "textfield",
+    Textarea: "textarea",
+    Wysiwyg: "wysiwyg",
+    Number: "number",
+    Email: "email",
+    Image: "image",
+    Gallery: "gallery",
+    File: "file",
+    oEmbed: "oembed",
+    ColorPicker: "colorpicker",
+    DateTimePicker: "datetimepicker",
+    Range: "range",
+    Password: "password",
+    Select: "select",
+    Checkbox: "checkbox",
+    Radio: "radio",
+    ButtonGroup: "buttongroup",
+    TrueFalse: "truefalse",
+    GoogleMap: "googlemap",
+    Link: "link",
+    PostObject: "postobject",
+    Url: "url",
+    Relationship: "relationship",
+    Taxonomy: "taxonomy",
+    User: "user",
+    Message: "message",
+    Group: "group",
+    Repeater: "repeater",
+    Clone: "clone",
+};
+
+const TYPE_TO_DISPLAY_MAP: Record<string, string> = Object.fromEntries(
+    Object.entries(DISPLAY_TO_TYPE_MAP).map(([label, type]) => [type, label])
+);
+
+const applyTemplateDefaults = (type: string): Partial<Field> => {
+    const template = FIELD_TEMPLATES[type];
+    if (!template) return {};
+    const defaults: Record<string, any> = {};
+    Object.entries(template).forEach(([key, cfg]: any) => {
+        if (["type", "label", "name"].includes(key)) return;
+        if (cfg.default !== undefined) {
+            defaults[key] = cfg.default;
+        }
+    });
+    return defaults;
+};
+
+export default function AccordionSubFields({
+    fields,
+    onChange,
+    depth = 0,
+}: {
+    fields: Field[];
+    onChange: (updated: Field[]) => void;
+    depth?: number;
+}) {
+    const [localFields, setLocalFields] = useState(fields);
+
+    useEffect(() => {
+        setLocalFields(fields);
+    }, [fields]);
+
+    const updateField = (index: number, key: keyof Field, value: any) => {
+        const updated = [...localFields];
+        if (key === "type") {
+            const newDefaults = applyTemplateDefaults(value);
+            updated[index] = {
+                type: value,
+                label: updated[index].label || "",
+                name: updated[index].name || "",
+                ...newDefaults,
+            };
+        } else {
+            updated[index] = { ...updated[index], [key]: value };
+        }
+        setLocalFields(updated);
+        onChange(updated);
+    };
+
+    const addField = () => {
+        const updated = [...localFields, { type: "", label: "", name: "" }];
+        setLocalFields(updated);
+        onChange(updated);
+    };
+
+    const deleteField = (index: number) => {
+        const updated = localFields.filter((_, i) => i !== index);
+        setLocalFields(updated);
+        onChange(updated);
+    };
+
+    const borderColors = [
+        "#2196f3",
+        "#4caf50",
+        "#ff9800",
+        "#9c27b0",
+        "#f44336",
+    ];
+    const borderColor = borderColors[depth % borderColors.length];
+
+    return (
+        <Box>
+            {localFields.map((field, index) => (
+                <Box
+                    key={index}
+                    sx={{
+                        borderLeft: `4px solid ${borderColor}`,
+                        borderTop: "1px solid #ddd",
+                        borderRight: "1px solid #ddd",
+                        borderBottom: "1px solid #ddd",
+                        bgcolor: "#fafafa",
+                        p: 2,
+                        mb: 3,
+                    }}
+                >
+                    <Box mb={2}>
+                        <Typography variant="subtitle2" fontWeight="bold" color={borderColor}>
+                            Field {index + 1} - Level {depth + 1}
+                        </Typography>
+                    </Box>
+
+                    {/* Field Type first */}
+                    <Box display="flex" alignItems="center" mb={2}>
+                        <Typography sx={{ width: 160, fontWeight: "bold" }}>
+                            Field Type
+                        </Typography>
+                        <Select
+                            fullWidth
+                            size="small"
+                            value={TYPE_TO_DISPLAY_MAP[field.type] || field.type}
+                            onChange={(e) => {
+                                const selectedLabel = e.target.value;
+                                const internalType =
+                                    DISPLAY_TO_TYPE_MAP[selectedLabel] || selectedLabel;
+                                updateField(index, "type", internalType);
+                            }}
+                        >
+                            {Object.keys(DISPLAY_TO_TYPE_MAP).map((label) => (
+                                <MenuItem key={label} value={label}>
+                                    {label}
+                                </MenuItem>
+                            ))}
+                        </Select>
+                    </Box>
+
+                    {/* Label, Name, Instruction */}
+                    {["label", "name", "instruction"].map((key) => (
+                        <Box key={key} display="flex" alignItems="center" mb={2}>
+                            <Typography sx={{ width: 160, fontWeight: "bold" }}>
+                                {key === "instruction"
+                                    ? "Instruction"
+                                    : key.charAt(0).toUpperCase() + key.slice(1)}
+                            </Typography>
+                            <TextField
+                                fullWidth
+                                size="small"
+                                value={field[key] || ""}
+                                onChange={(e) => updateField(index, key as keyof Field, e.target.value)}
+                                multiline={key === "instruction"}
+                                rows={key === "instruction" ? 2 : 1}
+                            />
+                        </Box>
+                    ))}
+
+                    {/* FormField (dynamic UI from FIELD_TEMPLATES) */}
+                    {FIELD_TEMPLATES[field.type] && (
+                        <FormField
+                            field={field}
+                            index={index}
+                            template={FIELD_TEMPLATES[field.type]}
+                            updateField={updateField}
+                        />
+                    )}
+
+                    {/* Repeater: Recursive rendering */}
+                    {field.type === "repeater" && (
+                        <Box mt={3} ml={4}>
+                            <Typography fontWeight="bold" mb={1} color={borderColor}>
+                                Sub Fields
+                            </Typography>
+                            <AccordionSubFields
+                                fields={field.subfields || []}
+                                onChange={(updated) =>
+                                    updateField(index, "subfields", updated)
+                                }
+                                depth={depth + 1}
+                            />
+                        </Box>
+                    )}
+
+                    {/* Delete Field Button */}
+                    <Box display="flex" justifyContent="flex-end" mt={2}>
+                        <Button
+                            color="error"
+                            size="small"
+                            startIcon={<DeleteIcon />}
+                            onClick={() => deleteField(index)}
+                        >
+                            Delete Field
+                        </Button>
+                    </Box>
+                </Box>
+            ))}
+
+            {/* Add Subfield Button */}
+            <Box display="flex" justifyContent="flex-start" mt={2}>
+                <Button variant="contained" onClick={addField}>
+                    Add Subfield
+                </Button>
+            </Box>
+        </Box>
+    );
+}

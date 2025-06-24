@@ -846,14 +846,6 @@ export const FIELD_TEMPLATES: Record<string, any> = {
 
   repeater: {
     type: "repeater",
-    subfields: {
-      type: "dropdown",
-      label: "Sub Fields",
-      options: [
-        { label: "TextField", value: "textfield" }
-      ],
-    },
-
   },
 
 

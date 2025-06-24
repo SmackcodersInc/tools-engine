@@ -10,7 +10,8 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import ConditionField from "../Condition";
 import Settings from "../Settings";
-
+import AccordionSubFields from "../AccordionSubField";
+import AccordionGroupFields from "../AccordionGroupField";
 type Field = {
     type: string;
     label: string;
@@ -316,6 +317,33 @@ export default function Accordion() {
                                                                             />
                                                                         </Box>
                                                                     </Box>
+                                                                    {field.type === "repeater" && (
+                                                                        <Box mt={3} ml={4}>
+                                                                            <Typography fontWeight="bold" mb={1}>
+                                                                                Repeater Sub Fields
+                                                                            </Typography>
+                                                                            <AccordionSubFields
+                                                                                fields={field.subfields || []}
+                                                                                onChange={(updatedSubfields) =>
+                                                                                    updateField(idx, "subfields", updatedSubfields)
+                                                                                }
+                                                                            />
+                                                                        </Box>
+                                                                    )}
+                                                                    {field.type === "group" && (
+                                                                        <Box mt={3} ml={4}>
+                                                                            <Typography fontWeight="bold" mb={1}>
+                                                                                Group Sub Fields
+                                                                            </Typography>
+                                                                            <AccordionGroupFields
+                                                                                fields={field.subfields || []}
+                                                                                onChange={(updatedSubfields) =>
+                                                                                    updateField(idx, "subfields", updatedSubfields)
+                                                                                }
+                                                                            />
+                                                                        </Box>
+                                                                    )}
+
                                                                 </Box>
                                                             </Collapse>
                                                         </TableCell>
