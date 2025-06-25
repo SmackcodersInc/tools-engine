@@ -85,12 +85,14 @@ class SmackFieldRepeater implements FieldRendererInterface
 <?php
 	}
 
+
 	private function sub_repeater_fields($sub_fields, $repeater_key, $repeater_rows, $screen, $current_screen, $entity_id, $postID, $page_type, $parent_indexes = [])
 	{
 		$sub_field_array = [];
 
 		foreach ($sub_fields as $sub_field) {
 			$sub_field_name = $sub_field['name'];
+			$sub_field_key  = $sub_field['key'];
 			$field_type     = $sub_field['type'];
 			$field_index    = $sub_field['field_index'];
 			$field_label    = $sub_field['label'];
@@ -99,75 +101,95 @@ class SmackFieldRepeater implements FieldRendererInterface
 			$row_array    = [];
 
 			for ($i = 0; $i < $repeater_rows; $i++) {
+				// ✅ Accumulate index path (no field keys)
 				$current_indexes = array_merge($parent_indexes, [$i]);
 
-				// DB meta key path (with underscores)
+				// Meta key construction for value fetching
 				$meta_key_path = implode('_', array_merge([$repeater_key], $current_indexes));
 
-				// HTML field name path (with double dashes)
-				$html_name_path = implode('--', array_merge([$repeater_key], $current_indexes));
 				if ($field_type === 'relationship') {
 					$meta_key = "wp-smack-{$meta_key_path}_{$sub_field_name}";
 					$field_values[$i] = $this->format_relationship_field($repeater_key, $sub_field_name, $i, $screen, $entity_id, $meta_key);
 				}
-				if ($field_type === 'repeater') {
-					$nested_repeater_key = "wp-smack-{$repeater_key}_" . implode('_', $current_indexes) . "_{$sub_field_name}";
-					$nested_rows = $this->get_meta_value($screen, $entity_id, $nested_repeater_key);
-					$row_array   = range(0, $nested_rows - 1);
 
+				if ($field_type === 'repeater') {
+					$nested_repeater_key = $repeater_key;
+					$nested_rows = $this->get_meta_value($screen, $entity_id, "wp-smack-{$meta_key_path}");
+
+					$nested_rows = is_numeric($nested_rows) ? intval($nested_rows) : 0;
+					$nested_rows = $nested_rows > 0 ? $nested_rows : 1;
+					$row_array = range(0, $nested_rows - 1);
+
+					// 🔁 Recursive call
 					$nested_fields = $this->sub_repeater_fields(
 						$sub_field['sub_fields'],
-						"{$repeater_key}_{$i}_{$sub_field_name}", // safe for meta keys
+						$nested_repeater_key,
 						$nested_rows,
 						$screen,
 						$current_screen,
 						$entity_id,
 						$postID,
 						$page_type,
-						[] // reset indexes here
+						array_merge($current_indexes, [$sub_field_key]) // 👈 include sub_field_key here only for nesting
 					);
 
 					$sub_field_array[] = [
-						'id'         => 'tools-engine-innerrepeater-' . $field_index,
-						'type'       => 'repeater',
-						'name'       => "wp-smack-repeaterField--{$repeater_key}--{$sub_field_name}",
-						'rowArray'   => $row_array,
+						'id'          => 'tools-engine-innerrepeater-' . $field_index,
+						'type'        => 'repeater',
+						'name'        => $this->format_repeater_field_name($repeater_key, $current_indexes, $sub_field_key),
+						'rowArray'    => $row_array,
 						'data_params' => $nested_fields,
 					];
 				} else {
-					// Correct meta key for DB
 					$meta_key = "wp-smack-{$meta_key_path}_{$sub_field_name}";
 					$field_values[] = $this->get_meta_value($screen, $entity_id, $meta_key);
 				}
-			}
 
-			if ($field_type !== 'repeater') {
-				// Fix HTML field name using -- format, excluding numeric indexes
-				$field_name = "wp-smack-repeaterField--" . implode('--', array_merge(
-					[$repeater_key],
-					$current_indexes,
-					[$sub_field_name]
-				));
-				$sub_field_array[] = [
-					'id'         => 'tools-engine-innerrepeater-' . $field_index,
-					'type'       => $field_type,
-					'name'       => $field_name,
-					'data_params' => self::$smackHelperInst->render_sub_fields(
-						$screen,
-						$current_screen,
-						$field_name,
-						$field_label,
-						$field_values,
-						$postID,
-						$sub_field,
-						$page_type,
-						'via_group'
-					)
-				];
+				// for non-repeater field, push now
+				if ($field_type !== 'repeater') {
+					$field_name = $this->format_repeater_field_name($repeater_key, $current_indexes, $sub_field_name);
+
+					$sub_field_array[] = [
+						'id'          => 'tools-engine-innerrepeater-' . $field_index,
+						'type'        => $field_type,
+						'name'        => $field_name,
+						'data_params' => self::$smackHelperInst->render_sub_fields(
+							$screen,
+							$current_screen,
+							$field_name,
+							$field_label,
+							$field_values,
+							$postID,
+							$sub_field,
+							$page_type,
+							'via_group'
+						)
+					];
+				}
 			}
 		}
 
 		return $sub_field_array;
+	}
+	private function format_repeater_field_name($repeater_key, $indexes, $sub_field_name)
+	{
+		$parts = array_merge([$repeater_key], $indexes, [$sub_field_name]);
+		$output = [];
+
+		foreach ($parts as $part) {
+			// Only wrap pure numbers with double underscores, leave others as-is
+			if (is_numeric($part)) {
+				$output[] = '__' . $part . '__';
+			} else {
+				$output[] = $part;
+			}
+		}
+
+		// Now combine and replace: collapse any accidental triple underscores
+		$name = 'wp-smack-repeaterField--' . implode('_', $output);
+
+		// 🧼 Final clean-up: Replace any 3+ underscores with 2
+		return preg_replace('/_{3,}/', '__', $name);
 	}
 
 	private function format_relationship_field($repeater_key, $sub_field_name, $index, $screen, $entity_id, $meta_key)
@@ -230,4 +252,89 @@ class SmackFieldRepeater implements FieldRendererInterface
 		}
 		return get_post_meta($id, $key, true);
 	}
+
+	// private function sub_repeater_fields($sub_fields, $repeater_key, $repeater_rows, $screen, $current_screen, $entity_id, $postID, $page_type, $parent_indexes = [])
+	// {
+	// 	$sub_field_array = [];
+
+	// 	foreach ($sub_fields as $sub_field) {
+	// 		$sub_field_name = $sub_field['name'];
+	// 		$field_type     = $sub_field['type'];
+	// 		$field_index    = $sub_field['field_index'];
+	// 		$field_label    = $sub_field['label'];
+
+	// 		$field_values = [];
+	// 		$row_array    = [];
+
+	// 		for ($i = 0; $i < $repeater_rows; $i++) {
+	// 			$current_indexes = array_merge($parent_indexes, [$i]);
+
+	// 			// DB meta key path (with underscores)
+	// 			$meta_key_path = implode('_', array_merge([$repeater_key], $current_indexes));
+
+	// 			// HTML field name path (with double dashes)
+	// 			$html_name_path = implode('--', array_merge([$repeater_key], $current_indexes));
+	// 			if ($field_type === 'relationship') {
+	// 				$meta_key = "wp-smack-{$meta_key_path}_{$sub_field_name}";
+	// 				$field_values[$i] = $this->format_relationship_field($repeater_key, $sub_field_name, $i, $screen, $entity_id, $meta_key);
+	// 			}
+	// 			if ($field_type === 'repeater') {
+	// 				$nested_repeater_key = "wp-smack-{$repeater_key}_" . implode('_', $current_indexes) . "_{$sub_field_name}";
+	// 				$nested_rows = $this->get_meta_value($screen, $entity_id, $nested_repeater_key);
+	// 				$row_array   = range(0, $nested_rows - 1);
+
+	// 				$nested_fields = $this->sub_repeater_fields(
+	// 					$sub_field['sub_fields'],
+	// 					"{$repeater_key}_{$i}_{$sub_field_name}", // safe for meta keys
+	// 					$nested_rows,
+	// 					$screen,
+	// 					$current_screen,
+	// 					$entity_id,
+	// 					$postID,
+	// 					$page_type,
+	// 					[] // reset indexes here
+	// 				);
+
+	// 				$sub_field_array[] = [
+	// 					'id'         => 'tools-engine-innerrepeater-' . $field_index,
+	// 					'type'       => 'repeater',
+	// 					'name'       => "wp-smack-repeaterField--{$repeater_key}--{$sub_field_name}",
+	// 					'rowArray'   => $row_array,
+	// 					'data_params' => $nested_fields,
+	// 				];
+	// 			} else {
+	// 				// Correct meta key for DB
+	// 				$meta_key = "wp-smack-{$meta_key_path}_{$sub_field_name}";
+	// 				$field_values[] = $this->get_meta_value($screen, $entity_id, $meta_key);
+	// 			}
+	// 		}
+
+	// 		if ($field_type !== 'repeater') {
+	// 			// Fix HTML field name using -- format, excluding numeric indexes
+	// 			$field_name = "wp-smack-repeaterField--" . implode('--', array_merge(
+	// 				[$repeater_key],
+	// 				$current_indexes,
+	// 				[$sub_field_name]
+	// 			));
+	// 			$sub_field_array[] = [
+	// 				'id'         => 'tools-engine-innerrepeater-' . $field_index,
+	// 				'type'       => $field_type,
+	// 				'name'       => $field_name,
+	// 				'data_params' => self::$smackHelperInst->render_sub_fields(
+	// 					$screen,
+	// 					$current_screen,
+	// 					$field_name,
+	// 					$field_label,
+	// 					$field_values,
+	// 					$postID,
+	// 					$sub_field,
+	// 					$page_type,
+	// 					'via_group'
+	// 				)
+	// 			];
+	// 		}
+	// 	}
+
+	// 	return $sub_field_array;
+	// }
 }

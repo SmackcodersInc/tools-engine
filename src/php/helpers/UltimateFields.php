@@ -187,116 +187,22 @@ class UltimateFields
 
         $temp = 0; // menu_order tracker
 
-        // Flexible content fields
         if ($field['type'] === 'flexible_content' && !empty($field['layouts'])) {
             foreach ($field['layouts'] as $layout) {
-                // Convert the indexed layout array into a single associative array
-                $layout_data = [];
-                foreach ($layout as $item) {
-                    if (is_array($item)) {
-                        $keys = array_keys($item);
-                        if (!empty($keys)) {
-                            $layout_data[$keys[0]] = $item[$keys[0]];
-                        }
-                    }
-                }
 
-                if (!empty($layout_data['sub_fields'])) {
-                    foreach ($layout_data['sub_fields'] as $sub_field_group) {
+                if (!empty($layout['sub_fields'])) {
+                    foreach ($layout['sub_fields'] as $sub_field_group) {
                         self::$instance->processSubFields($sub_field_group, $get_group_id, $action, $temp);
                     }
                 }
             }
-        } else if (!empty($field['sub_fields'])) {
+        } elseif (!empty($field['sub_fields'])) {
             foreach ($field['sub_fields'] as $sub_field_group) {
                 self::$instance->processSubFields($sub_field_group, $get_group_id, $action, $temp);
             }
         }
     }
 
-    /**
-     * Process and save subfields
-     */
-    // private static function processSubFields($subfields, $parent_id, $action, &$temp)
-    // {
-    //     error_log(print_r(['subfields' => $subfields], true), 3, '/var/www/html/antony.log');
-    //     foreach ($subfields as $sub_field) {
-
-    //         $fields_array = [];
-
-    //         // Flatten the nested sub_field array [] instead with [[]]
-    //         foreach ($sub_field as $sub_field_value) {
-    //             foreach ($sub_field_value as $key => $value) {
-    //                 $fields_array[$key] = $value;
-    //             }
-    //         }
-
-    //         // Validate, sanitize, and parse the field data
-    //         $fields_array = self::$validateField->validateField($fields_array);
-    //         $fields_array = wp_unslash($fields_array);
-    //         $fields_array = self::$validateField->parseType($fields_array);
-
-    //         // Set parent to the group ID found earlier
-    //         $fields_array['parent'] = $parent_id;
-
-    //         // Remove unnecessary keys from field content before saving to post_content
-    //         $_field = $fields_array;
-    //         self::$groupInst->extractVars($_field, [
-    //             'ID',
-    //             'key',
-    //             'label',
-    //             'name',
-    //             'prefix',
-    //             'value',
-    //             'menu_order',
-    //             'id',
-    //             'class',
-    //             'parent',
-    //             '_name',
-    //             '_prepare',
-    //             '_valid'
-    //         ]);
-    //        // error_log(print_r(['fields_array' => $fields_array], true), 3, '/var/www/html/antony.log');
-    //         // Build the excerpt for the field
-    //         if (preg_match('/copy(\d+)$/', $fields_array['label'])) {
-    //             // Label ends with 'copy' + number → it's a clone field, don't add 'copy' again
-    //             $excerpt = $fields_array['name'];
-    //         } else {
-    //             $excerpt = $fields_array['name'];
-    //         }
-    //         // Build the field post data to insert/update
-    //         $save_field = [
-    //             'ID'            => $fields_array['ID'],
-    //             'post_status'   => 'publish',
-    //             'post_type'     => 'smack-field',
-    //             'post_title'    => $fields_array['label'],
-    //             'post_name'     => $fields_array['name'],
-    //             'post_excerpt'  => $excerpt,
-    //             'post_content'  => maybe_serialize($_field),
-    //             'post_parent'   => $fields_array['parent'],
-    //             'menu_order'    => $temp,
-    //         ];
-    //         // Insert or update logic based on action
-    //         if ($action === 'edit') {
-    //             if (!empty($fields_array['ID'])) {
-    //                 // Try updating post
-    //                 $update_result = wp_update_post($save_field);
-    //                 if ($update_result === 0) {
-    //                     // If update failed, insert as new
-    //                     unset($save_field['ID']);
-    //                     $fields_array['ID'] = wp_insert_post($save_field);
-    //                 }
-    //             } else {
-    //                 unset($save_field['ID']);
-    //                 $fields_array['ID'] = wp_insert_post($save_field);
-    //             }
-    //         } else {
-    //             unset($save_field['ID']);
-    //             $fields_array['ID'] = wp_insert_post($save_field);
-    //         }
-    //     }
-    //     $temp++; // Increment menu order
-    // }
 
     private static function processSubFields($subfields, $parent_id, $action, &$temp)
     {
@@ -352,6 +258,8 @@ class UltimateFields
                     if ($update_result === 0) {
                         unset($save_field['ID']);
                         $fields_array['ID'] = wp_insert_post($save_field);
+                    } else {
+                        $fields_array['ID'] = $update_result;
                     }
                 } else {
                     unset($save_field['ID']);
@@ -363,6 +271,11 @@ class UltimateFields
             }
 
             $temp++;
+
+            // 🔁 Recursive call if this field itself has nested sub_fields (e.g. another group/repeater)
+            if (!empty($fields_array['sub_fields'])) {
+                self::processSubFields($fields_array['sub_fields'], $fields_array['ID'], $action, $temp);
+            }
         }
     }
 
@@ -584,16 +497,17 @@ class UltimateFields
         $field = self::$validateField->validateField($field);
         $field['prefix'] = 'smack-field';
 
+        // Handle Group and Repeater fields
         if ($field['type'] === 'group' || $field['type'] === 'repeater') {
             $sub_fields = [];
             $get_id = $wpdb->get_results("SELECT ID FROM {$wpdb->prefix}posts WHERE post_parent = $id AND post_type = 'smack-field' ", ARRAY_A);
             foreach ($get_id as $ids) {
                 $sub_fields[] = self::$instance->getField($ids['ID']);
             }
-
             $field['sub_fields'] = $sub_fields;
-        } elseif ($field['type'] === 'flexible_content') {
 
+            // Handle Flexible Content Fields
+        } elseif ($field['type'] === 'flexible_content') {
             // Get all child field posts for this flexible content
             $child_field_posts = $wpdb->get_results(
                 "SELECT ID FROM {$wpdb->prefix}posts WHERE post_parent = $id AND post_type = 'smack-field'",
@@ -609,36 +523,32 @@ class UltimateFields
                 }
             }
 
+            // Layouts handling
             $layouts = [];
 
             foreach ($field['layouts'] as $layout_key => $layout_blocks) {
-                $layout = [];
+                $layout = [
+                    'label'  => $layout_blocks['label'], // preserve label
+                    'name'   => $layout_blocks['name'],  // preserve name
+                    'min'    => $layout_blocks['min'],   // preserve min
+                    'max'    => $layout_blocks['max'],   // preserve max
+                    'display' => $layout_blocks['display'] // preserve display
+                ];
 
-                foreach ($layout_blocks as $block) {
-                    if (!is_array($block)) {
-                        continue;
-                    }
+                // If the block has sub_fields, we map them using the child_fields_map
+                if (isset($layout_blocks['sub_fields']) && is_array($layout_blocks['sub_fields'])) {
+                    $clean_sub_fields = [];
 
-                    // Handle sub_fields separately
-                    if (isset($block['sub_fields']) && is_array($block['sub_fields'])) {
-                        $clean_sub_fields = [];
-
-                        $iterator = new RecursiveIteratorIterator(new RecursiveArrayIterator($block['sub_fields']));
-                        foreach ($iterator as $sub_field_index => $value) {
-                            if (is_string($sub_field_index) && isset($child_fields_map[$sub_field_index])) {
-                                $clean_sub_fields[] = $child_fields_map[$sub_field_index];
-                            } elseif (is_string($value) && isset($child_fields_map[$value])) {
-                                $clean_sub_fields[] = $child_fields_map[$value];
-                            }
-                        }
-
-                        $layout['sub_fields'] = $clean_sub_fields;
-                    } else {
-                        // Regular layout key-value
-                        foreach ($block as $k => $v) {
-                            $layout[$k] = $v;
+                    $iterator = new RecursiveIteratorIterator(new RecursiveArrayIterator($layout_blocks['sub_fields']));
+                    foreach ($iterator as $sub_field_index => $value) {
+                        if (is_string($sub_field_index) && isset($child_fields_map[$sub_field_index])) {
+                            $clean_sub_fields[] = $child_fields_map[$sub_field_index];
+                        } elseif (is_string($value) && isset($child_fields_map[$value])) {
+                            $clean_sub_fields[] = $child_fields_map[$value];
                         }
                     }
+
+                    $layout['sub_fields'] = $clean_sub_fields;
                 }
 
                 // Use layout name as key (fallback to layout_key if name is missing)
