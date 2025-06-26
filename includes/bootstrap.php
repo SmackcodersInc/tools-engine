@@ -25,6 +25,15 @@ foreach ($folders as $folder) {
         require_once $file;
     }
 }
+foreach ($folders as $folder) {
+    foreach (glob(TOOLS_ENGINE_PATH . $folder . '*.php') as $file) {
+        require_once $file;
+    }
+}
+// Load languages
+$folders = [
+    'src/php/languages/'
+];
 // Auto-load all relevant PHP files from key module directories
 $folders = [
     'src/php/modules/',

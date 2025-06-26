@@ -1209,63 +1209,52 @@ class FieldGroup
 				wp_die();
 			}
 			$key = json_decode(stripslashes(sanitize_text_field($_POST['key'])), true);
-			foreach ($field as $index => $fieldGroup) {
-				foreach ($fieldGroup as $fieldKey => $fieldEntries) {
 
-					$newField = array();
+			/****new format */
 
-					// Flatten the field entries into one array [] instead of [[]]
-					foreach ($fieldEntries as $entry) {
-						foreach ($entry as $key => $value) {
-							$newField[$key] = $value;
-						}
-					}
+			foreach ($field as $index => $newField) {
+				// Default value for specific fields
+				$specific = false;
 
-					// Default value for specific fields
-					$specific = false;
+				// Returns the value of 'save' from $newField and removes it; if not found, returns 'meta'
+				$save = self::$helperInst->formattedVar($newField, 'save');
 
-					//Returns the value of 'save' from $newField and removes it; if not found, returns 'meta'
-					$save = self::$helperInst->formattedVar($newField, 'save');
+				if ($save === 'meta') {
+					$specific = ['menu_order', 'post_parent'];
+				}
 
-					if ($save === 'meta') {
-						$specific = ['menu_order', 'post_parent'];
-					}
+				// Set default parent if not already defined
+				if (!isset($newField['parent'])) {
+					$newField['parent'] = $Id;
+				}
 
-					// Set default parent if not already defined
-					if (!isset($newField['parent'])) {
-						$newField['parent'] = $Id;
-					}
+				// Clean up choices if field type requires unique options
+				if (in_array($newField['type'], ['checkbox', 'radiobutton', 'select', 'buttongroup'])) {
+					$newField['choices'] = self::$instance->remove_duplicateChoice($newField['choices']);
+				}
 
-					// Clean up choices if field type requires unique options
-					if (in_array($newField['type'], ['checkbox', 'radiobutton', 'select', 'buttongroup'])) {
-						$newField['choices'] = self::$instance->remove_duplicateChoice($newField['choices']);
-					}
-					if (in_array($newField['type'], ['clone'])) {
-						foreach ($newField['fields'] as $i => $grp_field) {
-							if (isset($grp_field['label']) && strpos($grp_field['label'], 'All fields from') !== false) {
-								$group_name = self::$instance->extractGroupName($grp_field['label']);
-								if ($group_name) {
-									$group_fields = self::$instance->getFieldsFromGroup($group_name, $field, $key);
-									// Insert group fields after current field
-									array_splice($newField['fields'], $i + 1, 0, $group_fields);
-									// Remove the "All fields from..." item itself
-									unset($newField['fields'][$i]);
-									$newField['fields'] = array_values($newField['fields']); // reindex array keys properly
-								}
+				// Handle clone fields with group injection logic
+				if (in_array($newField['type'], ['clone']) && isset($newField['fields'])) {
+					foreach ($newField['fields'] as $i => $grp_field) {
+						if (isset($grp_field['label']) && strpos($grp_field['label'], 'All fields from') !== false) {
+							$group_name = self::$instance->extractGroupName($grp_field['label']);
+							if ($group_name) {
+								$group_fields = self::$instance->getFieldsFromGroup($group_name, $field, $key);
+								array_splice($newField['fields'], $i + 1, 0, $group_fields);
+								unset($newField['fields'][$i]);
+								$newField['fields'] = array_values($newField['fields']);
 							}
 						}
 					}
-					// Update the field using field instance logic
-					$updatedField = self::$fieldInst->updateField($newField, $specific, $action, $index);
-
-					// Track required fields for validation/UI
-					if (!empty($updatedField['required'])) {
-						$required_fields[] = 'wp-smack-' . $updatedField['_name'];
-					}
+				}
+				// Update the field using field instance logic
+				$updatedField = self::$fieldInst->updateField($newField, $specific, $action, $index);
+				// Track required fields for validation/UI
+				if (!empty($updatedField['required'])) {
+					$required_fields[] = 'wp-smack-' . $updatedField['_name'];
 				}
 			}
 		}
-
 		// Save required field list to options
 		update_option('wp_smack_required_fields', $required_fields);
 
@@ -1379,51 +1368,49 @@ class FieldGroup
 		return $fields;
 	}
 
-
 	public static function updateFieldGroup($field_group, $url, $id)
 	{
-
+		// Validate and normalize the field group
 		$field_group = self::$instance->validateFieldGroup($field_group);
-
 		$field_group = wp_unslash($field_group);
-		$field_group = self::$instance->parseType($field_group);
-		$_field_group = $field_group;
 
-		self::$instance->extractVars($_field_group, array('ID', 'key', 'title', 'menu_order', 'fields', 'active', '_valid'));
-
-		if (is_numeric($id)) {
-			$save = array(
-				'ID'			=> $id,
-				//'post_status'	=> $field_group['active'] == 'true' ? 'publish' : 'smack-disabled',
-				'post_status'	=> $field_group['active'] == 'Publish' ? 'publish' : 'smack-disabled',
-				'post_type'		=> 'tools-engine',
-				'post_title'	=> $field_group['title'],
-				'post_name'		=> $field_group['key'],
-				'post_excerpt'	=> sanitize_title($field_group['title']),
-				'post_content'	=> maybe_serialize($_field_group),
-				'menu_order'	=> $field_group['menu_order'],
-				'comment_status' => 'closed',
-				'ping_status'	=> 'closed',
-			);
-		} else {
-			$save = array(
-				'ID'			=> $field_group['ID'],
-				// 'post_status'	=> $field_group['active'] ? 'publish' : 'smack-disabled',
-				'post_status'	=> $field_group['active'] == 'Publish' ? 'publish' : 'smack-disabled',
-				'post_type'		=> 'tools-engine',
-				'post_title'	=> $field_group['title'],
-				'post_name'		=> $field_group['key'],
-				'post_excerpt'	=> sanitize_title($field_group['title']),
-				'post_content'	=> maybe_serialize($_field_group),
-				'menu_order'	=> $field_group['menu_order'],
-				'comment_status' => 'closed',
-				'ping_status'	=> 'closed',
-			);
+		// Fix stringified numeric values
+		foreach ($field_group as $key => $val) {
+			$field_group[$key] = self::$instance->parseType($val);
 		}
-		$save = wp_slash($save);
 
-		if ($field_group['ID'] != 0) {
-			//	$field_group['ID'] = wp_insert_post( $save );
+		// Extract core post values
+		$_field_group = $field_group;
+		self::$instance->extractVars($_field_group, [
+			'ID',
+			'key',
+			'title',
+			'menu_order',
+			'fields',
+			'active',
+			'_valid'
+		]);
+		// Prepare post content (serialize the full structure)
+		$serialized_group = maybe_serialize($_field_group);
+
+		// Handle ID condition (update vs insert)
+		$save = [
+			'ID'             => is_numeric($id) ? $id : $field_group['ID'],
+			'post_status'    => ($field_group['active'] === 'Publish') ? 'publish' : 'smack-disabled',
+			'post_type'      => 'tools-engine',
+			'post_title'     => $field_group['title'],
+			'post_name'      => $field_group['key'],
+			'post_excerpt'   => sanitize_title($field_group['title']),
+			'post_content'   => $serialized_group,
+			'menu_order'     => $field_group['menu_order'],
+			'comment_status' => 'closed',
+			'ping_status'    => 'closed',
+		];
+
+		$save = wp_slash($save);
+		// error_log(print_r(['save' => $save], true), 3, '/var/www/html/antony.log');
+		// Insert or update post
+		if ((int)$field_group['ID'] !== 0) {
 			wp_update_post($save);
 		} else {
 			$field_group['ID'] = wp_insert_post($save);
@@ -1473,24 +1460,25 @@ class FieldGroup
 
 		$fieldGroup = self::$instance->getFieldGroup($id);
 		$fields = self::$fieldInst->getFields($fieldGroup);
-		if ($fieldGroup['type_rule'] == 'advanced') {
-			// added code to change term id to term name
-			foreach ($fieldGroup['location']['group_0'][0] as $fieldGroupKeys => $fieldGroupValues) {
-				$posttypes = $fieldGroupValues[0]['param'];
-				$operator = $fieldGroupValues[1]['operator'];
-				$posttype = $fieldGroupValues[2]['value'];
+		// error_log(print_r(['*fields' => $fields], true), 3, '/var/www/html/antony.log');
+		// if ($fieldGroup['type_rule'] == 'advanced') {
+		// 	// added code to change term id to term name
+		// 	foreach ($fieldGroup['location']['group_0'][0] as $fieldGroupKeys => $fieldGroupValues) {
+		// 		$posttypes = $fieldGroupValues[0]['param'];
+		// 		$operator = $fieldGroupValues[1]['operator'];
+		// 		$posttype = $fieldGroupValues[2]['value'];
 
-				if ($posttypes == 'Post Taxonomy' && $operator == 'is equal to') {
-					$term_name = get_term($posttype)->name;
-					$fieldGroup['location']['group_0'][0][$fieldGroupKeys][2]['value'] = $term_name;
-				}
+		// 		if ($posttypes == 'Post Taxonomy' && $operator == 'is equal to') {
+		// 			$term_name = get_term($posttype)->name;
+		// 			$fieldGroup['location']['group_0'][0][$fieldGroupKeys][2]['value'] = $term_name;
+		// 		}
 
-				if ($posttypes == 'Post Category' && $operator == 'is equal to') {
-					$term_name = $wpdb->get_var("SELECT name FROM {$wpdb->prefix}terms WHERE slug = '$posttype'");
-					$fieldGroup['location']['group_0'][0][$fieldGroupKeys][2]['value'] = $term_name;
-				}
-			}
-		}
+		// 		if ($posttypes == 'Post Category' && $operator == 'is equal to') {
+		// 			$term_name = $wpdb->get_var("SELECT name FROM {$wpdb->prefix}terms WHERE slug = '$posttype'");
+		// 			$fieldGroup['location']['group_0'][0][$fieldGroupKeys][2]['value'] = $term_name;
+		// 		}
+		// 	}
+		// }
 
 		$get_group_status = $wpdb->get_var("SELECT post_status FROM {$wpdb->prefix}posts WHERE ID = $id ");
 
@@ -1505,14 +1493,14 @@ class FieldGroup
 		$result['location'] = $fieldGroup['location'];
 		// $result['active']=$fieldGroup['active'];
 		$result['active'] = $active_status;
-		$result['style'] = $fieldGroup['style'];
-		$result['position'] = $fieldGroup['position'];
-		$result['label_placement'] = $fieldGroup['label_placement'];
-		$result['instruction_placement'] = $fieldGroup['instruction_placement'];
+		//$result['style'] = $fieldGroup['style'];
+		//$result['position'] = $fieldGroup['position'];
+		//$result['label_placement'] = $fieldGroup['label_placement'];
+		//$result['instruction_placement'] = $fieldGroup['instruction_placement'];
 		$result['menu_order'] = $fieldGroup['menu_order'];
-		$result['description'] = $fieldGroup['description'];
-		$result['type_rule'] = $fieldGroup['type_rule'];
-		$result['hide_on_screen'] = $fieldGroup['hide_on_screen'];
+		//$result['description'] = $fieldGroup['description'];
+		$result['type_rule'] = 'advanced';
+		//$result['hide_on_screen'] = $fieldGroup['hide_on_screen'];
 		$result['key'] = $fieldGroup['key'];
 		//$result['url']=$url;
 		$result['code'] = self::$themeCodeInst->smack_theme_code($id);
