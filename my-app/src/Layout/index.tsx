@@ -13,7 +13,7 @@ const Layout: React.FC = () => {
   };
 
   return (
-    <div style={{ backgroundColor: '#fff', height: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ backgroundColor: '#fff', display: 'flex', flexDirection: 'column' }}>
 
       <Card
         sx={{
@@ -21,11 +21,10 @@ const Layout: React.FC = () => {
           padding: '16px',
           boxShadow: '0px 4px 10px rgba(0, 0, 0, 0.2)',
           border: '2px solid #ddd',
-          overflow: 'auto',
           maxWidth: '1200px',
           width: '94%',
           margin: '0 auto',
-          height: '100%' // Full height inside parent
+          height: "100%"
         }}
       >
         <TabPanel value={tabValue} index={0}> <AddFormFields /></TabPanel>
