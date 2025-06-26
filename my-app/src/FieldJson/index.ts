@@ -834,18 +834,14 @@ export const FIELD_TEMPLATES: Record<string, any> = {
 
   group: {
     type: "group",
-    subgroup: {
-      type: "dropdown",
-      label: "Sub Group",
-      options: [
-        { label: "TextField", value: "textfield" }
-      ],
-    },
   },
 
 
   repeater: {
     type: "repeater",
+  },
+  flexiblecontent: {
+    type: "fflexiblecontent",
   },
 
 

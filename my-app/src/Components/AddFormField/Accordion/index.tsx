@@ -10,8 +10,11 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import FormControlLabel from '@mui/material/FormControlLabel';
 import ConditionField from "../Condition";
 import Settings from "../Settings";
-import AccordionSubFields from "../AccordionSubField";
-import AccordionGroupFields from "../AccordionGroupField";
+import AccordionSubFields from "../RepeaterSubField";
+import AccordionGroupFields from "../GroupField";
+import FlexibleContentFields from "../FlexibleContent";
+import axios from "axios";
+import { ajaxUrl, nonce } from "../../../Constant";
 type Field = {
     type: string;
     label: string;
@@ -19,12 +22,16 @@ type Field = {
     [key: string]: any;
 };
 
-type RuleGroup = {
+type Rule = {
     field: string;
     operator: string;
     value: string;
-    logicOperator: 'And' | 'Or' | '';
 };
+type RuleGroup = {
+    rules: Rule[];
+    logicOperator?: 'or';
+};
+declare const smack_ccp_data: { ajax_url: string; nonce: string; admin_page_url: string; imagePath: string; callback_url: string } | undefined;
 
 const applyTemplateDefaults = (type: string): Partial<Field> => {
     const template = FIELD_TEMPLATES[type];
@@ -49,11 +56,12 @@ export default function Accordion() {
     console.log('reduxFields', 'color: #00e600', reduxFields);
     const [fields, setFields] = useState<Field[]>(reduxFields);
     const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
-    const [rules, setRules] = useState<RuleGroup[]>([
-        { field: '', operator: '', value: '', logicOperator: '' }
+    const [ruleGroups, setRuleGroups] = useState<RuleGroup[]>([
+        {
+            rules: [{ field: 'Post Type', operator: 'is equal to', value: 'Post' }],
+        },
     ]);
-
-    console.log('rules', 'color: #00a3cc', rules);
+    console.log('rules', 'color: #00a3cc', ruleGroups);
     const syncToRedux = (updatedFields: Field[]) => {
         const structured = updatedFields.map((f, i) => ({ ...f, position: i + 1 }));
         dispatch(setFieldData(structured));
@@ -67,18 +75,30 @@ export default function Accordion() {
     const updateField = (index: number, key: keyof Field, value: any) => {
         const updated = [...fields];
 
+        // Handle type change separately
         if (key === "type") {
             const newDefaults = applyTemplateDefaults(value);
+            const newFieldIndex = `${value}-${Math.random().toString(36).substring(2, 7)}`;
+
             const cleanField: Field = {
                 type: value,
                 label: updated[index].label || "",
                 name: updated[index].name || "",
+                field_index: newFieldIndex,
                 ...newDefaults,
             };
 
             updated[index] = cleanField;
         } else {
-            updated[index] = { ...updated[index], [key]: value };
+            updated[index] = {
+                ...updated[index],
+                [key]: value,
+            };
+
+            // Also: if field_index doesn't exist yet, assign one (in case it was missed)
+            if (!updated[index].field_index && updated[index].type) {
+                updated[index].field_index = `${updated[index].type}-${Math.random().toString(36).substring(2, 7)}`;
+            }
         }
 
         syncToRedux(updated);
@@ -159,17 +179,65 @@ export default function Accordion() {
         Message: "message",
         Group: "group",
         Repeater: "repeater",
-        Clone: "clone"
+        Clone: "clone",
+        FlexibleContent: "flexiblecontent"
     };
 
     const TYPE_TO_DISPLAY_MAP: Record<string, string> = Object.fromEntries(
         Object.entries(DISPLAY_TO_TYPE_MAP).map(([label, type]) => [type, label])
     );
 
-    const handleRulesChange = (updatedRules: typeof rules) => {
-        setRules(updatedRules);
+    const handleRuleGroupsChange = (updatedRuleGroups: RuleGroup[]) => {
+        setRuleGroups(updatedRuleGroups);
     };
 
+
+    const handleSave = async () => {
+        const currentUrl = window.location.href;
+        const autoKey = Math.random().toString(36).substring(2, 7).toUpperCase();
+        const formData = new FormData();
+        formData.set("action", "saveFields");
+        formData.set("field_group_name", "Titile");
+        formData.set("ultimate_smack_fields", JSON.stringify(reduxFields));
+        formData.set("ultimate_field_group", JSON.stringify(ruleGroups));
+        formData.set("active", "Publish");
+        formData.set("type_rule", "advanced")
+        formData.set("key", autoKey);
+        formData.set("url", currentUrl);
+        formData.set("securekey", nonce);
+
+        try {
+            const response = await axios.post(ajaxUrl, formData, {
+                headers: { "Content-Type": "multipart/form-data" },
+            });
+
+            const res = response.data;
+
+            const postIdMatch = res.url.match(/post=(\d+)/);
+            const postId = postIdMatch ? postIdMatch[1] : null;
+
+            if (res.success && postId) {
+
+                const data = new FormData();
+                data.set("action", "sendIdAction");
+                data.set("post_id", postId);
+                data.set("action_type", "edit");
+                data.set("securekey", nonce);
+
+                const followUpResponse = await axios.post(ajaxUrl, data, {
+                    headers: { "Content-Type": "multipart/form-data" },
+                });
+
+                console.log("Follow-up response:", followUpResponse.data);
+
+                window.location.href = res.url;
+            } else {
+                console.error("Could not extract post ID or request failed.");
+            }
+        } catch (error) {
+            console.error("Save failed:", error);
+        }
+    };
 
     return (
         <>
@@ -259,7 +327,7 @@ export default function Accordion() {
                                                                             ))}
 
                                                                             <ListSubheader>Layout</ListSubheader>
-                                                                            {["Message", "Group", "Repeater", "Clone"].map((label) => (
+                                                                            {["Message", "Group", "Repeater", "Clone", "FlexibleContent"].map((label) => (
                                                                                 <MenuItem key={label} value={label}>{label}</MenuItem>
                                                                             ))}
                                                                         </Select>
@@ -343,6 +411,20 @@ export default function Accordion() {
                                                                             />
                                                                         </Box>
                                                                     )}
+                                                                    {field.type === "flexiblecontent" && (
+                                                                        <Box mt={3} ml={4}>
+                                                                            <Typography fontWeight="bold" mb={1}>
+                                                                                Flexible Content Fields
+                                                                            </Typography>
+                                                                            <FlexibleContentFields
+                                                                                fields={field.subfields || []}
+                                                                                onChange={(updatedSubfields) =>
+                                                                                    updateField(idx, "subfields", updatedSubfields)
+                                                                                }
+                                                                            />
+                                                                        </Box>
+                                                                    )}
+
 
                                                                 </Box>
                                                             </Collapse>
@@ -364,7 +446,7 @@ export default function Accordion() {
                 <Button variant="contained" onClick={addField}>
                     Add Field
                 </Button>
-                <Button variant="contained" color="primary">
+                <Button variant="contained" color="primary" onClick={handleSave}>
                     Save
                 </Button>
             </Box>
@@ -392,8 +474,8 @@ export default function Accordion() {
                     }}
                 >
                     <Settings
-                        rules={rules}
-                        onRulesChange={handleRulesChange}
+                        ruleGroups={ruleGroups} // Changed from 'rules' to 'ruleGroups'
+                        onRuleGroupsChange={handleRuleGroupsChange} // Changed from 'onRulesChange' to 'onRuleGroupsChange'
                     />
                 </Box>
             </Box>
