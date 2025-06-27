@@ -30,10 +30,6 @@ foreach ($folders as $folder) {
         require_once $file;
     }
 }
-// Load languages
-$folders = [
-    'src/php/languages/'
-];
 // Auto-load all relevant PHP files from key module directories
 $folders = [
     'src/php/modules/',

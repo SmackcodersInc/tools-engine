@@ -52,6 +52,16 @@ namespace Smackcoders\TOOLSENGINE;
 if (!defined('ABSPATH')) {
     exit;
 }
+// Load languages
+$folders = [
+    'src/php/languages/'
+];
+
+foreach ($folders as $folder) {
+    foreach (glob(TOOLS_ENGINE_PATH . $folder . '*.php') as $file) {
+        require_once $file;
+    }
+}
 
 class Admin
 {
@@ -585,7 +595,7 @@ class Admin
             // Check user locale (language) and add localized content
             $user_id = get_current_user_id();
             $language = get_user_meta($user_id, 'locale', true);
-           // error_log(print_r(['language' => $language], true), 3, '/var/www/html/antony.log');
+            // error_log(print_r(['language' => $language], true), 3, '/var/www/html/antony.log');
 
             if ($language == 'en_US') {
                 $contents = LangEN::getInstance()->contents();
