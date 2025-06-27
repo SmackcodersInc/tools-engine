@@ -31,6 +31,7 @@ interface Props {
     index: number;
     template: any;
     updateField: (index: number, key: keyof Field, value: any) => void;
+    // taxonomy:any
 }
 
 

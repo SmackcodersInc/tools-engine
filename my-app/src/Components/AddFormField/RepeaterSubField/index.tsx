@@ -47,10 +47,10 @@ const DISPLAY_TO_TYPE_MAP: Record<string, string> = {
     Taxonomy: "taxonomy",
     User: "user",
     Message: "message",
-    Group: "group",
-    Repeater: "repeater",
-    Clone: "clone",
-    FlexibleContent: "flexiblecontent"
+    // Group: "group",
+    // Repeater: "repeater",
+    // Clone: "clone",
+    // FlexibleContent: "flexiblecontent"
 };
 
 const TYPE_TO_DISPLAY_MAP: Record<string, string> = Object.fromEntries(

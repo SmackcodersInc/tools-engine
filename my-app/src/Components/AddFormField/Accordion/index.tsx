@@ -1,13 +1,11 @@
-import React, { useEffect, useState } from "react";
-import { Box, Typography, TextField, Button, Table, TableHead, TableRow, TableCell, TableBody, Paper, Select, MenuItem, Collapse, Switch, SelectChangeEvent, IconButton } from "@mui/material";
-import { DragDropContext, Droppable, Draggable, DropResult, } from "@hello-pangea/dnd";
+import React, { useEffect, useState, useCallback } from "react";
+import { Box, Typography, TextField, Button, Table, TableHead, TableRow, TableCell, TableBody, Paper, Select, MenuItem, Collapse, CircularProgress, ListSubheader, IconButton } from "@mui/material";
+import { DragDropContext, Droppable, Draggable, DropResult } from "@hello-pangea/dnd";
 import { useSelector, useDispatch } from "react-redux";
 import { FIELD_TEMPLATES } from "../../../FieldJson";
 import FormField from "../FormField";
 import { setFieldData } from "../../../Store/Slice/addFormFieldSlice";
-import ListSubheader from "@mui/material/ListSubheader"
 import DeleteIcon from '@mui/icons-material/Delete';
-import FormControlLabel from '@mui/material/FormControlLabel';
 import ConditionField from "../Condition";
 import Settings from "../Settings";
 import AccordionSubFields from "../RepeaterSubField";
@@ -15,7 +13,6 @@ import AccordionGroupFields from "../GroupField";
 import FlexibleContentFields from "../FlexibleContent";
 import axios from "axios";
 import { ajaxUrl, nonce } from "../../../Constant";
-
 
 type Field = {
     type: string;
@@ -33,55 +30,183 @@ type RuleGroup = {
     rules: Rule[];
     logicOperator?: 'or';
 };
-declare const smack_ccp_data: { ajax_url: string; nonce: string; admin_page_url: string; imagePath: string; callback_url: string } | undefined;
+type Option = {
+    label: string;
+    value: string;
+};
 
 const applyTemplateDefaults = (type: string): Partial<Field> => {
     const template = FIELD_TEMPLATES[type];
     if (!template) return {};
-
     const defaultValues: Record<string, any> = {};
-
     Object.entries(template).forEach(([key, cfg]: any) => {
         if (["type", "label", "name"].includes(key)) return;
         if (cfg.default !== undefined) {
             defaultValues[key] = cfg.default;
         }
     });
-
     return defaultValues;
 };
 
 export default function Accordion() {
-
     const dispatch = useDispatch();
     const reduxFields = useSelector((state: any) => state.config.FieldData || []);
     console.log('reduxFields', 'color: #00e600', reduxFields);
+
     const [fields, setFields] = useState<Field[]>(reduxFields);
     const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
-    const [ruleGroups, setRuleGroups] = useState<RuleGroup[]>([
-        {
-            rules: [{ field: 'Post Type', operator: 'is equal to', value: 'Post' }],
-        },
-    ]);
+    const fieldOptions: Option[] = [
+        { label: 'Post Type', value: 'post_type' },
+        { label: 'Post Template', value: 'post_template' },
+        { label: 'Post Status', value: 'post_status' },
+        { label: 'Post Format', value: 'post_format' },
+        { label: 'Post Taxonomy', value: 'post_taxonomy' },
+        { label: 'Post Category', value: 'post_category' },
+        { label: 'Post', value: 'post' },
+        { label: 'Page Template', value: 'page_template' },
+        { label: 'Page Type', value: 'page_type' },
+        { label: 'Page Parent', value: 'page_parent' },
+        { label: 'Page', value: 'page' },
+        { label: 'Current User', value: 'current_user' },
+        { label: 'User Role', value: 'user_role' },
+        { label: 'Current User Role', value: 'current_user_role' },
+        { label: 'User Form', value: 'user_form' },
+        { label: 'Taxonomy', value: 'taxonomy' },
+        { label: 'Attachment', value: 'attachment' },
+        { label: 'Comment', value: 'comment' },
+        { label: 'Widget', value: 'widget' },
+        { label: 'Menu', value: 'menu' },
+        { label: 'Menu Item', value: 'menu_item' },
+    ];
+    const operatorOptions: Option[] = [
+        { label: 'is equal to', value: '==' },
+        { label: 'is not equal to', value: '!=' },
+    ];
+    const fetchDynamicValueOptions = useCallback(async (fieldValue: string): Promise<Option[]> => {
+        console.log(`Fetching options for field: ${fieldValue}`);
+        const formData = new FormData();
+        let actionToUse: string;
+        let shouldSetFieldType = false;
+        switch (fieldValue) {
+            case 'post_type':
+                actionToUse = "getPostTypeRule";
+                break;
+            case 'post_template':
+                actionToUse = "getPostTemplateRule";
+                break;
+            case 'post_status':
+                actionToUse = "getPostStatusRule";
+                break;
+            case 'post_format':
+                actionToUse = "getPostFormatRule";
+                break;
+            case 'post_taxonomy':
+                actionToUse = "getPostTaxonomy";
+                break;
+            case 'post_category':
+                actionToUse = "getPostCategoryRule";
+                break;
+            case 'post':
+                actionToUse = "getallPosts";
+                break;
+            case 'page_template':
+                actionToUse = "getPageTemplate";
+                break;
+            case 'page_type':
+                actionToUse = "getPageTypeRule";
+                break;
+            case 'page_parent':
+                actionToUse = "getparentPages";
+                break;
+            case 'page':
+                actionToUse = "getPages";
+                break;
+            case 'current_user':
+                actionToUse = "getCurrentUsers";
+                break;
+            case 'user_role':
+                actionToUse = "getUserRole";
+                break;
+            case 'current_user_role':
+                actionToUse = "getCurrentUserRole";
+                break;
+            case 'user_form':
+                actionToUse = "getUserForm";
+                break;
+            case 'taxonomy':
+                actionToUse = "getTaxonomy";
+                break;
+            case 'attachment':
+                actionToUse = "getAttachmentRules";
+                break;
+            case 'comment':
+                actionToUse = "getComment";
+                break;
+            case 'widget':
+                actionToUse = "getWidget";
+                break;
+            case 'menu':
+                actionToUse = "getMenu";
+                break;
+            case 'menu_item':
+                actionToUse = "getMenuItem";
+                break;
+            default:
+                actionToUse = `get${fieldValue.split('_').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join('')}Rule`;
+                shouldSetFieldType = true;
+                console.warn(`No specific action defined for field: ${fieldValue}. Using derived action: ${actionToUse}. 'field_type' will be sent.`);
+                break;
+        }
+        formData.set("action", actionToUse);
+        formData.set("securekey", nonce);
+        if (shouldSetFieldType) {
+            formData.set("field_type", fieldValue);
+        }
+        try {
+            const response = await axios.post(ajaxUrl, formData, {
+                headers: { "Content-Type": "multipart/form-data" },
+            });
+            if (Array.isArray(response.data)) {
+                return response.data as Option[];
+            } else if (response.data && Array.isArray(response.data.options)) {
+                return response.data.options as Option[];
+            } else {
+                console.warn("Unexpected response format for dynamic options:", response.data);
+                return [];
+            }
+        } catch (error) {
+            console.error(`Failed to fetch options for field "${fieldValue}" with action "${actionToUse}":`, error);
+            return [{ label: 'Error loading options', value: '' }];
+        }
+    }, [ajaxUrl, nonce]);
+    const [ruleGroups, setRuleGroups] = useState<RuleGroup[]>(() => {
+        const initialDefaultField = fieldOptions.length > 0 ? fieldOptions[0].value : '';
+        const initialDefaultOperator = operatorOptions.length > 0 ? operatorOptions[0].value : '';
+        const initialDefaultValue = '';
+        return [
+            {
+                rules: [{
+                    field: initialDefaultField,
+                    operator: initialDefaultOperator,
+                    value: initialDefaultValue
+                }],
+            },
+        ];
+    });
+    console.log('rules', 'color: #00a3cc', ruleGroups);
     console.log('rules', 'color: #00a3cc', ruleGroups);
     const syncToRedux = (updatedFields: Field[]) => {
         const structured = updatedFields.map((f, i) => ({ ...f, position: i + 1 }));
         dispatch(setFieldData(structured));
         setFields(updatedFields);
     };
-
-
     const toggleExpand = (index: number) =>
         setExpandedIndex(expandedIndex === index ? null : index);
-
     const updateField = (index: number, key: keyof Field, value: any) => {
         const updated = [...fields];
-
-        // Handle type change separately
         if (key === "type") {
             const newDefaults = applyTemplateDefaults(value);
             const newFieldIndex = `${value}-${Math.random().toString(36).substring(2, 7)}`;
-
             const cleanField: Field = {
                 type: value,
                 label: updated[index].label || "",
@@ -89,39 +214,29 @@ export default function Accordion() {
                 field_index: newFieldIndex,
                 ...newDefaults,
             };
-
             updated[index] = cleanField;
         } else {
             updated[index] = {
                 ...updated[index],
                 [key]: value,
             };
-
-            // Also: if field_index doesn't exist yet, assign one (in case it was missed)
             if (!updated[index].field_index && updated[index].type) {
                 updated[index].field_index = `${updated[index].type}-${Math.random().toString(36).substring(2, 7)}`;
             }
         }
-
         syncToRedux(updated);
     };
-
-
     const addField = () => {
         const type = "";
         const defaultValues = applyTemplateDefaults(type);
         const updated = [...fields, { type, label: "", name: "", ...defaultValues }];
-
         syncToRedux(updated);
     };
-
     const deleteField = (index: number) => {
         const updated = fields.filter((_, i) => i !== index);
         syncToRedux(updated);
         if (expandedIndex === index) setExpandedIndex(null);
     };
-
-
     const onDragEnd = (result: DropResult) => {
         if (!result.destination) return;
         const updated = [...fields];
@@ -142,12 +257,16 @@ export default function Accordion() {
                 setExpandedIndex(expandedIndex + 1);
         }
     };
-
     useEffect(() => {
-        setFields(reduxFields); // restore from Redux
+        setFields(reduxFields);
     }, [reduxFields]);
-
-
+    useEffect(() => {
+        const postId = window.location.href.match(/post=(\d+)/)?.[1];
+        if (!postId) {
+            dispatch(setFieldData([]));
+            localStorage.removeItem("FieldData");
+        }
+    }, [dispatch]);
     const DISPLAY_TO_TYPE_MAP: Record<string, string> = {
         Text: "textfield",
         Textarea: "textarea",
@@ -156,44 +275,36 @@ export default function Accordion() {
         Email: "email",
         Image: "image",
         Gallery: "gallery",
-
         File: "file",
         oEmbed: "oembed",
         ColorPicker: "colorpicker",
         DateTimePicker: "datetimepicker",
         Range: "range",
         Password: "password",
-
         Select: "select",
         Checkbox: "checkbox",
         Radio: "radio",
         ButtonGroup: "buttongroup",
         TrueFalse: "truefalse",
         GoogleMap: "googlemap",
-
         Link: "link",
         PostObject: "postobject",
         Url: "url",
         Relationship: "relationship",
         Taxonomy: "taxonomy",
         User: "user",
-
         Message: "message",
         Group: "group",
         Repeater: "repeater",
         Clone: "clone",
         FlexibleContent: "flexiblecontent"
     };
-
     const TYPE_TO_DISPLAY_MAP: Record<string, string> = Object.fromEntries(
         Object.entries(DISPLAY_TO_TYPE_MAP).map(([label, type]) => [type, label])
     );
-
     const handleRuleGroupsChange = (updatedRuleGroups: RuleGroup[]) => {
         setRuleGroups(updatedRuleGroups);
     };
-
-
     const handleSave = async () => {
         const currentUrl = window.location.href;
         const autoKey = Math.random().toString(36).substring(2, 7).toUpperCase();
@@ -201,49 +312,59 @@ export default function Accordion() {
         formData.set("action", "saveFields");
         formData.set("field_group_name", "Titile");
         formData.set("ultimate_smack_fields", JSON.stringify(reduxFields));
-        formData.set("ultimate_field_group", JSON.stringify(ruleGroups));
+        const transformedRuleGroups = ruleGroups.map((group, index) => {
+            const newGroup: Record<string, any> = {
+                [`group_${index}`]: group.rules
+            };
+            if (group.logicOperator) {
+                newGroup.logicOperator = group.logicOperator;
+            }
+            return newGroup;
+        });
+
+        formData.set("ultimate_field_group", JSON.stringify(transformedRuleGroups));
+
         formData.set("active", "Publish");
         formData.set("type_rule", "advanced")
         formData.set("key", autoKey);
         formData.set("url", currentUrl);
         formData.set("securekey", nonce);
-
         try {
             const response = await axios.post(ajaxUrl, formData, {
                 headers: { "Content-Type": "multipart/form-data" },
             });
-
             const res = response.data;
-
-            const postIdMatch = res.url.match(/post=(\d+)/);
-            const postId = postIdMatch ? postIdMatch[1] : null;
-
-            if (res.success && postId) {
-
-                const data = new FormData();
-                data.set("action", "sendIdAction");
-                data.set("post_id", postId);
-                data.set("action_type", "edit");
-                data.set("securekey", nonce);
-
-                const followUpResponse = await axios.post(ajaxUrl, data, {
-                    headers: { "Content-Type": "multipart/form-data" },
-                });
-
-                console.log("Follow-up response:", followUpResponse.data);
-
-                window.location.href = res.url;
-            } else {
-                console.error("Could not extract post ID or request failed.");
+            console.log('res', 'color: #e50000', res);
+            const isSuccess = res.success === true || res.success === 'true' || res.success === 1;
+            const postId = res.url?.match(/post=(\d+)/)?.[1];
+            if (isSuccess && postId) {
+                await handlePostID(postId, res.url);
             }
         } catch (error) {
             console.error("Save failed:", error);
         }
     };
-
+    const handlePostID = async (postId: any, redirectUrl: any) => {
+        const data = new FormData();
+        data.set("action", "sendIdAction");
+        data.set("post_id", postId);
+        data.set("action_type", "edit");
+        data.set("securekey", nonce);
+        const followUpResponse = await axios.post(ajaxUrl, data, {
+            headers: { "Content-Type": "multipart/form-data" },
+        });
+        const responseData = followUpResponse.data;
+        if (responseData.success) {
+            dispatch(setFieldData(responseData.fields));
+            window.location.href = redirectUrl;
+        } else {
+            console.warn("Follow-up failed:", responseData);
+        }
+    }
     return (
         <>
-            <Paper variant="outlined">
+        
+            <Paper variant="outlined" sx={{ borderRadius: '8px' }}>
                 <DragDropContext onDragEnd={onDragEnd}>
                     <Droppable droppableId="fields">
                         {(provided) => (
@@ -269,6 +390,9 @@ export default function Accordion() {
                                                         sx={{
                                                             cursor: "grab",
                                                             backgroundColor: expandedIndex === idx ? "#f5f5f5" : "inherit",
+                                                            '&:hover': {
+                                                                backgroundColor: '#e0e0e0',
+                                                            },
                                                         }}
                                                     >
                                                         <TableCell>{field.label || "(no label)"}</TableCell>
@@ -282,17 +406,16 @@ export default function Accordion() {
                                                                     e.stopPropagation();
                                                                     deleteField(idx);
                                                                 }}
+                                                                sx={{ borderRadius: '8px' }}
                                                             >
                                                                 <DeleteIcon />
                                                             </Button>
                                                         </TableCell>
                                                     </TableRow>
-
                                                     <TableRow>
                                                         <TableCell colSpan={4} style={{ padding: 0, border: 0 }}>
                                                             <Collapse in={expandedIndex === idx} timeout="auto" unmountOnExit>
-                                                                <Box p={3} bgcolor="#f9f9f9" borderTop="1px solid #ccc">
-                                                                    {/* Field Type selector */}
+                                                                <Box p={3} bgcolor="#f9f9f9" borderTop="1px solid #ccc" borderRadius="0 0 8px 8px">
                                                                     <Box display="flex" alignItems="center" mb={3}>
                                                                         <Typography sx={{ width: 160, fontWeight: "bold" }}>
                                                                             Field Type
@@ -306,37 +429,30 @@ export default function Accordion() {
                                                                                 const internalType = DISPLAY_TO_TYPE_MAP[selectedLabel] || selectedLabel;
                                                                                 updateField(idx, "type", internalType);
                                                                             }}
+                                                                            sx={{ borderRadius: '8px' }}
                                                                         >
-
                                                                             <ListSubheader>Basic</ListSubheader>
                                                                             {["Text", "Textarea", "Wysiwyg", "Number", "Email", "Image", "Gallery"].map((label) => (
                                                                                 <MenuItem key={label} value={label}>{label}</MenuItem>
                                                                             ))}
-
                                                                             <ListSubheader>Advanced</ListSubheader>
                                                                             {["File", "oEmbed", "ColorPicker", "DateTimePicker", "Range", "Password"].map((label) => (
                                                                                 <MenuItem key={label} value={label}>{label}</MenuItem>
                                                                             ))}
-
                                                                             <ListSubheader>Option</ListSubheader>
                                                                             {["Select", "Checkbox", "Radio", "ButtonGroup", "TrueFalse", "GoogleMap"].map((label) => (
                                                                                 <MenuItem key={label} value={label}>{label}</MenuItem>
                                                                             ))}
-
                                                                             <ListSubheader>Relationship</ListSubheader>
                                                                             {["Link", "PostObject", "Url", "Relationship", "Taxonomy", "User"].map((label) => (
                                                                                 <MenuItem key={label} value={label}>{label}</MenuItem>
                                                                             ))}
-
                                                                             <ListSubheader>Layout</ListSubheader>
                                                                             {["Message", "Group", "Repeater", "Clone", "FlexibleContent"].map((label) => (
                                                                                 <MenuItem key={label} value={label}>{label}</MenuItem>
                                                                             ))}
                                                                         </Select>
-
                                                                     </Box>
-
-                                                                    {/* Label and Name inputs */}
                                                                     {["label", "name"].map((key) => (
                                                                         <Box key={key} display="flex" alignItems="center" mb={3}>
                                                                             <Typography sx={{ width: 160, fontWeight: "bold" }}>
@@ -347,6 +463,7 @@ export default function Accordion() {
                                                                                 size="small"
                                                                                 value={field[key] || ""}
                                                                                 onChange={(e) => updateField(idx, key as keyof Field, e.target.value)}
+                                                                                sx={{ borderRadius: '8px' }}
                                                                             />
                                                                         </Box>
                                                                     ))}
@@ -358,14 +475,12 @@ export default function Accordion() {
                                                                             fullWidth
                                                                             size="small"
                                                                             multiline
-                                                                            rows={3} // use rows instead of minRows if you want a fixed height
+                                                                            rows={3}
                                                                             value={field.instructions || ""}
                                                                             onChange={(e) => updateField(idx, "instructions", e.target.value)}
+                                                                            sx={{ borderRadius: '8px' }}
                                                                         />
                                                                     </Box>
-
-
-                                                                    {/* Extra fields */}
                                                                     <FormField
                                                                         field={field}
                                                                         index={idx}
@@ -377,9 +492,8 @@ export default function Accordion() {
                                                                             Condition
                                                                         </Typography>
                                                                         <Box>
-                                                                            {/* Pass props to ConditionField */}
                                                                             <ConditionField
-                                                                                conditionGroups={field.conditionGroups || [{ d1: '', d2: '', d3: '', conditionOperator: '' }]} // Default empty array if not set
+                                                                                conditionGroups={field.conditionGroups || [{ d1: '', d2: '', d3: '', conditionOperator: '' }]}
                                                                                 onUpdateConditionGroups={(newGroups) => updateField(idx, "conditionGroups", newGroups)}
                                                                                 showCondition={field.showCondition || false}
                                                                                 onToggleShowCondition={(checked) => updateField(idx, "showCondition", checked)}
@@ -426,8 +540,6 @@ export default function Accordion() {
                                                                             />
                                                                         </Box>
                                                                     )}
-
-
                                                                 </Box>
                                                             </Collapse>
                                                         </TableCell>
@@ -443,17 +555,19 @@ export default function Accordion() {
                     </Droppable>
                 </DragDropContext>
             </Paper>
-
             <Box display="flex" justifyContent="space-between" mt={3}>
-                <Button variant="contained" onClick={addField}>
+                <Button variant="contained" onClick={addField}
+                    sx={{ borderRadius: '8px' }}
+                >
                     Add Field
                 </Button>
-                <Button variant="contained" color="primary" onClick={handleSave}>
+                <Button variant="contained" color="primary" onClick={handleSave}
+                    sx={{ borderRadius: '8px' }}
+                >
                     Save
                 </Button>
             </Box>
-
-            <Box p={3} bgcolor="#f9f9f9">
+            <Box p={3} bgcolor="#f9f9f9" mt={3} borderRadius="8px">
                 <Box
                     sx={{
                         mb: 1,
@@ -476,12 +590,14 @@ export default function Accordion() {
                     }}
                 >
                     <Settings
-                        ruleGroups={ruleGroups} // Changed from 'rules' to 'ruleGroups'
-                        onRuleGroupsChange={handleRuleGroupsChange} // Changed from 'onRulesChange' to 'onRuleGroupsChange'
+                        ruleGroups={ruleGroups}
+                        onRuleGroupsChange={handleRuleGroupsChange}
+                        fieldOptions={fieldOptions}
+                        operatorOptions={operatorOptions}
+                        fetchValueOptions={fetchDynamicValueOptions}
                     />
                 </Box>
             </Box>
-
         </>
     );
 }
