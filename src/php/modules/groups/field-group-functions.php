@@ -406,35 +406,7 @@ class FieldGroup
 		$type_rule = sanitize_text_field($_POST['type_rule']);
 
 		if ($type_rule === 'advanced') {
-			//error_log(print_r(['before_locations' => $location], true), 3, '/var/www/html/antony.log');
-			$location = array(
-				array(
-					"group_0" => array(
-						array(
-							"field" => "Post Type",
-							"operator" => "is equal to",
-							"value" => "Post"
-						), 
-					// 	array(
-					// 		"field" => "Post Type",
-					// 		"operator" => "is equal to",
-					// 		"value" => "Page"
-					// 	)
-					// )
-				),
-				// array(
-				// 	"group_1" => array(
-				// 		array(
-				// 			"field" => "Post Type",
-				// 			"operator" => "is equal to",
-				// 			"value" => "Template"
-				// 		)
-				// 	)
-				)
-			);
-
 			$locations = [];
-
 			foreach ($location as $groupItem) {
 				foreach ($groupItem as $groupKey => $rules) {
 					foreach ($rules as $index => $rule) {
@@ -1233,6 +1205,7 @@ class FieldGroup
 		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		$id = intval($_POST['post_id']);
 		$action = sanitize_text_field($_POST['action_type']);
+		$frontend_location = [];
 		global $wpdb;
 		if ($action == 'edit') {
 			$result['success'] = true;
@@ -1268,10 +1241,25 @@ class FieldGroup
 		} elseif ($get_group_status == 'smack-disabled') {
 			$active_status = 'Draft';
 		}
+		foreach ($fieldGroup['location'] as $groupKey => $groupItems) {
+			$groupRules = [];
+
+			foreach ($groupItems[0] as $ruleKey => $ruleParts) {
+				$groupRules[] = [
+					'field' => $ruleParts[0]['param'],
+					'operator' => $ruleParts[1]['operator'],
+					'value' => $ruleParts[2]['value'],
+				];
+			}
+
+			$frontend_location[] = [
+				$groupKey => $groupRules
+			];
+		}
 
 		$result['post_title'] = $fieldgrp_details;
 		$result['fields'] = $fields;
-		$result['location'] = $fieldGroup['location'];
+		$result['location'] = $frontend_location;
 		// $result['active']=$fieldGroup['active'];
 		$result['active'] = $active_status;
 		$result['style'] = $fieldGroup['style'];

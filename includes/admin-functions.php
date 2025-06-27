@@ -127,10 +127,6 @@ class Admin
         if (!isset($post) || !is_object($post)) {
             return;
         }
-
-        error_log(print_r(['render_tools_engine_react_root' => 'triggered'], true), 3, '/var/www/html/antony.log');
-
-        error_log(print_r(['post_type' => $post->post_type], true), 3, '/var/www/html/antony.log');
         if ($post->post_type === 'tools-engine' || $post->post_type === 'tools-engine-cpt') {
             echo '<div id="root"></div>';
         }
@@ -463,8 +459,6 @@ class Admin
     public function rootDiv()
     {
 
-        error_log(print_r(["RootDiv" => "Triggered"], true));
-
         global $post;
 
         echo ' <div id="root" class="root">
@@ -487,8 +481,6 @@ class Admin
      */
     public function enqueueAdminScripts()
     {
-
-        error_log(print_r(['Enque' => 'Triggered'], true));
 
         wp_enqueue_editor();
         if (!isset($this->pluginScreenHookSuffix)) return;
@@ -599,7 +591,7 @@ class Admin
 
             if ($language == 'en_US') {
                 $contents = LangEN::getInstance()->contents();
-                error_log(print_r(['contents' => $contents], true), 3, '/var/www/html/antony.log');
+               // error_log(print_r(['contents' => $contents], true), 3, '/var/www/html/antony.log');
                 $response = wp_json_encode($contents);
 
                 // Localize the React script with language-specific data
