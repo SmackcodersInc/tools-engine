@@ -406,11 +406,44 @@ class FieldGroup
 		$type_rule = sanitize_text_field($_POST['type_rule']);
 
 		if ($type_rule === 'advanced') {
-			foreach ($location as $values) {
-				if (is_array($values)) {
-					$locations = $values[0];
-					$posttypes = $values[0]['group_0'][0]['rule_0'][0]['param'];
-					$posttype = $values[0]['group_0'][0]['rule_0'][2]['value'];
+			//error_log(print_r(['before_locations' => $location], true), 3, '/var/www/html/antony.log');
+			$location = array(
+				array(
+					"group_0" => array(
+						array(
+							"field" => "Post Type",
+							"operator" => "is equal to",
+							"value" => "Post"
+						), 
+					// 	array(
+					// 		"field" => "Post Type",
+					// 		"operator" => "is equal to",
+					// 		"value" => "Page"
+					// 	)
+					// )
+				),
+				// array(
+				// 	"group_1" => array(
+				// 		array(
+				// 			"field" => "Post Type",
+				// 			"operator" => "is equal to",
+				// 			"value" => "Template"
+				// 		)
+				// 	)
+				)
+			);
+
+			$locations = [];
+
+			foreach ($location as $groupItem) {
+				foreach ($groupItem as $groupKey => $rules) {
+					foreach ($rules as $index => $rule) {
+						$locations[$groupKey][0]["rule_{$index}"] = [
+							['param' => $rule['field']],
+							['operator' => $rule['operator']],
+							['value' => $rule['value']],
+						];
+					}
 				}
 			}
 		} else {
@@ -429,7 +462,79 @@ class FieldGroup
 		// Validate presence of custom fields
 		if (!empty(wp_kses_post($_POST['ultimate_smack_fields']))) {
 			$fields = json_decode(stripslashes(wp_kses_post($_POST['ultimate_smack_fields'])), true);
+			// $fields = [
+			// 	[
+			// 		'id' => 0,
+			// 		'field_index' => 'group-main',
+			// 		'field_name' => 'group',
+			// 		'label' => 'main_group',
+			// 		'name' => 'main_group',
+			// 		'type' => 'group',
+			// 		'required' => false,
+			// 		'sub_fields' => [
+			// 			[
+			// 				'id' => 0,
+			// 				'field_index' => 'group-sub',
+			// 				'field_name' => 'group',
+			// 				'label' => 'sub_group',
+			// 				'name' => 'sub_group',
+			// 				'type' => 'group',
+			// 				'required' => false,
+			// 				'sub_fields' => [
+			// 					[
+			// 						'id' => 0,
+			// 						'field_index' => 'textfield-nested1',
+			// 						'flagclone' => false,
+			// 						'cloneIndex' => 0,
+			// 						'field_name' => 'textfield',
+			// 						'label' => 'nested_first_name',
+			// 						'name' => 'nested_first_name',
+			// 						'type' => 'textfield',
+			// 						'instructions' => '',
+			// 						'required' => false,
+			// 						'default_value' => '',
+			// 						'placeholder' => '',
+			// 						'prepend' => '',
+			// 						'append' => '',
+			// 						'maxlength' => ''
+			// 					],
+			// 					[
+			// 						'id' => 0,
+			// 						'field_index' => 'textarea-nested2',
+			// 						'flagclone' => false,
+			// 						'cloneIndex' => 0,
+			// 						'field_name' => 'textarea',
+			// 						'label' => 'nested_first_name',
+			// 						'name' => 'nested_first_name',
+			// 						'type' => 'textarea',
+			// 						'instructions' => '',
+			// 						'required' => false,
+			// 						'default_value' => '',
+			// 						'placeholder' => '',
+			// 						'character_limit' => '',
+			// 						'rows' => '',
+			// 						'textAreaNewLines' => ''
+			// 					]
+			// 				]
+			// 			]
+			// 		]
+			// 	]
+			// ];
+			// $fields = array(
+			// 	array(
+			// 		'ID' => 0,
+			// 		'field_index' => 'textfield-ihas2',
+			// 		'field_name' => 'textfield',
+			// 		'label' => 'first_name',
+			// 		'name' => 'first_name',
+			// 		'type' => 'textfield',
+			// 	)
+			// );
+
+
 			$check_fdlabel = self::$instance->CheckFieldLabelisempty($fields);
+
+
 			if ($check_fdlabel !== 'Not Empty') {
 				echo wp_json_encode([
 					'success' => false,
@@ -477,6 +582,16 @@ class FieldGroup
 		// Handle fields
 		if (!empty(wp_kses_post($_POST['ultimate_smack_fields']))) {
 			$field = json_decode(stripslashes(wp_kses_post($_POST['ultimate_smack_fields'])), true);
+			// $field = array(
+			// 	array(
+			// 		'ID' => 0,
+			// 		'field_index' => 'textfield-ihas2',
+			// 		'field_name' => 'textfield',
+			// 		'label' => 'first_name',
+			// 		'name' => 'first_name',
+			// 		'type' => 'textfield',
+			// 	)
+			// );
 			/************************Condition Logic ***************/
 			// $field = [
 			// 	[
@@ -666,156 +781,56 @@ class FieldGroup
 			/************************Inside group ***************/
 			// $field = [
 			// 	[
-			// 		'BAmc0' => [
+			// 		"ID" => 0,
+			// 		"field_index" => "group-RlHZH",
+			// 		"field_name" => "group",
+			// 		"label" => "parent_grp",
+			// 		"name" => "parent_grp",
+			// 		"type" => "group",
+			// 		"required" => "",
+			// 		"sub_fields" => [
 			// 			[
-			// 				'ID' => 0
-			// 			],
-			// 			[
-			// 				'field_index' => 'group-RlHZH'
-			// 			],
-			// 			[
-			// 				'field_name' => 'group'
-			// 			],
-			// 			[
-			// 				'label' => 'parent_grp'
-			// 			],
-			// 			[
-			// 				'name' => 'parent_grp'
-			// 			],
-			// 			[
-			// 				'type' => 'group'
-			// 			],
-			// 			[
-			// 				'required' => ''
-			// 			],
-			// 			[
-			// 				'sub_fields' => [
+			// 				"ID" => 0,
+			// 				"field_index" => "group-Xyz12",
+			// 				"field_name" => "group",
+			// 				"label" => "child_grp",
+			// 				"name" => "child_grp",
+			// 				"type" => "group",
+			// 				"required" => "",
+			// 				"sub_fields" => [
 			// 					[
-			// 						'XYz12' => [
-			// 							[
-			// 								'ID' => 0
-			// 							],
-			// 							[
-			// 								'field_index' => 'group-Xyz12'
-			// 							],
-			// 							[
-			// 								'field_name' => 'group'
-			// 							],
-			// 							[
-			// 								'label' => 'child_grp'
-			// 							],
-			// 							[
-			// 								'name' => 'child_grp'
-			// 							],
-			// 							[
-			// 								'type' => 'group'
-			// 							],
-			// 							[
-			// 								'required' => ''
-			// 							],
-			// 							[
-			// 								'sub_fields' => [
-			// 									[
-			// 										'AbCd1' => [
-			// 											[
-			// 												'ID' => 0
-			// 											],
-			// 											[
-			// 												'field_index' => 'textfield-AbCd1'
-			// 											],
-			// 											[
-			// 												'flagclone' => ''
-			// 											],
-			// 											[
-			// 												'cloneIndex' => 0
-			// 											],
-			// 											[
-			// 												'field_name' => 'textfield'
-			// 											],
-			// 											[
-			// 												'label' => 'first_name'
-			// 											],
-			// 											[
-			// 												'name' => 'first_name'
-			// 											],
-			// 											[
-			// 												'type' => 'textfield'
-			// 											],
-			// 											[
-			// 												'instructions' => ''
-			// 											],
-			// 											[
-			// 												'required' => ''
-			// 											],
-			// 											[
-			// 												'default_value' => ''
-			// 											],
-			// 											[
-			// 												'placeholder' => ''
-			// 											],
-			// 											[
-			// 												'prepend' => ''
-			// 											],
-			// 											[
-			// 												'append' => ''
-			// 											],
-			// 											[
-			// 												'maxlength' => ''
-			// 											],
-			// 										]
-			// 									],
-			// 									[
-			// 										'TxAr2' => [
-			// 											[
-			// 												'ID' => 0
-			// 											],
-			// 											[
-			// 												'field_index' => 'textarea-TxAr2'
-			// 											],
-			// 											[
-			// 												'flagclone' => ''
-			// 											],
-			// 											[
-			// 												'cloneIndex' => 0
-			// 											],
-			// 											[
-			// 												'field_name' => 'textarea'
-			// 											],
-			// 											[
-			// 												'label' => 'bio'
-			// 											],
-			// 											[
-			// 												'name' => 'bio'
-			// 											],
-			// 											[
-			// 												'type' => 'textarea'
-			// 											],
-			// 											[
-			// 												'instructions' => 'Add a short biography'
-			// 											],
-			// 											[
-			// 												'required' => ''
-			// 											],
-			// 											[
-			// 												'default_value' => ''
-			// 											],
-			// 											[
-			// 												'placeholder' => ''
-			// 											],
-			// 											[
-			// 												'prepend' => ''
-			// 											],
-			// 											[
-			// 												'append' => ''
-			// 											],
-			// 											[
-			// 												'maxlength' => ''
-			// 											],
-			// 										]
-			// 									]
-			// 								]
-			// 							]
-			// 						]
+			// 						"ID" => 0,
+			// 						"field_index" => "textfield-AbCd1",
+			// 						"flagclone" => "",
+			// 						"cloneIndex" => 0,
+			// 						"field_name" => "textfield",
+			// 						"label" => "first_name",
+			// 						"name" => "first_name",
+			// 						"type" => "textfield",
+			// 						"instructions" => "",
+			// 						"required" => "",
+			// 						"default_value" => "",
+			// 						"placeholder" => "",
+			// 						"prepend" => "",
+			// 						"append" => "",
+			// 						"maxlength" => ""
+			// 					],
+			// 					[
+			// 						"ID" => 0,
+			// 						"field_index" => "textarea-TxAr2",
+			// 						"flagclone" => "",
+			// 						"cloneIndex" => 0,
+			// 						"field_name" => "textarea",
+			// 						"label" => "bio",
+			// 						"name" => "bio",
+			// 						"type" => "textarea",
+			// 						"instructions" => "Add a short biography",
+			// 						"required" => "",
+			// 						"default_value" => "",
+			// 						"placeholder" => "",
+			// 						"prepend" => "",
+			// 						"append" => "",
+			// 						"maxlength" => ""
 			// 					]
 			// 				]
 			// 			]
@@ -823,165 +838,73 @@ class FieldGroup
 			// 	]
 			// ];
 
+
 			/********************************** Repeater Format  ************************/
 
 			// $field = [
 			// 	[
-			// 		'zzyG0' => [
+			// 		'ID' => 0,
+			// 		'field_index' => 'repeater-zzyG0',
+			// 		'field_name' => 'repeater',
+			// 		'label' => 'parent_rep',
+			// 		'name' => 'parent_rep',
+			// 		'type' => 'repeater',
+			// 		'instructions' => '',
+			// 		'required' => '',
+			// 		'sub_fields' => [
 			// 			[
-			// 				'ID' => 0
-			// 			],
-			// 			[
-			// 				'field_index' => 'repeater-zzyG0'
-			// 			],
-			// 			[
-			// 				'field_name' => 'repeater'
-			// 			],
-			// 			[
-			// 				'label' => 'parent_rep'
-			// 			],
-			// 			[
-			// 				'name' => 'parent_rep'
-			// 			],
-			// 			[
-			// 				'type' => 'repeater'
-			// 			],
-			// 			[
-			// 				'instructions' => ''
-			// 			],
-			// 			[
-			// 				'required' => ''
-			// 			],
-			// 			[
+			// 				'ID' => 0,
+			// 				'field_index' => 'repeater-cH1Ld',
+			// 				'field_name' => 'repeater',
+			// 				'label' => 'child_rep',
+			// 				'name' => 'child_rep',
+			// 				'type' => 'repeater',
+			// 				'instructions' => '',
+			// 				'required' => '',
 			// 				'sub_fields' => [
 			// 					[
-			// 						'cH1Ld' => [
-			// 							[
-			// 								'ID' => 0
-			// 							],
-			// 							[
-			// 								'field_index' => 'repeater-cH1Ld'
-			// 							],
-			// 							[
-			// 								'field_name' => 'repeater'
-			// 							],
-			// 							[
-			// 								'label' => 'child_rep'
-			// 							],
-			// 							[
-			// 								'name' => 'child_rep'
-			// 							],
-			// 							[
-			// 								'type' => 'repeater'
-			// 							],
-			// 							[
-			// 								'instructions' => ''
-			// 							],
-			// 							[
-			// 								'required' => ''
-			// 							],
-			// 							[
-			// 								'sub_fields' => [
-			// 									[
-			// 										// 'TXfd1' => [
-			// 										// 	[
-			// 										// 		'ID' => 0
-			// 										// 	],
-			// 										// 	[
-			// 										// 		'field_index' => 'textfield-TXfd1'
-			// 										// 	],
-			// 										// 	[
-			// 										// 		'field_name' => 'textfield'
-			// 										// 	],
-			// 										// 	[
-			// 										// 		'label' => 'first_name'
-			// 										// 	],
-			// 										// 	[
-			// 										// 		'name' => 'first_name'
-			// 										// 	],
-			// 										// 	[
-			// 										// 		'type' => 'textfield'
-			// 										// 	],
-			// 										// 	[
-			// 										// 		'instructions' => ''
-			// 										// 	],
-			// 										// 	[
-			// 										// 		'required' => ''
-			// 										// 	],
-			// 										// 	[
-			// 										// 		'default_value' => ''
-			// 										// 	],
-			// 										// 	[
-			// 										// 		'placeholder' => ''
-			// 										// 	],
-			// 										// 	[
-			// 										// 		'prepend' => ''
-			// 										// 	],
-			// 										// 	[
-			// 										// 		'append' => ''
-			// 										// 	],
-			// 										// 	[
-			// 										// 		'maxlength' => ''
-			// 										// 	]
-			// 										// ]
-			// 										'UPuSe' => [
-			// 											[
-			// 												'ID' => 0,
-			// 											],
-			// 											[
-			// 												'field_index' => 'relationship-fqZih',
-			// 											],
-			// 											[
-			// 												'field_name' => 'relationship',
-			// 											],
-			// 											[
-			// 												'label' => 'rel',
-			// 											],
-			// 											[
-			// 												'name' => 'rel',
-			// 											],
-			// 											[
-			// 												'type' => 'relationship',
-			// 											],
-			// 											[
-			// 												'instructions' => '',
-			// 											],
-			// 											[
-			// 												'required' => '',
-			// 											],
-			// 											[
-			// 												'filter_by_post_type' => [
-			// 													[
-			// 														'label' => 'Post',
-			// 														'value' => 'Post',
-			// 													],
-			// 												],
-			// 											],
-			// 											[
-			// 												'filter_by_taxonomy' => '',
-			// 											],
-			// 											[
-			// 												'minimum_posts' => '',
-			// 											],
-			// 											[
-			// 												'maximum_posts' => '',
-			// 											],
-			// 											[
-			// 												'return_format' => [
-			// 													[
-			// 														'postobject' => 1,
-			// 													],
-			// 													[
-			// 														'postid' => '',
-			// 													],
-			// 												],
-			// 											],
-			// 										]
-			// 									]
-			// 								]
-			// 							]
-			// 						]
+			// 						'ID' => 0,
+			// 						'field_index' => 'textfield-TXfd1',
+			// 						'field_name' => 'textfield',
+			// 						'label' => 'first_name',
+			// 						'name' => 'first_name',
+			// 						'type' => 'textfield',
+			// 						'instructions' => '',
+			// 						'required' => '',
+			// 						'default_value' => '',
+			// 						'placeholder' => '',
+			// 						'prepend' => '',
+			// 						'append' => '',
+			// 						'maxlength' => ''
 			// 					]
+			// 					//,
+			// 					// [
+			// 					// 	'ID' => 0,
+			// 					// 	'field_index' => 'relationship-fqZih',
+			// 					// 	'field_name' => 'relationship',
+			// 					// 	'label' => 'rel',
+			// 					// 	'name' => 'rel',
+			// 					// 	'type' => 'relationship',
+			// 					// 	'instructions' => '',
+			// 					// 	'required' => '',
+			// 					// 	'filter_by_post_type' => [
+			// 					// 		[
+			// 					// 			'label' => 'Post',
+			// 					// 			'value' => 'Post'
+			// 					// 		]
+			// 					// 	],
+			// 					// 	'filter_by_taxonomy' => '',
+			// 					// 	'minimum_posts' => '',
+			// 					// 	'maximum_posts' => '',
+			// 					// 	'return_format' => [
+			// 					// 		[
+			// 					// 			'postobject' => 1
+			// 					// 		],
+			// 					// 		[
+			// 					// 			'postid' => ''
+			// 					// 		]
+			// 					// 	]
+			// 					// ]
 			// 				]
 			// 			]
 			// 		]
@@ -992,210 +915,66 @@ class FieldGroup
 
 			// $field = [
 			// 	[
-			// 		'zzyG0' => [
+			// 		"ID" => 0,
+			// 		"field_index" => "flexible-zzyG0",
+			// 		"field_name" => "flexible",
+			// 		"label" => "parent_flexible",
+			// 		"name" => "parent_flexible",
+			// 		"type" => "flexible_content",
+			// 		"instructions" => "",
+			// 		"required" => true,
+			// 		"layouts" => [
 			// 			[
-			// 				'ID' => 0
+			// 				"label" => "cricket",
+			// 				"name" => "cricket",
+			// 				"display" => "block",
+			// 				"min" => 1,
+			// 				"max" => 3,
+			// 				"sub_fields" => [
+			// 					[
+			// 						"ID" => 0,
+			// 						"field_index" => "textfield-TXfd1",
+			// 						"field_name" => "textfield",
+			// 						"label" => "cricket_player",
+			// 						"name" => "cricket_player",
+			// 						"type" => "textfield",
+			// 						"instructions" => "",
+			// 						"required" => true,
+			// 						"default_value" => "",
+			// 						"placeholder" => "",
+			// 						"prepend" => "",
+			// 						"append" => "",
+			// 						"maxlength" => ""
+			// 					]
+			// 				]
 			// 			],
 			// 			[
-			// 				'field_index' => 'flexible-zzyG0'
-			// 			],
-			// 			[
-			// 				'field_name' => 'flexible'
-			// 			],
-			// 			[
-			// 				'label' => 'parent_flexible'
-			// 			],
-			// 			[
-			// 				'name' => 'parent_flexible'
-			// 			],
-			// 			[
-			// 				'type' => 'flexible_content'
-			// 			],
-			// 			[
-			// 				'instructions' => ''
-			// 			],
-			// 			[
-			// 				'required' => true
-			// 			],
-			// 			[
-			// 				'layouts' => [
-			// 					'cH1Ld' => [
-			// 						[
-			// 							'label' => 'cricket'
-			// 						],
-			// 						[
-			// 							'name' => 'cricket'
-			// 						],
-			// 						[
-			// 							'display' => 'block'
-			// 						],
-			// 						[
-			// 							'min' => 1
-			// 						],
-			// 						[
-			// 							'max' => 3
-			// 						],
-			// 						[
-			// 							'sub_fields' => [
-			// 								[
-			// 									'TXfd1' => [
-			// 										[
-			// 											'ID' => 0
-			// 										],
-			// 										[
-			// 											'field_index' => 'textfield-TXfd1'
-			// 										],
-			// 										[
-			// 											'field_name' => 'textfield'
-			// 										],
-			// 										[
-			// 											'label' => 'cricket_player'
-			// 										],
-			// 										[
-			// 											'name' => 'cricket_player'
-			// 										],
-			// 										[
-			// 											'type' => 'textfield'
-			// 										],
-			// 										[
-			// 											'instructions' => ''
-			// 										],
-			// 										[
-			// 											'required' => true
-			// 										],
-			// 										[
-			// 											'default_value' => ''
-			// 										],
-			// 										[
-			// 											'placeholder' => ''
-			// 										],
-			// 										[
-			// 											'prepend' => ''
-			// 										],
-			// 										[
-			// 											'append' => ''
-			// 										],
-			// 										[
-			// 											'maxlength' => ''
-			// 										]
-			// 									]
-			// 								],
-			// 								[
-			// 									// 'EML01' => [
-			// 									// 	[
-			// 									// 		'ID' => 0
-			// 									// 	],
-			// 									// 	[
-			// 									// 		'field_index' => 'email-EML01'
-			// 									// 	],
-			// 									// 	[
-			// 									// 		'field_name' => 'player_email'
-			// 									// 	],
-			// 									// 	[
-			// 									// 		'label' => 'Player Email'
-			// 									// 	],
-			// 									// 	[
-			// 									// 		'name' => 'email'
-			// 									// 	],
-			// 									// 	[
-			// 									// 		'type' => 'email'
-			// 									// 	],
-			// 									// 	[
-			// 									// 		'instructions' => ''
-			// 									// 	],
-			// 									// 	[
-			// 									// 		'required' => ''
-			// 									// 	],
-			// 									// 	[
-			// 									// 		'default_value' => ''
-			// 									// 	],
-			// 									// 	[
-			// 									// 		'placeholder' => ''
-			// 									// 	],
-			// 									// 	[
-			// 									// 		'prepend' => ''
-			// 									// 	],
-			// 									// 	[
-			// 									// 		'append' => ''
-			// 									// 	],
-			// 									// 	[
-			// 									// 		'maxlength' => ''
-			// 									// 	]
-			// 									// ]
-			// 								]
-			// 							]
-			// 						]
-			// 					],
-			// 					'f00tB4' => [
-			// 						[
-			// 							'label' => 'football'
-			// 						],
-			// 						[
-			// 							'name' => 'football'
-			// 						],
-			// 						[
-			// 							'display' => 'block'
-			// 						],
-			// 						[
-			// 							'min' => 1
-			// 						],
-			// 						[
-			// 							'max' => 3
-			// 						],
-			// 						[
-			// 							'sub_fields' => [
-			// 								[
-			// 									'TXfd2' => [
-			// 										[
-			// 											'ID' => 0
-			// 										],
-			// 										[
-			// 											'field_index' => 'textfield-TXfd2'
-			// 										],
-			// 										[
-			// 											'field_name' => 'textfield'
-			// 										],
-			// 										[
-			// 											'label' => 'football_player'
-			// 										],
-			// 										[
-			// 											'name' => 'football_player'
-			// 										],
-			// 										[
-			// 											'type' => 'textfield'
-			// 										],
-			// 										[
-			// 											'instructions' => ''
-			// 										],
-			// 										[
-			// 											'required' => ''
-			// 										],
-			// 										[
-			// 											'default_value' => ''
-			// 										],
-			// 										[
-			// 											'placeholder' => ''
-			// 										],
-			// 										[
-			// 											'prepend' => ''
-			// 										],
-			// 										[
-			// 											'append' => ''
-			// 										],
-			// 										[
-			// 											'maxlength' => ''
-			// 										]
-			// 									]
-			// 								]
-			// 							]
-			// 						]
+			// 				"label" => "football",
+			// 				"name" => "football",
+			// 				"display" => "block",
+			// 				"min" => 1,
+			// 				"max" => 3,
+			// 				"sub_fields" => [
+			// 					[
+			// 						"ID" => 0,
+			// 						"field_index" => "textfield-TXfd2",
+			// 						"field_name" => "textfield",
+			// 						"label" => "football_player",
+			// 						"name" => "football_player",
+			// 						"type" => "textfield",
+			// 						"instructions" => "",
+			// 						"required" => false,
+			// 						"default_value" => "",
+			// 						"placeholder" => "",
+			// 						"prepend" => "",
+			// 						"append" => "",
+			// 						"maxlength" => ""
 			// 					]
 			// 				]
 			// 			]
 			// 		]
 			// 	]
 			// ];
-
 
 			//error_log(print_r(['field' => $field], true), 3, '/var/www/html/antony.log');
 			if (!empty($field)) {
@@ -1390,6 +1169,7 @@ class FieldGroup
 			'active',
 			'_valid'
 		]);
+
 		// Prepare post content (serialize the full structure)
 		$serialized_group = maybe_serialize($_field_group);
 
@@ -1408,15 +1188,17 @@ class FieldGroup
 		];
 
 		$save = wp_slash($save);
-		// error_log(print_r(['save' => $save], true), 3, '/var/www/html/antony.log');
+
 		// Insert or update post
 		if ((int)$field_group['ID'] !== 0) {
 			wp_update_post($save);
 		} else {
 			$field_group['ID'] = wp_insert_post($save);
 		}
+
 		return $field_group;
 	}
+
 	public static function editCPTAction()
 	{
 		// check_ajax_referer('smack-tools-engine-key', 'securekey');
@@ -1460,25 +1242,24 @@ class FieldGroup
 
 		$fieldGroup = self::$instance->getFieldGroup($id);
 		$fields = self::$fieldInst->getFields($fieldGroup);
-		// error_log(print_r(['*fields' => $fields], true), 3, '/var/www/html/antony.log');
-		// if ($fieldGroup['type_rule'] == 'advanced') {
-		// 	// added code to change term id to term name
-		// 	foreach ($fieldGroup['location']['group_0'][0] as $fieldGroupKeys => $fieldGroupValues) {
-		// 		$posttypes = $fieldGroupValues[0]['param'];
-		// 		$operator = $fieldGroupValues[1]['operator'];
-		// 		$posttype = $fieldGroupValues[2]['value'];
+		if ($fieldGroup['type_rule'] == 'advanced') {
+			// added code to change term id to term name
+			foreach ($fieldGroup['location']['group_0'][0] as $fieldGroupKeys => $fieldGroupValues) {
+				$posttypes = $fieldGroupValues[0]['param'];
+				$operator = $fieldGroupValues[1]['operator'];
+				$posttype = $fieldGroupValues[2]['value'];
 
-		// 		if ($posttypes == 'Post Taxonomy' && $operator == 'is equal to') {
-		// 			$term_name = get_term($posttype)->name;
-		// 			$fieldGroup['location']['group_0'][0][$fieldGroupKeys][2]['value'] = $term_name;
-		// 		}
+				if ($posttypes == 'Post Taxonomy' && $operator == 'is equal to') {
+					$term_name = get_term($posttype)->name;
+					$fieldGroup['location']['group_0'][0][$fieldGroupKeys][2]['value'] = $term_name;
+				}
 
-		// 		if ($posttypes == 'Post Category' && $operator == 'is equal to') {
-		// 			$term_name = $wpdb->get_var("SELECT name FROM {$wpdb->prefix}terms WHERE slug = '$posttype'");
-		// 			$fieldGroup['location']['group_0'][0][$fieldGroupKeys][2]['value'] = $term_name;
-		// 		}
-		// 	}
-		// }
+				if ($posttypes == 'Post Category' && $operator == 'is equal to') {
+					$term_name = $wpdb->get_var("SELECT name FROM {$wpdb->prefix}terms WHERE slug = '$posttype'");
+					$fieldGroup['location']['group_0'][0][$fieldGroupKeys][2]['value'] = $term_name;
+				}
+			}
+		}
 
 		$get_group_status = $wpdb->get_var("SELECT post_status FROM {$wpdb->prefix}posts WHERE ID = $id ");
 
@@ -1493,14 +1274,14 @@ class FieldGroup
 		$result['location'] = $fieldGroup['location'];
 		// $result['active']=$fieldGroup['active'];
 		$result['active'] = $active_status;
-		//$result['style'] = $fieldGroup['style'];
-		//$result['position'] = $fieldGroup['position'];
-		//$result['label_placement'] = $fieldGroup['label_placement'];
-		//$result['instruction_placement'] = $fieldGroup['instruction_placement'];
+		$result['style'] = $fieldGroup['style'];
+		$result['position'] = $fieldGroup['position'];
+		$result['label_placement'] = $fieldGroup['label_placement'];
+		$result['instruction_placement'] = $fieldGroup['instruction_placement'];
 		$result['menu_order'] = $fieldGroup['menu_order'];
-		//$result['description'] = $fieldGroup['description'];
-		$result['type_rule'] = 'advanced';
-		//$result['hide_on_screen'] = $fieldGroup['hide_on_screen'];
+		$result['description'] = $fieldGroup['description'];
+		$result['type_rule'] = $fieldGroup['type_rule'];
+		$result['hide_on_screen'] = $fieldGroup['hide_on_screen'];
 		$result['key'] = $fieldGroup['key'];
 		//$result['url']=$url;
 		$result['code'] = self::$themeCodeInst->smack_theme_code($id);
@@ -1898,22 +1679,13 @@ class FieldGroup
 		$allNames = [];
 		$duplicateName = null;
 
-		$getKeyBySubKey = function ($fieldParts, $keyName) {
-			foreach ($fieldParts as $part) {
-				if (is_array($part) && array_key_exists($keyName, $part)) {
-					return $part[$keyName];
-				}
-			}
-			return null;
-		};
+		$checkFields = function ($fieldGroup, $prefix = '') use (&$checkFields, &$missingLabels, &$allNames, &$duplicateName) {
+			foreach ($fieldGroup as $field) {
+				if (!is_array($field)) continue;
 
-		$checkFields = function ($fieldGroup, $prefix = '') use (&$checkFields, &$missingLabels, &$allNames, &$duplicateName, $getKeyBySubKey) {
-			foreach ($fieldGroup as $fieldKey => $fieldParts) {
-				if (!is_array($fieldParts)) continue;
-
-				$label = $getKeyBySubKey($fieldParts, 'label');
-				$type  = $getKeyBySubKey($fieldParts, 'type') ?? 'unknown';
-				$name  = $getKeyBySubKey($fieldParts, 'name');
+				$type  = $field['type'] ?? 'unknown';
+				$label = $field['label'] ?? '';
+				$name  = $field['name'] ?? '';
 
 				if (empty($label)) {
 					$missingLabels[] = $prefix . $type;
@@ -1922,29 +1694,23 @@ class FieldGroup
 				if (!empty($name)) {
 					if (in_array($name, $allNames)) {
 						$duplicateName = $name;
-						return true;
+						return true; // stop at first duplicate
 					}
 					$allNames[] = $name;
 				}
 
-				foreach ($fieldParts as $part) {
-					if (isset($part['sub_fields']) && is_array($part['sub_fields'])) {
-						foreach ($part['sub_fields'] as $subGroup) {
-							if ($checkFields($subGroup, $prefix . $type . '_')) {
-								return true;
-							}
-						}
+				// Recursively check sub_fields
+				if (isset($field['sub_fields']) && is_array($field['sub_fields'])) {
+					if ($checkFields($field['sub_fields'], $prefix . $type . '_')) {
+						return true;
 					}
 				}
 			}
 			return false;
 		};
 
-		foreach ($fields as $fieldGroup) {
-			if ($checkFields($fieldGroup)) {
-				// Duplicate name found — exit early
-				return "Duplicate name found in '{$duplicateName}' field";
-			}
+		if ($checkFields($fields)) {
+			return "Duplicate name found in '{$duplicateName}' field";
 		}
 
 		if (!empty($missingLabels)) {
