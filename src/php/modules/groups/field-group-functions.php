@@ -406,11 +406,44 @@ class FieldGroup
 		$type_rule = sanitize_text_field($_POST['type_rule']);
 
 		if ($type_rule === 'advanced') {
-			foreach ($location as $values) {
-				if (is_array($values)) {
-					$locations = $values[0];
-					$posttypes = $values[0]['group_0'][0]['rule_0'][0]['param'];
-					$posttype = $values[0]['group_0'][0]['rule_0'][2]['value'];
+			//error_log(print_r(['before_locations' => $location], true), 3, '/var/www/html/antony.log');
+			$location = array(
+				array(
+					"group_0" => array(
+						array(
+							"field" => "Post Type",
+							"operator" => "is equal to",
+							"value" => "Post"
+						), 
+					// 	array(
+					// 		"field" => "Post Type",
+					// 		"operator" => "is equal to",
+					// 		"value" => "Page"
+					// 	)
+					// )
+				),
+				// array(
+				// 	"group_1" => array(
+				// 		array(
+				// 			"field" => "Post Type",
+				// 			"operator" => "is equal to",
+				// 			"value" => "Template"
+				// 		)
+				// 	)
+				)
+			);
+
+			$locations = [];
+
+			foreach ($location as $groupItem) {
+				foreach ($groupItem as $groupKey => $rules) {
+					foreach ($rules as $index => $rule) {
+						$locations[$groupKey][0]["rule_{$index}"] = [
+							['param' => $rule['field']],
+							['operator' => $rule['operator']],
+							['value' => $rule['value']],
+						];
+					}
 				}
 			}
 		} else {
@@ -487,10 +520,21 @@ class FieldGroup
 			// 		]
 			// 	]
 			// ];
-
+			// $fields = array(
+			// 	array(
+			// 		'ID' => 0,
+			// 		'field_index' => 'textfield-ihas2',
+			// 		'field_name' => 'textfield',
+			// 		'label' => 'first_name',
+			// 		'name' => 'first_name',
+			// 		'type' => 'textfield',
+			// 	)
+			// );
 
 
 			$check_fdlabel = self::$instance->CheckFieldLabelisempty($fields);
+
+
 			if ($check_fdlabel !== 'Not Empty') {
 				echo wp_json_encode([
 					'success' => false,
@@ -538,6 +582,16 @@ class FieldGroup
 		// Handle fields
 		if (!empty(wp_kses_post($_POST['ultimate_smack_fields']))) {
 			$field = json_decode(stripslashes(wp_kses_post($_POST['ultimate_smack_fields'])), true);
+			// $field = array(
+			// 	array(
+			// 		'ID' => 0,
+			// 		'field_index' => 'textfield-ihas2',
+			// 		'field_name' => 'textfield',
+			// 		'label' => 'first_name',
+			// 		'name' => 'first_name',
+			// 		'type' => 'textfield',
+			// 	)
+			// );
 			/************************Condition Logic ***************/
 			// $field = [
 			// 	[
@@ -1626,22 +1680,13 @@ class FieldGroup
 		$allNames = [];
 		$duplicateName = null;
 
-		$getKeyBySubKey = function ($fieldParts, $keyName) {
-			foreach ($fieldParts as $part) {
-				if (is_array($part) && array_key_exists($keyName, $part)) {
-					return $part[$keyName];
-				}
-			}
-			return null;
-		};
+		$checkFields = function ($fieldGroup, $prefix = '') use (&$checkFields, &$missingLabels, &$allNames, &$duplicateName) {
+			foreach ($fieldGroup as $field) {
+				if (!is_array($field)) continue;
 
-		$checkFields = function ($fieldGroup, $prefix = '') use (&$checkFields, &$missingLabels, &$allNames, &$duplicateName, $getKeyBySubKey) {
-			foreach ($fieldGroup as $fieldKey => $fieldParts) {
-				if (!is_array($fieldParts)) continue;
-
-				$label = $getKeyBySubKey($fieldParts, 'label');
-				$type  = $getKeyBySubKey($fieldParts, 'type') ?? 'unknown';
-				$name  = $getKeyBySubKey($fieldParts, 'name');
+				$type  = $field['type'] ?? 'unknown';
+				$label = $field['label'] ?? '';
+				$name  = $field['name'] ?? '';
 
 				if (empty($label)) {
 					$missingLabels[] = $prefix . $type;
@@ -1650,29 +1695,23 @@ class FieldGroup
 				if (!empty($name)) {
 					if (in_array($name, $allNames)) {
 						$duplicateName = $name;
-						return true;
+						return true; // stop at first duplicate
 					}
 					$allNames[] = $name;
 				}
 
-				foreach ($fieldParts as $part) {
-					if (isset($part['sub_fields']) && is_array($part['sub_fields'])) {
-						foreach ($part['sub_fields'] as $subGroup) {
-							if ($checkFields($subGroup, $prefix . $type . '_')) {
-								return true;
-							}
-						}
+				// Recursively check sub_fields
+				if (isset($field['sub_fields']) && is_array($field['sub_fields'])) {
+					if ($checkFields($field['sub_fields'], $prefix . $type . '_')) {
+						return true;
 					}
 				}
 			}
 			return false;
 		};
 
-		foreach ($fields as $fieldGroup) {
-			if ($checkFields($fieldGroup)) {
-				// Duplicate name found — exit early
-				return "Duplicate name found in '{$duplicateName}' field";
-			}
+		if ($checkFields($fields)) {
+			return "Duplicate name found in '{$duplicateName}' field";
 		}
 
 		if (!empty($missingLabels)) {

@@ -52,6 +52,15 @@ namespace Smackcoders\TOOLSENGINE;
 if (!defined('ABSPATH')) {
     exit;
 }
+$folders = [
+    'src/php/languages/'
+];
+
+foreach ($folders as $folder) {
+    foreach (glob(TOOLS_ENGINE_PATH . $folder . '*.php') as $file) {
+        require_once $file;
+    }
+}
 
 class Admin
 {
@@ -568,10 +577,120 @@ class Admin
             wp_enqueue_style($slug . 'ultimate-fields-css', plugins_url('assets/css/ultimate_fields.css', __DIR__));
             wp_enqueue_style($slug . 'rc-timepicker-css', plugins_url('assets/css/rc-timepicker.css', __DIR__));
 
-            // Localize script with asset path
-            wp_localize_script($slug . 'admin-script', 'wpr_object', [
-                'imagePath' => 'assets/images/'
-            ]);
+            // Check user locale (language) and add localized content
+            $user_id = get_current_user_id();
+            $language = get_user_meta($user_id, 'locale', true);
+            error_log(print_r(['language' => $language], true), 3, '/var/www/html/antony.log');
+
+            if ($language == 'en_US') {
+                $contents = LangEN::getInstance()->contents();
+                error_log(print_r(['contents' => $contents], true), 3, '/var/www/html/antony.log');
+                $response = wp_json_encode($contents);
+
+                // Localize the React script with language-specific data
+                wp_localize_script(self::$plugin->getPluginSlug() . 'smack_react_script', 'smack_tools_engine_object', [
+                    'file' => $response,
+                    'imagePath' => plugins_url('/assets/images/', __DIR__)
+                ]);
+            } elseif ($language == 'it_IT') {
+                $contents = LangIT::getInstance()->contents();
+                $response = wp_json_encode($contents);
+                wp_localize_script(self::$plugin->getPluginSlug() . 'smack_react_script', 'smack_tools_engine_object', [
+                    'file' => $response,
+                    'imagePath' => plugins_url('/assets/images/', __DIR__)
+                ]);
+            } elseif ($language == 'fr_FR' || $language == 'fr_BE') {
+                $contents = LangFR::getInstance()->contents();
+                $response = wp_json_encode($contents);
+                wp_localize_script(self::$plugin->getPluginSlug() . 'smack_react_script', 'smack_tools_engine_object', [
+                    'file' => $response,
+                    'imagePath' => plugins_url('/assets/images/', __DIR__)
+                ]);
+            } elseif ($language == 'de_DE' || $language == 'de_AT') {
+                $contents = LangGE::getInstance()->contents();
+                $response = wp_json_encode($contents);
+                wp_localize_script(self::$plugin->getPluginSlug() . 'smack_react_script', 'smack_tools_engine_object', [
+                    'file' => $response,
+                    'imagePath' => plugins_url('/assets/images/', __DIR__)
+                ]);
+            } elseif ($language == 'es_ES') {
+                $contents = LangES::getInstance()->contents();
+                $response = wp_json_encode($contents);
+                wp_localize_script(self::$plugin->getPluginSlug() . 'smack_react_script', 'smack_tools_engine_object', [
+                    'file' => $response,
+                    'imagePath' => plugins_url('/assets/images/', __DIR__)
+                ]);
+            } elseif ($language == 'ja') {
+                $contents = LangJA::getInstance()->contents();
+                $response = wp_json_encode($contents);
+                wp_localize_script(self::$plugin->getPluginSlug() . 'smack_react_script', 'smack_tools_engine_object', [
+                    'file' => $response,
+                    'imagePath' => plugins_url('/assets/images/', __DIR__)
+                ]);
+            } elseif ($language == 'nl_NL') {
+                $contents = LangNL::getInstance()->contents();
+                $response = wp_json_encode($contents);
+                wp_localize_script(self::$plugin->getPluginSlug() . 'smack_react_script', 'smack_tools_engine_object', [
+                    'file' => $response,
+                    'imagePath' => plugins_url('/assets/images/', __DIR__)
+                ]);
+            } elseif ($language == 'en_CA') {
+                $contents = LangAR::getInstance()->contents();
+                $response = wp_json_encode($contents);
+                wp_localize_script(self::$plugin->getPluginSlug() . 'smack_react_script', 'smack_tools_engine_object', [
+                    'file' => $response,
+                    'imagePath' => plugins_url('/assets/images/', __DIR__)
+                ]);
+            } elseif ($language == 'en_GB') {
+                $contents = LangEN_GB::getInstance()->contents();
+                $response = wp_json_encode($contents);
+                wp_localize_script(self::$plugin->getPluginSlug() . 'smack_react_script', 'smack_tools_engine_object', [
+                    'file' => $response,
+                    'imagePath' => plugins_url('/assets/images/', __DIR__)
+                ]);
+            } elseif ($language == 'tr_TR') {
+                $contents = LangTR::getInstance()->contents();
+                $response = wp_json_encode($contents);
+                wp_localize_script(self::$plugin->getPluginSlug() . 'smack_react_script', 'smack_tools_engine_object', [
+                    'file' => $response,
+                    'imagePath' => plugins_url('/assets/images/', __DIR__)
+                ]);
+            } elseif ($language == 'en_ZA') {
+                $contents = LangEN_ZA::getInstance()->contents();
+                $response = wp_json_encode($contents);
+                wp_localize_script(self::$plugin->getPluginSlug() . 'smack_react_script', 'smack_tools_engine_object', [
+                    'file' => $response,
+                    'imagePath' => plugins_url('/assets/images/', __DIR__)
+                ]);
+            } elseif ($language == 'ru_RU') {
+                $contents = LangRU::getInstance()->contents();
+                $response = wp_json_encode($contents);
+                wp_localize_script(self::$plugin->getPluginSlug() . 'smack_react_script', 'smack_tools_engine_object', [
+                    'file' => $response,
+                    'imagePath' => plugins_url('/assets/images/', __DIR__)
+                ]);
+            } elseif ($language == 'pt_BR') {
+                $contents = LangPT::getInstance()->contents();
+                $response = wp_json_encode($contents);
+                wp_localize_script(self::$plugin->getPluginSlug() . 'smack_react_script', 'smack_tools_engine_object', [
+                    'file' => $response,
+                    'imagePath' => plugins_url('/assets/images/', __DIR__)
+                ]);
+            } elseif ($language == 'ar') {
+                $contents = LangAR::getInstance()->contents();
+                $response = wp_json_encode($contents);
+                wp_localize_script(self::$plugin->getPluginSlug() . 'smack_react_script', 'smack_tools_engine_object', [
+                    'file' => $response,
+                    'imagePath' => plugins_url('/assets/images/', __DIR__)
+                ]);
+            } elseif ($language == 'zh_CN') {
+                $contents = LangZH::getInstance()->contents();
+                $response = wp_json_encode($contents);
+                wp_localize_script(self::$plugin->getPluginSlug() . 'smack_react_script', 'smack_tools_engine_object', [
+                    'file' => $response,
+                    'imagePath' => plugins_url('/assets/images/', __DIR__)
+                ]);
+            }
         }
 
         // Localize script with AJAX nonce
