@@ -152,19 +152,19 @@ class PostView
 							'label'		=> $fieldGroup['label_placement'],
 							'edit'		=> self::$instance->getFieldGroupEditLink($fieldGroup['ID'])
 						);
-
 						if ($operator == 'is equal to') {
 							if ($posttypes == 'Post Type') {
 								if ($posttype == 'Post') {
-									//self::$instance->groupinpost($id,$title,$post_type,$context,$priority,$fieldGroup);
+									$context    = 'normal';
+									$priority   = 'high';
 									add_meta_box(
-										$id,                                               // Unique meta box ID
-										$title,                                            // Title displayed on the meta box
-										array(self::$instance, 'renderMetaBox'),           // Callback to render the meta box content
-										'post',                                            // Screen/post type to which the meta box is added
-										$context,                                          // Context: 'normal', 'side', or 'advanced'
-										$priority,                                         // Priority: 'high', 'core', 'default', or 'low'
-										array('field_group' => $fieldGroup)               // Additional arguments passed to the callback
+										$id,
+										$title,
+										array(self::$instance, 'renderMetaBox'),
+										'post',
+										$context,
+										$priority,
+										array('field_group' => $fieldGroup)
 									);
 								}
 								if ($posttype == 'Page') {

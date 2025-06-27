@@ -124,12 +124,12 @@ class Admin
     {
         global $post;
 
-        if (!isset($post) || !is_object($post)) {
-            return;
-        }
-        if ($post->post_type === 'tools-engine' || $post->post_type === 'tools-engine-cpt') {
+        // if (!isset($post) || !is_object($post)) {
+        //     return;
+        // }
+        // if ($post->post_type === 'tools-engine' || $post->post_type === 'tools-engine-cpt') {
             echo '<div id="root"></div>';
-        }
+        //}
     }
 
     private function registerDynamicCPTs()
