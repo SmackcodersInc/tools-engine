@@ -124,12 +124,12 @@ class Admin
     {
         global $post;
 
-        // if (!isset($post) || !is_object($post)) {
-        //     return;
-        // }
-        // if ($post->post_type === 'tools-engine' || $post->post_type === 'tools-engine-cpt') {
+        if (!isset($post) || !is_object($post)) {
+            return;
+        }
+        if ($post->post_type === 'tools-engine' || $post->post_type === 'tools-engine-cpt') {
             echo '<div id="root"></div>';
-        //}
+        }
     }
 
     private function registerDynamicCPTs()
@@ -481,14 +481,14 @@ class Admin
      */
     public function enqueueAdminScripts()
     {
-
         wp_enqueue_editor();
         if (!isset($this->pluginScreenHookSuffix)) return;
 
         $screen = get_current_screen();
-        $dev_mode = true; // ✅ Set to true when in development
 
-        $screen = get_current_screen();
+        // Check if the production build directory exists
+        $build_dir = plugin_dir_path(__DIR__) . 'my-app/build';
+        $dev_mode = true;
 
         // Base acceptable screens
         $acceptable_screens = [
@@ -504,7 +504,6 @@ class Admin
             'edit-post_tag',
             'product'
         ];
-
 
         // Dynamically add screens from field groups
         $groupInst = FieldGroup::getInstance();
@@ -551,152 +550,45 @@ class Admin
 
             if (in_array($screen->id, $acceptable_screens)) {
                 if ($dev_mode) {
-                    error_log(print_r(['devmode' => $screen->id, 'Acceptable Screen' => $acceptable_screens], true));
+                    // Load from React dev server
+                    wp_enqueue_script(
+                        $slug . 'smack_react_script',
+                        'http://localhost:3000/static/js/bundle.js', // React dev server URL
+                        [],
+                        null,
+                        true // Load script in the footer
+                    );
+                } else {
+                    // Load the built JS from production path
+                    $base_url = plugins_url('my-app/build/static/js/', __DIR__);
+                    $css_url  = plugins_url('my-app/build/static/css/', __DIR__);
 
-                    //  Load from React dev server
-                    wp_enqueue_script($slug . 'smack_react_script', 'http://localhost:3000/static/js/bundle.js', [], null, true);
+                    // Enqueue the main React JS file
+                    wp_enqueue_script(
+                        $slug . 'smack_react_main',
+                        $base_url . 'main.e94d1fa0.js', // Path to production React build main JS
+                        ['jquery'],
+                        null,
+                        true
+                    );
+
+                    // Enqueue chunk JS if necessary
+                    wp_enqueue_script(
+                        $slug . 'smack_react_chunk',
+                        $base_url . '453.ed3810f9.chunk.js', // Path to chunk JS
+                        [$slug . 'smack_react_main'], // Ensure chunk.js loads after main.js
+                        null,
+                        true
+                    );
+
+                    // Enqueue the CSS file
+                    wp_enqueue_style(
+                        $slug . 'smack_react_style',
+                        $css_url . 'main.9e8fda74.css', // Path to the CSS
+                        [],
+                        null
+                    );
                 }
-                // else {
-                //     // Load built JS
-                //     wp_enqueue_script(
-                //         'smack-react-prod',
-                //         plugins_url('assets/js/tools-engine.js', __DIR__),
-                //         ['jquery'],
-                //         null,
-                //         true
-                //     );
-                // }
-
-            }
-
-            // // Enqueue scripts
-            // wp_register_script(self::$plugin->getPluginSlug() . 'smack_react_script', plugins_url('assets/js/tools-engine.js', __DIR__), ['jquery']);
-            // wp_enqueue_script(self::$plugin->getPluginSlug() . 'smack_react_script');
-
-            // // Enqueue styles
-            // wp_enqueue_style($slug . 'boostrap-css', plugins_url('assets/css/bootstrap.min.css', __DIR__));
-            // wp_enqueue_style($slug . 'font-awesome-css', plugins_url('assets/css/font-awesome.min.css', __DIR__));
-            // wp_enqueue_style($slug . 'react-datepicker-css', plugins_url('assets/css/react-datepicker.css', __DIR__));
-            // wp_enqueue_style($slug . 'react-datetimepicker-css', plugins_url('assets/css/react-datetime.css', __DIR__));
-            // wp_enqueue_style($slug . 'react-timepicker-css', plugins_url('assets/css/react-timepicker.css', __DIR__));
-            // wp_enqueue_style($slug . 'react-toastify-css', plugins_url('assets/css/ReactToastify.css', __DIR__));
-            // wp_enqueue_style($slug . 'ultimate-fields-css', plugins_url('assets/css/ultimate_fields.css', __DIR__));
-            // wp_enqueue_style($slug . 'rc-timepicker-css', plugins_url('assets/css/rc-timepicker.css', __DIR__));
-
-
-            // Check user locale (language) and add localized content
-            $user_id = get_current_user_id();
-            $language = get_user_meta($user_id, 'locale', true);
-            // error_log(print_r(['language' => $language], true), 3, '/var/www/html/antony.log');
-
-            if ($language == 'en_US') {
-                $contents = LangEN::getInstance()->contents();
-               // error_log(print_r(['contents' => $contents], true), 3, '/var/www/html/antony.log');
-                $response = wp_json_encode($contents);
-
-                // Localize the React script with language-specific data
-                wp_localize_script(self::$plugin->getPluginSlug() . 'smack_react_script', 'smack_tools_engine_object', [
-                    'file' => $response,
-                    'imagePath' => plugins_url('/assets/images/', __DIR__)
-                ]);
-            } elseif ($language == 'it_IT') {
-                $contents = LangIT::getInstance()->contents();
-                $response = wp_json_encode($contents);
-                wp_localize_script(self::$plugin->getPluginSlug() . 'smack_react_script', 'smack_tools_engine_object', [
-                    'file' => $response,
-                    'imagePath' => plugins_url('/assets/images/', __DIR__)
-                ]);
-            } elseif ($language == 'fr_FR' || $language == 'fr_BE') {
-                $contents = LangFR::getInstance()->contents();
-                $response = wp_json_encode($contents);
-                wp_localize_script(self::$plugin->getPluginSlug() . 'smack_react_script', 'smack_tools_engine_object', [
-                    'file' => $response,
-                    'imagePath' => plugins_url('/assets/images/', __DIR__)
-                ]);
-            } elseif ($language == 'de_DE' || $language == 'de_AT') {
-                $contents = LangGE::getInstance()->contents();
-                $response = wp_json_encode($contents);
-                wp_localize_script(self::$plugin->getPluginSlug() . 'smack_react_script', 'smack_tools_engine_object', [
-                    'file' => $response,
-                    'imagePath' => plugins_url('/assets/images/', __DIR__)
-                ]);
-            } elseif ($language == 'es_ES') {
-                $contents = LangES::getInstance()->contents();
-                $response = wp_json_encode($contents);
-                wp_localize_script(self::$plugin->getPluginSlug() . 'smack_react_script', 'smack_tools_engine_object', [
-                    'file' => $response,
-                    'imagePath' => plugins_url('/assets/images/', __DIR__)
-                ]);
-            } elseif ($language == 'ja') {
-                $contents = LangJA::getInstance()->contents();
-                $response = wp_json_encode($contents);
-                wp_localize_script(self::$plugin->getPluginSlug() . 'smack_react_script', 'smack_tools_engine_object', [
-                    'file' => $response,
-                    'imagePath' => plugins_url('/assets/images/', __DIR__)
-                ]);
-            } elseif ($language == 'nl_NL') {
-                $contents = LangNL::getInstance()->contents();
-                $response = wp_json_encode($contents);
-                wp_localize_script(self::$plugin->getPluginSlug() . 'smack_react_script', 'smack_tools_engine_object', [
-                    'file' => $response,
-                    'imagePath' => plugins_url('/assets/images/', __DIR__)
-                ]);
-            } elseif ($language == 'en_CA') {
-                $contents = LangAR::getInstance()->contents();
-                $response = wp_json_encode($contents);
-                wp_localize_script(self::$plugin->getPluginSlug() . 'smack_react_script', 'smack_tools_engine_object', [
-                    'file' => $response,
-                    'imagePath' => plugins_url('/assets/images/', __DIR__)
-                ]);
-            } elseif ($language == 'en_GB') {
-                $contents = LangEN_GB::getInstance()->contents();
-                $response = wp_json_encode($contents);
-                wp_localize_script(self::$plugin->getPluginSlug() . 'smack_react_script', 'smack_tools_engine_object', [
-                    'file' => $response,
-                    'imagePath' => plugins_url('/assets/images/', __DIR__)
-                ]);
-            } elseif ($language == 'tr_TR') {
-                $contents = LangTR::getInstance()->contents();
-                $response = wp_json_encode($contents);
-                wp_localize_script(self::$plugin->getPluginSlug() . 'smack_react_script', 'smack_tools_engine_object', [
-                    'file' => $response,
-                    'imagePath' => plugins_url('/assets/images/', __DIR__)
-                ]);
-            } elseif ($language == 'en_ZA') {
-                $contents = LangEN_ZA::getInstance()->contents();
-                $response = wp_json_encode($contents);
-                wp_localize_script(self::$plugin->getPluginSlug() . 'smack_react_script', 'smack_tools_engine_object', [
-                    'file' => $response,
-                    'imagePath' => plugins_url('/assets/images/', __DIR__)
-                ]);
-            } elseif ($language == 'ru_RU') {
-                $contents = LangRU::getInstance()->contents();
-                $response = wp_json_encode($contents);
-                wp_localize_script(self::$plugin->getPluginSlug() . 'smack_react_script', 'smack_tools_engine_object', [
-                    'file' => $response,
-                    'imagePath' => plugins_url('/assets/images/', __DIR__)
-                ]);
-            } elseif ($language == 'pt_BR') {
-                $contents = LangPT::getInstance()->contents();
-                $response = wp_json_encode($contents);
-                wp_localize_script(self::$plugin->getPluginSlug() . 'smack_react_script', 'smack_tools_engine_object', [
-                    'file' => $response,
-                    'imagePath' => plugins_url('/assets/images/', __DIR__)
-                ]);
-            } elseif ($language == 'ar') {
-                $contents = LangAR::getInstance()->contents();
-                $response = wp_json_encode($contents);
-                wp_localize_script(self::$plugin->getPluginSlug() . 'smack_react_script', 'smack_tools_engine_object', [
-                    'file' => $response,
-                    'imagePath' => plugins_url('/assets/images/', __DIR__)
-                ]);
-            } elseif ($language == 'zh_CN') {
-                $contents = LangZH::getInstance()->contents();
-                $response = wp_json_encode($contents);
-                wp_localize_script(self::$plugin->getPluginSlug() . 'smack_react_script', 'smack_tools_engine_object', [
-                    'file' => $response,
-                    'imagePath' => plugins_url('/assets/images/', __DIR__)
-                ]);
             }
         }
 
