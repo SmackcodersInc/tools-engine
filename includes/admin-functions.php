@@ -566,7 +566,7 @@ class Admin
 
                     // Enqueue the main React JS file
                     wp_enqueue_script(
-                        $slug . 'smack_react_main',
+                        $slug . 'smack_react_script',
                         $base_url . 'main.e94d1fa0.js', // Path to production React build main JS
                         ['jquery'],
                         null,
@@ -575,7 +575,7 @@ class Admin
 
                     // Enqueue chunk JS if necessary
                     wp_enqueue_script(
-                        $slug . 'smack_react_chunk',
+                        $slug . 'smack_react_script',
                         $base_url . '453.ed3810f9.chunk.js', // Path to chunk JS
                         [$slug . 'smack_react_main'], // Ensure chunk.js loads after main.js
                         null,
@@ -584,7 +584,7 @@ class Admin
 
                     // Enqueue the CSS file
                     wp_enqueue_style(
-                        $slug . 'smack_react_style',
+                        $slug . 'smack_react_script',
                         $css_url . 'main.9e8fda74.css', // Path to the CSS
                         [],
                         null
