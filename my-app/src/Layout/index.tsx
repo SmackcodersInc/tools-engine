@@ -1,9 +1,11 @@
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { AppBar, Tabs, Tab, Card } from '@mui/material';
+import {  Card } from '@mui/material';
 import AddFormFields from '../Components/AddFormField';
 import { setTab } from '../Store/Slice/layoutSlice';
-
+import PostType from '../Components/PostType';
+import Taxonomies from '../Components/Taxonomies';
+import ImportExport from '../Components/ImportExport';
 const Layout: React.FC = () => {
   const tabValue = useSelector((state: any) => state.tabs.activeTab);
   const dispatch = useDispatch();
@@ -28,6 +30,9 @@ const Layout: React.FC = () => {
         }}
       >
         <TabPanel value={tabValue} index={0}> <AddFormFields /></TabPanel>
+        {/* <TabPanel value={tabValue} index={0}> <PostType /></TabPanel> */}
+        {/* <TabPanel value={tabValue} index={0}> <Taxonomies /></TabPanel> */}
+        {/* <TabPanel value={tabValue} index={0}> <ImportExport /></TabPanel> */}
 
       </Card>
     </div>

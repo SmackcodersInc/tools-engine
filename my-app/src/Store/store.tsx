@@ -1,15 +1,15 @@
 import { configureStore } from '@reduxjs/toolkit';
 import tabReducer from './Slice/layoutSlice';
-import formReducer from './Slice/formSlice'
+import taxonomieSlice from './Slice/taxonomieSlice'
 import addFormFieldSlice from './Slice/addFormFieldSlice'
-import databucketReducer from './Slice/databucketSlice'
+import postTypeSlice from './Slice/postDataSlice'
 
 const store = configureStore({
   reducer: {
     tabs: tabReducer,
-    form: formReducer,
+    form: taxonomieSlice,
     config: addFormFieldSlice,
-    bucket: databucketReducer
+    bucket: postTypeSlice
   },
 });
 

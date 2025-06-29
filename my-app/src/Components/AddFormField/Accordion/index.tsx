@@ -4,7 +4,7 @@ import { DragDropContext, Droppable, Draggable, DropResult } from "@hello-pangea
 import { useSelector, useDispatch } from "react-redux";
 import { FIELD_TEMPLATES } from "../../../FieldJson";
 import FormField from "../FormField";
-import { setFieldData } from "../../../Store/Slice/addFormFieldSlice";
+import { setFieldData, setFormTitle, setSettingsData } from "../../../Store/Slice/addFormFieldSlice";
 import DeleteIcon from '@mui/icons-material/Delete';
 import ConditionField from "../Condition";
 import Settings from "../Settings";
@@ -51,8 +51,9 @@ const applyTemplateDefaults = (type: string): Partial<Field> => {
 export default function Accordion() {
     const dispatch = useDispatch();
     const reduxFields = useSelector((state: any) => state.config.FieldData || []);
+    const settingsData = useSelector((state: any) => state.config.SettingsData);
+    const title = useSelector((state: any) => state.config.FormTitle || '');
     console.log('reduxFields', 'color: #00e600', reduxFields);
-
     const [fields, setFields] = useState<Field[]>(reduxFields);
     const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
     const fieldOptions: Option[] = [
@@ -179,10 +180,18 @@ export default function Accordion() {
             return [{ label: 'Error loading options', value: '' }];
         }
     }, [ajaxUrl, nonce]);
+
+
     const [ruleGroups, setRuleGroups] = useState<RuleGroup[]>(() => {
+        if (Array.isArray(settingsData) && settingsData.length > 0) {
+            return settingsData; // 🔁 use from slice
+        }
+
+        // 🔁 fallback to default if nothing in Redux
         const initialDefaultField = fieldOptions.length > 0 ? fieldOptions[0].value : '';
         const initialDefaultOperator = operatorOptions.length > 0 ? operatorOptions[0].value : '';
         const initialDefaultValue = '';
+
         return [
             {
                 rules: [{
@@ -265,6 +274,10 @@ export default function Accordion() {
         if (!postId) {
             dispatch(setFieldData([]));
             localStorage.removeItem("FieldData");
+            dispatch(setFormTitle(''));
+            localStorage.removeItem("FormTitle");
+            dispatch(setSettingsData([]));
+            localStorage.removeItem("SettingsData");
         }
     }, [dispatch]);
     const DISPLAY_TO_TYPE_MAP: Record<string, string> = {
@@ -310,7 +323,7 @@ export default function Accordion() {
         const autoKey = Math.random().toString(36).substring(2, 7).toUpperCase();
         const formData = new FormData();
         formData.set("action", "saveFields");
-        formData.set("field_group_name", "Titile");
+        formData.set("field_group_name", title);
         formData.set("ultimate_smack_fields", JSON.stringify(reduxFields));
         const transformedRuleGroups = ruleGroups.map((group, index) => {
             const newGroup: Record<string, any> = {
@@ -350,20 +363,65 @@ export default function Accordion() {
         data.set("post_id", postId);
         data.set("action_type", "edit");
         data.set("securekey", nonce);
-        const followUpResponse = await axios.post(ajaxUrl, data, {
-            headers: { "Content-Type": "multipart/form-data" },
-        });
-        const responseData = followUpResponse.data;
-        if (responseData.success) {
-            dispatch(setFieldData(responseData.fields));
-            window.location.href = redirectUrl;
-        } else {
-            console.warn("Follow-up failed:", responseData);
+
+        try {
+            const followUpResponse = await axios.post(ajaxUrl, data, {
+                headers: { "Content-Type": "multipart/form-data" },
+            });
+
+            const responseData = followUpResponse.data;
+
+            if (responseData.success) {
+                // 1. Set FieldData
+                dispatch(setFieldData(responseData.fields));
+
+                // 2. Convert group_0-style location to rules-style
+                const reverseOperatorMap: Record<string, string> = {
+                    "is equal to": "==",
+                    "is not equal to": "!=",
+                    "is greater than": ">",
+                    "is less than": "<"
+                };
+
+                const reverseFieldMap: Record<string, string> = {
+                    "Post Type": "post_type",
+                    "Post Status": "post_status",
+                    "Post Taxonomy": "post_taxonomy"
+                };
+
+                const convertedLocation = responseData.location
+                    .map((group: any) => {
+                        const groupKey = Object.keys(group).find(k => k.startsWith("group_"));
+                        if (!groupKey) return null; // skip invalid
+
+                        const rules = group[groupKey].map((rule: any) => ({
+                            field: reverseFieldMap[rule.field] || rule.field,
+                            operator: reverseOperatorMap[rule.operator] || rule.operator,
+                            value: rule.value
+                        }));
+
+                        return { rules };
+                    })
+                    .filter(Boolean); // remove nulls
+
+                console.log('convertedLocation', 'color: #731d1d', convertedLocation);
+                // 3. Dispatch to SettingsData
+                dispatch(setSettingsData(convertedLocation));
+
+                // 4. Optional redirect
+                window.location.href = redirectUrl;
+            } else {
+                console.warn("Follow-up failed:", responseData);
+            }
+
+        } catch (error) {
+            console.error("Error in handlePostID:", error);
         }
-    }
+    };
+
     return (
         <>
-        
+
             <Paper variant="outlined" sx={{ borderRadius: '8px' }}>
                 <DragDropContext onDragEnd={onDragEnd}>
                     <Droppable droppableId="fields">
