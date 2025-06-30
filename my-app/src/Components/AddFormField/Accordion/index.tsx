@@ -184,10 +184,8 @@ export default function Accordion() {
 
     const [ruleGroups, setRuleGroups] = useState<RuleGroup[]>(() => {
         if (Array.isArray(settingsData) && settingsData.length > 0) {
-            return settingsData; // 🔁 use from slice
+            return settingsData;
         }
-
-        // 🔁 fallback to default if nothing in Redux
         const initialDefaultField = fieldOptions.length > 0 ? fieldOptions[0].value : '';
         const initialDefaultOperator = operatorOptions.length > 0 ? operatorOptions[0].value : '';
         const initialDefaultValue = '';
@@ -213,6 +211,7 @@ export default function Accordion() {
         setExpandedIndex(expandedIndex === index ? null : index);
     const updateField = (index: number, key: keyof Field, value: any) => {
         const updated = [...fields];
+
         if (key === "type") {
             const newDefaults = applyTemplateDefaults(value);
             const newFieldIndex = `${value}-${Math.random().toString(36).substring(2, 7)}`;
@@ -229,12 +228,37 @@ export default function Accordion() {
                 ...updated[index],
                 [key]: value,
             };
+
+            // Auto-generate `name` from `label` (only when key === "label")
+            if (key === "label") {
+                const base = value
+                    .toLowerCase()
+                    .replace(/[^\w\s]/gi, "") // remove special characters
+                    .trim()
+                    .replace(/\s+/g, "_");   // replace spaces with underscores
+
+                let unique = base || "field";
+                let suffix = 1;
+                const usedNames = fields
+                    .filter((_, i) => i !== index)
+                    .map((f) => f.name);
+
+                while (usedNames.includes(unique)) {
+                    unique = `${base}_${suffix++}`;
+                }
+
+                updated[index].name = unique;
+            }
+
+
             if (!updated[index].field_index && updated[index].type) {
                 updated[index].field_index = `${updated[index].type}-${Math.random().toString(36).substring(2, 7)}`;
             }
         }
+
         syncToRedux(updated);
     };
+
     const addField = () => {
         const type = "";
         const defaultValues = applyTemplateDefaults(type);
@@ -392,7 +416,7 @@ export default function Accordion() {
                 const convertedLocation = responseData.location
                     .map((group: any) => {
                         const groupKey = Object.keys(group).find(k => k.startsWith("group_"));
-                        if (!groupKey) return null; // skip invalid
+                        if (!groupKey) return null;
 
                         const rules = group[groupKey].map((rule: any) => ({
                             field: reverseFieldMap[rule.field] || rule.field,
@@ -402,13 +426,12 @@ export default function Accordion() {
 
                         return { rules };
                     })
-                    .filter(Boolean); // remove nulls
+                    .filter(Boolean);
 
                 console.log('convertedLocation', 'color: #731d1d', convertedLocation);
-                // 3. Dispatch to SettingsData
+
                 dispatch(setSettingsData(convertedLocation));
 
-                // 4. Optional redirect
                 window.location.href = redirectUrl;
             } else {
                 console.warn("Follow-up failed:", responseData);
@@ -522,9 +545,11 @@ export default function Accordion() {
                                                                                 value={field[key] || ""}
                                                                                 onChange={(e) => updateField(idx, key as keyof Field, e.target.value)}
                                                                                 sx={{ borderRadius: '8px' }}
+                                                                                {...(key === "name" && { InputProps: { readOnly: true } })}
                                                                             />
                                                                         </Box>
                                                                     ))}
+
                                                                     <Box display="flex" alignItems="flex-start" mb={3}>
                                                                         <Typography sx={{ width: 160, fontWeight: "bold", mt: 1 }}>
                                                                             Instructions
