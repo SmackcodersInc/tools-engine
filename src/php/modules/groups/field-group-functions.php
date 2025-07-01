@@ -247,6 +247,12 @@ class FieldGroup
 		$rewrite    = isset($_POST['rewrite']) ? json_decode(wp_unslash($_POST['rewrite']), true) : [];
 		$supports   = isset($_POST['supports']) ? json_decode(wp_unslash($_POST['supports']), true) : [];
 		$taxonomies = isset($_POST['taxonomies']) ? json_decode(wp_unslash($_POST['taxonomies']), true) : [];
+		$capability_type = isset($_POST['capability_type']) ? json_decode(wp_unslash($_POST['capability_type']), true) : ['post', 'posts'];
+		if (!is_array($capability_type) || count($capability_type) !== 2) {
+			$capability_type = ['post', 'posts'];
+		} else {
+			$capability_type = array_map('sanitize_text_field', $capability_type);
+		}
 
 		// Boolean fields
 		$public               = isset($_POST['public']) ? filter_var(wp_unslash($_POST['public']), FILTER_VALIDATE_BOOLEAN) : false;
@@ -262,6 +268,7 @@ class FieldGroup
 		$delete_with_user     = isset($_POST['delete_with_user']) ? filter_var(wp_unslash($_POST['delete_with_user']), FILTER_VALIDATE_BOOLEAN) : false;
 		$show_in_rest         = isset($_POST['show_in_rest']) ? filter_var(wp_unslash($_POST['show_in_rest']), FILTER_VALIDATE_BOOLEAN) : false;
 		$rename_capabilities  = isset($_POST['rename_capabilities']) ? filter_var(wp_unslash($_POST['rename_capabilities']), FILTER_VALIDATE_BOOLEAN) : false;
+		$map_meta_cap         = isset($rename_capabilities) ? filter_var(wp_unslash($rename_capabilities), FILTER_VALIDATE_BOOLEAN) : false;
 		$active               = isset($_POST['active']) ? filter_var(wp_unslash($_POST['active']), FILTER_VALIDATE_BOOLEAN) : false;
 		$advanced_configuration = isset($_POST['advanced_configuration']) ? filter_var(wp_unslash($_POST['advanced_configuration']), FILTER_VALIDATE_BOOLEAN) : false;
 
@@ -301,18 +308,12 @@ class FieldGroup
 			'can_export'              => $can_export,
 			'delete_with_user'        => $delete_with_user,
 			'show_in_rest'            => $show_in_rest,
-			'rest_base'               => $rest_base,
-			'rest_namespace'          => $rest_namespace,
-			'rest_controller_class'   => $rest_controller_class,
 			'rewrite'                 => $rewrite,
-			'enter_title_here'        => $enter_title_here,
-			'admin_menu_parent'       => $admin_menu_parent,
-			'register_meta_box_cb'    => $register_meta_box_cb,
 			'rename_capabilities'     => $rename_capabilities,
+			'capability_type'       => $capability_type,
+			'map_meta_cap'          => $map_meta_cap,
 			'active'                  => $active,
 			'advanced_configuration'  => $advanced_configuration,
-			'import_source'           => $import_source,
-			'import_date'             => $import_date,
 		];
 		$post_data = [
 			'post_title'   => $post_type,

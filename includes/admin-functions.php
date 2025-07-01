@@ -140,45 +140,34 @@ class Admin
             'posts_per_page' => -1,
         ]);
 
-        $allowed_args = [
-            'labels',
-            'description',
-            'public',
-            'hierarchical',
-            'exclude_from_search',
-            'publicly_queryable',
-            'show_ui',
-            'show_in_menu',
-            'menu_position',
-            'menu_icon',
-            'capability_type',
-            'supports',
-            'taxonomies',
-            'has_archive',
-            'rewrite',
-            'query_var',
-            'can_export',
-            'delete_with_user',
-            'show_in_rest',
-            'rest_base',
-            'rest_namespace',
-            'rest_controller_class',
-            'register_meta_box_cb',
-        ];
-
         foreach ($cpt_posts as $post) {
-            $post_type = $post->post_title;
-            $raw_args = maybe_unserialize($post->post_content);
+            $post_type = sanitize_key($post->post_title);
+            $raw_args  = maybe_unserialize($post->post_content);
 
-            // Filter out only the allowed args
-            $args = array_intersect_key($raw_args, array_flip($allowed_args));
-            if (!post_type_exists($post_type)) {
+            // Validate deserialized content
+            if (!is_array($raw_args)) {
+                continue;
+            }
+            // Ensure required fields exist
+            if (empty($raw_args['labels']) || !isset($raw_args['public'])) {
+                continue;
+            }
+
+            // Only register if not already registered and active
+            if (!post_type_exists($post_type) && !empty($raw_args['active'])) {
+                // Remove fields not supported by register_post_type
+                $args = $raw_args;
+                unset(
+                    $args['post_type'],
+                    $args['key'],
+                    $args['active'],
+                    $args['advanced_configuration']
+                );
+                error_log(print_r(['cpt created args' => $args], true), 3, '/var/www/html/antony.log');
                 register_post_type($post_type, $args);
             }
         }
     }
-
-
 
     /**
      * Register both custom post types.
@@ -189,6 +178,7 @@ class Admin
         $this->registerFieldPostType();
         $this->registerCustomPostTypePostType(); // ✅ add this
         $this->registerDynamicCPTs();
+        //$this->registerDynamicTaxonomy();
     }
     private function registerCustomPostTypePostType()
     {
@@ -488,8 +478,8 @@ class Admin
 
         // Check if the production build directory exists
         $build_dir = plugin_dir_path(__DIR__) . 'my-app/build';
-       // $dev_mode = true;
         $dev_mode = true;
+        //$dev_mode = false;
 
         // Base acceptable screens
         $acceptable_screens = [
@@ -590,6 +580,10 @@ class Admin
                         null
                     );
                 }
+                $user_id = get_current_user_id();
+                $language = get_user_meta($user_id, 'locale', true);
+                //error_log(print_r(['language' => $language], true), 3, '/var/www/html/antony.log');
+                $this->localize_language_contents($language);
             }
         }
 
@@ -599,6 +593,46 @@ class Admin
             'nonce' => wp_create_nonce('smack-tools-engine-key'),
         ]);
     }
+
+    private function localize_language_contents($language)
+    {
+        $lang_class_map = [
+            'en_US' => LangEN::class,
+            'it_IT' => LangIT::class,
+            'fr_FR' => LangFR::class,
+            'fr_BE' => LangFR::class,
+            'de_DE' => LangGE::class,
+            'de_AT' => LangGE::class,
+            'es_ES' => LangES::class,
+            'ja'    => LangJA::class,
+            'nl_NL' => LangNL::class,
+            'en_CA' => LangAR::class,
+            'en_GB' => LangEN_GB::class,
+            'tr_TR' => LangTR::class,
+            'en_ZA' => LangEN_ZA::class,
+            'ru_RU' => LangRU::class,
+            'pt_BR' => LangPT::class,
+            'ar'    => LangAR::class,
+            'zh_CN' => LangZH::class,
+        ];
+
+        // Default to English if not found
+        $lang_class = $lang_class_map[$language] ?? LangEN::class;
+
+        $contents = $lang_class::getInstance()->contents();
+        // error_log(print_r(['contents' => $contents], true), 3, '/var/www/html/antony.log');
+        $response = wp_json_encode($contents);
+
+        wp_localize_script(
+            self::$plugin->getPluginSlug() . 'smack_react_script',
+            'smack_tools_engine_object',
+            [
+                'file' => $response,
+                'imagePath' => plugins_url('/assets/images/', __DIR__),
+            ]
+        );
+    }
+
 
     function enqueue_conditional_fields_js()
     {

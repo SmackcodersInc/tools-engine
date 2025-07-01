@@ -85,7 +85,7 @@ function load_wp_media_files()
 function ToolsEngineBlock()
 {
     $block_url = plugins_url('app/blocks/', TOOLS_ENGINE_PATH . 'tools-engine.php');
-    wp_enqueue_script('tools-engine-block', $block_url . 'tools-engine-block.js', ['wp-blocks', 'wp-components', 'wp-element', 'wp-i18n', 'wp-editor'], true);
+    ///wp_enqueue_script('tools-engine-block', $block_url . 'tools-engine-block.js', ['wp-blocks', 'wp-components', 'wp-element', 'wp-i18n', 'wp-editor'], true);
 }
 
 function SelectBoxValues()
