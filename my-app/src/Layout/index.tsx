@@ -29,8 +29,8 @@ const Layout: React.FC = () => {
           height: "100%"
         }}
       >
-        <TabPanel value={tabValue} index={0}> <AddFormFields /></TabPanel>
-        {/* <TabPanel value={tabValue} index={0}> <PostType /></TabPanel> */}
+        {/* <TabPanel value={tabValue} index={0}> <AddFormFields /></TabPanel> */}
+        <TabPanel value={tabValue} index={0}> <PostType /></TabPanel>
         {/* <TabPanel value={tabValue} index={0}> <Taxonomies /></TabPanel> */}
         {/* <TabPanel value={tabValue} index={0}> <ImportExport /></TabPanel> */}
 

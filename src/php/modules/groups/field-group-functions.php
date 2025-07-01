@@ -233,9 +233,96 @@ class FieldGroup
 		add_action('wp_ajax_saveCPT', array(self::$instance, 'save_custom_post_type_payload'));
 		add_action('wp_ajax_nopriv_saveCPT', array(self::$instance, 'save_custom_post_type_payload'));
 
+		add_action('wp_ajax_saveTaxonomy', array(self::$instance, 'save_custom_taxonomy_payload'));
+		add_action('wp_ajax_nopriv_saveTaxonomy', array(self::$instance, 'save_custom_taxonomy_payload'));
+
 		add_action('wp_ajax_sendCPTIdAction', array(self::$instance, 'editCPTAction'));
 		add_action('wp_ajax_nopriv_sendCPTIdAction', array(self::$instance, 'editCPTAction'));
+
+		add_action('wp_ajax_sendTAXIdAction', array(self::$instance, 'editTAXAction'));
+		add_action('wp_ajax_nopriv_sendTAXIdAction', array(self::$instance, 'editTAXAction'));
 	}
+	public static function save_custom_taxonomy_payload()
+	{
+		$post_id         = isset($_POST['post_ID']) ? intval($_POST['post_ID']) : 0;
+		$taxonomy_key    = isset($_POST['taxonomy_key']) ? sanitize_text_field(wp_unslash($_POST['taxonomy_key'])) : '';
+		$singular_label  = isset($_POST['singular_label']) ? sanitize_text_field(wp_unslash($_POST['singular_label'])) : '';
+		$plural_label    = isset($_POST['plural_label']) ? sanitize_text_field(wp_unslash($_POST['plural_label'])) : '';
+		$description     = isset($_POST['description']) ? sanitize_textarea_field(wp_unslash($_POST['description'])) : '';
+
+		// Decode structured fields
+		$post_types   = isset($_POST['post_types']) ? json_decode(wp_unslash($_POST['post_types']), true) : [];
+		$labels       = isset($_POST['labels']) ? json_decode(wp_unslash($_POST['labels']), true) : [];
+		$rewrite      = isset($_POST['rewrite']) ? json_decode(wp_unslash($_POST['rewrite']), true) : [];
+		$capabilities = isset($_POST['capabilities']) ? json_decode(wp_unslash($_POST['capabilities']), true) : [];
+		$default_term = isset($_POST['default_term']) ? json_decode(wp_unslash($_POST['default_term']), true) : [];
+
+		// Boolean fields
+		$public               = isset($_POST['public']) ? filter_var(wp_unslash($_POST['public']), FILTER_VALIDATE_BOOLEAN) : false;
+		$hierarchical         = isset($_POST['hierarchical']) ? filter_var(wp_unslash($_POST['hierarchical']), FILTER_VALIDATE_BOOLEAN) : false;
+		$show_ui              = isset($_POST['show_ui']) ? filter_var(wp_unslash($_POST['show_ui']), FILTER_VALIDATE_BOOLEAN) : false;
+		$show_in_admin_menu   = isset($_POST['show_in_admin_menu']) ? filter_var(wp_unslash($_POST['show_in_admin_menu']), FILTER_VALIDATE_BOOLEAN) : false;
+		$meta_box_cb          = isset($_POST['meta_box_cb']) ? filter_var(wp_unslash($_POST['meta_box_cb']), FILTER_VALIDATE_BOOLEAN) : false;
+		$show_in_nav_menus    = isset($_POST['show_in_nav_menus']) ? filter_var(wp_unslash($_POST['show_in_nav_menus']), FILTER_VALIDATE_BOOLEAN) : false;
+		$show_tagcloud        = isset($_POST['show_tagcloud']) ? filter_var(wp_unslash($_POST['show_tagcloud']), FILTER_VALIDATE_BOOLEAN) : false;
+		$show_in_quick_edit   = isset($_POST['show_in_quick_edit']) ? filter_var(wp_unslash($_POST['show_in_quick_edit']), FILTER_VALIDATE_BOOLEAN) : false;
+		$show_admin_column    = isset($_POST['show_admin_column']) ? filter_var(wp_unslash($_POST['show_admin_column']), FILTER_VALIDATE_BOOLEAN) : false;
+		$sort                 = isset($_POST['sort']) ? filter_var(wp_unslash($_POST['sort']), FILTER_VALIDATE_BOOLEAN) : false;
+		$publicly_queryable   = isset($_POST['publicly_queryable']) ? filter_var(wp_unslash($_POST['publicly_queryable']), FILTER_VALIDATE_BOOLEAN) : false;
+		$query_var            = isset($_POST['query_var']) ? filter_var(wp_unslash($_POST['query_var']), FILTER_VALIDATE_BOOLEAN) : false;
+		$active               = isset($_POST['active']) ? filter_var(wp_unslash($_POST['active']), FILTER_VALIDATE_BOOLEAN) : false;
+		$advanced_configuration = isset($_POST['advanced_configuration']) ? filter_var(wp_unslash($_POST['advanced_configuration']), FILTER_VALIDATE_BOOLEAN) : false;
+
+		$payload = [
+			'taxonomy_key'         => $taxonomy_key,
+			'singular_label'       => $singular_label,
+			'plural_label'         => $plural_label,
+			'description'          => $description,
+			'post_types'           => $post_types,
+			'labels'               => $labels,
+			'rewrite'              => $rewrite,
+			'capabilities'         => $capabilities,
+			'default_term'         => $default_term,
+			'public'               => $public,
+			'hierarchical'         => $hierarchical,
+			'show_ui'              => $show_ui,
+			'show_in_admin_menu'   => $show_in_admin_menu,
+			'meta_box_cb'          => $meta_box_cb,
+			'show_in_nav_menus'    => $show_in_nav_menus,
+			'show_tagcloud'        => $show_tagcloud,
+			'show_in_quick_edit'   => $show_in_quick_edit,
+			'show_admin_column'    => $show_admin_column,
+			'sort'                 => $sort,
+			'publicly_queryable'   => $publicly_queryable,
+			'query_var'            => $query_var,
+			'active'               => $active,
+			'advanced_configuration'  => $advanced_configuration,
+		];
+
+		$post_data = [
+			'post_title'   => $taxonomy_key,
+			'post_type'    => 'tools-engine-tax',
+			'post_status'  => 'publish',
+			'post_content' => serialize($payload),
+		];
+		if ($post_id) {
+			$post_data['ID'] = $post_id;
+			$result = wp_update_post($post_data, true);
+		} else {
+			$result = wp_insert_post($post_data, true);
+			$post_id = $result;
+		}
+
+		if (is_wp_error($result)) {
+			wp_send_json_error([
+				'message' => 'Failed to save taxonomy.',
+				'error'   => $result->get_error_message(),
+			]);
+		} else {
+			wp_send_json_success(['post_id' => $post_id]);
+		}
+	}
+
 	public static function save_custom_post_type_payload()
 	{
 		$post_id     = isset($_POST['post_ID']) ? intval($_POST['post_ID']) : 0;
@@ -1198,6 +1285,35 @@ class FieldGroup
 	}
 
 	public static function editCPTAction()
+	{
+		// check_ajax_referer('smack-tools-engine-key', 'securekey');
+
+		$id     = intval($_POST['post_id']);
+		$action = sanitize_text_field($_POST['action_type']);
+
+		global $wpdb;
+		$result = ['success' => false];
+
+		if ($action === 'edit' && $id > 0) {
+			$post_content = $wpdb->get_var($wpdb->prepare(
+				"SELECT post_content FROM {$wpdb->prefix}posts WHERE ID = %d",
+				$id
+			));
+
+			if ($post_content !== null) {
+				$result['success'] = true;
+				$result['data']    = maybe_unserialize($post_content);
+			} else {
+				$result['message'] = 'Post content not found.';
+			}
+		} else {
+			$result['message'] = 'Invalid post ID.';
+		}
+
+		wp_send_json($result); // Sends JSON and dies automatically
+	}
+
+	public static function editTAXAction()
 	{
 		// check_ajax_referer('smack-tools-engine-key', 'securekey');
 

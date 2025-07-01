@@ -119,6 +119,7 @@ class Admin
     {
         remove_post_type_support('tools-engine', 'title');
         remove_post_type_support('tools-engine-cpt', 'title');
+        remove_post_type_support('tools-engine-tax', 'title');
     }
     public function render_tools_engine_react_root()
     {
@@ -163,8 +164,78 @@ class Admin
                     $args['active'],
                     $args['advanced_configuration']
                 );
-                error_log(print_r(['cpt created args' => $args], true), 3, '/var/www/html/antony.log');
                 register_post_type($post_type, $args);
+            }
+        }
+    }
+
+    private function registerDynamicTaxonomy()
+    {
+        $cpt_posts = get_posts([
+            'post_type'      => 'tools-engine-tax',
+            'post_status'    => 'publish',
+            'posts_per_page' => -1,
+        ]);
+
+        foreach ($cpt_posts as $post) {
+            $taxonomy_key = sanitize_key($post->post_title);
+            $raw_args     = maybe_unserialize($post->post_content);
+
+            // Validate structure
+            if (!is_array($raw_args) || empty($raw_args['labels']) || !isset($raw_args['public'])) {
+                continue;
+            }
+
+            // Only register if not already registered and marked active
+            if (!taxonomy_exists($taxonomy_key) && !empty($raw_args['active'])) {
+                // Extract post types separately
+                $post_types = isset($raw_args['post_types']) ? $raw_args['post_types'] : ['post'];
+
+                // Prepare taxonomy args
+                $args = $raw_args;
+
+                // Cleanup
+                unset(
+                    $args['taxonomy_key'],
+                    $args['active'],
+                    $args['advanced_configuration'],
+                    $args['post_types']
+                );
+
+                // Handle custom query_var properly
+                if (isset($args['query_var'])) {
+                    if ($args['query_var'] === true || $args['query_var'] === 1) {
+                        $args['query_var'] = $taxonomy_key;
+                    } elseif (is_string($args['query_var'])) {
+                        $args['query_var'] = sanitize_title($args['query_var']);
+                    } else {
+                        unset($args['query_var']); // Remove if invalid
+                    }
+                }
+
+                // Fix meta_box_cb if true or 1
+                if (isset($args['meta_box_cb']) && $args['meta_box_cb']) {
+                    $args['meta_box_cb'] = !empty($args['hierarchical']) ? 'post_categories_meta_box' : 'post_tags_meta_box';
+                }
+
+                // Fix show_admin_column if empty string
+                if (isset($args['show_admin_column']) && $args['show_admin_column'] === '') {
+                    $args['show_admin_column'] = false;
+                }
+
+                // Register taxonomy
+                register_taxonomy($taxonomy_key, $post_types, $args);
+
+                // Add default term if provided
+                if (!empty($raw_args['default_term']) && is_array($raw_args['default_term'])) {
+                    $term = $raw_args['default_term'];
+                    if (!term_exists($term['slug'], $taxonomy_key)) {
+                        wp_insert_term($term['name'], $taxonomy_key, [
+                            'slug'        => $term['slug'],
+                            'description' => $term['description'] ?? '',
+                        ]);
+                    }
+                }
             }
         }
     }
@@ -178,8 +249,33 @@ class Admin
         $this->registerFieldPostType();
         $this->registerCustomPostTypePostType(); // ✅ add this
         $this->registerDynamicCPTs();
+        $this->registerCustomTaxonomyPostType();
         //$this->registerDynamicTaxonomy();
     }
+    private function registerCustomTaxonomyPostType()
+    {
+        register_post_type('tools-engine-tax', [
+            'labels' => [
+                'name' => 'Taxonomies',
+                'singular_name' => 'Taxonomy',
+                'add_new_item' => 'Add New Taxonomy',
+                'edit_item' => 'Edit Taxonomy',
+                'view_item' => 'View Taxonomy',
+                'search_items' => 'Search Taxonomies',
+                'not_found' => 'No Taxonomies found',
+                'not_found_in_trash' => 'No Taxonomies found in Trash',
+            ],
+            'public' => false,
+            'show_ui' => true,
+            'show_in_menu' => 'edit.php?post_type=tools-engine',
+            'supports' => ['title'],
+            'capability_type' => 'post',
+            'hierarchical' => false,
+            'rewrite' => false,
+            'query_var' => false,
+        ]);
+    }
+
     private function registerCustomPostTypePostType()
     {
         register_post_type('tools-engine-cpt', [
@@ -318,17 +414,22 @@ class Admin
             plugins_url('assets/images/tools-engine-logo.png', __DIR__)
         );
 
+        // Existing submenus
         add_submenu_page('edit.php?post_type=tools-engine', 'Field Groups', 'Field Groups', 'administrator', 'edit.php?post_type=tools-engine');
         add_submenu_page('edit.php?post_type=tools-engine', 'Add New', 'Add New', 'administrator', 'post-new.php?post_type=tools-engine');
+        add_submenu_page('edit.php?post_type=tools-engine', 'Add New CPT', 'Add New CPT', 'manage_options', 'post-new.php?post_type=tools-engine-cpt');
+
+        // ✅ New submenu for Taxonomies
         add_submenu_page(
             'edit.php?post_type=tools-engine',
-            'Add New CPT',
-            'Add New CPT',
+            'Taxonomies',
+            'Taxonomies',
             'manage_options',
-            'post-new.php?post_type=tools-engine-cpt'
+            'edit.php?post_type=tools-engine-tax'
         );
         add_submenu_page('edit.php?post_type=tools-engine', 'Tools', 'Tools', 'administrator', 'tools', [$this, 'importExport']);
     }
+
 
     /**
      * Callback for import/export screen.
@@ -429,6 +530,7 @@ class Admin
         // remove_meta_box('metabox_id', 'post_type', 'default_position');
         add_action('add_meta_boxes', function () {
             remove_meta_box('submitdiv', 'tools-engine-cpt', 'side');
+            remove_meta_box('submitdiv', 'tools-engine-tax', 'side');
             remove_meta_box('submitdiv', 'tools-engine', 'side');
         });
     }
