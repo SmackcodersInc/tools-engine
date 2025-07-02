@@ -4,12 +4,19 @@ interface ConfigState {
   FieldData: any;
   FormTitle: any;
   SettingsData: any;
+  TaxonmiesOption: any
+  PostTypeOption: any
+  TaxonmyOption: any
 }
 
 const initialState: ConfigState = {
   FieldData: JSON.parse(localStorage.getItem('FieldData') || '[]'),
   FormTitle: JSON.parse(localStorage.getItem('FormTitle') || '""'),
   SettingsData: JSON.parse(localStorage.getItem('SettingsData') || '[]'),
+  TaxonmiesOption: [],
+  PostTypeOption: [],
+  TaxonmyOption: []
+
 };
 
 const addFormFieldSlice = createSlice({
@@ -29,8 +36,17 @@ const addFormFieldSlice = createSlice({
       state.FieldData = action.payload;
       localStorage.setItem('SettingsData', JSON.stringify(action.payload)); // 👈 persist
     },
+    setTaxonmiesOption: (state, action: PayloadAction<any>) => {
+      state.TaxonmiesOption = action.payload; // ✅ No persistence
+    },
+    setPostTypeOption: (state, action: PayloadAction<any>) => {
+      state.PostTypeOption = action.payload; // ✅ No persistence
+    },
+    setTaxonmyOption: (state, action: PayloadAction<any>) => {
+      state.TaxonmyOption = action.payload; // ✅ No persistence
+    }
   },
 });
 
-export const { setFieldData, setFormTitle, setSettingsData } = addFormFieldSlice.actions;
+export const { setFieldData, setFormTitle, setSettingsData, setTaxonmiesOption, setPostTypeOption, setTaxonmyOption } = addFormFieldSlice.actions;
 export default addFormFieldSlice.reducer;

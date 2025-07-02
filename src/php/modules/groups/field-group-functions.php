@@ -495,31 +495,31 @@ class FieldGroup
 
 		if ($type_rule === 'advanced') {
 			$locations = [];
-			$location = array(
-				array(
-					"group_0" => array(
-						array(
-							"field" => "Post Type",
-							"operator" => "is equal to",
-							"value" => "Post"
-						),
-						// 	array(
-						// 		"field" => "Post Type",
-						// 		"operator" => "is equal to",
-						// 		"value" => "Page"
-						// 	)
-						// )
-					),
-					// array(
-					// 	"group_1" => array(
-					// 		array(
-					// 			"field" => "Post Type",
-					// 			"operator" => "is equal to",
-					// 			"value" => "Template"
-					// 		)
-					// 	)
-				)
-			);
+			// $location = array(
+			// 	array(
+			// 		"group_0" => array(
+			// 			array(
+			// 				"field" => "Post Type",
+			// 				"operator" => "is equal to",
+			// 				"value" => "Post"
+			// 			),
+			// 			// 	array(
+			// 			// 		"field" => "Post Type",
+			// 			// 		"operator" => "is equal to",
+			// 			// 		"value" => "Page"
+			// 			// 	)
+			// 			// )
+			// 		),
+			// 		// array(
+			// 		// 	"group_1" => array(
+			// 		// 		array(
+			// 		// 			"field" => "Post Type",
+			// 		// 			"operator" => "is equal to",
+			// 		// 			"value" => "Template"
+			// 		// 		)
+			// 		// 	)
+			// 	)
+			// );
 			foreach ($location as $groupItem) {
 				foreach ($groupItem as $groupKey => $rules) {
 					foreach ($rules as $index => $rule) {
@@ -605,16 +605,16 @@ class FieldGroup
 			// 		]
 			// 	]
 			// ];
-			$fields = array(
-				array(
-					'ID' => 0,
-					'field_index' => 'textfield-ihas2',
-					'field_name' => 'textfield',
-					'label' => 'first_name',
-					'name' => 'first_name',
-					'type' => 'textfield',
-				)
-			);
+			// $fields = array(
+			// 	array(
+			// 		'ID' => 0,
+			// 		'field_index' => 'textfield-ihas2',
+			// 		'field_name' => 'textfield',
+			// 		'label' => 'first_name',
+			// 		'name' => 'first_name',
+			// 		'type' => 'textfield',
+			// 	)
+			// );
 
 
 			$check_fdlabel = self::$instance->CheckFieldLabelisempty($fields);
@@ -667,16 +667,16 @@ class FieldGroup
 		// Handle fields
 		if (!empty(wp_kses_post($_POST['ultimate_smack_fields']))) {
 			$field = json_decode(stripslashes(wp_kses_post($_POST['ultimate_smack_fields'])), true);
-			$field = array(
-				array(
-					'ID' => 0,
-					'field_index' => 'textfield-ihas2',
-					'field_name' => 'textfield',
-					'label' => 'first_name',
-					'name' => 'first_name',
-					'type' => 'textfield',
-				)
-			);
+			// $field = array(
+			// 	array(
+			// 		'ID' => 0,
+			// 		'field_index' => 'textfield-ihas2',
+			// 		'field_name' => 'textfield',
+			// 		'label' => 'first_name',
+			// 		'name' => 'first_name',
+			// 		'type' => 'textfield',
+			// 	)
+			// );
 			/************************Condition Logic ***************/
 			// $field = [
 			// 	[

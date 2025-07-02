@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect } from "react";
 import {
     Box,
     Typography,
@@ -16,7 +16,11 @@ import {
 } from "@mui/material";
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import { Tooltip } from "@mui/material";
-
+import { ajaxUrl, nonce } from "../../../Constant";
+import axios from "axios";
+import { setPostTypeOption, setTaxonmiesOption, setTaxonmyOption } from "../../../Store/Slice/addFormFieldSlice";
+import { useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
 
 interface Field {
     type: string;
@@ -34,6 +38,55 @@ interface Props {
     // taxonomy:any
 }
 
+const fetchTaxonomies = async (dispatch: any) => {
+    const formData = new FormData();
+    formData.set("action", "getPostTaxonomies");
+    formData.set("securekey", nonce);
+
+    try {
+        const { data } = await axios.post(ajaxUrl, formData, {
+            headers: { "Content-Type": "multipart/form-data" },
+        });
+
+        // ✅ Safely extract options array from the response
+        const options = Array.isArray(data) && data[0]?.options ? data[0].options : [];
+        dispatch(setTaxonmyOption(options));
+    } catch (error) {
+        console.error("Failed to fetch taxonomies:", error);
+    }
+};
+
+const fetchPostTypeRule = async (dispatch: any) => {
+    const formData = new FormData();
+    formData.set("action", "getPostTypeRule");
+    formData.set("securekey", nonce);
+
+    try {
+        const { data } = await axios.post(ajaxUrl, formData, {
+            headers: { "Content-Type": "multipart/form-data" },
+        });
+
+        dispatch(setPostTypeOption(data || []));
+    } catch (error) {
+        console.error("Failed to fetch taxonomies:", error);
+    }
+};
+const fetchPostTaxonomy = async (dispatch: any) => {
+    const formData = new FormData();
+    formData.set("action", "getPostTaxonomy");
+    formData.set("securekey", nonce);
+
+    try {
+        const { data } = await axios.post(ajaxUrl, formData, {
+            headers: { "Content-Type": "multipart/form-data" },
+        });
+
+        console.log("✅ Post Taxonomy Response", data); // 👈 add this
+        dispatch(setTaxonmiesOption(data || []));
+    } catch (error) {
+        console.error("❌ Failed to fetch taxonomies:", error);
+    }
+};
 
 const normalizeOptions = (options: any[]): { label: string; value: any }[] =>
     options.map((opt) =>
@@ -60,46 +113,76 @@ const renderDropdown = (key: string, cfg: any, value: any, update: any) => (
     </Box>
 );
 
+// const renderMultiSelect = (
+//     key: string,
+//     cfg: any,
+//     value: string[], // value should be an array of strings
+//     update: (val: string[]) => void
+// ) => {
+//     // Ensure options are in a consistent format for Autocomplete
+//     const options = (cfg.options || []).map((opt: any) =>
+//         typeof opt === 'string' ? opt : opt.value
+//     );
+
+//     return (
+//         <Box key={key} display="flex" alignItems="center" mb={3}>
+//             <Typography sx={{ width: 160, fontWeight: 'bold' }}>{cfg.label || key}</Typography>
+//             <Autocomplete
+//                 multiple
+//                 options={options}
+//                 value={value || []} // Ensure value is an array
+//                 onChange={(_, newValue) => update(newValue)}
+//                 renderTags={(selected, getTagProps) =>
+//                     selected.map((option: string, index: number) => (
+//                         <Chip
+//                             label={option}
+//                             {...getTagProps({ index })} // This already provides the 'key' prop
+//                         />
+//                     ))
+//                 }
+//                 renderInput={(params) => (
+//                     <TextField
+//                         {...params}
+//                         size="small"
+//                         placeholder={cfg.placeholder || 'Select options'}
+//                         fullWidth
+//                     />
+//                 )}
+//                 fullWidth
+//             />
+//         </Box>
+//     );
+// };
+
 const renderMultiSelect = (
     key: string,
     cfg: any,
-    value: string[], // value should be an array of strings
+    value: string[],
     update: (val: string[]) => void
 ) => {
-    // Ensure options are in a consistent format for Autocomplete
-    const options = (cfg.options || []).map((opt: any) =>
-        typeof opt === 'string' ? opt : opt.value
-    );
+    const options = normalizeOptions(cfg.options || []);
 
     return (
         <Box key={key} display="flex" alignItems="center" mb={3}>
-            <Typography sx={{ width: 160, fontWeight: 'bold' }}>{cfg.label || key}</Typography>
+            <Typography sx={{ width: 160, fontWeight: "bold" }}>{cfg.label || key}</Typography>
             <Autocomplete
                 multiple
                 options={options}
-                value={value || []} // Ensure value is an array
-                onChange={(_, newValue) => update(newValue)}
-                renderTags={(selected, getTagProps) =>
-                    selected.map((option: string, index: number) => (
-                        <Chip
-                            label={option}
-                            {...getTagProps({ index })} // This already provides the 'key' prop
-                        />
-                    ))
+                getOptionLabel={(o) => o.label}
+                value={options.filter((o) => value?.includes(o.value))}
+                onChange={(_, newVal) => update(newVal.map((o: any) => o.value))}
+                renderTags={(sel, gt) =>
+                    sel.map((o: any, i) => <Chip label={o.label} {...gt({ index: i })} />)
                 }
-                renderInput={(params) => (
-                    <TextField
-                        {...params}
-                        size="small"
-                        placeholder={cfg.placeholder || 'Select options'}
-                        fullWidth
-                    />
+                renderInput={(p) => (
+                    <TextField {...p} size="small" placeholder={cfg.placeholder || "Select options"} fullWidth />
                 )}
                 fullWidth
             />
         </Box>
     );
 };
+
 const renderRadio = (key: string, cfg: any, value: any, update: any) => (
     <Box key={key} display="flex" alignItems="center" mb={3}>
         <Typography sx={{ width: 160, fontWeight: "bold" }}>
@@ -184,6 +267,28 @@ const renderTextArea = (key: string, cfg: any, value: any, update: any) => (
         </Box>
     </Box>
 );
+// 🆕 Subheading multiselect – for grouped taxonomy terms
+const renderSubheadingField = (
+    k: string, cfg: any, val: number[], upd: any
+) => {
+    const opts = (cfg.options || []).flatMap((grp: any) =>
+        (grp.options || []).map((o: any) => ({ ...o, group: grp.label }))
+    );
+    return (
+        <Box key={k} display="flex" alignItems="center" mb={3}>
+            <Typography sx={{ width: 160, fontWeight: "bold" }}>{cfg.label || k}</Typography>
+            <Autocomplete multiple fullWidth
+                options={opts}
+                groupBy={(o) => o.group}
+                getOptionLabel={(o) => o.label}
+                value={opts.filter((o: { value: any; }) => Array.isArray(val) && val.includes(o.value))}
+                onChange={(_, nv) => upd(nv.map((o: any) => o.value))}
+                renderTags={(sel, gt) => sel.map((o, i) => <Chip label={o.label} {...gt({ index: i })} />)}
+                renderInput={(p) => <TextField {...p} size="small" placeholder="Select taxonomy terms" />}
+            />
+        </Box>
+    );
+};
 const renderCheckbox = (key: string, cfg: any, value: any, update: any) => (
     <Box key={key} display="flex" alignItems="center" mb={3}>
         <Typography sx={{ width: 160, fontWeight: "bold" }}>{cfg.label || key}</Typography>
@@ -201,13 +306,25 @@ const renderCheckbox = (key: string, cfg: any, value: any, update: any) => (
 );
 
 const FormField: React.FC<Props> = ({ field, index, template, updateField }) => {
+    const dispatch = useDispatch();
+    const TaxonmyOptions = useSelector((state: any) => state.config.TaxonmyOption || []);
+    const postTypes = useSelector((s: any) => s.config.PostTypeOption || []);
+    const Taxonomies = useSelector((state: any) => state.config.TaxonmiesOption || []);
+    console.log('Taxonomies', 'color: #bfffc8', Taxonomies);
+    useEffect(() => {
+        if (!TaxonmyOptions.length) fetchTaxonomies(dispatch);
+        if (!postTypes.length) fetchPostTypeRule(dispatch);
+        if (!Taxonomies.length) fetchPostTaxonomy(dispatch);   // 🆕 load term groups
+    }, [TaxonmyOptions.length, postTypes.length, Taxonomies.length, dispatch]);
+
+
     if (!template) return null;
 
     const excluded = ["type", "label", "name", "options", "default"];
 
     return (
         <>
-            {Object.entries(template)
+            {/* {Object.entries(template)
                 .filter(([key]) => !excluded.includes(key))
                 .map(([key, cfg]: [string, any]) => {
                     const value = field[key];
@@ -235,7 +352,50 @@ const FormField: React.FC<Props> = ({ field, index, template, updateField }) => 
                                 </Box>
                             );
                     }
+                })} */}
+
+            {Object.entries(template)
+                .filter(([key]) => !excluded.includes(key))
+                .filter(([key]) => {
+                    if (key === "taxonomy") return TaxonmyOptions.length > 0;
+                    if (key === "filterbyposttype") return postTypes.length > 0;
+                    if (key === "filterbytaxonomy") return Taxonomies.length > 0;
+                    return true;
+                })
+                .map(([key, cfg]: [string, any]) => {
+                    if (key === "taxonomy") cfg.options = TaxonmyOptions;
+                    if (key === "filterbyposttype") cfg.options = postTypes;
+                    if (key === "filterbytaxonomy") cfg.options = Taxonomies;
+
+                    const value = field[key];
+                    const update = (v: any) => updateField(index, key as keyof Field, v);
+
+                    switch (cfg.type) {
+                        case "dropdown": return renderDropdown(key, cfg, value, update);
+                        case "radio": return renderRadio(key, cfg, value, update);
+                        case "number": return renderNumber(key, cfg, value, update);
+                        case "toogle": return renderToggle(key, cfg, value, update);
+                        case "textarea": return renderTextArea(key, cfg, value, update);
+                        case "checkbox": return renderCheckbox(key, cfg, value, update);
+                        case "multiselect": return renderMultiSelect(key, cfg, value, update);
+                        case "subheading": return renderSubheadingField(key, cfg, value, update);
+
+                        default:
+                            return (
+                                <Box key={key} display="flex" alignItems="center" mb={3}>
+                                    <Typography sx={{ width: 160, fontWeight: "bold" }}>{cfg.label || key}</Typography>
+                                    <TextField
+                                        fullWidth
+                                        size="small"
+                                        placeholder={cfg.placeholder || ""}
+                                        value={value || ""}
+                                        onChange={(e) => update(e.target.value)}
+                                    />
+                                </Box>
+                            );
+                    }
                 })}
+
         </>
     );
 };

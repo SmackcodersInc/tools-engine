@@ -201,7 +201,6 @@ export default function Accordion() {
         ];
     });
     console.log('rules', 'color: #00a3cc', ruleGroups);
-    console.log('rules', 'color: #00a3cc', ruleGroups);
     const syncToRedux = (updatedFields: Field[]) => {
         const structured = updatedFields.map((f, i) => ({ ...f, position: i + 1 }));
         dispatch(setFieldData(structured));

@@ -1,22 +1,41 @@
-import React from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import {  Card } from '@mui/material';
+import React, { useMemo } from 'react';
+import { Card } from '@mui/material';
 import AddFormFields from '../Components/AddFormField';
-import { setTab } from '../Store/Slice/layoutSlice';
 import PostType from '../Components/PostType';
 import Taxonomies from '../Components/Taxonomies';
 import ImportExport from '../Components/ImportExport';
-const Layout: React.FC = () => {
-  const tabValue = useSelector((state: any) => state.tabs.activeTab);
-  const dispatch = useDispatch();
 
-  const handleChange = (_event: React.SyntheticEvent, newValue: number) => {
-    dispatch(setTab(newValue));
+const Layout: React.FC = () => {
+  const { postType, page } = useMemo(() => {
+    const params = new URLSearchParams(window.location.search);
+    return {
+      postType: params.get('post_type'),
+      page: params.get('page')
+    };
+  }, []);
+
+  const renderContent = () => {
+    if (window.location.pathname.includes('post-new.php') && postType === 'tools-engine') {
+      return <AddFormFields />;
+    }
+
+    if (postType === 'tools-engine-cpt') {
+      return <PostType />;
+    }
+
+    if (postType === 'tools-engine-taxonomy') {
+      return <Taxonomies />;
+    }
+
+    if (postType === 'tools-engine' && page === 'tools') {
+      return <ImportExport />;
+    }
+
+    return <div><AddFormFields /></div>;
   };
 
   return (
     <div style={{ backgroundColor: '#fff', display: 'flex', flexDirection: 'column' }}>
-
       <Card
         sx={{
           flex: 1,
@@ -29,32 +48,16 @@ const Layout: React.FC = () => {
           height: "100%"
         }}
       >
+<<<<<<< Updated upstream
         {/* <TabPanel value={tabValue} index={0}> <AddFormFields /></TabPanel> */}
         <TabPanel value={tabValue} index={0}> <PostType /></TabPanel>
         {/* <TabPanel value={tabValue} index={0}> <Taxonomies /></TabPanel> */}
         {/* <TabPanel value={tabValue} index={0}> <ImportExport /></TabPanel> */}
 
+=======
+        {renderContent()}
+>>>>>>> Stashed changes
       </Card>
-    </div>
-  );
-};
-
-interface TabPanelProps {
-  children?: React.ReactNode;
-  value: number;
-  index: number;
-}
-
-const TabPanel: React.FC<TabPanelProps> = ({ children, value, index }) => {
-  return (
-    <div
-      role="tabpanel"
-      hidden={value !== index}
-      id={`tabpanel-${index}`}
-      aria-labelledby={`tab-${index}`}
-      aria-hidden={value !== index}
-    >
-      {value === index && <div>{children}</div>}
     </div>
   );
 };

@@ -625,7 +625,7 @@ export const FIELD_TEMPLATES: Record<string, any> = {
       default: 'all' // Corrected default
     },
     filterbytaxonomy: {
-      type: "dropdown",
+      type: "subheading",
       label: "Filter by Taxonomy",
       options: [
         { label: "All", value: "all" },
