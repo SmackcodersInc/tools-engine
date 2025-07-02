@@ -182,7 +182,6 @@ class LocationRule
 		$postTypeLabel = self::$instance->getPostLabel($postTypes);
 
 		$postTypeList = self::$instance->labelNameFormat($postTypeLabel);
-
 		// $response = array(
 		// 	'success' => true,
 		// 	'data'    => $postTypeList
@@ -692,11 +691,14 @@ class LocationRule
 		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		$posttypelabel = self::$instance->getAllPostTypes($args);
 		$posttypelist = self::$instance->labelNameFormat($posttypelabel);
-		// $response = array(
-		// 	'success' => true,
-		// 	'data'    => $posttypelist
-		// );
-		// echo wp_json_encode($response);
+		// Correct the 'value' for "Post (Post)" and remove duplicates
+		foreach ($posttypelist as &$item) {
+			if ($item['value'] === 'Post (Post)') {
+				$item['value'] = 'Post';
+			}
+		}
+		// Remove duplicate entries based on 'value'
+		$posttypelist = array_map("unserialize", array_unique(array_map("serialize", $posttypelist)));
 		echo wp_json_encode($posttypelist);
 		wp_die();
 	}

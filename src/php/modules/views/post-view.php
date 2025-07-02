@@ -131,15 +131,14 @@ class PostView
 				$priority = 'high';
 				if ($fieldGroup['type_rule'] == 'advanced') {
 					foreach ($fieldGroup['location']['group_0'][0] as $fieldGroupKeys => $fieldGroupValues) {
-
 						$posttypes = $fieldGroupValues[0]['param'];
 						$operator = $fieldGroupValues[1]['operator'];
 						$posttype = $fieldGroupValues[2]['value'];
-
+						//error_log(print_r(['posttypes' => $posttypes, 'operator' => $operator, 'posttype' => $posttype], true), 3, '/var/www/html/antony.log');
 						$postarray[] = $posttypes;
-						if ($context == 'Normal (after content)') {
-							$context = 'normal';
-						}
+						//if ($context == 'Normal (after content)') {
+						$context = 'normal';
+						//}
 
 						if ($context == 'side') {
 							$priority = 'core';
@@ -152,21 +151,10 @@ class PostView
 							'label'		=> $fieldGroup['label_placement'],
 							'edit'		=> self::$instance->getFieldGroupEditLink($fieldGroup['ID'])
 						);
+
 						if ($operator == 'is equal to') {
 							if ($posttypes == 'Post Type') {
-								if ($posttype == 'Post') {
-									$context    = 'normal';
-									$priority   = 'high';
-									add_meta_box(
-										$id,
-										$title,
-										array(self::$instance, 'renderMetaBox'),
-										'post',
-										$context,
-										$priority,
-										array('field_group' => $fieldGroup)
-									);
-								}
+
 								if ($posttype == 'Page') {
 									add_meta_box($id, $title, array(self::$instance, 'renderMetaBox'), 'page', $context, $priority, array('field_group' => $fieldGroup));
 								}

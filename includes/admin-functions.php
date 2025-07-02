@@ -419,15 +419,15 @@ class Admin
         add_submenu_page('edit.php?post_type=tools-engine', 'Add New', 'Add New', 'administrator', 'post-new.php?post_type=tools-engine');
         add_submenu_page('edit.php?post_type=tools-engine', 'Add New CPT', 'Add New CPT', 'manage_options', 'post-new.php?post_type=tools-engine-cpt');
 
-        // ✅ New submenu for Taxonomies
-        add_submenu_page(
-            'edit.php?post_type=tools-engine',
-            'Taxonomies',
-            'Taxonomies',
-            'manage_options',
-            'edit.php?post_type=tools-engine-tax'
-        );
+        // ✅ Submenu for Taxonomies
+        add_submenu_page('edit.php?post_type=tools-engine', 'Taxonomies', 'Taxonomies', 'manage_options', 'edit.php?post_type=tools-engine-tax');
+        // ✅ Submenu for Import/Export
         add_submenu_page('edit.php?post_type=tools-engine', 'Tools', 'Tools', 'administrator', 'tools', [$this, 'importExport']);
+    }
+
+    public function renderToolsReactApp()
+    {
+        echo '<div id="root"></div>';
     }
 
 
@@ -595,10 +595,11 @@ class Admin
             'profile',
             'edit-category',
             'edit-post_tag',
-            'product'
+            'product',
+            'tools-engine_page_tools-engine-tools-page', // ✅ Needed for React submenu
         ];
 
-        // Dynamically add screens from field groups
+        // Optional: Add dynamically generated screens
         $groupInst = FieldGroup::getInstance();
         $fieldGroups = $groupInst->getFieldGroupsView([]);
         $posttype = [];
@@ -722,14 +723,13 @@ class Admin
         $lang_class = $lang_class_map[$language] ?? LangEN::class;
 
         $contents = $lang_class::getInstance()->contents();
-        // error_log(print_r(['contents' => $contents], true), 3, '/var/www/html/antony.log');
         $response = wp_json_encode($contents);
 
         wp_localize_script(
             self::$plugin->getPluginSlug() . 'smack_react_script',
             'smack_tools_engine_object',
             [
-                'file' => $response,
+                'contents' => $response,
                 'imagePath' => plugins_url('/assets/images/', __DIR__),
             ]
         );

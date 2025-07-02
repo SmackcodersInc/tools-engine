@@ -27,9 +27,12 @@ const Layout: React.FC = () => {
       return <Taxonomies />;
     }
 
-    if (postType === 'tools-engine' && page === 'tools') {
-      return <ImportExport />;
-    }
+    // if (postType === 'tools-engine' && page === 'tools') {
+    //   return <ImportExport />;
+    // }
+if (postType === 'tools-engine' && page === 'tools-engine-tools-page') {
+  return <ImportExport />;
+}
 
     return <div><AddFormFields /></div>;
   };
