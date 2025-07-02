@@ -52,6 +52,7 @@ export default function Accordion() {
     const dispatch = useDispatch();
     const reduxFields = useSelector((state: any) => state.config.FieldData || []);
     const settingsData = useSelector((state: any) => state.config.SettingsData);
+    console.log('settingsData', 'color: #1d3f73', settingsData);
     const title = useSelector((state: any) => state.config.FormTitle || '');
     console.log('reduxFields', 'color: #00e600', reduxFields);
     const [fields, setFields] = useState<Field[]>(reduxFields);
@@ -293,16 +294,25 @@ export default function Accordion() {
         setFields(reduxFields);
     }, [reduxFields]);
     useEffect(() => {
-        const postId = window.location.href.match(/post=(\d+)/)?.[1];
+        const currentUrl = window.location.href;
+        const postId = currentUrl.match(/post=(\d+)/)?.[1];
+
+        console.log("Current URL:", currentUrl);
+        console.log("Extracted postId:", postId);
+        console.log("Condition !postId:", !postId); // Will be true if postId is null/undefined
+
         if (!postId) {
+            console.log("Executing clear logic: postId not found.");
             dispatch(setFieldData([]));
             localStorage.removeItem("FieldData");
             dispatch(setFormTitle(''));
             localStorage.removeItem("FormTitle");
             dispatch(setSettingsData([]));
             localStorage.removeItem("SettingsData");
+        } else {
+            console.log("Skipping clear logic: postId found.");
         }
-    }, [dispatch]);
+    }, [dispatch]); // Keep dispatch here, but consider adding URL if it can change without remount
     const DISPLAY_TO_TYPE_MAP: Record<string, string> = {
         Text: "textfield",
         Textarea: "textarea",

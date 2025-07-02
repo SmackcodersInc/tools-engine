@@ -115,7 +115,8 @@ const Settings: React.FC<SettingsProps> = ({
   };
 
   const handleAddRule = async (groupIndex: number) => {
-    const updatedRuleGroups = [...ruleGroups];
+    // Deep clone the entire ruleGroups array to ensure all nested arrays are mutable
+    const updatedRuleGroups = JSON.parse(JSON.stringify(ruleGroups)); // <--- Add deep clone here
     const newRule = await getDefaultRule();
     updatedRuleGroups[groupIndex].rules.push(newRule);
     onRuleGroupsChange(updatedRuleGroups);
@@ -125,22 +126,24 @@ const Settings: React.FC<SettingsProps> = ({
   };
 
   const handleAddRuleGroup = async () => {
+    // Deep clone the entire ruleGroups array
+    const updatedRuleGroups = JSON.parse(JSON.stringify(ruleGroups)); // <--- Add deep clone here
     const newRule = await getDefaultRule();
     const newRuleGroup: RuleGroup = { rules: [newRule], logicOperator: 'or' };
-    const updatedRuleGroups = [...ruleGroups, newRuleGroup];
+    updatedRuleGroups.push(newRuleGroup); // Pushing a new group
     onRuleGroupsChange(updatedRuleGroups);
     setTimeout(() => {
       loadValueOptionsForRule(updatedRuleGroups.length - 1, 0, newRule.field);
     }, 0);
   };
-
   const handleRuleChange = (
     groupIndex: number,
     ruleIndex: number,
     key: keyof Rule,
     event: SelectChangeEvent<string>
   ) => {
-    const updatedRuleGroups = [...ruleGroups];
+    // Deep clone the entire ruleGroups array
+    const updatedRuleGroups = JSON.parse(JSON.stringify(ruleGroups)); // <--- Add deep clone here
     const newFieldValue = event.target.value;
     const ruleKey = getRuleKey(groupIndex, ruleIndex);
 
@@ -158,8 +161,10 @@ const Settings: React.FC<SettingsProps> = ({
     }
   };
 
+
   const handleDeleteRule = (groupIndex: number, ruleIndex: number) => {
-    const updatedRuleGroups = [...ruleGroups];
+    // Deep clone the entire ruleGroups array
+    const updatedRuleGroups = JSON.parse(JSON.stringify(ruleGroups)); // <--- Add deep clone here
     const ruleKey = getRuleKey(groupIndex, ruleIndex);
 
     updatedRuleGroups[groupIndex].rules.splice(ruleIndex, 1);
@@ -172,8 +177,8 @@ const Settings: React.FC<SettingsProps> = ({
     if (updatedRuleGroups[groupIndex].rules.length === 0) {
       if (updatedRuleGroups.length === 1) {
         getDefaultRule().then(newRule => {
-          updatedRuleGroups[groupIndex].rules.push(newRule);
-          onRuleGroupsChange(updatedRuleGroups);
+          const newRuleGroupsAfterDelete: RuleGroup[] = [{ rules: [newRule] }]; // Create entirely new structure
+          onRuleGroupsChange(newRuleGroupsAfterDelete);
           setTimeout(() => {
             loadValueOptionsForRule(groupIndex, 0, newRule.field);
           }, 0);
@@ -183,12 +188,20 @@ const Settings: React.FC<SettingsProps> = ({
         onRuleGroupsChange(updatedRuleGroups);
       }
     } else {
-      const newMap = new Map();
-      updatedRuleGroups.forEach((group, gIdx) => {
-        group.rules.forEach((rule, rIdx) => {
-          const oldKey = `${gIdx}-${rIdx + (rIdx >= ruleIndex && gIdx === groupIndex ? 1 : 0)}`;
-          if (valueOptionsMap.has(oldKey)) {
-            newMap.set(getRuleKey(gIdx, rIdx), valueOptionsMap.get(oldKey));
+      const newMap = new Map(); // Reinitialize map to prevent issues from old keys/references
+      updatedRuleGroups.forEach((group: any, gIdx: any) => {
+        group.rules.forEach((rule: any, rIdx: any) => {
+          const oldKey = `${gIdx}-${rIdx + (rIdx >= ruleIndex && gIdx === groupIndex ? 1 : 0)}`; // Original rule key before splice
+          // Ensure to get options for the rule at its new index in the updated structure
+          const currentRuleKey = getRuleKey(gIdx, rIdx); // Key in the *new* updatedRuleGroups
+          if (valueOptionsMap.has(oldKey) && gIdx === groupIndex && rIdx >= ruleIndex) {
+            // This rule moved up because one was deleted before it in the same group
+            newMap.set(currentRuleKey, valueOptionsMap.get(`${gIdx}-${rIdx + 1}`)); // Get option from the next old index
+          } else if (valueOptionsMap.has(getRuleKey(gIdx, rIdx))) { // For rules not affected by index shifts
+            newMap.set(currentRuleKey, valueOptionsMap.get(getRuleKey(gIdx, rIdx)));
+          } else {
+            // For newly moved rules or rules whose options are not yet in map, trigger load later if needed
+            // This branch might be complex. Simplest is often to re-fetch on useEffect if missing.
           }
         });
       });
