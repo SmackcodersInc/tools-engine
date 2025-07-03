@@ -49,6 +49,17 @@ class LangEN_GB
                         'And'              => 'and',
                         'Select'           => 'Select',
                         'EnterValue'       => 'Enter value',
+                        'GroupField'        => 'Group Field',
+                        'RepeaterField'     => 'Repeater Field',
+                        'Level'             => 'Level',
+                        'AddGroupField'     => 'Add Group Field',
+                        'DeleteGroupField'  => 'Delete Group Field',
+                        'AddSubField'       => 'Add Sub Field',
+                        'Field'             => 'Field',
+                        'DeleteField'       => 'Delete Field',
+                        'Layout'            => 'Layout',
+                        'AddLayout'         => 'Add Layout',
+                        'DeleteLayout'      => 'Delete Layout',
 
                         /*** Custom Post type related */
 

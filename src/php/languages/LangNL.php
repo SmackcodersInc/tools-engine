@@ -49,6 +49,17 @@ class LangNL
                         'And'              => 'en',
                         'Select'           => 'Selecteren',
                         'EnterValue'       => 'Waarde invoeren',
+                        'GroupField'        => 'Groepsveld',
+                        'RepeaterField'     => 'Herhalingsveld',
+                        'Level'             => 'Niveau',
+                        'AddGroupField'     => 'Groepsveld toevoegen',
+                        'DeleteGroupField'  => 'Groepsveld verwijderen',
+                        'AddSubField'       => 'Subveld toevoegen',
+                        'Field'             => 'Veld',
+                        'DeleteField'       => 'Veld verwijderen',
+                        'Layout'            => 'Lay-out',
+                        'AddLayout'         => 'Lay-out toevoegen',
+                        'DeleteLayout'      => 'Lay-out verwijderen',
 
                         /*** Custom Post type related */
 

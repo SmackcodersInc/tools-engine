@@ -49,6 +49,17 @@ class LangIT
 			'And'              => 'e',
 			'Select'           => 'Seleziona',
 			'EnterValue'       => 'Inserisci valore',
+			'GroupField'        => 'Campo gruppo',
+			'RepeaterField'     => 'Campo ripetitore',
+			'Level'             => 'Livello',
+			'AddGroupField'     => 'Aggiungi campo gruppo',
+			'DeleteGroupField'  => 'Elimina campo gruppo',
+			'AddSubField'       => 'Aggiungi sotto campo',
+			'Field'             => 'Campo',
+			'DeleteField'       => 'Elimina campo',
+			'Layout'            => 'Layout',
+			'AddLayout'         => 'Aggiungi layout',
+			'DeleteLayout'      => 'Elimina layout',
 
 			/*** Custom Post type related */
 

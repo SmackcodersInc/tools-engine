@@ -46,6 +46,17 @@ class LangFR
                         'And'              => 'et',
                         'Select'           => 'Sélectionner',
                         'EnterValue'       => 'Saisir une valeur',
+                        'GroupField'        => 'Champ de groupe',
+                        'RepeaterField'     => 'Champ répétitif',
+                        'Level'             => 'Niveau',
+                        'AddGroupField'     => 'Ajouter un champ de groupe',
+                        'DeleteGroupField'  => 'Supprimer le champ de groupe',
+                        'AddSubField'       => 'Ajouter un sous-champ',
+                        'Field'             => 'Champ',
+                        'DeleteField'       => 'Supprimer le champ',
+                        'Layout'            => 'Disposition',
+                        'AddLayout'         => 'Ajouter une disposition',
+                        'DeleteLayout'      => 'Supprimer la disposition',
 
                         /*** Custom Post type related */
 

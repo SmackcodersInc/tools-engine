@@ -49,6 +49,18 @@ class LangAR
             'Select'            => 'اختر',
             'EnterValue'        => 'أدخل القيمة',
 
+            'GroupField'        => 'حقل المجموعة',
+            'RepeaterField'     => 'حقل مكرر',
+            'Level'             => 'المستوى',
+            'AddGroupField'     => 'إضافة حقل مجموعة',
+            'DeleteGroupField'  => 'حذف حقل مجموعة',
+            'AddSubField'       => 'إضافة حقل فرعي',
+            'Field'             => 'حقل',
+            'DeleteField'       => 'حذف الحقل',
+            'Layout'            => 'التخطيط',
+            'AddLayout'         => 'إضافة تخطيط',
+            'DeleteLayout'      => 'حذف التخطيط',
+
             /*** Custom Post type related */
 
             // Post Type Configuration

@@ -49,6 +49,17 @@ class LangTR
                         'And'              => 've',
                         'Select'           => 'Seç',
                         'EnterValue'       => 'Değer girin',
+                        'GroupField'        => 'Grup Alanı',
+                        'RepeaterField'     => 'Tekrarlayıcı Alan',
+                        'Level'             => 'Seviye',
+                        'AddGroupField'     => 'Grup Alanı Ekle',
+                        'DeleteGroupField'  => 'Grup Alanını Sil',
+                        'AddSubField'       => 'Alt Alan Ekle',
+                        'Field'             => 'Alan',
+                        'DeleteField'       => 'Alanı Sil',
+                        'Layout'            => 'Düzen',
+                        'AddLayout'         => 'Düzen Ekle',
+                        'DeleteLayout'      => 'Düzeni Sil',
 
                         /*** Özel Yazı Türü ile ilgili */
 

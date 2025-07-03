@@ -48,6 +48,17 @@ class LangES
                         'And'              => 'y',
                         'Select'           => 'Seleccionar',
                         'EnterValue'       => 'Introducir valor',
+                        'GroupField'        => 'Campo de grupo',
+                        'RepeaterField'     => 'Campo repetidor',
+                        'Level'             => 'Nivel',
+                        'AddGroupField'     => 'Agregar campo de grupo',
+                        'DeleteGroupField'  => 'Eliminar campo de grupo',
+                        'AddSubField'       => 'Agregar subcampo',
+                        'Field'             => 'Campo',
+                        'DeleteField'       => 'Eliminar campo',
+                        'Layout'            => 'Diseño',
+                        'AddLayout'         => 'Agregar diseño',
+                        'DeleteLayout'      => 'Eliminar diseño',
 
                         /*** Custom Post type related */
 

@@ -49,6 +49,17 @@ class LangZH
             'And'              => '且',
             'Select'           => '选择',
             'EnterValue'       => '输入值',
+            'GroupField'        => '分组字段',
+            'RepeaterField'     => '重复字段',
+            'Level'             => '层级',
+            'AddGroupField'     => '添加分组字段',
+            'DeleteGroupField'  => '删除分组字段',
+            'AddSubField'       => '添加子字段',
+            'Field'             => '字段',
+            'DeleteField'       => '删除字段',
+            'Layout'            => '布局',
+            'AddLayout'         => '添加布局',
+            'DeleteLayout'      => '删除布局',
 
             /*** 自定义文章类型 相关 */
 

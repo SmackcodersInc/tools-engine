@@ -49,6 +49,17 @@ class LangGE
                         'And'              => 'und',
                         'Select'           => 'Auswählen',
                         'EnterValue'       => 'Wert eingeben',
+                        'GroupField'        => 'Gruppenfeld',
+                        'RepeaterField'     => 'Wiederholfeld',
+                        'Level'             => 'Ebene',
+                        'AddGroupField'     => 'Gruppenfeld hinzufügen',
+                        'DeleteGroupField'  => 'Gruppenfeld löschen',
+                        'AddSubField'       => 'Unterfeld hinzufügen',
+                        'Field'             => 'Feld',
+                        'DeleteField'       => 'Feld löschen',
+                        'Layout'            => 'Layout',
+                        'AddLayout'         => 'Layout hinzufügen',
+                        'DeleteLayout'      => 'Layout löschen',
 
                         /*** Custom Post type related */
 

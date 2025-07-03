@@ -49,7 +49,17 @@ class LangJA
                         'And'              => 'かつ',
                         'Select'           => '選択',
                         'EnterValue'       => '値を入力',
-
+                        'GroupField'        => 'グループフィールド',
+                        'RepeaterField'     => 'リピーターフィールド',
+                        'Level'             => 'レベル',
+                        'AddGroupField'     => 'グループフィールドを追加',
+                        'DeleteGroupField'  => 'グループフィールドを削除',
+                        'AddSubField'       => 'サブフィールドを追加',
+                        'Field'             => 'フィールド',
+                        'DeleteField'       => 'フィールドを削除',
+                        'Layout'            => 'レイアウト',
+                        'AddLayout'         => 'レイアウトを追加',
+                        'DeleteLayout'      => 'レイアウトを削除',
                         /*** Custom Post type related */
 
                         // Post Type Configuration

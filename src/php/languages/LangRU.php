@@ -49,6 +49,17 @@ class LangRU
                         'And'              => 'и',
                         'Select'           => 'Выбрать',
                         'EnterValue'       => 'Введите значение',
+                        'GroupField'        => 'Групповое поле',
+                        'RepeaterField'     => 'Повторяющееся поле',
+                        'Level'             => 'Уровень',
+                        'AddGroupField'     => 'Добавить групповое поле',
+                        'DeleteGroupField'  => 'Удалить групповое поле',
+                        'AddSubField'       => 'Добавить подполе',
+                        'Field'             => 'Поле',
+                        'DeleteField'       => 'Удалить поле',
+                        'Layout'            => 'Макет',
+                        'AddLayout'         => 'Добавить макет',
+                        'DeleteLayout'      => 'Удалить макет',
 
                         /*** Custom Post type related */
 

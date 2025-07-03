@@ -49,6 +49,17 @@ class LangPT
                         'And'              => 'e',
                         'Select'           => 'Selecionar',
                         'EnterValue'       => 'Introduzir valor',
+                        'GroupField'        => 'Campo de grupo',
+                        'RepeaterField'     => 'Campo repetidor',
+                        'Level'             => 'Nível',
+                        'AddGroupField'     => 'Adicionar campo de grupo',
+                        'DeleteGroupField'  => 'Excluir campo de grupo',
+                        'AddSubField'       => 'Adicionar subcampo',
+                        'Field'             => 'Campo',
+                        'DeleteField'       => 'Excluir campo',
+                        'Layout'            => 'Layout',
+                        'AddLayout'         => 'Adicionar layout',
+                        'DeleteLayout'      => 'Excluir layout',
 
                         /*** Relacionado ao Custom Post Type */
 
