@@ -46,172 +46,185 @@ class FieldGroup
 	{
 		global $wpdb;
 
-		$field_id = explode(",", sanitize_text_field($_POST['exportField']));
-		sort($field_id);
+		$field_ids = explode(",", sanitize_text_field($_POST['exportField']));
+		sort($field_ids);
 
-		foreach ($field_id as $selected_id) {
-			$response_field_group = $wpdb->get_results("SELECT * FROM {$wpdb->prefix}posts WHERE ID = $selected_id");
+		$json_field_group = [];
 
-			$response_sub_group = $wpdb->get_results("SELECT * FROM {$wpdb->prefix}posts WHERE post_parent = $selected_id");
+		foreach ($field_ids as $selected_id) {
+			$field_group = $wpdb->get_row("SELECT * FROM {$wpdb->prefix}posts WHERE ID = $selected_id");
+			if (!$field_group) continue;
 
-			unset($json_sub_group);
+			$field_group->post_content = unserialize($field_group->post_content);
+			$fields = $this->getSubFieldsRecursive($field_group->ID);
 
-			foreach ($response_sub_group as $sub_group) {
-				$sub_group->post_content = unserialize($sub_group->post_content);
+			$json_field_group[] = (object)[
+				'key' => $field_group->post_name,
+				'title' => $field_group->post_title,
+				'fields' => $fields,
+				'content' => $field_group->post_content,
+				'menu_order' => $field_group->menu_order,
+			];
+		}
+		echo wp_json_encode($json_field_group);
+		wp_die();
+	}
 
-				if ($sub_group->post_content['type'] == 'group') {
-					$parent_group_id = $sub_group->ID;
+	private function getSubFieldsRecursive($parent_id)
+	{
+		global $wpdb;
+		$fields = [];
 
-					$child_group = $wpdb->get_results("SELECT * FROM {$wpdb->prefix}posts WHERE post_parent = $parent_group_id");
-					$child_group_fields = [];
+		$sub_fields = $wpdb->get_results("SELECT * FROM {$wpdb->prefix}posts WHERE post_parent = $parent_id ORDER BY menu_order ASC");
 
-					foreach ($child_group as $child) {
-						$child->post_content = unserialize($child->post_content);
-						$child_group_fields[] = (object)array(
-							'key' => $child->post_name,
-							'title' => $child->post_title,
-							'content' => $child->post_content,
-							'menu_order' => $child->menu_order,
-						);
+		foreach ($sub_fields as $field) {
+			$field->post_content = unserialize($field->post_content);
+			$type = $field->post_content['type'] ?? '';
+
+			$entry = (object)[
+				'key' => $field->post_name,
+				'title' => $field->post_title,
+				'content' => $field->post_content,
+				'menu_order' => $field->menu_order,
+			];
+
+			if ($type === 'group') {
+				$entry->group_sub_fields = $this->getSubFieldsRecursive($field->ID);
+			} elseif ($type === 'repeater') {
+				$entry->repeater_sub_fields = $this->getSubFieldsRecursive($field->ID);
+			} elseif ($type === 'flexible_content') {
+				$entry->fields = [];
+
+				// Extract and flatten sub_fields from layouts
+				foreach ($entry->content['layouts'] ?? [] as &$layout) {
+					foreach ($layout['sub_fields'] ?? [] as $sub_field) {
+						$entry->fields[] = (object)[
+							'key' => $sub_field['field_index'] ?? uniqid('fld_'),
+							'title' => $sub_field['label'] ?? $sub_field['name'] ?? 'Untitled',
+							'content' => $sub_field,
+							'menu_order' => 0,
+						];
 					}
 
-					$json_sub_group[] = (object)array(
-						'key' => $sub_group->post_name,
-						'title' => $sub_group->post_title,
-						'content' => $sub_group->post_content,
-						'group_sub_fields' => $child_group_fields,
-						'menu_order' => $sub_group->menu_order,
-					);
-				} elseif ($sub_group->post_content['type'] == 'repeater') {
-					$parent_repeater_id = $sub_group->ID;
-					$child_repeater_fields = [];
-
-					$child_repeater = $wpdb->get_results("SELECT * FROM {$wpdb->prefix}posts WHERE post_parent = $parent_repeater_id");
-
-					foreach ($child_repeater as $child) {
-						$child->post_content = unserialize($child->post_content);
-						$child_repeater_fields[] = (object)array(
-							'key' => $child->post_name,
-							'title' => $child->post_title,
-							'content' => $child->post_content,
-							'menu_order' => $child->menu_order,
-						);
-					}
-
-					$json_sub_group[] = (object)array(
-						'key' => $sub_group->post_name,
-						'title' => $sub_group->post_title,
-						'content' => $sub_group->post_content,
-						'repeater_sub_fields' => $child_repeater_fields,
-						'menu_order' => $sub_group->menu_order,
-					);
-				} else {
-					$json_sub_group[] = (object)array(
-						'key' => $sub_group->post_name,
-						'title' => $sub_group->post_title,
-						'content' => $sub_group->post_content,
-						'menu_order' => $sub_group->menu_order,
-					);
+					// 💥 Remove sub_fields from layout to avoid duplication
+					unset($layout['sub_fields']);
 				}
 			}
 
-			foreach ($response_field_group as $field_group) {
-				$field_group->post_content = unserialize($field_group->post_content);
-				$json_field_group[] = (object)array(
-					'key' => $field_group->post_name,
-					'title' => $field_group->post_title,
-					'fields' => $json_sub_group,
-					'content' => $field_group->post_content,
-					'menu_order' => $field_group->menu_order,
-				);
-			}
+			$fields[] = $entry;
 		}
 
-		echo wp_json_encode($json_field_group);
-		wp_die();
+		return $fields;
 	}
 
 	public function importToolsParams()
 	{
 		global $wpdb;
-
+		$current_user_id = get_current_user_id();
 		$import_field_group = json_decode(stripslashes($_POST['importedValue']));
+		$response = ['success' => true, 'message' => 'Import successful', 'skipped' => []];
 
 		foreach ($import_field_group as $field_group) {
-
-			$wpdb->insert("{$wpdb->prefix}posts", array(
-				'post_name' => $field_group->key,
-				'post_title' => $field_group->title,
-				'post_excerpt' => strtolower($field_group->title),
-				'post_content' => serialize(json_decode(json_encode($field_group->content), true)),
-				'post_type' => 'tools-engine',
-				'menu_order' => $field_group->menu_order,
-				'post_date' => date("y-m-d h:i:s"),
-				'post_date_gmt' => date("y-m-d h:i:s"),
-				'post_modified' => date("y-m-d h:i:s"),
-				'post_modified_gmt' => date("y-m-d h:i:s"),
+			// Check if already exists and not trashed
+			$exists = $wpdb->get_var($wpdb->prepare(
+				"SELECT ID FROM {$wpdb->prefix}posts WHERE post_title = %s AND post_type = 'tools-engine' AND post_status != 'trash'",
+				$field_group->title
 			));
 
-			$last_id = $wpdb->insert_id;
+			if ($exists) {
+				$response['skipped'][] = "Skipped: '{$field_group->title}' already exists.";
+				$response['success'] = false;
+				continue;
+			}
 
-			foreach ($field_group->fields as $sub_group) {
-				$wpdb->insert("{$wpdb->prefix}posts", array(
-					'post_name' => $sub_group->key,
-					'post_title' => $sub_group->title,
-					'post_excerpt' => strtolower($sub_group->title),
-					'post_content' => serialize(json_decode(json_encode($sub_group->content), true)),
-					'post_parent' => $last_id,
-					'post_type' => 'smack-field',
-					'menu_order' => $sub_group->menu_order,
-					'post_date' => date("y-m-d h:i:s"),
-					'post_date_gmt' => date("y-m-d h:i:s"),
-					'post_modified' => date("y-m-d h:i:s"),
-					'post_modified_gmt' => date("y-m-d h:i:s"),
-				));
+			$content = json_decode(json_encode($field_group->content), true);
 
-				if ($sub_group->content->type == 'group') {
-					$parent_group_id = $wpdb->insert_id;
-
-					foreach ($sub_group->group_sub_fields as $group_child) {
-						$wpdb->insert("{$wpdb->prefix}posts", array(
-							'post_name' => $group_child->key,
-							'post_title' => $group_child->title,
-							'post_excerpt' => strtolower($group_child->title),
-							'post_content' => serialize(json_decode(json_encode($group_child->content), true)),
-							'post_parent' => $parent_group_id,
-							'post_type' => 'smack-field',
-							'menu_order' => $group_child->menu_order,
-							'post_date' => date("y-m-d h:i:s"),
-							'post_date_gmt' => date("y-m-d h:i:s"),
-							'post_modified' => date("y-m-d h:i:s"),
-							'post_modified_gmt' => date("y-m-d h:i:s"),
-						));
-					}
-				}
-
-				if ($sub_group->content->type == 'repeater') {
-					$parent_repeater_id = $wpdb->insert_id;
-
-					foreach ($sub_group->repeater_sub_fields as $repeater_child) {
-						$wpdb->insert("{$wpdb->prefix}posts", array(
-							'post_name' => $repeater_child->key,
-							'post_title' => $repeater_child->title,
-							'post_excerpt' => strtolower($repeater_child->title),
-							'post_content' => serialize(json_decode(json_encode($repeater_child->content), true)),
-							'post_parent' => $parent_repeater_id,
-							'post_type' => 'smack-field',
-							'menu_order' => $repeater_child->menu_order,
-							'post_date' => date("y-m-d h:i:s"),
-							'post_date_gmt' => date("y-m-d h:i:s"),
-							'post_modified' => date("y-m-d h:i:s"),
-							'post_modified_gmt' => date("y-m-d h:i:s"),
-						));
-					}
+			// Clean flexible layout sub_fields
+			if (isset($content['layouts'])) {
+				foreach ($content['layouts'] as &$layout) {
+					unset($layout['sub_fields']);
 				}
 			}
+
+			$wpdb->insert("{$wpdb->prefix}posts", [
+				'post_name'           => $field_group->key,
+				'post_title'          => $field_group->title,
+				'post_excerpt'        => strtolower($field_group->title),
+				'post_content'        => serialize($content),
+				'post_type'           => 'tools-engine',
+				'post_author'         => $current_user_id,
+				'menu_order'          => $field_group->menu_order,
+				'post_date'           => current_time('mysql'),
+				'post_date_gmt'       => current_time('mysql', 1),
+				'post_modified'       => current_time('mysql'),
+				'post_modified_gmt'   => current_time('mysql', 1),
+			]);
+
+			$parent_id = $wpdb->insert_id;
+
+			foreach ($field_group->fields ?? [] as $sub_field) {
+				$this->insertFieldRecursive($sub_field, $parent_id, $current_user_id, $response);
+			}
 		}
-		// echo wp_json_encode("Imported Successfully");
-		wp_die();
+		wp_send_json($response);
+	}
+	private function insertFieldRecursive($field_obj, $parent_id, $current_user_id, &$response)
+	{
+		global $wpdb;
+
+		$type = $field_obj->content->type ?? '';
+		$field_data = json_decode(json_encode($field_obj->content), true);
+
+		// Clean nested subfields
+		if ($type === 'flexible_content' && isset($field_data['layouts'])) {
+			foreach ($field_data['layouts'] as &$layout) {
+				unset($layout['sub_fields']);
+			}
+		}
+		unset($field_data['group_sub_fields'], $field_data['repeater_sub_fields'], $field_data['fields']);
+
+		// Check duplicate
+		$exists = $wpdb->get_var($wpdb->prepare(
+			"SELECT ID FROM {$wpdb->prefix}posts WHERE post_title = %s AND post_type = 'smack-field' AND post_status != 'trash'",
+			$field_obj->title
+		));
+
+		if ($exists) {
+			$response['skipped'][] = "Skipped subfield: '{$field_obj->title}' already exists.";
+			$response['success'] = false;
+			return;
+		}
+
+		$wpdb->insert("{$wpdb->prefix}posts", [
+			'post_name'           => $field_obj->key,
+			'post_title'          => $field_obj->title,
+			'post_excerpt'        => strtolower($field_obj->title),
+			'post_content'        => serialize($field_data),
+			'post_type'           => 'smack-field',
+			'post_author'         => $current_user_id,
+			'post_parent'         => $parent_id,
+			'menu_order'          => $field_obj->menu_order,
+			'post_date'           => current_time('mysql'),
+			'post_date_gmt'       => current_time('mysql', 1),
+			'post_modified'       => current_time('mysql'),
+			'post_modified_gmt'   => current_time('mysql', 1),
+		]);
+
+		$new_parent_id = $wpdb->insert_id;
+
+		foreach (($field_obj->group_sub_fields ?? []) as $child) {
+			$this->insertFieldRecursive($child, $new_parent_id, $current_user_id, $response);
+		}
+
+		foreach (($field_obj->repeater_sub_fields ?? []) as $child) {
+			$this->insertFieldRecursive($child, $new_parent_id, $current_user_id, $response);
+		}
+
+		if ($type === 'flexible_content' && !empty($field_obj->fields)) {
+			foreach ($field_obj->fields as $child) {
+				$this->insertFieldRecursive($child, $new_parent_id, $current_user_id, $response);
+			}
+		}
 	}
 
 	public static function doHooks()
