@@ -580,8 +580,8 @@ class Admin
 
         // Check if the production build directory exists
         $build_dir = plugin_dir_path(__DIR__) . 'my-app/build';
-        $dev_mode = true;
-        //$dev_mode = false;
+        //$dev_mode = true;
+        $dev_mode = false;
 
         // Base acceptable screens
         $acceptable_screens = [
@@ -660,7 +660,7 @@ class Admin
                     // Enqueue the main React JS file
                     wp_enqueue_script(
                         $slug . 'smack_react_script',
-                        $base_url . 'main.e94d1fa0.js', // Path to production React build main JS
+                        $base_url . 'main.180f6c85.js', // Path to production React build main JS
                         ['jquery'],
                         null,
                         true
@@ -669,7 +669,7 @@ class Admin
                     // Enqueue chunk JS if necessary
                     wp_enqueue_script(
                         $slug . 'smack_react_script',
-                        $base_url . '453.ed3810f9.chunk.js', // Path to chunk JS
+                        $base_url . '453.32ec0147.chunk.js', // Path to chunk JS
                         [$slug . 'smack_react_main'], // Ensure chunk.js loads after main.js
                         null,
                         true
