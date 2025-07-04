@@ -580,8 +580,8 @@ class Admin
 
         // Check if the production build directory exists
         $build_dir = plugin_dir_path(__DIR__) . 'my-app/build';
-        //$dev_mode = true;
-        $dev_mode = false;
+        $dev_mode = true;
+        // $dev_mode = false;
 
         // Base acceptable screens
         $acceptable_screens = [
