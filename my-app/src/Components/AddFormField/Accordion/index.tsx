@@ -21,20 +21,6 @@ type Field = {
     [key: string]: any;
 };
 
-type Rule = {
-    field: string;
-    operator: string;
-    value: string;
-};
-type RuleGroup = {
-    rules: Rule[];
-    logicOperator?: 'or';
-};
-type Option = {
-    label: string;
-    value: string;
-};
-
 const applyTemplateDefaults = (type: string): Partial<Field> => {
     const template = FIELD_TEMPLATES[type];
     if (!template) return {};
@@ -52,156 +38,10 @@ export default function Accordion() {
     const dispatch = useDispatch();
     const reduxFields = useSelector((state: any) => state.config.FieldData || []);
     const settingsData = useSelector((state: any) => state.config.SettingsData);
-    console.log('settingsData', 'color: #1d3f73', settingsData);
     const title = useSelector((state: any) => state.config.FormTitle || '');
-    console.log('reduxFields', 'color: #00e600', reduxFields);
     const [fields, setFields] = useState<Field[]>(reduxFields);
     const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
-    const fieldOptions: Option[] = [
-        { label: 'Post Type', value: 'post_type' },
-        { label: 'Post Template', value: 'post_template' },
-        { label: 'Post Status', value: 'post_status' },
-        { label: 'Post Format', value: 'post_format' },
-        { label: 'Post Taxonomy', value: 'post_taxonomy' },
-        { label: 'Post Category', value: 'post_category' },
-        { label: 'Post', value: 'post' },
-        { label: 'Page Template', value: 'page_template' },
-        { label: 'Page Type', value: 'page_type' },
-        { label: 'Page Parent', value: 'page_parent' },
-        { label: 'Page', value: 'page' },
-        { label: 'Current User', value: 'current_user' },
-        { label: 'User Role', value: 'user_role' },
-        { label: 'Current User Role', value: 'current_user_role' },
-        { label: 'User Form', value: 'user_form' },
-        { label: 'Taxonomy', value: 'taxonomy' },
-        { label: 'Attachment', value: 'attachment' },
-        { label: 'Comment', value: 'comment' },
-        { label: 'Widget', value: 'widget' },
-        { label: 'Menu', value: 'menu' },
-        { label: 'Menu Item', value: 'menu_item' },
-    ];
-    const operatorOptions: Option[] = [
-        { label: 'is equal to', value: '==' },
-        { label: 'is not equal to', value: '!=' },
-    ];
-    const fetchDynamicValueOptions = useCallback(async (fieldValue: string): Promise<Option[]> => {
-        console.log(`Fetching options for field: ${fieldValue}`);
-        const formData = new FormData();
-        let actionToUse: string;
-        let shouldSetFieldType = false;
-        switch (fieldValue) {
-            case 'post_type':
-                actionToUse = "getPostTypeRule";
-                break;
-            case 'post_template':
-                actionToUse = "getPostTemplateRule";
-                break;
-            case 'post_status':
-                actionToUse = "getPostStatusRule";
-                break;
-            case 'post_format':
-                actionToUse = "getPostFormatRule";
-                break;
-            case 'post_taxonomy':
-                actionToUse = "getPostTaxonomy";
-                break;
-            case 'post_category':
-                actionToUse = "getPostCategoryRule";
-                break;
-            case 'post':
-                actionToUse = "getallPosts";
-                break;
-            case 'page_template':
-                actionToUse = "getPageTemplate";
-                break;
-            case 'page_type':
-                actionToUse = "getPageTypeRule";
-                break;
-            case 'page_parent':
-                actionToUse = "getparentPages";
-                break;
-            case 'page':
-                actionToUse = "getPages";
-                break;
-            case 'current_user':
-                actionToUse = "getCurrentUsers";
-                break;
-            case 'user_role':
-                actionToUse = "getUserRole";
-                break;
-            case 'current_user_role':
-                actionToUse = "getCurrentUserRole";
-                break;
-            case 'user_form':
-                actionToUse = "getUserForm";
-                break;
-            case 'taxonomy':
-                actionToUse = "getTaxonomy";
-                break;
-            case 'attachment':
-                actionToUse = "getAttachmentRules";
-                break;
-            case 'comment':
-                actionToUse = "getComment";
-                break;
-            case 'widget':
-                actionToUse = "getWidget";
-                break;
-            case 'menu':
-                actionToUse = "getMenu";
-                break;
-            case 'menu_item':
-                actionToUse = "getMenuItem";
-                break;
-            default:
-                actionToUse = `get${fieldValue.split('_').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join('')}Rule`;
-                shouldSetFieldType = true;
-                console.warn(`No specific action defined for field: ${fieldValue}. Using derived action: ${actionToUse}. 'field_type' will be sent.`);
-                break;
-        }
-        formData.set("action", actionToUse);
-        formData.set("securekey", nonce);
-        if (shouldSetFieldType) {
-            formData.set("field_type", fieldValue);
-        }
-        try {
-            const response = await axios.post(ajaxUrl, formData, {
-                headers: { "Content-Type": "multipart/form-data" },
-            });
-            if (Array.isArray(response.data)) {
-                return response.data as Option[];
-            } else if (response.data && Array.isArray(response.data.options)) {
-                return response.data.options as Option[];
-            } else {
-                console.warn("Unexpected response format for dynamic options:", response.data);
-                return [];
-            }
-        } catch (error) {
-            console.error(`Failed to fetch options for field "${fieldValue}" with action "${actionToUse}":`, error);
-            return [{ label: 'Error loading options', value: '' }];
-        }
-    }, [ajaxUrl, nonce]);
 
-
-    const [ruleGroups, setRuleGroups] = useState<RuleGroup[]>(() => {
-        if (Array.isArray(settingsData) && settingsData.length > 0) {
-            return settingsData;
-        }
-        const initialDefaultField = fieldOptions.length > 0 ? fieldOptions[0].value : '';
-        const initialDefaultOperator = operatorOptions.length > 0 ? operatorOptions[0].value : '';
-        const initialDefaultValue = '';
-
-        return [
-            {
-                rules: [{
-                    field: initialDefaultField,
-                    operator: initialDefaultOperator,
-                    value: initialDefaultValue
-                }],
-            },
-        ];
-    });
-    console.log('rules', 'color: #00a3cc', ruleGroups);
     const syncToRedux = (updatedFields: Field[]) => {
         const structured = updatedFields.map((f, i) => ({ ...f, position: i + 1 }));
         dispatch(setFieldData(structured));
@@ -293,22 +133,17 @@ export default function Accordion() {
     useEffect(() => {
         setFields(reduxFields);
     }, [reduxFields]);
+
+
+
+
     useEffect(() => {
         const currentUrl = window.location.href;
         const postId = currentUrl.match(/post=(\d+)/)?.[1];
-
-        console.log("Current URL:", currentUrl);
-        console.log("Extracted postId:", postId);
-        console.log("Condition !postId:", !postId); // Will be true if postId is null/undefined
-
         if (!postId) {
-            console.log("Executing clear logic: postId not found.");
-            dispatch(setFieldData([]));
-            localStorage.removeItem("FieldData");
             dispatch(setFormTitle(''));
             localStorage.removeItem("FormTitle");
-            dispatch(setSettingsData([]));
-            localStorage.removeItem("SettingsData");
+
         } else {
             console.log("Skipping clear logic: postId found.");
         }
@@ -348,9 +183,7 @@ export default function Accordion() {
     const TYPE_TO_DISPLAY_MAP: Record<string, string> = Object.fromEntries(
         Object.entries(DISPLAY_TO_TYPE_MAP).map(([label, type]) => [type, label])
     );
-    const handleRuleGroupsChange = (updatedRuleGroups: RuleGroup[]) => {
-        setRuleGroups(updatedRuleGroups);
-    };
+
     const handleSave = async () => {
         const currentUrl = window.location.href;
         const autoKey = Math.random().toString(36).substring(2, 7).toUpperCase();
@@ -358,16 +191,13 @@ export default function Accordion() {
         formData.set("action", "saveFields");
         formData.set("field_group_name", title);
         formData.set("ultimate_smack_fields", JSON.stringify(reduxFields));
-        const transformedRuleGroups = ruleGroups.map((group, index) => {
-            const newGroup: Record<string, any> = {
-                [`group_${index}`]: group.rules
-            };
-            if (group.logicOperator) {
-                newGroup.logicOperator = group.logicOperator;
-            }
-            return newGroup;
+        const transformedRuleGroups = (settingsData ?? []).map((group: any, index: any) => {
+            const obj: Record<string, any> = { [`group_${index}`]: group.rules };
+            if (group.logicOperator) obj.logicOperator = group.logicOperator;
+            return obj;
         });
 
+        console.log('transformedRuleGroups', 'color: #408059', transformedRuleGroups);
         formData.set("ultimate_field_group", JSON.stringify(transformedRuleGroups));
 
         formData.set("active", "Publish");
@@ -384,13 +214,13 @@ export default function Accordion() {
             const isSuccess = res.success === true || res.success === 'true' || res.success === 1;
             const postId = res.url?.match(/post=(\d+)/)?.[1];
             if (isSuccess && postId) {
-                await handlePostID(postId, res.url);
+                window.location.href = res.url
             }
         } catch (error) {
             console.error("Save failed:", error);
         }
     };
-    const handlePostID = async (postId: any, redirectUrl: any) => {
+    const handlePostID = useCallback(async (postId: string) => {
         const data = new FormData();
         data.set("action", "sendIdAction");
         data.set("post_id", postId);
@@ -398,24 +228,19 @@ export default function Accordion() {
         data.set("securekey", nonce);
 
         try {
-            const followUpResponse = await axios.post(ajaxUrl, data, {
-                headers: { "Content-Type": "multipart/form-data" },
+            const { data: responseData } = await axios.post(ajaxUrl, data, {
+                headers: { "Content-Type": "multipart/form-data" }
             });
 
-            const responseData = followUpResponse.data;
-
             if (responseData.success) {
-                // 1. Set FieldData
                 dispatch(setFieldData(responseData.fields));
 
-                // 2. Convert group_0-style location to rules-style
                 const reverseOperatorMap: Record<string, string> = {
-                    "is equal to": "==",
-                    "is not equal to": "!=",
+                    "is equal to": "is equal to",
+                    "is not equal to": "is not equal to",
                     "is greater than": ">",
                     "is less than": "<"
                 };
-
                 const reverseFieldMap: Record<string, string> = {
                     "Post Type": "post_type",
                     "Post Status": "post_status",
@@ -424,10 +249,10 @@ export default function Accordion() {
 
                 const convertedLocation = responseData.location
                     .map((group: any) => {
-                        const groupKey = Object.keys(group).find(k => k.startsWith("group_"));
-                        if (!groupKey) return null;
+                        const gKey = Object.keys(group).find(k => k.startsWith("group_"));
+                        if (!gKey) return null;
 
-                        const rules = group[groupKey].map((rule: any) => ({
+                        const rules = group[gKey].map((rule: any) => ({
                             field: reverseFieldMap[rule.field] || rule.field,
                             operator: reverseOperatorMap[rule.operator] || rule.operator,
                             value: rule.value
@@ -437,19 +262,22 @@ export default function Accordion() {
                     })
                     .filter(Boolean);
 
-                console.log('convertedLocation', 'color: #731d1d', convertedLocation);
-
                 dispatch(setSettingsData(convertedLocation));
-
-                window.location.href = redirectUrl;
             } else {
                 console.warn("Follow-up failed:", responseData);
             }
-
-        } catch (error) {
-            console.error("Error in handlePostID:", error);
+        } catch (err) {
+            console.error("Error in handlePostID:", err);
         }
-    };
+    }, [ajaxUrl, nonce, dispatch]);
+    useEffect(() => {
+        const currentUrl = window.location.href;
+        const postId = currentUrl.match(/post=(\d+)/)?.[1];
+
+        if (postId) {
+            handlePostID(postId);
+        }
+    }, [handlePostID]);
 
     return (
         <>
@@ -682,11 +510,6 @@ export default function Accordion() {
                     }}
                 >
                     <Settings
-                        ruleGroups={ruleGroups}
-                        onRuleGroupsChange={handleRuleGroupsChange}
-                        fieldOptions={fieldOptions}
-                        operatorOptions={operatorOptions}
-                        fetchValueOptions={fetchDynamicValueOptions}
                     />
                 </Box>
             </Box>

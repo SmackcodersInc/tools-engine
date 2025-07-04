@@ -4,13 +4,30 @@ import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
 
-const root = ReactDOM.createRoot(
-  document.getElementById('root') as HTMLElement
-);
-root.render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-);
 
+document
+  .querySelectorAll<HTMLElement>('div[id^="tools-engine-add-group-fields"]')
+  .forEach((el) => {
+    const widgetRoot = ReactDOM.createRoot(el);
+    widgetRoot.render(
+      <div className="text-container">
+        <p>hari inside</p>
+      </div>
+    );
+  });
+
+
+const appRootEl = document.getElementById('root');
+if (appRootEl) {
+  const root = ReactDOM.createRoot(appRootEl);
+  root.render(
+    <React.StrictMode>
+      <App />
+    </React.StrictMode>
+  );
+}
+
+/**
+ * 3 – Optional performance reporting.
+ */
 reportWebVitals();

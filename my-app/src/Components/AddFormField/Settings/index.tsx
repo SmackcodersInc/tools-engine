@@ -1,284 +1,245 @@
-import { Box, Button, IconButton, MenuItem, Select, SelectChangeEvent, Typography, CircularProgress } from "@mui/material";
-import DeleteIcon from '@mui/icons-material/Delete';
-import React, { useState, useEffect } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
+import {
+  Box,
+  IconButton,
+  MenuItem,
+  Select,
+  SelectChangeEvent,
+  Typography,
+  CircularProgress,
+  Button,
+} from "@mui/material";
+import DeleteIcon from "@mui/icons-material/Delete";
+import { useDispatch, useSelector } from "react-redux";
+import axios from "axios";
+import { setSettingsData } from "../../../Store/Slice/addFormFieldSlice";
+import { ajaxUrl, nonce } from "../../../Constant";
 
-type Rule = {
+interface Rule {
   field: string;
   operator: string;
   value: string;
-};
-
-type RuleGroup = {
-  rules: Rule[];
-  logicOperator?: 'or';
-};
-
-type Option = {
-  label: string;
-  value: string;
-};
-
-interface SettingsProps {
-  ruleGroups: RuleGroup[];
-  onRuleGroupsChange: (updated: RuleGroup[]) => void;
-  fieldOptions: Option[];
-  operatorOptions: Option[];
-  fetchValueOptions: (fieldValue: string) => Promise<Option[]>;
 }
 
-const Settings: React.FC<SettingsProps> = ({
-  ruleGroups,
-  onRuleGroupsChange,
-  fieldOptions,
-  operatorOptions,
-  fetchValueOptions,
-}) => {
-  const [valueOptionsMap, setValueOptionsMap] = useState<Map<string, Option[]>>(new Map());
-  const [loadingMap, setLoadingMap] = useState<Map<string, boolean>>(new Map());
+interface RuleGroup {
+  rules: Rule[];
+  logicOperator?: "or";
+}
 
-  const getRuleKey = (groupIndex: number, ruleIndex: number) => `${groupIndex}-${ruleIndex}`;
+interface Option {
+  label: string;
+  value: string;
+}
 
-  const updateLoadingState = (ruleKey: string, isLoading: boolean) => {
-    setLoadingMap(prev => {
-      const newMap = new Map(prev);
-      if (isLoading) {
-        newMap.set(ruleKey, true);
-      } else {
-        newMap.delete(ruleKey);
-      }
-      return newMap;
-    });
-  };
+export default function Settings() {
+  const dispatch = useDispatch();
+  const settingsData: RuleGroup[] = useSelector((s: any) => s.config.SettingsData);
 
-  const updateValueOptionsMap = (ruleKey: string, options: Option[]) => {
-    setValueOptionsMap(prev => {
-      const newMap = new Map(prev);
-      newMap.set(ruleKey, options);
-      return newMap;
-    });
-  };
+  const fieldOptions: Option[] = [
+    { label: "Post Type", value: "post_type" },
+    { label: "Post Template", value: "post_template" },
+    { label: "Post Status", value: "post_status" },
+    { label: "Post Format", value: "post_format" },
+    { label: "Post Taxonomy", value: "post_taxonomy" },
+    { label: "Post Category", value: "post_category" },
+    { label: "Post", value: "post" },
+    { label: "Page Template", value: "page_template" },
+    { label: "Page Type", value: "page_type" },
+    { label: "Page Parent", value: "page_parent" },
+    { label: "Page", value: "page" },
+    { label: "Current User", value: "current_user" },
+    { label: "User Role", value: "user_role" },
+    { label: "Current User Role", value: "current_user_role" },
+    { label: "User Form", value: "user_form" },
+    { label: "Taxonomy", value: "taxonomy" },
+    { label: "Attachment", value: "attachment" },
+    { label: "Comment", value: "comment" },
+    { label: "Widget", value: "widget" },
+    { label: "Menu", value: "menu" },
+    { label: "Menu Item", value: "menu_item" },
+  ];
 
-  const loadValueOptionsForRule = async (groupIndex: number, ruleIndex: number, field: string) => {
-    const ruleKey = getRuleKey(groupIndex, ruleIndex);
-    updateLoadingState(ruleKey, true);
-    try {
-      const options = await fetchValueOptions(field);
-      updateValueOptionsMap(ruleKey, options);
-      const updatedRuleGroups = [...ruleGroups];
-      const currentRule = updatedRuleGroups[groupIndex].rules[ruleIndex];
-      const isCurrentValueValid = options.some(opt => opt.value === currentRule.value);
+  const operatorOptions: Option[] = [
+    { label: "is equal to", value: "is equal to" },
+    { label: "is not equal to", value: "is not equal to" },
+  ];
 
-      if (!isCurrentValueValid && options.length > 0) {
-        updatedRuleGroups[groupIndex].rules[ruleIndex].value = options[0].value;
-        onRuleGroupsChange(updatedRuleGroups);
-      } else if (!isCurrentValueValid && options.length === 0) {
-        updatedRuleGroups[groupIndex].rules[ruleIndex].value = '';
-        onRuleGroupsChange(updatedRuleGroups);
-      }
-    } catch (error) {
-      console.error(`Failed to fetch options for rule ${ruleKey}:`, error);
-      updateValueOptionsMap(ruleKey, []);
-    } finally {
-      updateLoadingState(ruleKey, false);
+  const fetchValueOptions = useCallback(async (field: string): Promise<Option[]> => {
+    if (!field) return [];
+    const map: Record<string, string> = {
+      post_type: "getPostTypeRule",
+      post_template: "getPostTemplateRule",
+      post_status: "getPostStatusRule",
+      post_format: "getPostFormatRule",
+      post_taxonomy: "getPostTaxonomy",
+      post_category: "getPostCategoryRule",
+      post: "getallPosts",
+      page_template: "getPageTemplate",
+      page_type: "getPageTypeRule",
+      page_parent: "getparentPages",
+      page: "getPages",
+      current_user: "getCurrentUsers",
+      user_role: "getUserRole",
+      current_user_role: "getCurrentUserRole",
+      user_form: "getUserForm",
+      taxonomy: "getTaxonomy",
+      attachment: "getAttachmentRules",
+      comment: "getComment",
+      widget: "getWidget",
+      menu: "getMenu",
+      menu_item: "getMenuItem",
+    };
+    let action = map[field];
+    let sendFieldType = false;
+    if (!action) {
+      action = `get${field.split("_").map(w => w[0].toUpperCase() + w.slice(1)).join("")}Rule`;
+      sendFieldType = true;
     }
-  };
+    const fd = new FormData();
+    fd.set("action", action);
+    fd.set("securekey", nonce);
+    if (sendFieldType) fd.set("field_type", field);
+    try {
+      const res = await axios.post(ajaxUrl, fd);
+      if (Array.isArray(res.data)) return res.data;
+      if (Array.isArray(res.data?.options)) return res.data.options;
+      return [];
+    } catch {
+      return [{ label: "Error loading", value: "" }];
+    }
+  }, []);
+
+  const [ruleGroups, setRuleGroups] = useState<RuleGroup[]>(
+    settingsData?.length ? settingsData : [{ rules: [{ field: "", operator: "is equal to", value: "" }] }]
+  );
 
   useEffect(() => {
-    ruleGroups.forEach((group, gIdx) => {
-      group.rules.forEach((rule, rIdx) => {
-        const ruleKey = getRuleKey(gIdx, rIdx);
-        if (!valueOptionsMap.has(ruleKey) || (valueOptionsMap.get(ruleKey)?.length === 0 && !loadingMap.get(ruleKey) && rule.field)) {
-          loadValueOptionsForRule(gIdx, rIdx, rule.field);
-        }
-      });
+    dispatch(setSettingsData(ruleGroups));
+  }, [ruleGroups, dispatch]);
+
+  useEffect(() => {
+    if (settingsData?.length) setRuleGroups(settingsData);
+  }, [settingsData]);
+
+  const [valueOpts, setValueOpts] = useState<Map<string, Option[]>>(new Map());
+  const [loading, setLoading] = useState<Map<string, boolean>>(new Map());
+  const key = (g: number, r: number) => `${g}-${r}`;
+
+  const loadOpts = async (g: number, r: number, field: string) => {
+    if (!field) return;
+    const k = key(g, r);
+    setLoading(prev => new Map(prev).set(k, true));
+    const opts = await fetchValueOptions(field);
+    setValueOpts(prev => new Map(prev).set(k, opts));
+    setRuleGroups(prev => {
+      const c = JSON.parse(JSON.stringify(prev));
+      if (!c[g].rules[r].value && opts.length) c[g].rules[r].value = opts[0].value;
+      return c;
     });
+    setLoading(prev => {
+      const m = new Map(prev);
+      m.delete(k);
+      return m;
+    });
+  };
+
+  const loadedRef = useRef(new Set<string>());
+  useEffect(() => {
+    ruleGroups.forEach((g, gi) => g.rules.forEach((r, ri) => {
+      const k = key(gi, ri);
+      if (r.field && !loadedRef.current.has(k)) {
+        loadedRef.current.add(k);
+        loadOpts(gi, ri, r.field);
+      }
+    }));
   }, [ruleGroups]);
 
-  const getDefaultRule = async (): Promise<Rule> => {
-    const defaultField = fieldOptions.length > 0 ? fieldOptions[0].value : '';
-    const defaultOperator = operatorOptions.length > 0 ? operatorOptions[0].value : '';
-    let defaultValue = '';
-
-    if (defaultField) {
-      try {
-        const fetchedOptions = await fetchValueOptions(defaultField);
-        defaultValue = fetchedOptions.length > 0 ? fetchedOptions[0].value : '';
-      } catch (error) {
-        console.error("Failed to fetch default value options:", error);
+  const changeRule = (gi: number, ri: number, k: keyof Rule, e: SelectChangeEvent<string>) => {
+    setRuleGroups(prev => {
+      const c = JSON.parse(JSON.stringify(prev));
+      c[gi].rules[ri][k] = e.target.value;
+      if (k === "field") {
+        c[gi].rules[ri].value = "";
+        loadOpts(gi, ri, e.target.value);
       }
-    }
-    return {
-      field: defaultField,
-      operator: defaultOperator,
-      value: defaultValue,
-    };
-  };
-
-  const handleAddRule = async (groupIndex: number) => {
-    // Deep clone the entire ruleGroups array to ensure all nested arrays are mutable
-    const updatedRuleGroups = JSON.parse(JSON.stringify(ruleGroups)); // <--- Add deep clone here
-    const newRule = await getDefaultRule();
-    updatedRuleGroups[groupIndex].rules.push(newRule);
-    onRuleGroupsChange(updatedRuleGroups);
-    setTimeout(() => {
-      loadValueOptionsForRule(groupIndex, updatedRuleGroups[groupIndex].rules.length - 1, newRule.field);
-    }, 0);
-  };
-
-  const handleAddRuleGroup = async () => {
-    // Deep clone the entire ruleGroups array
-    const updatedRuleGroups = JSON.parse(JSON.stringify(ruleGroups)); // <--- Add deep clone here
-    const newRule = await getDefaultRule();
-    const newRuleGroup: RuleGroup = { rules: [newRule], logicOperator: 'or' };
-    updatedRuleGroups.push(newRuleGroup); // Pushing a new group
-    onRuleGroupsChange(updatedRuleGroups);
-    setTimeout(() => {
-      loadValueOptionsForRule(updatedRuleGroups.length - 1, 0, newRule.field);
-    }, 0);
-  };
-  const handleRuleChange = (
-    groupIndex: number,
-    ruleIndex: number,
-    key: keyof Rule,
-    event: SelectChangeEvent<string>
-  ) => {
-    // Deep clone the entire ruleGroups array
-    const updatedRuleGroups = JSON.parse(JSON.stringify(ruleGroups)); // <--- Add deep clone here
-    const newFieldValue = event.target.value;
-    const ruleKey = getRuleKey(groupIndex, ruleIndex);
-
-    updatedRuleGroups[groupIndex].rules[ruleIndex] = {
-      ...updatedRuleGroups[groupIndex].rules[ruleIndex],
-      [key]: newFieldValue,
-    };
-
-    if (key === 'field') {
-      updatedRuleGroups[groupIndex].rules[ruleIndex].value = '';
-      onRuleGroupsChange(updatedRuleGroups);
-      loadValueOptionsForRule(groupIndex, ruleIndex, newFieldValue);
-    } else {
-      onRuleGroupsChange(updatedRuleGroups);
-    }
-  };
-
-
-  const handleDeleteRule = (groupIndex: number, ruleIndex: number) => {
-    // Deep clone the entire ruleGroups array
-    const updatedRuleGroups = JSON.parse(JSON.stringify(ruleGroups)); // <--- Add deep clone here
-    const ruleKey = getRuleKey(groupIndex, ruleIndex);
-
-    updatedRuleGroups[groupIndex].rules.splice(ruleIndex, 1);
-    setValueOptionsMap(prev => {
-      const newMap = new Map(prev);
-      newMap.delete(ruleKey);
-      return newMap;
+      return c;
     });
-
-    if (updatedRuleGroups[groupIndex].rules.length === 0) {
-      if (updatedRuleGroups.length === 1) {
-        getDefaultRule().then(newRule => {
-          const newRuleGroupsAfterDelete: RuleGroup[] = [{ rules: [newRule] }]; // Create entirely new structure
-          onRuleGroupsChange(newRuleGroupsAfterDelete);
-          setTimeout(() => {
-            loadValueOptionsForRule(groupIndex, 0, newRule.field);
-          }, 0);
-        });
-      } else {
-        updatedRuleGroups.splice(groupIndex, 1);
-        onRuleGroupsChange(updatedRuleGroups);
-      }
-    } else {
-      const newMap = new Map(); // Reinitialize map to prevent issues from old keys/references
-      updatedRuleGroups.forEach((group: any, gIdx: any) => {
-        group.rules.forEach((rule: any, rIdx: any) => {
-          const oldKey = `${gIdx}-${rIdx + (rIdx >= ruleIndex && gIdx === groupIndex ? 1 : 0)}`; // Original rule key before splice
-          // Ensure to get options for the rule at its new index in the updated structure
-          const currentRuleKey = getRuleKey(gIdx, rIdx); // Key in the *new* updatedRuleGroups
-          if (valueOptionsMap.has(oldKey) && gIdx === groupIndex && rIdx >= ruleIndex) {
-            // This rule moved up because one was deleted before it in the same group
-            newMap.set(currentRuleKey, valueOptionsMap.get(`${gIdx}-${rIdx + 1}`)); // Get option from the next old index
-          } else if (valueOptionsMap.has(getRuleKey(gIdx, rIdx))) { // For rules not affected by index shifts
-            newMap.set(currentRuleKey, valueOptionsMap.get(getRuleKey(gIdx, rIdx)));
-          } else {
-            // For newly moved rules or rules whose options are not yet in map, trigger load later if needed
-            // This branch might be complex. Simplest is often to re-fetch on useEffect if missing.
-          }
-        });
-      });
-      setValueOptionsMap(newMap);
-      onRuleGroupsChange(updatedRuleGroups);
-    }
   };
+
+  const addRule = (gi: number) => setRuleGroups(prev => {
+    const c = JSON.parse(JSON.stringify(prev));
+    c[gi].rules.push({ field: "", operator: "is equal to", value: "" });
+    return c;
+  });
+
+  const delRule = (gi: number, ri: number) => setRuleGroups(prev => {
+    const c: RuleGroup[] = JSON.parse(JSON.stringify(prev));
+    c[gi].rules.splice(ri, 1);
+    if (!c[gi].rules.length) c.splice(gi, 1);
+    return c.length ? c : [{ rules: [{ field: "", operator: "is equal to", value: "" }] }];
+  });
+
+  const addGroup = () => setRuleGroups([
+    ...ruleGroups,
+    { rules: [{ field: "", operator: "is equal to", value: "" }], logicOperator: "or" }
+  ]);
+
+  const optList = (arr: Option[]) => arr.map(o => <MenuItem key={o.value} value={o.value}>{o.label}</MenuItem>);
 
   return (
-    <Box>
-      {ruleGroups.map((group, groupIndex) => (
-        <React.Fragment key={groupIndex}>
-          {groupIndex > 0 && (
-            <Box sx={{ mb: 2, mt: 3, display: 'flex', alignItems: 'center' }}>
-              <Typography sx={{ fontWeight: 'bold' }}>or</Typography>
-            </Box>
-          )}
-          <Box sx={{ border: '1px solid #eee', p: 2, mb: 2, borderRadius: '8px' }}>
-            {group.rules.map((rule, ruleIndex) => {
-              const ruleKey = getRuleKey(groupIndex, ruleIndex);
-              const currentRuleValueOptions = valueOptionsMap.get(ruleKey) || [];
-              const isLoadingValueOptions = loadingMap.get(ruleKey) || false;
-
+    <>
+      {ruleGroups.map((g, gi) => (
+        <React.Fragment key={gi}>
+          {gi > 0 && <Typography my={1}>or</Typography>}
+          <Box border="1px solid #eee" p={2} borderRadius={1} mb={2}>
+            {g.rules.map((r, ri) => {
+              const k_ = key(gi, ri);
+              const opts = valueOpts.get(k_) || [];
+              const load = loading.get(k_) || false;
               return (
-                <Box key={ruleKey} display="flex" gap={3} mb={2} alignItems="center">
+                <Box key={k_} display="flex" gap={2} alignItems="center" mb={2}>
                   <Select
-                    value={rule.field}
-                    onChange={(e) => handleRuleChange(groupIndex, ruleIndex, 'field', e)}
-                    displayEmpty
+                    value={r.field || ""}
+                    onChange={e => changeRule(gi, ri, "field", e)}
                     size="small"
-                    sx={{ minWidth: '200px', borderRadius: '8px' }}
+                    sx={{ minWidth: 200 }}
                   >
-                    {fieldOptions.map((option) => (
-                      <MenuItem key={option.value} value={option.value}>{option.label}</MenuItem>
-                    ))}
+                    <MenuItem value="" disabled>-- Select field --</MenuItem>
+                    {optList(fieldOptions)}
                   </Select>
+
                   <Select
-                    value={rule.operator}
-                    onChange={(e) => handleRuleChange(groupIndex, ruleIndex, 'operator', e)}
-                    displayEmpty
+                    value={r.operator || "is equal to"}
+                    onChange={e => changeRule(gi, ri, "operator", e)}
                     size="small"
-                    sx={{ minWidth: '150px', borderRadius: '8px' }}
+                    sx={{ minWidth: 140 }}
                   >
-                    {operatorOptions.map((option) => (
-                      <MenuItem key={option.value} value={option.value}>{option.label}</MenuItem>
-                    ))}
+                    {optList(operatorOptions)}
                   </Select>
+
                   <Select
-                    value={rule.value}
-                    onChange={(e) => handleRuleChange(groupIndex, ruleIndex, 'value', e)}
-                    displayEmpty
+                    value={r.value || ""}
+                    onChange={e => changeRule(gi, ri, "value", e)}
                     size="small"
-                    sx={{ minWidth: '200px', borderRadius: '8px' }}
-                    disabled={isLoadingValueOptions || currentRuleValueOptions.length === 0}
-                    IconComponent={() => isLoadingValueOptions ? <CircularProgress size={20} sx={{ mr: 1 }} /> : null}
+                    sx={{ minWidth: 200 }}
+                    disabled={!r.field || load || !opts.length}
+                    IconComponent={() => load ? <CircularProgress size={18} /> : null}
                   >
-                    {isLoadingValueOptions ? (
-                      <MenuItem disabled>Loading...</MenuItem>
-                    ) : currentRuleValueOptions.length > 0 ? (
-                      currentRuleValueOptions.map((option) => (
-                        <MenuItem key={option.value} value={option.value}>{option.label}</MenuItem>
-                      ))
-                    ) : (
-                      <MenuItem value="" disabled>No options available</MenuItem>
-                    )}
+                    {load
+                      ? <MenuItem disabled>Loading...</MenuItem>
+                      : opts.length
+                        ? optList(opts)
+                        : <MenuItem value="" disabled>No options</MenuItem>}
                   </Select>
+
                   <IconButton
-                    aria-label="delete"
-                    onClick={() => handleDeleteRule(groupIndex, ruleIndex)}
-                    disabled={ruleGroups.length === 1 && group.rules.length === 1}
-                    sx={{ borderRadius: '50%' }}
+                    onClick={() => delRule(gi, ri)}
+                    disabled={ruleGroups.length === 1 && g.rules.length === 1}
                   >
                     <DeleteIcon />
                   </IconButton>
-                  <Button variant="outlined" size="small" onClick={() => handleAddRule(groupIndex)}
-                    sx={{ borderRadius: '8px' }}
-                  >
+
+                  <Button size="small" onClick={() => addRule(gi)}>
                     and
                   </Button>
                 </Box>
@@ -287,16 +248,10 @@ const Settings: React.FC<SettingsProps> = ({
           </Box>
         </React.Fragment>
       ))}
-      <Box sx={{ mt: 3, display: 'flex', alignItems: 'center', gap: 2 }}>
-        <Typography sx={{ fontWeight: 'bold' }}>or</Typography>
-        <Button variant="outlined" onClick={handleAddRuleGroup}
-          sx={{ borderRadius: '8px' }}
-        >
-          Add rule group
-        </Button>
-      </Box>
-    </Box>
-  );
-};
 
-export default Settings;
+      <Box mb={2}>
+        <Button onClick={addGroup} variant="outlined">Add rule group</Button>
+      </Box>
+    </>
+  );
+}

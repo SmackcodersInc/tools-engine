@@ -4,19 +4,18 @@ interface ConfigState {
   FieldData: any;
   FormTitle: any;
   SettingsData: any;
-  TaxonmiesOption: any
-  PostTypeOption: any
-  TaxonmyOption: any
+  TaxonmiesOption: any;
+  PostTypeOption: any;
+  TaxonmyOption: any;
 }
 
 const initialState: ConfigState = {
-  FieldData: JSON.parse(localStorage.getItem('FieldData') || '[]'),
+  FieldData: [],
   FormTitle: JSON.parse(localStorage.getItem('FormTitle') || '""'),
-  SettingsData: JSON.parse(localStorage.getItem('SettingsData') || '[]'),
+  SettingsData: [],
   TaxonmiesOption: [],
   PostTypeOption: [],
   TaxonmyOption: []
-
 };
 
 const addFormFieldSlice = createSlice({
@@ -25,28 +24,33 @@ const addFormFieldSlice = createSlice({
   reducers: {
     setFieldData: (state, action: PayloadAction<any>) => {
       state.FieldData = action.payload;
-      localStorage.setItem('FieldData', JSON.stringify(action.payload)); // 👈 persist
     },
     setFormTitle: (state, action: PayloadAction<any>) => {
-      state.FormTitle = action.payload;                    // ✅ store in the right key
-      localStorage.setItem('FormTitle', JSON.stringify(action.payload)); // ✅ persist
+      state.FormTitle = action.payload;
+      localStorage.setItem('FormTitle', JSON.stringify(action.payload)); // ✅ persist only this
     },
-
     setSettingsData: (state, action: PayloadAction<any>) => {
-      state.FieldData = action.payload;
-      localStorage.setItem('SettingsData', JSON.stringify(action.payload)); // 👈 persist
+      state.SettingsData = action.payload;
     },
     setTaxonmiesOption: (state, action: PayloadAction<any>) => {
-      state.TaxonmiesOption = action.payload; // ✅ No persistence
+      state.TaxonmiesOption = action.payload;
     },
     setPostTypeOption: (state, action: PayloadAction<any>) => {
-      state.PostTypeOption = action.payload; // ✅ No persistence
+      state.PostTypeOption = action.payload;
     },
     setTaxonmyOption: (state, action: PayloadAction<any>) => {
-      state.TaxonmyOption = action.payload; // ✅ No persistence
+      state.TaxonmyOption = action.payload;
     }
   },
 });
 
-export const { setFieldData, setFormTitle, setSettingsData, setTaxonmiesOption, setPostTypeOption, setTaxonmyOption } = addFormFieldSlice.actions;
+export const {
+  setFieldData,
+  setFormTitle,
+  setSettingsData,
+  setTaxonmiesOption,
+  setPostTypeOption,
+  setTaxonmyOption
+} = addFormFieldSlice.actions;
+
 export default addFormFieldSlice.reducer;
