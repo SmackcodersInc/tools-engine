@@ -680,6 +680,7 @@ class FieldGroup
 		// Handle fields
 		if (!empty(wp_kses_post($_POST['ultimate_smack_fields']))) {
 			$field = json_decode(stripslashes(wp_kses_post($_POST['ultimate_smack_fields'])), true);
+			$field = self::inject_conditional_logic_types($fields);
 			// $field = array(
 			// 	array(
 			// 		'ID' => 0,
@@ -1210,33 +1211,22 @@ class FieldGroup
 	}
 	public static function inject_conditional_logic_types($fields)
 	{
-		// Step 1: Create a map of field names to their types
+		// Step 1: Build a field name-to-type map
 		$field_type_map = [];
 
-		foreach ($fields as $group) {
-			foreach ($group as $field_key => $field_items) {
-				$flattened = [];
-				foreach ($field_items as $item) {
-					$flattened = array_merge($flattened, $item);
-				}
-
-				if (!empty($flattened['name']) && !empty($flattened['type'])) {
-					$field_type_map[$flattened['name']] = $flattened['type'];
-				}
+		foreach ($fields as $item) {
+			if (!empty($item['name']) && !empty($item['type'])) {
+				$field_type_map[$item['name']] = $item['type'];
 			}
 		}
 
-		// Step 2: Inject `type` into each conditional_logic rule
-		foreach ($fields as &$group) {
-			foreach ($group as &$field_items) {
-				foreach ($field_items as &$item) {
-					if (!empty($item['conditional_logic']['rules'])) {
-						foreach ($item['conditional_logic']['rules'] as &$rule) {
-							$target_field = $rule['field'] ?? '';
-							if (isset($field_type_map[$target_field])) {
-								$rule['type'] = $field_type_map[$target_field];
-							}
-						}
+		// Step 2: Inject 'type' into each rule in 'conditionGroups'
+		foreach ($fields as &$item) {
+			if (!empty($item['conditionGroups']) && is_array($item['conditionGroups'])) {
+				foreach ($item['conditionGroups'] as &$rule) {
+					$target_field = $rule['d1'] ?? '';
+					if (isset($field_type_map[$target_field])) {
+						$rule['type'] = $field_type_map[$target_field];
 					}
 				}
 			}

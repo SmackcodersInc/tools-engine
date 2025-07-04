@@ -101,7 +101,7 @@ class Admin
         add_action('admin_menu', [$this, 'addpluginAdminmenu']);
         add_action('current_screen', [$this, 'current_screen']);
         add_action('admin_enqueue_scripts', [$this, 'enqueueAdminScripts']);
-        add_action('admin_enqueue_scripts', [$this, 'enqueue_conditional_fields_js']);
+      //  add_action('admin_enqueue_scripts', [$this, 'enqueue_conditional_fields_js']);
 
         // Editor & Scripts
         // add_action('wp_default_scripts', [__CLASS__, 'replace_scripts'], -1);
@@ -724,74 +724,68 @@ class Admin
 
         $contents = $lang_class::getInstance()->contents();
         $response = wp_json_encode($contents);
+        $conditional_rules = $this->enqueue_conditional_fields_js();
 
         wp_localize_script(
             self::$plugin->getPluginSlug() . 'smack_react_script',
             'smack_tools_engine_object',
             [
                 'contents' => $response,
+                'conditional_rules' => $conditional_rules,
                 'imagePath' => plugins_url('/assets/images/', __DIR__),
             ]
         );
     }
 
-
-    function enqueue_conditional_fields_js()
+    private function enqueue_conditional_fields_js()
     {
         global $wpdb;
-        $handle     = 'toolsengine-conditional-fields';
-        $src        = TOOLS_ENGINE_URL . 'assets/js/conditional-fields.js';
-        $deps       = ['jquery'];
-        $ver        = '1.0.0';
-        $in_footer  = true;
 
-        $postContent = $wpdb->get_results("SELECT post_content , post_name FROM {$wpdb->prefix}posts WHERE (post_type = 'smack-field') AND post_title <> 'Auto Draft' AND post_status != 'trash'", ARRAY_A);
-
-        $content_array = array();
-        $conditional_rules = [];
+        $postContent = $wpdb->get_results("
+        SELECT post_content, post_name 
+        FROM {$wpdb->prefix}posts 
+        WHERE post_type = 'smack-field' 
+        AND post_title <> 'Auto Draft' 
+        AND post_status != 'trash'
+    ", ARRAY_A);
 
         $conditional_rules = [];
 
         foreach ($postContent as $post) {
-            $content_array = unserialize($post['post_content']);
-
-            // Ensure conditional_logic is a valid non-empty array with rules
+            $post_data = @unserialize($post['post_content']);
             if (
-                isset($content_array['conditional_logic']) &&
-                is_array($content_array['conditional_logic']) &&
-                isset($content_array['conditional_logic']['status']) &&
-                isset($content_array['conditional_logic']['rules']) &&
-                is_array($content_array['conditional_logic']['rules']) &&
-                count($content_array['conditional_logic']['rules']) > 0
+                is_array($post_data) &&
+                !empty($post_data['conditionGroups']) &&
+                is_array($post_data['conditionGroups'])
             ) {
-                $target_field = $post['post_name']; // This is the field the condition applies to
+                $target_field = $post['post_name'];
+                $rules = [];
 
-                $rules_group = [];
-                foreach ($content_array['conditional_logic']['rules'] as $rule) {
-                    $rules_group[] = [
-                        'field'    => $rule['field'],
-                        'operator' => $rule['operator'],
-                        'value'    => $rule['value'],
+                foreach ($post_data['conditionGroups'] as $rule) {
+                    $logic = strtolower($rule['conditionOperator'] ?? '');
+
+                    $single_rule = [
+                        'field'    => $rule['d1'] ?? '',
+                        'operator' => $rule['d2'] ?? '',
+                        'value'    => $rule['d3'] ?? '',
                         'type'     => $rule['type'] ?? 'text',
                     ];
+
+                    if (in_array($logic, ['and', 'or'])) {
+                        $single_rule['logic'] = $logic;
+                    }
+
+                    if (!empty($single_rule['field']) && !empty($single_rule['operator'])) {
+                        $rules[] = $single_rule;
+                    }
                 }
 
-                // Wrap the group in another array to match expected format
-                $conditional_rules[$target_field] = [
-                    'status'     => true,
-                    'logic_type' => $content_array['conditional_logic']['logic_type'] ?? 'and',
-                    'rules'      => [
-                        ['rules' => $rules_group]
-                    ],
-                ];
+                if (!empty($rules)) {
+                    $conditional_rules[$target_field] = $rules;
+                }
             }
         }
-        // Only enqueue if rules exist
-        if (!empty($conditional_rules)) {
-            wp_enqueue_script($handle, $src, $deps, $ver, $in_footer);
-            wp_localize_script($handle, 'toolsEngineLogic', [
-                'rules' => $conditional_rules
-            ]);
-        }
+        // ✅ Return JSON string
+        return json_encode($conditional_rules);
     }
 }
