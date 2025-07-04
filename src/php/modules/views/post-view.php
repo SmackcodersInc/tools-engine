@@ -1240,16 +1240,17 @@ class PostView
 			$group_key = implode('_', $get_group_names); // e.g. 'parent_grp_child_grp'
 
 			$all_post_values = "wp-smack-" . $group_key . "_" . $field_name;
-		} else if (strpos($all_post_values, 'wp-smack-repeaterField--') !== false) {
-			// Remove the 'wp-smack-repeaterField--' prefix
-			//$all_post_values = 'wp-smack-repeaterField--parent_rep__0__first_name';
-			$stripped = str_replace('wp-smack-repeaterField--', '', $all_post_values);
+		} else if (strpos($all_post_values, 'wp-smack-repeaterField-') !== false) {
 
-			// Split the rest by '__'
-			$parts = explode('__', $stripped);
+			// Replace -- with -
 
-			// Join with underscores
-			$all_post_values = 'wp-smack-' . implode('_', $parts);
+			$all_post_values = str_replace('--', '-', $all_post_values);
+
+			// Replace __ with _
+			$all_post_values = str_replace('__', '_', $all_post_values);
+
+			// Remove 'repeaterField-' from meta key
+			$all_post_values = str_replace('repeaterField-', '', $all_post_values);
 		}
 		// elseif (strpos($all_post_values, 'wp-smack-repeaterField--') !== false) {
 		// 	$get_repeater_names = explode('--', $all_post_values);
