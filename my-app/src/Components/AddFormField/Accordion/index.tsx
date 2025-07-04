@@ -242,9 +242,9 @@ export default function Accordion() {
                     "is less than": "<"
                 };
                 const reverseFieldMap: Record<string, string> = {
-                    "Post Type": "post_type",
-                    "Post Status": "post_status",
-                    "Post Taxonomy": "post_taxonomy"
+                    "Post Type": "Post Type",
+                    "Post Status": "Post Status",
+                    "Post Taxonomy": "Post Taxonomy"
                 };
 
                 const convertedLocation = responseData.location

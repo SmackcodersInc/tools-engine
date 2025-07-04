@@ -34,7 +34,6 @@ interface Option {
 export default function Settings() {
   const dispatch = useDispatch();
   const settingsData: RuleGroup[] = useSelector((s: any) => s.config.SettingsData);
-  console.log('settingsData', 'color: #994d75', settingsData);
 
   const fieldOptions: Option[] = [
     { label: "Post Type", value: "Post Type" },
