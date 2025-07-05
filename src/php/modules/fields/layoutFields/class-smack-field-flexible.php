@@ -190,7 +190,7 @@ class SmackFieldFlexible implements FieldRendererInterface
 
         // Build meta key for retrieval
         $meta_key = "wp_smack_flexibleField_{$group}_{$layout}_{$sub}";
-
+        $meta_key = str_replace('flexibleField-', '', $meta_key);
         switch ($context) {
             case 'user':
                 return get_user_meta((int)$object_id, $meta_key, true);

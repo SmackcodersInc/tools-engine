@@ -1208,61 +1208,33 @@ class PostView
 		}
 	}
 
-	// public function getGroupMetaKey($all_post_values)
-	// {
-	// 	if (strpos($all_post_values, 'wp-smack-groupField--') !== false) {
-	// 		$get_group_names = explode('--', $all_post_values);
-	// 		$all_post_values = "wp-smack-" . $get_group_names[1] . "_" .  $get_group_names[2];
-	// 	} elseif (strpos($all_post_values, 'wp-smack-repeaterField--') !== false) {
-	// 		$get_repeater_names = explode('--', $all_post_values);
-	// 		$repeater_name = explode('__', $get_repeater_names[2]);
-	// 		$all_post_values = "wp-smack-" . $get_repeater_names[1] . "_" .  $repeater_name[1] . "_" . $repeater_name[0];
-	// 	} elseif (strpos($all_post_values, 'wp-smack-cloneField--') !== false) {
-	// 		$get_clone_names = explode('--', $all_post_values);
-	// 		$all_post_values = "wp-smack-" . $get_clone_names[1] . "_" . $get_clone_names[2];
-	// 	}
-	// 	return $all_post_values;
-	// }
-
 	public function getGroupMetaKey($all_post_values)
 	{
 		if (strpos($all_post_values, 'wp-smack-groupField--') !== false) {
 			// Handle nested groups dynamically
-			$get_group_names = explode('--', $all_post_values); // e.g. [wp-smack-groupField, parent_grp, child_grp, first_name]
-
-			// Remove prefix
-			array_shift($get_group_names); // removes 'wp-smack-groupField'
-
-			// Remove field name (last part)
-			$field_name = array_pop($get_group_names); // e.g. 'first_name'
-
-			// Remaining elements are group hierarchy (e.g. [parent_grp, child_grp])
-			$group_key = implode('_', $get_group_names); // e.g. 'parent_grp_child_grp'
-
-			$all_post_values = "wp-smack-" . $group_key . "_" . $field_name;
-		} else if (strpos($all_post_values, 'wp-smack-repeaterField-') !== false) {
-
-			// Replace -- with -
-
-			$all_post_values = str_replace('--', '-', $all_post_values);
-
-			// Replace __ with _
-			$all_post_values = str_replace('__', '_', $all_post_values);
-
-			// Remove 'repeaterField-' from meta key
+			$parts = explode('--', $all_post_values); // [wp-smack-groupField, parent_grp, child_grp, field]
+			array_shift($parts); // Remove 'wp-smack-groupField'
+			$field_name = array_pop($parts); // Extract the actual field name
+			$group_key = implode('_', $parts); // Join remaining as group hierarchy
+			$all_post_values = "wp-smack-{$group_key}_{$field_name}";
+		} elseif (strpos($all_post_values, 'wp-smack-repeaterField-') !== false) {
+			// Normalize repeater key
+			$all_post_values = str_replace(['--', '__'], ['-', '_'], $all_post_values);
 			$all_post_values = str_replace('repeaterField-', '', $all_post_values);
-		}
-		// elseif (strpos($all_post_values, 'wp-smack-repeaterField--') !== false) {
-		// 	$get_repeater_names = explode('--', $all_post_values);
-		// 	$repeater_name = explode('__', $get_repeater_names[2]);
-		// 	$all_post_values = "wp-smack-" . $get_repeater_names[1] . "_" .  $repeater_name[1] . "_" . $repeater_name[0];
-		// } 
-		elseif (strpos($all_post_values, 'wp-smack-cloneField--') !== false) {
-			$get_clone_names = explode('--', $all_post_values);
-			$all_post_values = "wp-smack-" . $get_clone_names[1] . "_" . $get_clone_names[2];
+		} elseif (strpos($all_post_values, 'wp-smack-flexibleField-') !== false) {
+			// Normalize flexible key
+			$all_post_values = str_replace(['--', '__'], ['-', '_'], $all_post_values);
+			$all_post_values = str_replace('flexibleField-', '', $all_post_values);
+		} elseif (strpos($all_post_values, 'wp-smack-cloneField--') !== false) {
+			// Handle clone field
+			$parts = explode('--', $all_post_values); // [wp-smack-cloneField, group, field]
+			if (isset($parts[1], $parts[2])) {
+				$all_post_values = "wp-smack-{$parts[1]}_{$parts[2]}";
+			}
 		}
 		return $all_post_values;
 	}
+
 
 	public function updateMetas($post_id, $meta_key, $meta_value, $type)
 	{

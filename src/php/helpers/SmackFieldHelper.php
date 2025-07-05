@@ -101,7 +101,7 @@ class SmackFieldHelper
             if (in_array($field_type, ['textfield', 'textarea', 'number', 'email', 'url', 'password'], true)) {
                 $options['placeholder'] = $field['placeholder'] ?? '';
             }
-            if (in_array($field_type, ['flexible'], true)) {
+            if (in_array($field_type, ['flexible_content','group,', 'repeater'], true)) {
                 $options['screen'] = $screen  ?? '';
                 $options['current_screen'] = $current_screen ?? '';
                 $options['postID'] = $postID ?? '';
