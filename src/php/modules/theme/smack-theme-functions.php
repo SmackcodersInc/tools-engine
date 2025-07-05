@@ -169,17 +169,22 @@ class TEFunctions
                     }
             }
         } else if ($get_type == 'image') {
-            if (!empty($get_content['return_format'])) {
+            if (!empty($field['return_format'])) {
+                // Ensure value is scalar if it's array
                 if (is_array($get_value)) {
                     $get_value = $get_value[0];
                 }
-                if ($get_content['return_format'][0]['imageArray']) {
-                    $image_arr['url'] = $wpdb->get_var("SELECT guid FROM {$wpdb->prefix}posts WHERE ID = $get_value AND post_type = 'attachment' ");
+                // Handle different return formats
+                if ($field['return_format'] === 'imageArray') {
+                    $image_arr = [];
+                    $image_arr['url'] = $wpdb->get_var("SELECT guid FROM {$wpdb->prefix}posts WHERE ID = $get_value AND post_type = 'attachment'");
                     $image_arr['alt'] = get_post_meta($get_value, '_wp_attachment_image_alt', true);
-                    $image_arr['id'] = $get_value;
+                    $image_arr['id']  = $get_value;
                     $get_value = $image_arr;
-                } elseif ($get_content['return_format'][1]['imageUrl']) {
-                    $get_value = $wpdb->get_var("SELECT guid FROM {$wpdb->prefix}posts WHERE ID = $get_value AND post_type = 'attachment' ");
+                } elseif ($field['return_format'] === 'imageUrl') {
+                    $get_value = $wpdb->get_var("SELECT guid FROM {$wpdb->prefix}posts WHERE ID = $get_value AND post_type = 'attachment'");
+                } elseif ($field['return_format'] === 'image_id') {
+                    // Keep $get_value as-is (image ID)
                 }
             }
         } elseif ($get_type == 'checkbox') {

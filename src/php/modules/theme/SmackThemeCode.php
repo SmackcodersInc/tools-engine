@@ -230,19 +230,20 @@ class SmackThemeCode
 
         // Image
         else if ($type === 'image') {
-            $return_format = $get_content_details['return_format'] ?? [];
+            $return_format = $get_content_details['return_format'] ?? 'image_id';
 
             $code = "<?php \${$field_title} = \Smackcoders\TOOLSENGINE\TEFunctions::get_te_field( '{$field_name}' ); ?>\n";
             $code .= "<?php if (\${$field_title}) : ?>\n";
 
-            if (!empty($return_format[0]['imageArray'])) {
+            if ($return_format === 'imageArray') {
                 $code .= "    <?php echo apply_filters('{$field_name}_image_html', '<img src=\"' . esc_url(\${$field_title}['url']) . '\" alt=\"' . esc_attr(\${$field_title}['alt']) . '\" />'); ?>\n";
-            } elseif (!empty($return_format[1]['imageUrl'])) {
+            } elseif ($return_format === 'imageUrl') {
                 $code = "<?php if (\Smackcoders\TOOLSENGINE\TEFunctions::get_te_field( '{$field_name}' )) : ?>\n";
                 $code .= "    <?php echo apply_filters('{$field_name}_image_html', '<img src=\"' . \Smackcoders\TOOLSENGINE\TEFunctions::get_te_field( '{$field_name}' ) . '\" />'); ?>\n";
             } else {
+                // fallback to image ID
                 $code .= "<?php \$size = 'full'; ?>\n";
-                $code .= "    <?php echo apply_filters('{$field_name}_image_html', wp_get_attachment_image( \${$field_name}, \$size ), \${$field_title}); ?>\n";
+                $code .= "    <?php echo apply_filters('{$field_name}_image_html', wp_get_attachment_image( \${$field_title}, \$size ), \${$field_title}); ?>\n";
             }
 
             $code .= "<?php endif; ?>\n";
