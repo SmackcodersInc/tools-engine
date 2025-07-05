@@ -10,11 +10,11 @@ export const FIELD_TEMPLATES: Record<string, any> = {
       type: "textfield",
       label: "Default Value ",
     },
-    Prepend: {
+    prepend: {
       type: "textfield",
       label: "Prepend",
     },
-    Append: {
+    append: {
       type: "textfield",
       label: "Append",
     }
@@ -83,11 +83,11 @@ export const FIELD_TEMPLATES: Record<string, any> = {
       type: "textfield",
       label: "Default Value ",
     },
-    Prepend: {
+    prepend: {
       type: "textfield",
       label: "Prepend",
     },
-    Append: {
+    append: {
       type: "textfield",
       label: "Append",
     },

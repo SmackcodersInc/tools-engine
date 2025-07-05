@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useCallback } from "react";
-import { Box, Typography, TextField, Button, Table, TableHead, TableRow, TableCell, TableBody, Paper, Select, MenuItem, Collapse, CircularProgress, ListSubheader, IconButton } from "@mui/material";
+import { Box, Typography, TextField, Button, Table, TableHead, TableRow, TableCell, TableBody, Paper, Select, MenuItem, Collapse, CircularProgress, ListSubheader, IconButton, FormControlLabel, Switch } from "@mui/material";
 import { DragDropContext, Droppable, Draggable, DropResult } from "@hello-pangea/dnd";
 import { useSelector, useDispatch } from "react-redux";
 import { FIELD_TEMPLATES } from "../../../FieldJson";
@@ -37,6 +37,7 @@ const applyTemplateDefaults = (type: string): Partial<Field> => {
 export default function Accordion() {
     const dispatch = useDispatch();
     const reduxFields = useSelector((state: any) => state.config.FieldData || []);
+    console.log('reduxFields', 'color: #33cc99', reduxFields);
     const settingsData = useSelector((state: any) => state.config.SettingsData);
     const title = useSelector((state: any) => state.config.FormTitle || '');
     const [fields, setFields] = useState<Field[]>(reduxFields);
@@ -56,14 +57,14 @@ export default function Accordion() {
             const newDefaults = applyTemplateDefaults(value);
             const newFieldIndex = `${value}-${Math.random().toString(36).substring(2, 7)}`;
             const cleanField: Field = {
+                ...updated[index], // ✅ Keep existing values like ID, parent, etc.
                 type: value,
-                label: updated[index].label || "",
-                name: updated[index].name || "",
                 field_index: newFieldIndex,
-                ...newDefaults,
+                ...newDefaults     // Override with defaults for the new type
             };
             updated[index] = cleanField;
-        } else {
+        }
+        else {
             updated[index] = {
                 ...updated[index],
                 [key]: value,
@@ -108,8 +109,10 @@ export default function Accordion() {
     const deleteField = (index: number) => {
         const updated = fields.filter((_, i) => i !== index);
         syncToRedux(updated);
+
         if (expandedIndex === index) setExpandedIndex(null);
     };
+
     const onDragEnd = (result: DropResult) => {
         if (!result.destination) return;
         const updated = [...fields];
@@ -214,7 +217,7 @@ export default function Accordion() {
             const isSuccess = res.success === true || res.success === 'true' || res.success === 1;
             const postId = res.url?.match(/post=(\d+)/)?.[1];
             if (isSuccess && postId) {
-                window.location.href = res.url
+             window.location.href = res.url
             }
         } catch (error) {
             console.error("Save failed:", error);
@@ -407,6 +410,23 @@ export default function Accordion() {
                                                                         template={FIELD_TEMPLATES[field.type]}
                                                                         updateField={updateField}
                                                                     />
+                                                                    <Box display="flex" alignItems="center" mb={3}>
+                                                                        <Typography sx={{ width: 160, fontWeight: "bold" }}>
+                                                                            Mandatory
+                                                                        </Typography>
+
+                                                                        <FormControlLabel
+                                                                            control={
+                                                                                <Switch
+                                                                                    checked={Boolean(field.required)}
+                                                                                    onChange={(e) => updateField(idx, "required", e.target.checked)}
+                                                                                    size="small"
+                                                                                />
+                                                                            }
+                                                                            label={field.required ? "True" : "False"}
+                                                                        />
+                                                                    </Box>
+
                                                                     <Box display="flex" alignItems="flex-start" mb={3}>
                                                                         <Typography sx={{ width: 160, fontWeight: "bold", mt: 1 }}>
                                                                             Condition
