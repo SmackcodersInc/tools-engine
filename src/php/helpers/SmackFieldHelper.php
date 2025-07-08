@@ -76,9 +76,9 @@ class SmackFieldHelper
                 'url',
                 'colorpicker',
                 'range',
-                'radiobutton',
+                'radio',
                 'wysiwyg',
-                'oEmbed',
+                'oembed',
                 'password',
                 'file'
             ];
@@ -242,148 +242,228 @@ class SmackFieldHelper
         }
     }
 
-    public function get_all_post_titles($type, $post_type_filter = null, $taxonomy_type_filter = null)
+    // public function get_all_post_titles($type, $post_type_filter = null, $taxonomy_type_filter = null)
+    // {
+    //     global $wpdb;
+    //     $all_post_titles = [];
+    //     $final_array = [];
+    //     $temps = 0;
+
+    //     $other_taxo = array('nav_menu', 'action-group', 'product_type', 'product_visibility', 'product_shipping_class', 'wpsc-variation', 'wpsc_log_type', 'post_format', 'link_category', 'revision', 'nav_menu_item', 'custom_css', 'customize_changeset', 'oembed_cache', 'user_request', 'wp_block', 'smack-field', 'tools-engine');
+    //     $get_all_post_types = get_post_types();
+
+    //     if (!empty($taxonomy_type_filter)) {
+    //         $filter_taxo_result = self::$instance->filter_by_taxonomy($post_type_filter, $taxonomy_type_filter);
+    //         return $filter_taxo_result;
+    //     }
+
+    //     if (!empty($post_type_filter) && empty($taxonomy_type_filter)) {
+    //         $get_all_post_types = array_column($post_type_filter, 'label');
+    //     }
+
+    //     foreach ($get_all_post_types as $post_types) {
+    //         $post_types = strtolower($post_types);
+    //         if (!in_array($post_types, $other_taxo)) {
+    //             if ($post_types == 'attachment') {
+    //                 $all_post_titles = $wpdb->get_results("SELECT post_title, ID FROM {$wpdb->prefix}posts WHERE post_type = '$post_types' AND post_status = 'inherit' ", ARRAY_A);
+    //             } else if ($post_types == 'all') {
+    //                 $all_post_titles = $wpdb->get_results("SELECT post_title, ID FROM {$wpdb->prefix}posts WHERE (post_type = 'post' OR post_type = 'page' OR post_type = 'product') AND post_status = 'publish' ", ARRAY_A);
+    //             } else {
+    //                 $all_post_titles = $wpdb->get_results("SELECT post_title, ID FROM {$wpdb->prefix}posts WHERE post_type = '$post_types' AND post_status = 'publish' ", ARRAY_A);
+    //             }
+
+    //             $allpost_titles = array_column($all_post_titles, 'post_title');
+    //             $allpost_ids = array_column($all_post_titles, 'ID');
+
+    //             $all_post_title_label_value = [];
+    //             $temp = 0;
+    //             foreach ($allpost_titles as $all_post_title_value) {
+    //                 $post_title_value = $allpost_ids[$temp];
+    //                 if ($type == 'link') {
+    //                     $get_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_title = '$all_post_title_value' AND post_type = '$post_types' ");
+    //                     $post_title_value = get_permalink($get_id);
+    //                 }
+
+    //                 $all_post_title_label_value[$temp]['label'] = $all_post_title_value;
+    //                 $all_post_title_label_value[$temp]['value'] = $post_title_value;
+    //                 $temp++;
+    //             }
+
+    //             $final_array[$temps]['label'] = $post_types;
+    //             $final_array[$temps]['options'] =  $all_post_title_label_value;
+    //             $temps++;
+    //         }
+    //     }
+    //     return $final_array;
+    // }
+
+    // public function filter_by_taxonomy($get_post_type, $get_taxo_types)
+    // {
+    //     global $wpdb;
+
+    //     $get_taxo_types = array_column($get_taxo_types, 'value');
+    //     foreach ($get_taxo_types as $get_taxo_type) {
+    //         $get_taxoid[] = $wpdb->get_var("SELECT term_taxonomy_id FROM {$wpdb->prefix}term_taxonomy WHERE term_id = $get_taxo_type ");
+    //     }
+    //     $get_taxo_ids = implode(',', $get_taxoid);
+
+    //     if (empty($get_post_type) || $get_post_type == 'undefined') {
+
+    //         $get_taxo_posts = $wpdb->get_results("SELECT object_id FROM {$wpdb->prefix}term_relationships WHERE term_taxonomy_id IN ($get_taxo_ids) ", ARRAY_A);
+
+    //         if (!empty($get_taxo_posts)) {
+    //             $get_taxo_post_ids = array_column($get_taxo_posts, 'object_id');
+
+    //             $post_type_title = [];
+    //             $post_title_ids = [];
+    //             foreach ($get_taxo_post_ids as $get_taxo_post_id) {
+    //                 $get_taxo_posttype = $wpdb->get_var("SELECT post_type FROM {$wpdb->prefix}posts WHERE ID = $get_taxo_post_id");
+    //                 $get_taxo_posttitle = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $get_taxo_post_id");
+
+    //                 $post_type_title[$get_taxo_posttitle] = $get_taxo_posttype;
+    //                 $post_title_ids[$get_taxo_post_id] = $get_taxo_posttitle;
+    //             }
+
+    //             $final_array = [];
+    //             $temp = 0;
+    //             $get_postType = array_unique($post_type_title);
+    //             foreach ($get_postType as $postType) {
+
+    //                 $get_posts_basedon_types = array_keys($post_type_title, $postType);
+    //                 $posts_basedon_types = [];
+    //                 $temps = 0;
+    //                 foreach ($get_posts_basedon_types as $per_posts) {
+    //                     $per_posts_ids = array_search($per_posts, $post_title_ids);
+    //                     $posts_basedon_types[$temps]['label'] = $per_posts;
+    //                     $posts_basedon_types[$temps]['value'] = $per_posts_ids;
+    //                     $temps++;
+    //                 }
+
+    //                 $final_array[$temp]['label'] = $postType;
+    //                 $final_array[$temp]['options'] = $posts_basedon_types;
+    //                 $temp++;
+    //             }
+
+    //             $response['taxo_fields'] = $final_array;
+    //         } else {
+    //             $response['taxo_fields'] = [];
+    //         }
+
+    //         return $response['taxo_fields'];
+    //     } else {
+
+    //         $get_taxo_posts = $wpdb->get_results("SELECT object_id FROM {$wpdb->prefix}term_relationships WHERE term_taxonomy_id IN ($get_taxo_ids) ", ARRAY_A);
+    //         $get_taxo_posts_id = array_column($get_taxo_posts, 'object_id');
+    //         $postTypes = array_column($get_post_type, 'value');
+
+    //         $final_array = [];
+    //         $temp = 0;
+    //         foreach ($postTypes as $postType) {
+    //             $postType = strtolower($postType);
+    //             $get_all_posts = $wpdb->get_results("SELECT post_title, ID FROM {$wpdb->prefix}posts WHERE post_type = '$postType' AND post_status = 'publish' ", ARRAY_A);
+
+    //             $get_all_post_title = array_column($get_all_posts, 'post_title');
+    //             $get_all_post_ids = array_column($get_all_posts, 'ID');
+
+    //             $get_all_post_title_ids = array_combine($get_all_post_ids, $get_all_post_title);
+
+    //             $get_posts_taxos = array_intersect($get_taxo_posts_id, $get_all_post_ids);
+
+    //             $all_post_taxos_label_value = [];
+    //             $temps = 0;
+    //             foreach ($get_posts_taxos as $get_posts_taxos_ids) {
+    //                 $all_post_taxos_label_value[$temps]['label'] = $get_all_post_title_ids[$get_posts_taxos_ids];
+    //                 $all_post_taxos_label_value[$temps]['value'] = $get_posts_taxos_ids;
+    //                 $temps++;
+    //             }
+
+    //             $final_array[$temp]['label'] = $postType;
+    //             $final_array[$temp]['options'] = $all_post_taxos_label_value;
+    //             $temp++;
+    //         }
+
+    //         return $final_array;
+    //     }
+    // }
+    public function get_all_post_titles($type, $post_type_filter = [], $taxonomy_filter = [])
     {
         global $wpdb;
-        $all_post_titles = [];
+
         $final_array = [];
-        $temps = 0;
-
-        $other_taxo = array('nav_menu', 'action-group', 'product_type', 'product_visibility', 'product_shipping_class', 'wpsc-variation', 'wpsc_log_type', 'post_format', 'link_category', 'revision', 'nav_menu_item', 'custom_css', 'customize_changeset', 'oembed_cache', 'user_request', 'wp_block', 'smack-field', 'tools-engine');
-        $get_all_post_types = get_post_types();
-
-        if (!empty($taxonomy_type_filter)) {
-            $filter_taxo_result = self::$instance->filter_by_taxonomy($post_type_filter, $taxonomy_type_filter);
-            return $filter_taxo_result;
+        $excluded_post_types = [
+            'nav_menu',
+            'action-group',
+            'product_type',
+            'product_visibility',
+            'product_shipping_class',
+            'wpsc-variation',
+            'wpsc_log_type',
+            'post_format',
+            'link_category',
+            'revision',
+            'nav_menu_item',
+            'custom_css',
+            'customize_changeset',
+            'oembed_cache',
+            'user_request',
+            'wp_block',
+            'smack-field',
+            'tools-engine'
+        ];
+        $post_types = array_map('strtolower', $post_type_filter);
+        if (empty($post_types)) {
+            $post_types = get_post_types([], 'names');
         }
+        foreach ($post_types as $post_type) {
+            if (in_array($post_type, $excluded_post_types)) continue;
 
-        if (!empty($post_type_filter) && empty($taxonomy_type_filter)) {
-            $get_all_post_types = array_column($post_type_filter, 'label');
-        }
+            $args = [
+                'post_type' => $post_type,
+                'post_status' => 'publish',
+                'posts_per_page' => -1,
+                'fields' => 'ids',
+            ];
 
-        foreach ($get_all_post_types as $post_types) {
-            $post_types = strtolower($post_types);
-            if (!in_array($post_types, $other_taxo)) {
-                if ($post_types == 'attachment') {
-                    $all_post_titles = $wpdb->get_results("SELECT post_title, ID FROM {$wpdb->prefix}posts WHERE post_type = '$post_types' AND post_status = 'inherit' ", ARRAY_A);
-                } else if ($post_types == 'all') {
-                    $all_post_titles = $wpdb->get_results("SELECT post_title, ID FROM {$wpdb->prefix}posts WHERE (post_type = 'post' OR post_type = 'page' OR post_type = 'product') AND post_status = 'publish' ", ARRAY_A);
-                } else {
-                    $all_post_titles = $wpdb->get_results("SELECT post_title, ID FROM {$wpdb->prefix}posts WHERE post_type = '$post_types' AND post_status = 'publish' ", ARRAY_A);
+            // Add tax_query only if taxonomy filter is given
+            if (!empty($taxonomy_filter)) {
+                $tax_queries = [];
+                foreach ($taxonomy_filter as $tax) {
+                    $term_id = $tax ?? 0;
+                    $term = get_term($term_id);
+                    if (!$term || is_wp_error($term)) continue;
+
+                    $tax_queries[] = [
+                        'taxonomy' => $term->taxonomy,
+                        'field' => 'term_id',
+                        'terms' => $term->term_id
+                    ];
                 }
 
-                $allpost_titles = array_column($all_post_titles, 'post_title');
-                $allpost_ids = array_column($all_post_titles, 'ID');
-
-                $all_post_title_label_value = [];
-                $temp = 0;
-                foreach ($allpost_titles as $all_post_title_value) {
-                    $post_title_value = $allpost_ids[$temp];
-                    if ($type == 'link') {
-                        $get_id = $wpdb->get_var("SELECT ID FROM {$wpdb->prefix}posts WHERE post_title = '$all_post_title_value' AND post_type = '$post_types' ");
-                        $post_title_value = get_permalink($get_id);
-                    }
-
-                    $all_post_title_label_value[$temp]['label'] = $all_post_title_value;
-                    $all_post_title_label_value[$temp]['value'] = $post_title_value;
-                    $temp++;
+                if (!empty($tax_queries)) {
+                    $args['tax_query'] = [
+                        'relation' => 'AND',
+                        ...$tax_queries
+                    ];
                 }
+            }
+            $post_ids = get_posts($args);
+            $options = [];
+            foreach ($post_ids as $pid) {
+                $title = get_the_title($pid);
+                $options[] = [
+                    'label' => $title,
+                    'value' => ($type === 'link') ? get_permalink($pid) : $pid
+                ];
+            }
 
-                $final_array[$temps]['label'] = $post_types;
-                $final_array[$temps]['options'] =  $all_post_title_label_value;
-                $temps++;
+            if (!empty($options)) {
+                $final_array[] = [
+                    'label' => $post_type,
+                    'options' => $options
+                ];
             }
         }
         return $final_array;
-    }
-
-    public function filter_by_taxonomy($get_post_type, $get_taxo_types)
-    {
-        global $wpdb;
-
-        $get_taxo_types = array_column($get_taxo_types, 'value');
-        foreach ($get_taxo_types as $get_taxo_type) {
-            $get_taxoid[] = $wpdb->get_var("SELECT term_taxonomy_id FROM {$wpdb->prefix}term_taxonomy WHERE term_id = $get_taxo_type ");
-        }
-        $get_taxo_ids = implode(',', $get_taxoid);
-
-        if (empty($get_post_type) || $get_post_type == 'undefined') {
-
-            $get_taxo_posts = $wpdb->get_results("SELECT object_id FROM {$wpdb->prefix}term_relationships WHERE term_taxonomy_id IN ($get_taxo_ids) ", ARRAY_A);
-
-            if (!empty($get_taxo_posts)) {
-                $get_taxo_post_ids = array_column($get_taxo_posts, 'object_id');
-
-                $post_type_title = [];
-                $post_title_ids = [];
-                foreach ($get_taxo_post_ids as $get_taxo_post_id) {
-                    $get_taxo_posttype = $wpdb->get_var("SELECT post_type FROM {$wpdb->prefix}posts WHERE ID = $get_taxo_post_id");
-                    $get_taxo_posttitle = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $get_taxo_post_id");
-
-                    $post_type_title[$get_taxo_posttitle] = $get_taxo_posttype;
-                    $post_title_ids[$get_taxo_post_id] = $get_taxo_posttitle;
-                }
-
-                $final_array = [];
-                $temp = 0;
-                $get_postType = array_unique($post_type_title);
-                foreach ($get_postType as $postType) {
-
-                    $get_posts_basedon_types = array_keys($post_type_title, $postType);
-                    $posts_basedon_types = [];
-                    $temps = 0;
-                    foreach ($get_posts_basedon_types as $per_posts) {
-                        $per_posts_ids = array_search($per_posts, $post_title_ids);
-                        $posts_basedon_types[$temps]['label'] = $per_posts;
-                        $posts_basedon_types[$temps]['value'] = $per_posts_ids;
-                        $temps++;
-                    }
-
-                    $final_array[$temp]['label'] = $postType;
-                    $final_array[$temp]['options'] = $posts_basedon_types;
-                    $temp++;
-                }
-
-                $response['taxo_fields'] = $final_array;
-            } else {
-                $response['taxo_fields'] = [];
-            }
-
-            return $response['taxo_fields'];
-        } else {
-
-            $get_taxo_posts = $wpdb->get_results("SELECT object_id FROM {$wpdb->prefix}term_relationships WHERE term_taxonomy_id IN ($get_taxo_ids) ", ARRAY_A);
-            $get_taxo_posts_id = array_column($get_taxo_posts, 'object_id');
-            $postTypes = array_column($get_post_type, 'value');
-
-            $final_array = [];
-            $temp = 0;
-            foreach ($postTypes as $postType) {
-                $postType = strtolower($postType);
-                $get_all_posts = $wpdb->get_results("SELECT post_title, ID FROM {$wpdb->prefix}posts WHERE post_type = '$postType' AND post_status = 'publish' ", ARRAY_A);
-
-                $get_all_post_title = array_column($get_all_posts, 'post_title');
-                $get_all_post_ids = array_column($get_all_posts, 'ID');
-
-                $get_all_post_title_ids = array_combine($get_all_post_ids, $get_all_post_title);
-
-                $get_posts_taxos = array_intersect($get_taxo_posts_id, $get_all_post_ids);
-
-                $all_post_taxos_label_value = [];
-                $temps = 0;
-                foreach ($get_posts_taxos as $get_posts_taxos_ids) {
-                    $all_post_taxos_label_value[$temps]['label'] = $get_all_post_title_ids[$get_posts_taxos_ids];
-                    $all_post_taxos_label_value[$temps]['value'] = $get_posts_taxos_ids;
-                    $temps++;
-                }
-
-                $final_array[$temp]['label'] = $postType;
-                $final_array[$temp]['options'] = $all_post_taxos_label_value;
-                $temp++;
-            }
-
-            return $final_array;
-        }
     }
 
     public function smack_get_taxonomies()

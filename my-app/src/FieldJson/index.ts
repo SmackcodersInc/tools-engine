@@ -187,9 +187,9 @@ export const FIELD_TEMPLATES: Record<string, any> = {
       type: "radio",
       label: "Return Format",
       options: [
-        { label: "Image Array", value: "imageArray" },
-        { label: "Image URL", value: "imageUrl" },
-        { label: "Image ID", value: "image_id" }
+        { label: "Image Array", value: "galleryArray" },
+        { label: "Image URL", value: "galleryUrl" },
+        { label: "Image ID", value: "galleryId" }
       ],
       default: "imageUrl" // Corrected default
     },
@@ -213,13 +213,13 @@ export const FIELD_TEMPLATES: Record<string, any> = {
       ],
       default: "all" // Corrected default
     },
-    allowedfiletypes: {
+    allowed_file_types: {
       type: "dropdown",
       label: "Allowed File Types",
       options: [
-        { label: "Image Array", value: "imageArray" },
-        { label: "Image URL", value: "imageUrl" },
-        { label: "Image ID", value: "image_id" }
+        { label: "Image Array", value: "galleryArray" },
+        { label: "Image URL", value: "galleryUrl" },
+        { label: "Image ID", value: "galleryId" }
       ],
 
     },
@@ -228,13 +228,13 @@ export const FIELD_TEMPLATES: Record<string, any> = {
   // ===== Advanced =====
   file: {
     type: "file",
-    returnformat: {
+    return_format: {
       type: "radio",
       label: "Return Format",
       options: [
-        { label: "File Array", value: "file_array" },
-        { label: "File URL", value: "file_url" },
-        { label: "File ID", value: "file_id" }
+        { label: "File Array", value: "fileArray" },
+        { label: "File URL", value: "fileUrl" },
+        { label: "File ID", value: "fileId" }
       ],
       default: "file_url" // Corrected default
     },
@@ -247,20 +247,20 @@ export const FIELD_TEMPLATES: Record<string, any> = {
       ],
       default: "all" // Corrected default
     },
-    minimumfilesize: {
+    minimum: {
       type: "number",
       label: "Minimum File Size",
       unit: "KB",
       default: 0
     },
-    maximumfilesize: {
+    maximum: {
       type: "number",
       label: "Maximum File Size",
       unit: "KB",
       default: 0
     },
-    allowedfiletypes: {
-      type: "dropdown",
+    allowed_file_types: {
+      type: "multiselect",
       label: "Allowed File Types",
       options: [
         { label: "csv", value: "csv" },
@@ -301,7 +301,7 @@ export const FIELD_TEMPLATES: Record<string, any> = {
 
   datetimepicker: {
     type: "datetimepicker",
-    displaytype: {
+    display_type: {
       type: "radio",
       label: "Display Type",
       options: [
@@ -311,7 +311,7 @@ export const FIELD_TEMPLATES: Record<string, any> = {
       ],
       default: "date" // Corrected default
     },
-    displayformat: {
+    display_format: {
       type: "radio",
       label: "Display Format",
       options: [
@@ -328,7 +328,7 @@ export const FIELD_TEMPLATES: Record<string, any> = {
       },
       default: "d_m_y_g_i_a" // Corrected default
     },
-    returnformat: {
+    return_format: {
       type: "radio",
       label: "Return Format",
       options: [
@@ -350,17 +350,17 @@ export const FIELD_TEMPLATES: Record<string, any> = {
       type: "textfield",
       label: "Default Value "
     },
-    minimumvalue: {
+    minimum_value: {
       type: "number",
       label: "Minimum Value",
       default: 0
     },
-    maximumvalue: {
+    maximum_value: {
       type: "number",
       label: "Maximum Value",
       default: 0
     },
-    stepsize: {
+    step_size: {
       type: "number",
       label: "Step Size",
       default: 0
@@ -382,11 +382,11 @@ export const FIELD_TEMPLATES: Record<string, any> = {
       type: "textfield",
       label: "Placeholder",
     },
-    Prepend: {
+    prepend: {
       type: "textfield",
       label: "Prepend",
     },
-    Append: {
+    append: {
       type: "textfield",
       label: "Append",
     }
@@ -415,7 +415,7 @@ export const FIELD_TEMPLATES: Record<string, any> = {
       label: "Select Multiple Values",
       default: false
     },
-    returnvalue: {
+    return_format: {
       type: "radio",
       label: 'Return Value',
       options: [
@@ -458,7 +458,7 @@ export const FIELD_TEMPLATES: Record<string, any> = {
       label: "Toogle",
       default: false
     },
-    returnvalue: {
+    return_format: {
       type: "radio",
       label: 'Return Value',
       options: [
@@ -501,7 +501,7 @@ export const FIELD_TEMPLATES: Record<string, any> = {
       ],
       default: "vertical", // Corrected default
     },
-    returnvalue: {
+    return_format: {
       type: "radio",
       label: 'Return Value',
       options: [
@@ -544,7 +544,7 @@ export const FIELD_TEMPLATES: Record<string, any> = {
       ],
       default: "vertical", // Corrected default
     },
-    returnvalue: {
+    return_format: {
       type: "radio",
       label: 'Return Value',
       options: [
@@ -597,12 +597,12 @@ export const FIELD_TEMPLATES: Record<string, any> = {
   // ===== Relationship =====
   link: {
     type: "link",
-    returnvalue: {
+    return_format: {
       type: "radio",
       label: 'Return Value',
       options: [
-        { label: "Link Array", value: "link_array" },
-        { label: "Link URL", value: "link_url" }
+        { label: "Link Array", value: "linkarray" },
+        { label: "Link URL", value: "linkurl" }
       ],
       default: "link_array", // Corrected default
     }
@@ -612,7 +612,7 @@ export const FIELD_TEMPLATES: Record<string, any> = {
   postobject: {
     type: "postobject",
     filterbyposttype: {
-      type: "dropdown",
+      type: "multiselect",
       label: "Filter by Post Type",
       options: [
         { label: "All", value: "all" },
@@ -653,7 +653,7 @@ export const FIELD_TEMPLATES: Record<string, any> = {
       label: "Select Multiple Value?",
       default: false
     },
-    returnvalue: {
+    return_format: {
       type: "radio",
       label: 'Return Value',
       options: [
@@ -720,7 +720,7 @@ export const FIELD_TEMPLATES: Record<string, any> = {
       type: "number",
       label: "Post Selection Limit(max)",
     },
-    returnformat: {
+    return_format: {
       type: "radio",
       label: 'Return Format',
       options: [
@@ -768,12 +768,12 @@ export const FIELD_TEMPLATES: Record<string, any> = {
       label: "Create Terms",
       default: false
     },
-    returnvalue: {
+    return_format: {
       type: "radio",
       label: 'Return Value',
       options: [
-        { label: "Term Object", value: "term_object" },
-        { label: "Term ID", value: "term_id" }
+        { label: "Term Object", value: "termobject" },
+        { label: "Term ID", value: "termid" }
       ],
       default: "term_object", // Corrected default
     },
@@ -802,13 +802,13 @@ export const FIELD_TEMPLATES: Record<string, any> = {
       label: "Select Multiple Values",
       default: false
     },
-    returnformat: {
+    return_format: {
       type: "radio",
       label: 'Return Format',
       options: [
-        { label: "User Array", value: "user_array" },
-        { label: "User Object", value: "user_object" },
-        { label: "User ID", value: "user_id" }
+        { label: "User Array", value: "userarray" },
+        { label: "User Object", value: "userobject" },
+        { label: "User ID", value: "userId" }
       ],
       default: "user_array", // Corrected default
     },

@@ -76,7 +76,6 @@ class SmackThemeCode
         $field_name = sanitize_title($get_field['post_name']);
         $field_title = preg_replace('/[^a-zA-Z0-9_]/', '_', $get_field['post_title']);
         $get_content_details = @unserialize($get_field['post_content']);
-
         if (!is_array($get_content_details) || empty($get_content_details['type'])) {
             $field_code['theme_code_name'] = $get_field['post_title'];
             $field_code['theme_code'] = '// Invalid field configuration';
@@ -93,7 +92,7 @@ class SmackThemeCode
             'url',
             'range',
             'wysiwyg',
-            'radiobutton',
+            'radio',
             'buttongroup',
             'datepicker',
             'datetimepicker',
@@ -203,7 +202,7 @@ class SmackThemeCode
             }
         }
         // oEmbed
-        elseif ($type === 'oEmbed') {
+        elseif ($type === 'oembed') {
             $width = $get_content_details['embed_size'][0]['width'] ?? null;
             $height = $get_content_details['embed_size'][1]['height'] ?? null;
 
@@ -258,15 +257,17 @@ class SmackThemeCode
 
             $field_code['theme_code_name'] = $post_title;
 
+            $return_format = $get_content_details['return_format'] ?? 'fileId';
+
             // Case 1: Return format is an array with file details
-            if (!empty($get_content_details['return_format'][0]['fileArray'])) {
+            if ($return_format === 'fileArray') {
                 $file_code .= "<?php {$post_title_var} = \\Smackcoders\\TOOLSENGINE\\TEFunctions::get_te_field('{$post_name}'); ?>\n";
                 $file_code .= "<?php if ({$post_title_var}) : ?>\n";
                 $file_code .= "    <a href=\"<?php echo esc_url({$post_title_var}['url']); ?>\"><?php echo esc_html({$post_title_var}['filename']); ?></a>\n";
                 $file_code .= "<?php endif; ?>\n";
 
                 // Case 2: Return format is just the file URL string
-            } elseif (!empty($get_content_details['return_format'][1]['fileUrl'])) {
+            } elseif ($return_format === 'fileUrl') {
                 $file_code .= "<?php \$file_url = \\Smackcoders\\TOOLSENGINE\\TEFunctions::get_te_field('{$post_name}'); ?>\n";
                 $file_code .= "<?php if (\$file_url) : ?>\n";
                 $file_code .= "    <a href=\"<?php echo esc_url(\$file_url); ?>\">Download File</a>\n";
@@ -321,7 +322,7 @@ class SmackThemeCode
             $var_name = '$' . $post_title;
 
             // Link array format
-            if (!empty($get_content_details['return_value'][0]['linkarray'])) {
+            if (!empty($get_content_details['return_format']) && ($get_content_details['return_format'] == 'linkarray')) {
                 $link_code .= "<?php {$var_name} = \\Smackcoders\\TOOLSENGINE\\TEFunctions::get_te_field('{$post_name}'); ?>\n";
                 $link_code .= "<?php if ( {$var_name} && isset({$var_name}['url'], {$var_name}['title']) ) : ?>\n";
                 $link_code .= "    <?php \$target = !empty({$var_name}['target']) ? esc_attr({$var_name}['target']) : '_self'; ?>\n";
@@ -332,7 +333,7 @@ class SmackThemeCode
             }
 
             // Direct link URL format
-            if (!empty($get_content_details['return_value'][1]['linkurl'])) {
+            if (!empty($get_content_details['return_format']) && ($get_content_details['return_format'] == 'linkurl')) {
                 $link_code .= "<?php {$var_name} = \\Smackcoders\\TOOLSENGINE\\TEFunctions::get_te_field('{$post_name}'); ?>\n";
                 $link_code .= "<?php if ( {$var_name} ) : ?>\n";
                 $link_code .= "    <a href=\"<?php echo esc_url({$var_name}); ?>\" target=\"_self\" rel=\"noopener noreferrer\">\n";
@@ -355,12 +356,16 @@ class SmackThemeCode
 
             $field_code['theme_code_name'] = $post_title;
             $field_code['theme_code'] = $pagelink_code;
-        } else if ($get_content_details['type'] == 'user') {
+        } else if ($get_content_details['type'] === 'user') {
             $user_code = '';
             $post_title = $get_field['post_title'];
-            $post_name = $get_field['post_name'];
+            $post_name  = $get_field['post_name'];
 
-            if (!empty($get_content_details['return_format'][0]['userarray'])) {
+            $return_format = $get_content_details['return_format'] ?? 'userId';
+
+            $field_code['theme_code_name'] = $post_title;
+
+            if ($return_format === 'userarray') {
                 // Array format (associative arrays)
                 $user_code .= "<?php \${$post_title} = \\Smackcoders\\TOOLSENGINE\\TEFunctions::get_te_field('{$post_name}'); ?>\n";
                 $user_code .= "<?php if ( \${$post_title} ) : ?>\n";
@@ -370,7 +375,7 @@ class SmackThemeCode
                 $user_code .= "        </a>\n";
                 $user_code .= "    <?php endforeach; ?>\n";
                 $user_code .= "<?php endif; ?>\n";
-            } elseif (!empty($get_content_details['return_format'][1]['userobject'])) {
+            } elseif ($return_format === 'userobject') {
                 // Object format
                 $user_code .= "<?php \${$post_title} = \\Smackcoders\\TOOLSENGINE\\TEFunctions::get_te_field('{$post_name}'); ?>\n";
                 $user_code .= "<?php if ( \${$post_title} ) : ?>\n";
@@ -381,7 +386,7 @@ class SmackThemeCode
                 $user_code .= "    <?php endforeach; ?>\n";
                 $user_code .= "<?php endif; ?>\n";
             } else {
-                // Fallback format (array of user IDs)
+                // Default format — user IDs
                 $user_code .= "<?php \${$post_title} = \\Smackcoders\\TOOLSENGINE\\TEFunctions::get_te_field('{$post_name}'); ?>\n";
                 $user_code .= "<?php if ( \${$post_title} ) : ?>\n";
                 $user_code .= "    <?php foreach ( \${$post_title} as \$user_id ) : ?>\n";
@@ -395,7 +400,6 @@ class SmackThemeCode
                 $user_code .= "<?php endif; ?>\n";
             }
 
-            $field_code['theme_code_name'] = $post_title;
             $field_code['theme_code'] = $user_code;
         } else if ($get_content_details['type'] === 'taxonomy') {
             $taxonomy_code = '';
@@ -405,7 +409,7 @@ class SmackThemeCode
             $field_name = $get_field['post_name'];
 
             // If returning full term objects
-            if (!empty($get_content_details['return_value'][0]['termobject'])) {
+            if (!empty($get_content_details['return_format']) && ($get_content_details['return_format'] == 'termobject')) {
                 $taxonomy_code .= "<?php {$field_var} = \\Smackcoders\\TOOLSENGINE\\TEFunctions::get_te_field('{$field_name}'); ?>\n";
                 $taxonomy_code .= "<?php if (!empty({$field_var})) : ?>\n";
                 $taxonomy_code .= "    <?php foreach ((array) {$field_var} as \$term) : ?>\n";
@@ -433,49 +437,60 @@ class SmackThemeCode
 
             $field_code['theme_code_name'] = $get_field['post_title'];
             $field_code['theme_code'] = $taxonomy_code;
-        } else if ($get_content_details['type'] == 'gallery') {
+        } else if ($get_content_details['type'] === 'gallery') {
             $gallery_code = '';
 
-            if (!empty($get_content_details['return_format'][0]['galleryArray'])) {
-                $gallery_code .= "<?php \${$get_field['post_title']}_images = \\Smackcoders\\TOOLSENGINE\\TEFunctions::get_te_field('{$get_field['post_name']}'); ?>\n";
-                $gallery_code .= "<?php if (!empty(\${$get_field['post_title']}_images)) : ?>\n";
-                $gallery_code .= "    <?php foreach (\${$get_field['post_title']}_images as \${$get_field['post_name']}_image) : ?>\n";
-                $gallery_code .= "        <a href=\"<?php echo esc_url(\${$get_field['post_name']}_image['url']); ?>\">\n";
-                $gallery_code .= "            <img src=\"<?php echo esc_url(\${$get_field['post_name']}_image['url']); ?>\" alt=\"<?php echo esc_attr(\${$get_field['post_name']}_image['alt']); ?>\" />\n";
+            $post_title = $get_field['post_title'];
+            $post_name  = $get_field['post_name'];
+
+            // ✅ Correct return_format key (not [0])
+            $return_format = $get_content_details['return_format'] ?? 'galleryId';
+
+            if ($return_format === 'galleryArray') {
+                $gallery_code .= "<?php \${$post_title}_images = \\Smackcoders\\TOOLSENGINE\\TEFunctions::get_te_field('{$post_name}'); ?>\n";
+                $gallery_code .= "<?php if (!empty(\${$post_title}_images)) : ?>\n";
+                $gallery_code .= "    <?php foreach (\${$post_title}_images as \${$post_name}_image) : ?>\n";
+                $gallery_code .= "        <a href=\"<?php echo esc_url(\${$post_name}_image['url']); ?>\">\n";
+                $gallery_code .= "            <img src=\"<?php echo esc_url(\${$post_name}_image['url']); ?>\" alt=\"<?php echo esc_attr(\${$post_name}_image['alt']); ?>\" />\n";
                 $gallery_code .= "        </a>\n";
-                $gallery_code .= "        <p><?php echo esc_html(\${$get_field['post_name']}_image['caption']); ?></p>\n";
+                $gallery_code .= "        <p><?php echo esc_html(\${$post_name}_image['caption']); ?></p>\n";
                 $gallery_code .= "    <?php endforeach; ?>\n";
                 $gallery_code .= "<?php endif; ?>\n";
-            } elseif (!empty($get_content_details['return_format'][1]['galleryUrl'])) {
-                $gallery_code .= "<?php \${$get_field['post_title']}_urls = \\Smackcoders\\TOOLSENGINE\\TEFunctions::get_te_field('{$get_field['post_name']}'); ?>\n";
-                $gallery_code .= "<?php if (!empty(\${$get_field['post_title']}_urls)) : ?>\n";
-                $gallery_code .= "    <?php foreach (\${$get_field['post_title']}_urls as \${$get_field['post_name']}_url) : ?>\n";
-                $gallery_code .= "        <img src=\"<?php echo esc_url(\${$get_field['post_name']}_url); ?>\" />\n";
+            } elseif ($return_format === 'galleryUrl') {
+                $gallery_code .= "<?php \${$post_title}_urls = \\Smackcoders\\TOOLSENGINE\\TEFunctions::get_te_field('{$post_name}'); ?>\n";
+                $gallery_code .= "<?php if (!empty(\${$post_title}_urls)) : ?>\n";
+                $gallery_code .= "    <?php foreach (\${$post_title}_urls as \${$post_name}_url) : ?>\n";
+                $gallery_code .= "        <img src=\"<?php echo esc_url(\${$post_name}_url); ?>\" />\n";
                 $gallery_code .= "    <?php endforeach; ?>\n";
                 $gallery_code .= "<?php endif; ?>\n";
             } else {
-                $gallery_code .= "<?php \${$get_field['post_title']}_ids = \\Smackcoders\\TOOLSENGINE\\TEFunctions::get_te_field('{$get_field['post_name']}'); ?>\n";
+                // Fallback: galleryId
+                $gallery_code .= "<?php \${$post_title}_ids = \\Smackcoders\\TOOLSENGINE\\TEFunctions::get_te_field('{$post_name}'); ?>\n";
                 $gallery_code .= "<?php \$size = 'thumbnail'; ?>\n";
-                $gallery_code .= "<?php if (!empty(\${$get_field['post_title']}_ids)) : ?>\n";
-                $gallery_code .= "    <?php foreach (\${$get_field['post_title']}_ids as \${$get_field['post_name']}_id) : ?>\n";
-                $gallery_code .= "        <?php echo wp_get_attachment_image(\${$get_field['post_name']}_id, \$size); ?>\n";
+                $gallery_code .= "<?php if (!empty(\${$post_title}_ids)) : ?>\n";
+                $gallery_code .= "    <?php foreach (\${$post_title}_ids as \${$post_name}_id) : ?>\n";
+                $gallery_code .= "        <?php echo wp_get_attachment_image(\${$post_name}_id, \$size); ?>\n";
                 $gallery_code .= "    <?php endforeach; ?>\n";
                 $gallery_code .= "<?php endif; ?>\n";
             }
 
-            $field_code['theme_code_name'] = $get_field['post_title'];
+            $field_code['theme_code_name'] = $post_title;
             $field_code['theme_code'] = $gallery_code;
-        } else if ($get_content_details['type'] == 'postobject' || $get_content_details['type'] == 'relationship') {
+        } else if (
+            $get_content_details['type'] === 'postobject' ||
+            $get_content_details['type'] === 'relationship'
+        ) {
             $postobject_code = '';
 
             $field_var_name = $get_field['post_title'];
             $field_key = $get_field['post_name'];
 
+            $return_format = $get_content_details['return_format'] ?? 'postid';
+
             $postobject_code .= "<?php \$$field_var_name = \\Smackcoders\\TOOLSENGINE\\TEFunctions::get_te_field('$field_key'); ?>\n";
             $postobject_code .= "<?php if (!empty(\$$field_var_name)) : ?>\n";
 
-            // Check if return format is post object(s)
-            if (!empty($get_content_details['return_format'][0]['postobject'])) {
+            if ($return_format === 'postobject') {
                 $postobject_code .= "    <?php if (is_array(\$$field_var_name)) : ?>\n";
                 $postobject_code .= "        <?php foreach (\$$field_var_name as \$post) : ?>\n";
                 $postobject_code .= "            <?php setup_postdata(\$post); ?>\n";
@@ -488,7 +503,7 @@ class SmackThemeCode
                 $postobject_code .= "        <?php wp_reset_postdata(); ?>\n";
                 $postobject_code .= "    <?php endif; ?>\n";
             } else {
-                // Assume return is array of post IDs
+                // Fallback: post IDs
                 $postobject_code .= "    <?php foreach (\$$field_var_name as \$post_id) : ?>\n";
                 $postobject_code .= "        <a href=\"<?php echo get_permalink(\$post_id); ?>\"><?php echo get_the_title(\$post_id); ?></a>\n";
                 $postobject_code .= "    <?php endforeach; ?>\n";

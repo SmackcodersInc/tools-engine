@@ -83,7 +83,7 @@ class SmackFieldCheckbox implements FieldRendererInterface
 			'field_instructions' => $smack_field_instructions,
 			'field_layout' => $smack_field_layout,
 			'field_params' => $get_choices,
-			'create_options' => $field['allow_custom'],
+			'create_options' => $field['createdynamicoption'],
 			'field_pagetype' => $page_type
 		);
 
@@ -149,7 +149,7 @@ class SmackFieldCheckbox implements FieldRendererInterface
 			'field_instructions'   => $smack_field_instructions,
 			'field_layout'         => $smack_field_layout,
 			'field_params'         => $get_choices,
-			'create_options'       => $field['allow_custom'] ?? false,
+			'create_options'       => $field['createdynamicoption'] ?? false,
 			'field_pagetype'       => $page_type,
 		];
 

@@ -986,13 +986,13 @@ class FieldGroup
 			// 					// 	'type' => 'relationship',
 			// 					// 	'instructions' => '',
 			// 					// 	'required' => '',
-			// 					// 	'filter_by_post_type' => [
+			// 					// 	'filterbyposttype' => [
 			// 					// 		[
 			// 					// 			'label' => 'Post',
 			// 					// 			'value' => 'Post'
 			// 					// 		]
 			// 					// 	],
-			// 					// 	'filter_by_taxonomy' => '',
+			// 					// 	'filterbytaxonomy' => '',
 			// 					// 	'minimum_posts' => '',
 			// 					// 	'maximum_posts' => '',
 			// 					// 	'return_format' => [
@@ -1075,7 +1075,7 @@ class FieldGroup
 			// 	]
 			// ];
 
-			//error_log(print_r(['field' => $field], true), 3, '/var/www/html/antony.log');
+			error_log(print_r(['field' => $field], true), 3, '/var/www/html/antony.log');
 			if (!empty($field)) {
 				$grp = self::$instance->updateFieldGroup($fieldGroup, $url, $id);
 				$Id = $grp['ID'];
@@ -1107,7 +1107,7 @@ class FieldGroup
 				}
 
 				// Clean up choices if field type requires unique options
-				if (in_array($newField['type'], ['checkbox', 'radiobutton', 'select', 'buttongroup'])) {
+				if (in_array($newField['type'], ['checkbox', 'radio', 'select', 'buttongroup'])) {
 					$newField['choices'] = self::$instance->remove_duplicateChoice($newField['choices']);
 				}
 

@@ -209,81 +209,75 @@ class TEFunctions
             }
 
             if (!empty($get_content['return_format'])) {
+                $return_format = $get_content['return_format'];
 
                 foreach ($get_value as $repkey => $data) {
                     if (is_array($data)) {
                         // For repeater
-                        if ($get_content['return_format'][0]['return_value'] || $get_content['return_format'][1]['return_label']) {
+                        if ($return_format === 'value' || $return_format === 'label') {
                             $get_value[$repkey] = implode(',', $data);
-                        } else {
-                            // For repeater,Return format both (changed the value as twice in array)
+                        } elseif ($return_format === 'both') {
                             foreach ($data as $key => $item) {
-                                $get_value[$repkey][$key] = $item . " " . $item;
+                                $get_value[$repkey][$key] = $item . ' ' . $item;
                             }
                         }
                     } else {
                         // Basic checkbox control
-                        if ($get_content['return_format'][0]['return_value'] || $get_content['return_format'][1]['return_label']) {
+                        if ($return_format === 'value' || $return_format === 'label') {
                             return $get_value;
-                        } else {
+                        } elseif ($return_format === 'both') {
+                            $both = [];
                             foreach ($get_value as $item) {
-                                $both[] = $item . " " . $item;
+                                $both[] = $item . ' ' . $item;
                             }
-                            $get_value = $both;
-                            return $get_value;
+                            return $both;
                         }
                     }
                 }
-                //For repeater (return format both property)
-                foreach ($get_value as $repkey => $changed_data) {
-                    if (is_array($data) && $get_content['return_format'][2]['return_both']) {
-                        $get_value[$repkey] = implode(',', $changed_data);
-                    }
-                }
+
                 return $get_value;
             }
-        } elseif ($get_type == 'radiobutton' || $get_type == 'buttongroup') {
-            if ($get_content['return_format'][0]['return_value']) {
+        } elseif ($get_type == 'radio' || $get_type == 'buttongroup') {
+            $return_format = $get_content['return_format'] ?? '';
+
+            if ($return_format === 'value' || $return_format === 'label') {
                 return $get_value;
-            } elseif ($get_content['return_format'][1]['return_label']) {
-                return $get_value;
-            } else {
+            } elseif ($return_format === 'both') {
                 $get_value = $get_value . " " . $get_value;
             }
         } elseif ($get_type == 'select') {
             $both = [];
+            $content = $get_content ?? [];
+            $return_format = $content['return_format'] ?? '';
+            $is_multiple = !empty($content['select_multiple_values']);
+
             if (!is_array($get_value)) {
                 $selectitems = json_decode($get_value);
-                // Convert stdclass object to array
-                $getitems = json_decode(json_encode($selectitems), true);
-                if (!empty($get_content['return_format'])) {
-                    if ($get_content['return_format'][0]['return_value']) {
-                        $select_value[] = $getitems['value'];
-                        return $select_value;
-                    }
-                    if ($get_content['return_format'][1]['return_label']) {
-                        $select_label[] = $getitems['label'];
-                        return $select_label;
-                    }
-                    if ($get_content['return_format'][2]['return_both']) {
-                        foreach ($getitems as $item) {
-                            $both[] = $item . " " . $item;
-                            if (!$get_content["select_multiple_values"]) {
-                                break;
-                            }
-                        }
+                $getitems = json_decode(json_encode($selectitems), true); // convert to assoc array
 
-                        return $both;
+                if ($return_format === 'value') {
+                    return [$getitems['value']];
+                }
+
+                if ($return_format === 'label') {
+                    return [$getitems['label']];
+                }
+
+                if ($return_format === 'both') {
+                    foreach ($getitems as $item) {
+                        $both[] = $item . ' ' . $item;
+                        if (!$is_multiple) {
+                            break;
+                        }
                     }
+                    return $both;
                 }
             } else {
-                if ($get_content['return_format'][0]['return_value'] || $get_content['return_format'][1]['return_label']) {
+                if ($return_format === 'value' || $return_format === 'label') {
                     foreach ($get_value as $repkey => $item) {
-                        //For repeater
                         if (is_array($item)) {
-                            if ($get_content["select_multiple_values"]) {
-                                $multiple_select_rep = implode(',', $item);
-                                $both[$repkey] = $multiple_select_rep;
+                            if ($is_multiple) {
+                                $both[$repkey] = implode(',', $item);
                             } else {
                                 foreach ($item as $data) {
                                     $both[$repkey] = $data;
@@ -292,102 +286,121 @@ class TEFunctions
                             }
                         } else {
                             $both[] = $item;
-                            if (!$get_content["select_multiple_values"])
+                            if (!$is_multiple) {
                                 break;
+                            }
                         }
                     }
 
                     if (is_array($both) && count($both) > 1) {
                         $both = implode(',', $both);
                     }
+
                     return $both;
                 }
 
-                if ($get_content['return_format'][2]['return_both']) {
-
+                if ($return_format === 'both') {
                     foreach ($get_value as $repkey => $item) {
-                        //For repeater
                         if (is_array($item)) {
-                            if ($get_content["select_multiple_values"]) {
+                            if ($is_multiple) {
                                 foreach ($item as $data) {
-                                    $result_array[$repkey][] = $data . " " . $data;
+                                    $result_array[$repkey][] = $data . ' ' . $data;
                                 }
                                 foreach ($result_array as $key => $value) {
                                     $both[$key] = implode(',', $value);
                                 }
                             } else {
                                 foreach ($item as $data) {
-                                    $both[$repkey] = $data . " " . $data;
+                                    $both[$repkey] = $data . ' ' . $data;
                                     break;
                                 }
                             }
                         } else {
-                            $both[] = $item . " " . $item;
-                            if (!$get_content["select_multiple_values"])
+                            $both[] = $item . ' ' . $item;
+                            if (!$is_multiple) {
                                 break;
+                            }
                         }
                     }
 
                     if (is_array($both) && count($both) > 1) {
                         $both = implode(',', $both);
                     }
+
                     return $both;
                 }
             }
         } elseif ($get_type == 'file') {
-            //For Repeater SubFields Whose Values are placed in an array
+            // For Repeater SubFields whose values are placed in an array
             if (is_array($get_value)) {
                 $get_value = $get_value[0];
             }
-            if (!empty($get_content['return_format'])) {
-                if ($get_content['return_format'][0]['fileArray']) {
-                    $file_arr['url'] = $wpdb->get_var("SELECT guid FROM {$wpdb->prefix}posts WHERE ID = $get_value AND post_type = 'attachment' ");
-                    $file_arr['filename'] = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $get_value AND post_type = 'attachment' ");
-                    $file_arr['id'] = $get_value;
-                    $get_value = $file_arr;
-                } elseif ($get_content['return_format'][1]['fileUrl']) {
-                    $get_value = $wpdb->get_var("SELECT guid FROM {$wpdb->prefix}posts WHERE ID = $get_value AND post_type = 'attachment' ");
+
+            $content = $get_content ?? [];
+            $return_format = $content['return_format'] ?? '';
+
+            if ($return_format === 'fileArray') {
+                $file_arr = [];
+                $file_arr['url'] = $wpdb->get_var("SELECT guid FROM {$wpdb->prefix}posts WHERE ID = $get_value AND post_type = 'attachment'");
+                $file_arr['filename'] = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $get_value AND post_type = 'attachment'");
+                $file_arr['id'] = $get_value;
+                $get_value = $file_arr;
+            } elseif ($return_format === 'fileUrl') {
+                $get_value = $wpdb->get_var("SELECT guid FROM {$wpdb->prefix}posts WHERE ID = $get_value AND post_type = 'attachment'");
+            } else {
+                // fileId or default: return the ID itself
+                $get_value = $get_value;
+            }
+        } elseif ($get_type === 'datepicker' || $get_type === 'datetimepicker' || $get_type === 'timepicker') {
+            if (!empty($get_content['return_format']) && !empty($get_value)) {
+                $date_timestamp = strtotime($get_value);
+                if ($date_timestamp !== false) {
+                    $get_value = date($get_content['return_format'], $date_timestamp);
                 }
             }
-        } elseif ($get_type == 'datepicker' || $get_type == 'datetimepicker' || $get_type == 'timepicker') {
-            if (!empty($get_content['return_format'])) {
-                $date_timestamp = strtotime($get_value);
-                $get_value = date($get_content['return_format'], $date_timestamp);
-            }
-        } elseif ($get_type == 'user') {
-            //For Repeater SubFields Whose Values are placed in an array
-            if (is_array($get_value[0])) {
+        } elseif ($get_type === 'user') {
+            // For Repeater SubFields whose values are placed in an array
+            if (is_array($get_value) && is_array($get_value[0])) {
                 $get_value = $get_value[0];
             }
-            if (!empty($get_content['return_format'])) {
-                if ($get_content['return_format'][0]['userarray']) {
-                    $temp = 0;
-                    foreach ($get_value as $user_id) {
-                        $user_details = $wpdb->get_results("SELECT * FROM {$wpdb->prefix}users WHERE ID = $user_id", ARRAY_A);
 
-                        $user_arr[$temp]['user_login'] = $user_details[0]['user_login'];
-                        $user_arr[$temp]['user_nicename'] = $user_details[0]['user_nicename'];
-                        $user_arr[$temp]['user_email'] = $user_details[0]['user_email'];
-                        $user_arr[$temp]['display_name'] = $user_details[0]['display_name'];
-                        $user_arr[$temp]['ID'] = $user_details[0]['ID'];
-                        $temp++;
-                    }
-                    $get_value = $user_arr;
-                } elseif ($get_content['return_format'][1]['userobject']) {
+            if (!empty($get_content['return_format'])) {
+                $return_format = $get_content['return_format'];
+
+                if ($return_format === 'userarray') {
                     $user_arr = [];
                     foreach ($get_value as $user_id) {
-                        $user_arr[] = get_user_by('ID', $user_id);
+                        $user_details = $wpdb->get_row("SELECT * FROM {$wpdb->prefix}users WHERE ID = $user_id", ARRAY_A);
+                        if ($user_details) {
+                            $user_arr[] = [
+                                'user_login'    => $user_details['user_login'],
+                                'user_nicename' => $user_details['user_nicename'],
+                                'user_email'    => $user_details['user_email'],
+                                'display_name'  => $user_details['display_name'],
+                                'ID'            => $user_details['ID'],
+                            ];
+                        }
+                    }
+                    $get_value = $user_arr;
+                } elseif ($return_format === 'userobject') {
+                    $user_arr = [];
+                    foreach ($get_value as $user_id) {
+                        $user_obj = get_user_by('ID', $user_id);
+                        if ($user_obj) {
+                            $user_arr[] = $user_obj;
+                        }
                     }
                     $get_value = $user_arr;
                 } else {
-                    if ($return_type == 'string') {
+                    // Default fallback: just return comma-separated user IDs as string if requested
+                    if ($return_type === 'string') {
                         $get_value = implode(', ', $get_value);
                     }
                 }
             }
         } elseif ($get_type == 'link') {
-            if (!empty($get_content['return_value'])) {
-                if ($get_content['return_value'][0]['linkarray']) {
+            if (!empty($get_content['return_format'])) {
+                if ($get_content['return_format'] == 'linkarray') {
                     if ($get_value[0]['url']) {
                         $link_arr['url'] = $get_value[0]['url'];
                         $link_arr['title'] = $get_value[1]['title'];
@@ -399,7 +412,7 @@ class TEFunctions
                         $link_arr['target'] = $get_value[0][2]['target'];
                         $get_value = $link_arr;
                     }
-                } elseif ($get_content['return_value'][1]['linkurl']) {
+                } elseif ($get_content['return_format'] == 'linkurl') {
                     if ($get_value[0]['url']) {
                         $get_value = $get_value[0]['url'];
                     } else {
@@ -408,8 +421,8 @@ class TEFunctions
                 }
             }
         } elseif ($get_type == 'taxonomy') {
-            if (!empty($get_content['return_value'])) {
-                if ($get_content['return_value'][0]['termobject']) {
+            if (!empty($get_content['return_format'])) {
+                if ($get_content['return_format'] == 'termobject') {
                     $term_arr = [];
                     if (is_array($get_value)) {
                         //Appearance select                        
@@ -427,40 +440,49 @@ class TEFunctions
                         $term_arr[] = get_term($id);
                     }
                     $get_value = $term_arr;
-                } elseif ($get_content['return_value'][1]['termid']) {
+                } elseif ($get_content['return_format'] == 'termid') {
                     $get_value = $get_value;
                 }
             }
-        } elseif ($get_type == 'gallery') {
+        } elseif ($get_type === 'gallery') {
             if (!empty($get_content['return_format'])) {
-                if ($get_content['return_format'][0]['galleryArray']) {
-                    //For Repeater SubFields Whose Values are placed in an array
+
+                $return_format = $get_content['return_format'];
+
+                // Handle array format: full image details
+                if (!empty($return_format) && $return_format === 'galleryArray') {
+
+                    // For Repeater SubFields whose values are in an array
                     if (is_array($get_value)) {
-                        $get_value = $get_value[0];
+                        $get_value = $get_value[0]; // Use first value if array
                     }
-                    $get_gallery_ids = explode(',', $get_value);
 
-                    $temp = 0;
+                    $get_gallery_ids = explode(',', $get_value);
+                    $gallery_arr = [];
+
                     foreach ($get_gallery_ids as $gallery_id) {
-                        $gallery_arr[$temp]['url'] = $wpdb->get_var("SELECT guid FROM {$wpdb->prefix}posts WHERE ID = $gallery_id AND post_type = 'attachment' ");
-                        $gallery_arr[$temp]['alt'] = get_post_meta($gallery_id, '_wp_attachment_image_alt', true);
-                        $gallery_arr[$temp]['caption'] = $wpdb->get_var("SELECT post_name FROM {$wpdb->prefix}posts WHERE ID = $gallery_id AND post_type = 'attachment' ");
-                        $gallery_arr[$temp]['description'] = $wpdb->get_var("SELECT post_content FROM {$wpdb->prefix}posts WHERE ID = $gallery_id AND post_type = 'attachment' ");
-                        $gallery_arr[$temp]['id'] = $gallery_id;
-                        $temp++;
+                        $gallery_arr[] = [
+                            'url'         => $wpdb->get_var("SELECT guid FROM {$wpdb->prefix}posts WHERE ID = $gallery_id AND post_type = 'attachment' "),
+                            'alt'         => get_post_meta($gallery_id, '_wp_attachment_image_alt', true),
+                            'caption'     => $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $gallery_id AND post_type = 'attachment' "),
+                            'description' => $wpdb->get_var("SELECT post_content FROM {$wpdb->prefix}posts WHERE ID = $gallery_id AND post_type = 'attachment' "),
+                            'id'          => $gallery_id,
+                        ];
                     }
+
                     $get_value = $gallery_arr;
-                } elseif ($get_content['return_format'][1]['galleryUrl']) {
-                    $get_gallery_ids = explode(',', $get_value);
+                } elseif (!empty($return_format) && $return_format === 'galleryUrl') {
+                    $get_gallery_ids = is_array($get_value) ? $get_value : explode(',', $get_value);
+                    $gallery_url = [];
 
-                    $temp = 0;
                     foreach ($get_gallery_ids as $gallery_id) {
-                        $gallery_url[$temp] = $wpdb->get_var("SELECT guid FROM {$wpdb->prefix}posts WHERE ID = $gallery_id AND post_type = 'attachment' ");
-                        $temp++;
+                        $gallery_url[] = $wpdb->get_var("SELECT guid FROM {$wpdb->prefix}posts WHERE ID = $gallery_id AND post_type = 'attachment' ");
                     }
+
                     $get_value = $gallery_url;
                 } else {
-                    $get_value = explode(',', $get_value);
+                    // Default: return gallery as ID array
+                    $get_value = is_array($get_value) ? $get_value : explode(',', $get_value);
                 }
             }
         } else if ($source === 'repeater') {

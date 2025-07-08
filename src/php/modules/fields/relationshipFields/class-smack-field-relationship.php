@@ -31,7 +31,7 @@ class SmackFieldRelationship implements FieldRendererInterface
 
 		$relational_id = "tools-engine-" . $field['field_index'];
 		$get_taxonomies = self::$helperInst->smack_get_taxonomies();
-		$get_filer_array = self::$helperInst->get_all_post_titles('relationship', $field['filter_by_post_type'], $field['filter_by_taxonomy']);
+		$get_filer_array = self::$helperInst->get_all_post_titles('relationship', $field['filterbyposttype'], $field['filterbytaxonomy']);
 
 		$get_post_types = get_post_types();
 		$other_taxo = array('nav_menu', 'action-group', 'product_type', 'product_visibility', 'product_shipping_class', 'wpsc-variation', 'wpsc_log_type', 'post_format', 'link_category', 'revision', 'nav_menu_item', 'custom_css', 'customize_changeset', 'oembed_cache', 'user_request', 'wp_block', 'smack-field', 'tools-engine');
@@ -153,7 +153,7 @@ class SmackFieldRelationship implements FieldRendererInterface
 
 		// Get available taxonomies and filter post titles
 		$get_taxonomies = self::$helperInst->smack_get_taxonomies();
-		$get_filer_array = self::$helperInst->get_all_post_titles('relationship', $field['filter_by_post_type'], $field['filter_by_taxonomy']);
+		$get_filer_array = self::$helperInst->get_all_post_titles('relationship', $field['filterbyposttype'], $field['filterbytaxonomy']);
 
 		// Filter out system/internal post types
 		$excluded_post_types = [

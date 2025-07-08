@@ -52,7 +52,7 @@ class FieldRendererFactory
         'color'          => 'SmackFieldColor',
         'date'           => 'SmackFieldDate',
         'file'           => 'SmackFieldFile',
-        'oEmbed'         => 'SmackFieldEmbed',
+        'oembed'         => 'SmackFieldEmbed',
         'colorpicker'    => 'SmackFieldColor',
         'datetimepicker' => 'SmackFieldDateTime',
         'range'          => 'SmackFieldRange',
@@ -72,7 +72,7 @@ class FieldRendererFactory
         'buttongroup'   => 'SmackFieldButtonGroup',
         'truefalse'          => 'SmackFieldTrueFalse',
         'googlemap'          => 'SmackFieldGoogleMap',
-        'radiobutton'          => 'SmackFieldRadioButton',
+        'radio'          => 'SmackFieldRadioButton',
 
 
         //relationshipFields

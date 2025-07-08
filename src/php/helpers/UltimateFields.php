@@ -450,7 +450,7 @@ class UltimateFields
         if (isset($field['choices']) && !empty($field['choices'])) {
             $field['choices'] = str_replace('<br />', "\n", $field['choices']);
         }
-        if ((isset($field['select_multiple_values'])) && ($field['select_multiple_values'] == 1) && (isset($field['default_value']))) {
+        if ((isset($field['selectmulitplevalues'])) && ($field['selectmulitplevalues'] == 1) && (isset($field['default_value']))) {
             $field['default_value'] = str_replace('<br />', "\n", $field['default_value']);
         }
 

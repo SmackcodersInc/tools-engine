@@ -36,7 +36,7 @@ class SmackFieldGallery implements FieldRendererInterface
 			'image/png',
 			'image/gif'
 		];
-		$field['allowed_file_types'] = ['image/jpeg', 'image/png'];
+		//$field['allowed_file_types'] = ['image/jpeg', 'image/png'];
 
 		// Validation message if required field is empty
 		$required_message = ($field['required'] === true && empty($smack_field_value));
@@ -104,8 +104,6 @@ class SmackFieldGallery implements FieldRendererInterface
 			// For frontend use
 			$gallery_file_types = implode(',', $user_allowed_values);
 		}
-
-		error_log(print_r(['gallery_file_types' => $gallery_file_types], true), 3, '/var/www/html/antony.log');
 		// Prepare gallery URLs and image IDs
 		$get_gallery_url = [];
 		$smack_field_values = [];

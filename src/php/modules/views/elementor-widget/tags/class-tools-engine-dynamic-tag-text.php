@@ -45,9 +45,9 @@ class Tools_Engine_Dynamic_Tag_Text extends Tag
 
 			'select',
 			'checkbox',
-			'radiobutton',
+			'radio',
 			'truefalse',
-			'oEmbed',
+			'oembed',
 			'googlemap',
 			'datetimepicker',
 			'colorpicker',

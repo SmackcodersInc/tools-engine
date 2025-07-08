@@ -30,7 +30,7 @@ class SmackFieldPageLink implements FieldRendererInterface
 	{
 		//$pagelink_id = "tools-engine-pagelink-" . $field['key'];
 		$pagelink_id = "tools-engine-" . $field['field_index'];
-		$get_titles = self::$helperInst->get_all_post_titles('pagelink', $field['filter_by_post_type'], $field['filter_by_taxonomy']);
+		$get_titles = self::$helperInst->get_all_post_titles('pagelink', $field['filterbyposttype'], $field['filterbytaxonomy']);
 ?><div
 			id="<?php echo esc_attr($pagelink_id) ?>"
 			data-name="<?php echo esc_attr($smack_field_name) ?>"
@@ -47,19 +47,19 @@ class SmackFieldPageLink implements FieldRendererInterface
 	{
 		// Get the field instructions to display below the field
 		$smack_field_instructions = $field['instructions'];
-	
+
 		// Generate a unique ID for the container div based on the field index
 		$pagelink_id = "tools-engine-" . $field['field_index'];
-	
+
 		// Fetch available post titles filtered by post type and taxonomy (if provided)
 		$get_titles = self::$helperInst->get_all_post_titles(
 			'pagelink',
-			$field['filter_by_post_type'],
-			$field['filter_by_taxonomy']
+			$field['filterbyposttype'],
+			$field['filterbytaxonomy']
 		);
-	
+
 		// Output the container div with all relevant data as attributes for JavaScript usage
-		?>
+	?>
 		<div
 			id="<?php echo esc_attr($pagelink_id); ?>"
 			data-name="<?php echo esc_attr($smack_field_name); ?>"
@@ -69,7 +69,6 @@ class SmackFieldPageLink implements FieldRendererInterface
 			data-params="<?php echo htmlspecialchars(json_encode($get_titles), ENT_QUOTES, 'UTF-8'); ?>"
 			data-page-type="<?php echo esc_attr($page_type); ?>">
 		</div>
-		<?php
+<?php
 	}
-	
 }

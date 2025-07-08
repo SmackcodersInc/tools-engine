@@ -62,7 +62,7 @@ class FieldType
 			'Image' => 'image',
 			'File' => 'file',
 			'Wysiwyg Editor' => 'wysiwyg_editor',
-			'oEmbed' => 'oembed',
+			'oembed' => 'oembed',
 			'Gallery' => 'gallery'
 		)),array('choice'=>array(
 			'Select' => 'select',

@@ -28,7 +28,7 @@ class SmackFieldUser implements FieldRendererInterface
 	{
 		$users_id = "tools-engine-" . $field['field_index'];
 		$get_users = self::$instance->get_all_users($field['filter_by_role']);
-		$select_multiple = $field['select_multiple_values'] ? true : false;
+		$select_multiple = $field['selectmulitplevalues'] ? true : false;
 		if ($field['allow_null'] == '' && empty($field_array)) {
 			if (!is_array($smack_field_value)) {
 				if (isset($get_users[0]['options'])) {
@@ -132,7 +132,7 @@ class SmackFieldUser implements FieldRendererInterface
 		$users_id = "tools-engine-" . $field['field_index'];
 		$get_users = self::$instance->get_all_users($field['filter_by_role']);
 
-		$select_multiple = !empty($field['select_multiple_values']);
+		$select_multiple = !empty($field['selectmulitplevalues']) ? true : false;
 
 		// Set default value if field is required and value is not set
 		if ($field['allow_null'] == '' && empty($field_array)) {

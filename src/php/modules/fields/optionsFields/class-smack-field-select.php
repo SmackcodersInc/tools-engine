@@ -27,7 +27,7 @@ class SmackFieldSelect implements FieldRendererInterface
 	public function render_select_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source)
 	{
 		$select_id = "tools-engine-" . $field['field_index'];
-		$select_multiple = $field['select_multiple_values'] ? true : false;
+		$select_multiple = $field['selectmulitplevalues'] ? true : false;
 		$current_screen = get_current_screen();
 		if (strpos($field['choices'], '<br />') !== false) {
 			$get_choices = explode("<br />", $field['choices']);
@@ -192,7 +192,7 @@ class SmackFieldSelect implements FieldRendererInterface
 		// Extracting basic field data
 		$smack_field_instructions = $field['instructions'];
 		$select_id = "tools-engine-" . $field['field_index'];
-		$select_multiple = !empty($field['select_multiple_values']);
+		$select_multiple = !empty($field['selectmulitplevalues']) ? true : false;
 		$current_screen = get_current_screen(); // Currently unused, but can be helpful for conditional logic
 
 		// Step 1: Parse choices from the field, handling both <br /> and newline separated values

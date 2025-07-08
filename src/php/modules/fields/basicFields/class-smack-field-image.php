@@ -39,7 +39,7 @@ class SmackFieldImage implements FieldRendererInterface
 			'image/png',
 			'image/gif',
 		];
-		$field['allowed_file_types'] = ['image/jpeg','image/png'];
+		//$field['allowed_file_types'] = ['image/jpeg','image/png'];
 		// Get image URLs if a value is present
 		$get_image_url = '';
 		if (!empty($smack_field_value)) {
@@ -98,6 +98,7 @@ class SmackFieldImage implements FieldRendererInterface
 
 			// Optional label mapping
 			$mime_labels = [
+				'image/jpg' => 'JPG',
 				'image/jpeg' => 'JPEG',
 				'image/png'  => 'PNG',
 				'image/gif'  => 'GIF',

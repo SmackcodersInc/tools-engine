@@ -27,14 +27,18 @@ class SmackFieldDateTime implements FieldRendererInterface
 	public function render_datetime_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source)
 	{
 
-		if ($field['display_type'][0]['date']) {
-			$display_type = 'date';
-		} elseif ($field['display_type'][1]['time']) {
-			$display_type = 'time';
-		} elseif ($field['display_type'][2]['both']) {
-			$display_type = 'datetime';
-		} else {
-			$display_type = 'datetime';
+		$display_type = 'datetime'; // default fallback
+
+		if (!empty($field[0]['display_type'])) {
+			$type = strtolower($field[0]['display_type']);
+
+			if ($type === 'date') {
+				$display_type = 'date';
+			} elseif ($type === 'time') {
+				$display_type = 'time';
+			} elseif ($type === 'both') {
+				$display_type = 'datetime';
+			}
 		}
 
 		$index = explode('-', $field['field_index']);
@@ -222,16 +226,18 @@ class SmackFieldDateTime implements FieldRendererInterface
 		$smack_field_instructions = $field['instructions'] ?? '';
 
 		// Determine display type
-		if (!empty($field['display_type'][0]['date'])) {
-			$display_type = 'date';
-		} elseif (!empty($field['display_type'][1]['time'])) {
-			$display_type = 'time';
-		} elseif (!empty($field['display_type'][2]['both'])) {
-			$display_type = 'datetime';
-		} else {
-			$display_type = 'datetime';
-		}
+		$display_type = 'datetime'; // default fallback
+		if (!empty($field[0]['display_type'])) {
+			$type = strtolower($field[0]['display_type']);
 
+			if ($type === 'date') {
+				$display_type = 'date';
+			} elseif ($type === 'time') {
+				$display_type = 'time';
+			} elseif ($type === 'both') {
+				$display_type = 'datetime';
+			}
+		}
 		// Get field index (for HTML element ID)
 		$index = explode('-', $field['field_index']);
 
@@ -327,7 +333,7 @@ class SmackFieldDateTime implements FieldRendererInterface
 			$datetimepicker_id = "tools-engine-datetimepicker-" . $index[0];
 		?>
 			<div id="<?php echo esc_attr($datetimepicker_id) ?>"
-			class="<?php echo esc_attr($smack_field_name); ?>"
+				class="<?php echo esc_attr($smack_field_name); ?>"
 				data-params="<?php echo htmlspecialchars(json_encode($datetime_field_array), ENT_QUOTES, 'UTF-8'); ?>">
 			</div>
 		<?php
