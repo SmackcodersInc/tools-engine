@@ -123,11 +123,11 @@ export const FIELD_TEMPLATES: Record<string, any> = {
       type: "textfield",
       label: "Placeholder",
     },
-    Prepend: {
+    prepend: {
       type: "textfield",
       label: "Prepend",
     },
-    Append: {
+    append: {
       type: "textfield",
       label: "Append",
     },
@@ -139,15 +139,15 @@ export const FIELD_TEMPLATES: Record<string, any> = {
 
   image: {
     type: "image",
-    returnformat: {
+    return_format: {
       type: "radio",
       label: "Return Format",
       options: [
-        { label: "Image Array", value: "image_array" },
-        { label: "Image URL", value: "image_url" },
+        { label: "Image Array", value: "imageArray" },
+        { label: "Image URL", value: "imageUrl" },
         { label: "Image ID", value: "image_id" }
       ],
-      default: "image_url" // Corrected default
+      default: "imageUrl" // Corrected default
     },
     preview_size: {
       type: "dropdown",
@@ -173,8 +173,9 @@ export const FIELD_TEMPLATES: Record<string, any> = {
       type: "multiselect",
       label: "Allowed File Types",
       options: [
-        { label: "jpeg/jpg", value: "jpeg_jpg" },
-        { label: "png", value: "png" }
+        { label: "jpeg", value: "image/jpeg" },
+        { label: "jpg", value: "image/jpg" },
+        { label: "png", value: "image/png" }
       ],
     },
   },
@@ -182,15 +183,15 @@ export const FIELD_TEMPLATES: Record<string, any> = {
 
   gallery: {
     type: "gallery",
-    returnformat: {
+    return_format: {
       type: "radio",
       label: "Return Format",
       options: [
-        { label: "Image Array", value: "image_array" },
-        { label: "Image URL", value: "image_url" },
+        { label: "Image Array", value: "imageArray" },
+        { label: "Image URL", value: "imageUrl" },
         { label: "Image ID", value: "image_id" }
       ],
-      default: "image_url" // Corrected default
+      default: "imageUrl" // Corrected default
     },
     previewsize: {
       type: "dropdown",
@@ -216,9 +217,11 @@ export const FIELD_TEMPLATES: Record<string, any> = {
       type: "dropdown",
       label: "Allowed File Types",
       options: [
-        { label: "jpeg/jpg", value: "jpeg_jpg" },
-        { label: "png", value: "png" }
+        { label: "Image Array", value: "imageArray" },
+        { label: "Image URL", value: "imageUrl" },
+        { label: "Image ID", value: "image_id" }
       ],
+
     },
   },
 

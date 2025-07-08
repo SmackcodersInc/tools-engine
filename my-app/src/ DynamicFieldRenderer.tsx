@@ -5,6 +5,8 @@ import NumberField from '../src/Fields/NumberField';
 import TextareaField from '../src/Fields/TextAreaField';
 import SelectField from '../src/Fields/SelecteField';
 import WYSIWYG from '../src/Fields/WYSIWYG';
+import EmailField from "../src/Fields/EmailField"
+import ImageField from './Fields/ImageField';
 
 interface DynamicFieldRendererProps {
   fieldType: string;
@@ -30,7 +32,9 @@ const DynamicFieldRenderer: React.FC<DynamicFieldRendererProps> = ({
 
   switch (fieldType) {
     case 'textfield':
-    case 'email':
+    case "email":
+      return <EmailField params={parsedParams} />;
+
     case 'password':
     case 'url':
     case 'range':
@@ -53,6 +57,7 @@ const DynamicFieldRenderer: React.FC<DynamicFieldRendererProps> = ({
       return <WYSIWYG params={parsedParams} />;
 
     case 'image':
+      return <ImageField params={parsedParams}/>;
     case 'gallery':
     case 'file':
     case 'oembed':
