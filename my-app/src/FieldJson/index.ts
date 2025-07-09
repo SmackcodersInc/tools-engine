@@ -681,7 +681,7 @@ export const FIELD_TEMPLATES: Record<string, any> = {
   relationship: {
     type: "relationship",
     filterbyposttype: {
-      type: "dropdown",
+      type: "multiselect",
       label: "Filter by Post Type",
       options: [
         { label: "All", value: "all" },
@@ -697,7 +697,7 @@ export const FIELD_TEMPLATES: Record<string, any> = {
       default: 'all' // Corrected default
     },
     filterbytaxonomy: {
-      type: "dropdown",
+      type: "subheading",
       label: "Filter by Taxonomy",
       options: [
         { label: "All", value: "all" },

@@ -1075,7 +1075,7 @@ class FieldGroup
 			// 	]
 			// ];
 
-			error_log(print_r(['field' => $field], true), 3, '/var/www/html/antony.log');
+			//error_log(print_r(['field' => $field], true), 3, '/var/www/html/antony.log');
 			if (!empty($field)) {
 				$grp = self::$instance->updateFieldGroup($fieldGroup, $url, $id);
 				$Id = $grp['ID'];
