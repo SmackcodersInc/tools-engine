@@ -39,7 +39,7 @@ class Users
         add_action('admin_enqueue_scripts', [self::$instance, 'adminEnqueueScripts']);
 
         // ✅ Register page hook
-       // add_action('login_form_register', [self::$instance, 'login_form_register']);
+        // add_action('login_form_register', [self::$instance, 'login_form_register']);
 
         // User profile hooks
         add_action('show_user_profile', [self::$instance, 'render_edit']);

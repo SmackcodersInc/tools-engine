@@ -226,7 +226,7 @@ class SmackFieldHelper
 
             // Call render method using interface
             $fieldRenderer = self::$getFieldRenderer->getRenderer($field_type);
-
+            //error_log(print_r(['field_type' => $field_type],true),3,'/var/www/html/antony.log');
             $field_result = $fieldRenderer->render(
                 $field,
                 $smack_field_name,
