@@ -36,7 +36,7 @@ class SmackFieldRadioButton implements FieldRendererInterface
 
 		if (!empty($field['default_value'])) {
 			$default_value = $field['default_value'];
-		} elseif (!empty($field['allow_null'])) {
+		} elseif (!empty($field['allownull'])) {
 			$default_value = '';
 		} else {
 			$default_value = $get_choices[0];
@@ -72,7 +72,7 @@ class SmackFieldRadioButton implements FieldRendererInterface
 			'field_pagetype' => $page_type
 		);
 		if ($smack_field_value == '') {
-			$radio_field_array['checked'] = $field['allow_null'] ? 'Yes' : 'No';
+			$radio_field_array['checked'] = $field['allownull'] ? 'Yes' : 'No';
 		}
 
 		if ($source == 'via_group' || $source === 'via_flexible') {
@@ -102,7 +102,7 @@ class SmackFieldRadioButton implements FieldRendererInterface
 		// Determine default value
 		if (!empty($field['default_value'])) {
 			$default_value = $field['default_value'];
-		} elseif (!empty($field['allow_null'])) {
+		} elseif (!empty($field['allownull'])) {
 			$default_value = '';
 		} else {
 			$default_value = $get_choices[0] ?? '';
@@ -136,7 +136,7 @@ class SmackFieldRadioButton implements FieldRendererInterface
 
 		// If value is empty, mark checked status based on allow_null
 		if (empty($smack_field_value)) {
-			$radio_field_array['checked'] = !empty($field['allow_null']) ? 'Yes' : 'No';
+			$radio_field_array['checked'] = !empty($field['allownull']) ? 'Yes' : 'No';
 		}
 
 		// If used within a grouped field, return the array directly

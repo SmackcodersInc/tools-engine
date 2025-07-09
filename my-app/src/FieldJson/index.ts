@@ -783,7 +783,7 @@ export const FIELD_TEMPLATES: Record<string, any> = {
   user: {
     type: "user",
     filterbyrole: {
-      type: "dropdown",
+      type: "multiselect",
       label: "Filter by Role",
       options: [
         { label: "Administrator", value: "administrator" },

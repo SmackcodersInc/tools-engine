@@ -65,7 +65,7 @@ class SmackFieldButtonGroup implements FieldRendererInterface
 				} else {
 					foreach ($get_choices as $get_choice) {
 						$get_choice_arr[$temp]['label'] = $get_choice;
-						if ($field['allow_null'] == '') {
+						if ($field['allownull'] == '') {
 							if ($temp == 0) {
 								$get_choice_arr[$temp]['selected'] = true;
 							} else {
@@ -80,7 +80,7 @@ class SmackFieldButtonGroup implements FieldRendererInterface
 			} else {
 				foreach ($get_choices as $get_choice) {
 					$get_choice_arr[$temp]['label'] = $get_choice;
-					if ($field['allow_null'] == '') {
+					if ($field['allownull'] == '') {
 						if ($temp == 0) {
 							$get_choice_arr[$temp]['selected'] = true;
 						} else {
@@ -116,7 +116,7 @@ class SmackFieldButtonGroup implements FieldRendererInterface
 				}
 				$inc++;
 			}
-		} elseif (!empty($field['allow_null'])) {
+		} elseif (!empty($field['allownull'])) {
 			foreach ($get_choices as $get_choice) {
 				$default_value[$inc]['label'] = $get_choice;
 				$default_value[$inc]['selected'] = false;
@@ -196,14 +196,14 @@ class SmackFieldButtonGroup implements FieldRendererInterface
 				} else {
 					foreach ($get_choices as $get_choice) {
 						$get_choice_arr[$temp]['label'] = $get_choice;
-						$get_choice_arr[$temp]['selected'] = ($field['allow_null'] == '' && $temp == 0);
+						$get_choice_arr[$temp]['selected'] = ($field['allownull'] == '' && $temp == 0);
 						$temp++;
 					}
 				}
 			} else {
 				foreach ($get_choices as $get_choice) {
 					$get_choice_arr[$temp]['label'] = $get_choice;
-					$get_choice_arr[$temp]['selected'] = ($field['allow_null'] == '' && $temp == 0);
+					$get_choice_arr[$temp]['selected'] = ($field['allownull'] == '' && $temp == 0);
 					$temp++;
 				}
 			}
@@ -224,7 +224,7 @@ class SmackFieldButtonGroup implements FieldRendererInterface
 				$default_value[$inc]['selected'] = ($field['default_value'] == $get_choice);
 				$inc++;
 			}
-		} elseif (!empty($field['allow_null'])) {
+		} elseif (!empty($field['allownull'])) {
 			foreach ($get_choices as $get_choice) {
 				$default_value[$inc]['label'] = $get_choice;
 				$default_value[$inc]['selected'] = false;

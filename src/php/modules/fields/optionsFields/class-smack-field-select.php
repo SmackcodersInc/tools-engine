@@ -57,7 +57,7 @@ class SmackFieldSelect implements FieldRendererInterface
 
 		if (!empty($field['default_value'])) {
 			$default_array = $default_array;
-		} elseif (!empty($field['allow_null'])) {
+		} elseif (!empty($field['allownull'])) {
 			$default_array = "";
 		} else {
 			$default_array[0]['label'] = $get_choices[0];
@@ -143,12 +143,12 @@ class SmackFieldSelect implements FieldRendererInterface
 			}
 		}
 
-		if ($smack_field_value == '' && $field['allow_null'] == '') {
+		if ($smack_field_value == '' && $field['allownull'] == '') {
 			$field_array[0]['label'] = $get_choices[0];
 			$field_array[0]['value'] = $get_choices[0];
 		}
 		//For repeater
-		if (is_array($smack_field_value) && $field['allow_null'] == '') {
+		if (is_array($smack_field_value) && $field['allownull'] == '') {
 			foreach ($smack_field_value as $repkey => $value) {
 				if ($value == '') {
 					$field_array[$repkey]['label'] = $get_choices[0];
@@ -215,7 +215,7 @@ class SmackFieldSelect implements FieldRendererInterface
 					$default_array[] = ['label' => $default, 'value' => $default];
 				}
 			}
-		} elseif (!empty($field['allow_null'])) {
+		} elseif (!empty($field['allownull'])) {
 			$default_array = "";
 		} else {
 			// Fallback to first choice as default
@@ -262,12 +262,12 @@ class SmackFieldSelect implements FieldRendererInterface
 		}
 
 		// Step 4: Fallback if value still empty and allow_null is false
-		if (empty($field_array) && empty($field['allow_null'])) {
+		if (empty($field_array) && empty($field['allownull'])) {
 			$field_array[] = ['label' => $get_choices[0], 'value' => $get_choices[0]];
 		}
 
 		// Handle empty values in repeater fields
-		if (is_array($smack_field_value) && empty($field['allow_null'])) {
+		if (is_array($smack_field_value) && empty($field['allownull'])) {
 			foreach ($smack_field_value as $i => $value) {
 				if (empty($value)) {
 					$field_array[$i] = ['label' => $get_choices[0], 'value' => $get_choices[0]];
