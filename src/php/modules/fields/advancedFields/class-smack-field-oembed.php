@@ -31,8 +31,8 @@ class SmackFieldEmbed implements FieldRendererInterface
 
 	public function render_embed_field($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $page_type, $source)
 	{
-		$oembed_width = isset($field['embed_size'][0]['width']) ? $field['embed_size'][0]['width'] : 640;
-		$oembed_height = isset($field['embed_size'][1]['height']) ? $field['embed_size'][1]['height'] : 320;
+		$oembed_width = isset($field['embedwidth']) ? $field['embedwidth'] : 640;
+		$oembed_height = isset($field['embedheight']) ? $field['embedheight'] : 320;
 
 		$oembed_id = "tools-engine-" . $field['field_index'];
 
