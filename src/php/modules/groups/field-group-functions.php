@@ -448,7 +448,7 @@ class FieldGroup
 	public static function remove_duplicateChoice($choices)
 	{
 		// Split choices by <br /> into an array
-		$choiceArray = explode('<br />', $choices);
+		$choiceArray = explode(',', $choices);
 
 		// Remove duplicate entries and reindex the array
 		$uniqueChoices = array_values(array_unique($choiceArray));
