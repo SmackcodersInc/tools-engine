@@ -6,8 +6,14 @@ import TextareaField from '../src/Fields/TextAreaField';
 import SelectField from '../src/Fields/SelecteField';
 import WYSIWYG from '../src/Fields/WYSIWYG';
 import EmailField from "../src/Fields/EmailField"
-import ImageField from './Fields/ImageField';
-
+import ImageField from './Fields/Image';
+import Gallery from './Fields/Gallery';
+import Files from './Fields/Files';
+import OEmbed from './Fields/OEmbed';
+import ColorPicker from './Fields/ColorPicker';
+import DatePicker from './Fields/DatePicker';
+import RangeField from './Fields/RangeField';
+import Password from './Fields/password';
 interface DynamicFieldRendererProps {
   fieldType: string;
   fieldParamsJson: string;
@@ -32,13 +38,16 @@ const DynamicFieldRenderer: React.FC<DynamicFieldRendererProps> = ({
 
   switch (fieldType) {
     case 'textfield':
+      return <TextField params={parsedParams} />;
     case "email":
       return <EmailField params={parsedParams} />;
 
     case 'password':
+      return <Password params={parsedParams} />;
+
     case 'url':
     case 'range':
-      return <TextField params={parsedParams} type={fieldType} />;
+      return <RangeField params={parsedParams} />;
 
     case 'number':
       return <NumberField params={parsedParams} />;
@@ -47,22 +56,27 @@ const DynamicFieldRenderer: React.FC<DynamicFieldRendererProps> = ({
       return <TextareaField params={parsedParams} />;
 
     case 'select':
+      return <SelectField params={parsedParams} />;
     case 'checkbox':
     case 'radio':
     case 'buttongroup':
     case 'truefalse':
-      return <SelectField params={parsedParams} fieldType={fieldType} />;
 
     case 'wysiwyg':
       return <WYSIWYG params={parsedParams} />;
 
     case 'image':
-      return <ImageField params={parsedParams}/>;
+      return <ImageField params={parsedParams} />;
     case 'gallery':
+      return <Gallery params={parsedParams} />;
     case 'file':
+      return <Files params={parsedParams} />;
     case 'oembed':
+      return <OEmbed params={parsedParams} />;
     case 'colorpicker':
+      return <ColorPicker params={parsedParams} />;
     case 'datetimepicker':
+      return <DatePicker params={parsedParams} />;
     case 'googlemap':
     case 'link':
     case 'postobject':

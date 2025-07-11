@@ -681,6 +681,7 @@ class FieldGroup
 		if (!empty(wp_kses_post($_POST['ultimate_smack_fields']))) {
 			$field = json_decode(stripslashes(wp_kses_post($_POST['ultimate_smack_fields'])), true);
 			$field = self::inject_conditional_logic_types($fields);
+			$field = self::convert_choices_format($fields);
 			// $field = array(
 			// 	array(
 			// 		'ID' => 0,

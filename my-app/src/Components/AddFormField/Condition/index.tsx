@@ -8,7 +8,6 @@ import {
     SelectChangeEvent,
     Switch,
     TextField,
-    Typography,
 } from "@mui/material";
 import DeleteIcon from "@mui/icons-material/Delete";
 import React from "react";

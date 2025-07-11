@@ -5,11 +5,9 @@ import {
     TextField,
     FormControlLabel,
     Switch,
-    Divider,
     Accordion,
     AccordionSummary,
     AccordionDetails,
-    Checkbox,
     Button,
     Select,
     MenuItem,
@@ -18,7 +16,6 @@ import {
     SelectChangeEvent,
 } from '@mui/material';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
 
 // Re-using helper components for consistency
 
@@ -95,12 +92,6 @@ const LabelledSwitchField: React.FC<LabelledSwitchFieldProps> = ({ label, checke
         </Box>
     </Box>
 );
-
-// Define a map for predefined support keys to their display labels (similar to PostType, but for taxonomies)
-const PREDEFINED_GENERAL_LABELS: { [key: string]: string } = {
-    sortTerms: 'Sort Terms',
-    defaultTerm: 'Default Term',
-};
 
 
 export default function Taxonomies() {

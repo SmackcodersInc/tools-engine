@@ -365,11 +365,11 @@ export const FIELD_TEMPLATES: Record<string, any> = {
       label: "Step Size",
       default: 0
     },
-    Prepend: {
+    prepend: {
       type: "textfield",
       label: "Prepend",
     },
-    Append: {
+    append: {
       type: "textfield",
       label: "Append",
     }
@@ -396,9 +396,9 @@ export const FIELD_TEMPLATES: Record<string, any> = {
   // ===== Option =====
   select: {
     type: "select",
-    chocies: {
+    choices: {
       type: "textarea",
-      label: "Chocies",
+      label: "Choices",
       placeholder: 'Enter the chocies using (,)'
     },
     default_value: {
@@ -430,9 +430,9 @@ export const FIELD_TEMPLATES: Record<string, any> = {
 
   checkbox: {
     type: "checkbox",
-    chocies: {
+    choices: {
       type: "textarea",
-      label: "Chocies",
+      label: "Choices",
       placeholder: 'Enter the chocies using (,)'
     },
     createdynamicoption: {
@@ -473,9 +473,9 @@ export const FIELD_TEMPLATES: Record<string, any> = {
 
   radio: {
     type: "radio",
-    chocies: {
+    choices: {
       type: "textarea",
-      label: "Chocies",
+      label: "Choices",
       placeholder: 'Enter the chocies using (,)'
     },
     allownull: {
@@ -516,9 +516,9 @@ export const FIELD_TEMPLATES: Record<string, any> = {
 
   buttongroup: {
     type: "buttongroup",
-    chocies: {
+    choices: {
       type: "textarea",
-      label: "Chocies",
+      label: "Choices",
       placeholder: 'Enter the chocies using (,)'
     },
     allownull: {
