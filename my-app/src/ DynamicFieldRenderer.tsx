@@ -14,6 +14,17 @@ import ColorPicker from './Fields/ColorPicker';
 import DatePicker from './Fields/DatePicker';
 import RangeField from './Fields/RangeField';
 import Password from './Fields/password';
+import CheckboxField from './Fields/Checkbox';
+import RadioButtonField from './Fields/Radio';
+import ButtonGroupField from './Fields/ButtonGroup';
+import TrueFalseField from './Fields/TrueOrFalse';
+import GoogleMapField from './Fields/GoogleMap';
+import LinkField from './Fields/LinkField';
+import PostObjectField from './Fields/PostObject';
+import UrlField from './Fields/URL';
+import Relationship from './Fields/Relational';
+import Taxonomy from './Fields/Taxonomy';
+import UserField from './Fields/Users';
 interface DynamicFieldRendererProps {
   fieldType: string;
   fieldParamsJson: string;
@@ -45,7 +56,7 @@ const DynamicFieldRenderer: React.FC<DynamicFieldRendererProps> = ({
     case 'password':
       return <Password params={parsedParams} />;
 
-    case 'url':
+
     case 'range':
       return <RangeField params={parsedParams} />;
 
@@ -58,9 +69,16 @@ const DynamicFieldRenderer: React.FC<DynamicFieldRendererProps> = ({
     case 'select':
       return <SelectField params={parsedParams} />;
     case 'checkbox':
+      return <CheckboxField params={parsedParams} />;
+
     case 'radio':
+      return <RadioButtonField params={parsedParams} />;
+
     case 'buttongroup':
+      return <ButtonGroupField params={parsedParams} />;
+
     case 'truefalse':
+      return <TrueFalseField params={parsedParams} />;
 
     case 'wysiwyg':
       return <WYSIWYG params={parsedParams} />;
@@ -78,11 +96,22 @@ const DynamicFieldRenderer: React.FC<DynamicFieldRendererProps> = ({
     case 'datetimepicker':
       return <DatePicker params={parsedParams} />;
     case 'googlemap':
+      return <GoogleMapField params={parsedParams} />;
     case 'link':
+      return <LinkField params={parsedParams} />;
+
     case 'postobject':
+      return <PostObjectField params={parsedParams} />;
+    case 'url':
+      return <UrlField params={parsedParams} />;
     case 'relationship':
+      return <Relationship params={parsedParams} />;
     case 'taxonomy':
+      return <Taxonomy params={parsedParams} />;
+
     case 'user':
+      return <UserField params={parsedParams} />;
+
       return (
         <p className="field-not-implemented">{`${fieldType} Field: Not yet implemented.`}</p>
       );

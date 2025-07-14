@@ -18,3 +18,9 @@
     box-shadow: none; /* Optional: removes blue glow */
 }
 
+.css-o5oj2-MuiAutocomplete-root .MuiOutlinedInput-root.MuiInputBase-sizeSmall .MuiAutocomplete-input{
+  display: none;
+}
+.css-o5oj2-MuiAutocomplete-root .MuiOutlinedInput-root.MuiInputBase-sizeSmall {
+  height: 45px;
+}
