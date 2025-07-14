@@ -25,6 +25,10 @@ import UrlField from './Fields/URL';
 import Relationship from './Fields/Relational';
 import Taxonomy from './Fields/Taxonomy';
 import UserField from './Fields/Users';
+import Message from './Fields/Message';
+import RepeaterComponent from './Fields/Repeater';
+import GroupComponent from './Fields/Group';
+
 interface DynamicFieldRendererProps {
   fieldType: string;
   fieldParamsJson: string;
@@ -117,22 +121,13 @@ const DynamicFieldRenderer: React.FC<DynamicFieldRendererProps> = ({
       );
 
     case 'message':
-      return (
-        <div className="field-wrapper mb-4 p-3 border border-gray-200 rounded-md bg-gray-50">
-          <p className="text-sm font-medium text-gray-700">
-            {parsedParams.field_label || parsedParams.field_name || 'Message'}:
-          </p>
-          <div
-            dangerouslySetInnerHTML={{
-              __html: parsedParams.field_message || 'No message content.',
-            }}
-            className="mt-1 text-gray-600 text-sm"
-          />
-        </div>
-      );
+      return <Message params={parsedParams} />;
 
     case 'group':
+    return <GroupComponent  params={parsedParams as any} />;
     case 'repeater':
+      return <RepeaterComponent params={parsedParams as any} />;
+
     case 'clone':
     case 'flexiblecontent':
       return (
