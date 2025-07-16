@@ -30,7 +30,7 @@ class SmackFieldTaxonomy implements FieldRendererInterface
 		$tax_id = 'tools-engine-' . $field['field_index'];
 		$taxonomy_slug = $field['taxonomy'] ?? 'category';
 		$appearance = strtolower($field['appearance'] ?? 'checkbox');
-		$create_terms = $field['createterms'] ?? false; 
+		$create_terms = $field['createterms'] ?? false;
 
 		// Fetch terms
 		$choices = self::$instance->get_all_terms($taxonomy_slug);

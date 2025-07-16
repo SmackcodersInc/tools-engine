@@ -31,7 +31,6 @@ class SmackFieldImage implements FieldRendererInterface
 		global $wpdb;
 
 		$smack_field_instructions = $field['instructions'];
-
 		// Define default allowed image types
 		$default_allowed_file_type = [
 			'image/jpeg',

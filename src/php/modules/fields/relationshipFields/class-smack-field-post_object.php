@@ -52,7 +52,6 @@ class SmackFieldPostObject  implements FieldRendererInterface
 		}
 
 		$required_message = ($field['required'] === true && empty($smack_field_value));
-
 		$postobject_field_array = array(
 			'field_name' => $smack_field_name,
 			'field_label' => $smack_field_label,

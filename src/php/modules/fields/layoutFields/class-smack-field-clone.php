@@ -228,14 +228,15 @@ class SmackFieldClone implements FieldRendererInterface
 
 
     public function render($field, $smack_field_name, $smack_field_label, $smack_field_value, $page_type, $source, $options)
-	{
-		global $wpdb;
-		$smack_field_prepend = $options['prepend'] ?? '';
-		$smack_field_append = $options['append'] ?? '';
-		$smack_field_instruction = $field['instructions'] ?? '';
-		$screen = $options['screen'] ?? '';
-		$current_screen = $options['current_screen']  ?? '';
-		$postID    = $options['postID'] ?? '';
+    {
+        //error_log(print_r(['field' => $field], true), 3, '/var/www/html/antony.log');
+        global $wpdb;
+        $smack_field_prepend = $options['prepend'] ?? '';
+        $smack_field_append = $options['append'] ?? '';
+        $smack_field_instruction = $field['instructions'] ?? '';
+        $screen = $options['screen'] ?? '';
+        $current_screen = $options['current_screen']  ?? '';
+        $postID    = $options['postID'] ?? '';
         $labels = array_column($field['fields'], 'label');
         $fields_array = $this->smack_clone_fielddetails($labels);
         $extract_name = explode('wp-smack-', $smack_field_name);
@@ -270,6 +271,6 @@ class SmackFieldClone implements FieldRendererInterface
         }
 
         $clone_id = "tools-engine-{$field['field_index']}";
-        echo "<div id=\"{$clone_id}\" data-label=\"{$smack_field_label}\" data-display=\"{$field['display']['label']}\" data-name=\"{$smack_field_name}\" data-page-type=\"{$page_type}\" data-instructions=\"{$smack_field_instruction}\" data-subfields='" . htmlspecialchars(json_encode($sub_field_array), ENT_QUOTES, 'UTF-8') . "'></div>";   
+        echo "<div id=\"{$clone_id}\" data-label=\"{$smack_field_label}\" data-display=\"{$field['display']['label']}\" data-name=\"{$smack_field_name}\" data-page-type=\"{$page_type}\" data-instructions=\"{$smack_field_instruction}\" data-subfields='" . htmlspecialchars(json_encode($sub_field_array), ENT_QUOTES, 'UTF-8') . "'></div>";
     }
 }

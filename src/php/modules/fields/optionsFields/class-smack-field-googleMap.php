@@ -79,32 +79,21 @@ class SmackFieldGoogleMap implements FieldRendererInterface
 
 	public function render($field, $smack_field_name, $smack_field_label, $smack_field_value, $page_type, $source, $options)
 	{
+
 		global $wpdb;
 		$smack_field_instructions = $field['instructions'];
 		$googlemap_id = "tools-engine-" . $field['field_index'];
 
 		if (!empty($smack_field_value)) {
-			$get_map_details = json_decode($smack_field_value, True);
+			$get_map_details = json_decode($smack_field_value, true);
 		} else {
-			$get_map_details['lat'] = '';
-			$get_map_details['lng'] = '';
-			$get_map_details['zoom'] = '';
-			if (!empty($field['center'][0]['latitude'])) {
-				$get_map_details['lat'] = $field['center'][0]['latitude'];
-			}
-			if (!empty($field['center'][1]['longitude'])) {
-				$get_map_details['lng'] = $field['center'][1]['longitude'];
-			}
-			if (!empty($field['zoom'])) {
-				$get_map_details['zoom'] = $field['zoom'];
-			}
+			$get_map_details['lat'] = !empty($field['latitude']) ? $field['latitude'] : '';
+			$get_map_details['lng'] = !empty($field['longitude']) ? $field['longitude'] : '';
+			$get_map_details['zoom'] = !empty($field['zoom']) ? $field['zoom'] : '';
 		}
 
-		if ($field['required'] === true && empty($smack_field_value)) {
-			$required_message = true;
-		} else {
-			$required_message = false;
-		}
+		$required_message = ($field['required'] === true && empty($smack_field_value));
+
 		$googlemap_array = array(
 			'field_name' => $smack_field_name,
 			'field_label' => $smack_field_label,
@@ -122,9 +111,8 @@ class SmackFieldGoogleMap implements FieldRendererInterface
 		if ($source == 'via_group' || $source === 'via_flexible') {
 			return $googlemap_array;
 		}
-
-
-	?><div
+	?>
+		<div
 			id="<?php echo esc_attr($googlemap_id) ?>"
 			data-params="<?php echo htmlspecialchars(json_encode($googlemap_array), ENT_QUOTES, 'UTF-8'); ?>">
 		</div>

@@ -48,7 +48,6 @@ class SmackFieldLink implements FieldRendererInterface
 
 		// Fetch all linkable post titles using helper function
 		$get_titles = self::$helperInst->get_all_post_titles('link');
-
 		// Prepare the data array for rendering or returning
 		$link_field_array = array(
 			'field_name' => $smack_field_name,
@@ -66,7 +65,7 @@ class SmackFieldLink implements FieldRendererInterface
 		}
 
 		// Output the field as a div with data attributes for JS to use
-	?>
+?>
 		<div
 			id="<?php echo esc_attr($link_id); ?>"
 			class="<?php echo esc_attr($smack_field_name); ?>"
