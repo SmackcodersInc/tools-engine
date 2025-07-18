@@ -254,6 +254,33 @@ class FieldGroup
 
 		add_action('wp_ajax_sendTAXIdAction', array(self::$instance, 'editTAXAction'));
 		add_action('wp_ajax_nopriv_sendTAXIdAction', array(self::$instance, 'editTAXAction'));
+
+		add_action('wp_ajax_deleteFieldIdAction', array(self::$instance, 'deleteFieldIdAction'));
+		add_action('wp_ajax_nopriv_deleteFieldIdAction', array(self::$instance, 'deleteFieldIdAction'));
+	}
+	public static function deleteFieldIdAction()
+	{
+		check_ajax_referer('smack-tools-engine-key', 'securekey');
+		global $wpdb;
+
+		$field_id = isset($_POST['field_id']) ? intval($_POST['field_id']) : 0;
+		if (!$field_id) {
+			wp_send_json_error(['message' => 'Invalid field ID']);
+			wp_die();
+		}
+
+		// Check if the field exists
+		$field = $wpdb->get_row($wpdb->prepare("SELECT * FROM {$wpdb->prefix}posts WHERE ID = %d AND post_type = 'smack-field'", $field_id));
+		if (!$field) {
+			wp_send_json_error(['message' => 'Field not found']);
+			wp_die();
+		}
+
+		// Trash the field
+		wp_trash_post($field_id);
+
+		wp_send_json_success(['message' => 'Field deleted successfully']);
+		wp_die();
 	}
 	public static function save_custom_taxonomy_payload()
 	{
