@@ -270,18 +270,32 @@ class FieldGroup
 		}
 
 		// Check if the field exists
-		$field = $wpdb->get_row($wpdb->prepare("SELECT * FROM {$wpdb->prefix}posts WHERE ID = %d AND post_type = 'smack-field'", $field_id));
+		$field = $wpdb->get_row($wpdb->prepare(
+			"SELECT * FROM {$wpdb->prefix}posts WHERE ID = %d AND post_type = 'smack-field'",
+			$field_id
+		));
+
 		if (!$field) {
 			wp_send_json_error(['message' => 'Field not found']);
 			wp_die();
 		}
 
-		// Trash the field
-		wp_trash_post($field_id);
+		// Delete the field
+		$deleted = $wpdb->delete(
+			$wpdb->prefix . 'posts',
+			['ID' => $field_id],
+			['%d']
+		);
+
+		if ($deleted === false) {
+			wp_send_json_error(['message' => 'Failed to delete field']);
+			wp_die();
+		}
 
 		wp_send_json_success(['message' => 'Field deleted successfully']);
 		wp_die();
 	}
+
 	public static function save_custom_taxonomy_payload()
 	{
 		$post_id         = isset($_POST['post_ID']) ? intval($_POST['post_ID']) : 0;
@@ -1382,8 +1396,8 @@ class FieldGroup
 		if ($action == 'edit') {
 			$result['success'] = true;
 		}
-		$fieldgrp_details['post_title'] = $wpdb->get_results("SELECT post_title from {$wpdb->prefix}posts where ID=$id");
-		$fieldgrp_details['post_name'] = $wpdb->get_results("SELECT post_name from {$wpdb->prefix}posts where ID=$id");
+		$fieldgrp_details['post_title'] = $wpdb->get_results("SELECT post_title from {$wpdb->prefix}posts where ID=$id and post_status != 'trash'");
+		$fieldgrp_details['post_name'] = $wpdb->get_results("SELECT post_name from {$wpdb->prefix}posts where ID=$id and post_status != 'trash'");
 
 		$fieldGroup = self::$instance->getFieldGroup($id);
 		$fields = self::$fieldInst->getFields($fieldGroup);
