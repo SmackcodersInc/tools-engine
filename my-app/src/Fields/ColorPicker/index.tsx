@@ -1,3 +1,4 @@
+import { Box } from '@mui/material';
 import React, { useState } from 'react';
 
 interface ColorPickerProps {
@@ -48,52 +49,63 @@ const ColorPicker: React.FC<ColorPickerProps> = ({ params }) => {
   };
 
   return (
-    <div className="tools-engine mb-3" id="colorpicker">
-      <label htmlFor={field_name} style={{ fontWeight: 'bold' }}>
-        {field_label}
-        {field_required && <span style={{ color: 'red' }}> *</span>}
-      </label>
+    <Box
+      sx={{
+        mb: 3,
+        p: 2,
+        border: '1px solid #e0e0e0',
+        borderRadius: 1,
+        bgcolor: '#fafafa',
+        boxShadow: '0 1px 3px rgba(0,0,0,0.05)'
+      }}
+    >
+      <div className="tools-engine mb-3" id="colorpicker">
+        <label htmlFor={field_name} style={{ fontWeight: 'bold' }}>
+          {field_label}
+          {field_required && <span style={{ color: 'red' }}> *</span>}
+        </label>
 
-      {field_required_alert && (
-        <div style={{ borderLeft: '6px solid red', padding: '10px', backgroundColor: '#FDEDEC', color: 'red', marginBottom: '10px' }}>
-          {field_label} is required.
+        {field_required_alert && (
+          <div style={{ borderLeft: '6px solid red', padding: '10px', backgroundColor: '#FDEDEC', color: 'red', marginBottom: '10px' }}>
+            {field_label} is required.
+          </div>
+        )}
+
+        {field_instructions && (
+          <p style={{ color: 'gray', marginBottom: '8px' }}>{field_instructions}</p>
+        )}
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+          <input
+            type="color"
+            value={color}
+            onChange={(e) => {
+              setColor(e.target.value);
+              setManualInput(e.target.value);
+              setError('');
+            }}
+            style={{ width: '50px', height: '40px', border: 'none', cursor: 'pointer' }}
+          />
+
+          <input
+            type="text"
+            value={manualInput}
+            onChange={(e) => handleManualChange(e.target.value)}
+            placeholder="#ffffff"
+            style={{
+              padding: '8px',
+              fontSize: '14px',
+              width: '120px',
+              borderColor: error ? 'red' : '#ccc',
+            }}
+          />
         </div>
-      )}
 
-      {field_instructions && (
-        <p style={{ color: 'gray', marginBottom: '8px' }}>{field_instructions}</p>
-      )}
+        {error && <p style={{ color: 'red', marginTop: '4px' }}>{error}</p>}
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-        <input
-          type="color"
-          value={color}
-          onChange={(e) => {
-            setColor(e.target.value);
-            setManualInput(e.target.value);
-            setError('');
-          }}
-          style={{ width: '50px', height: '40px', border: 'none', cursor: 'pointer' }}
-        />
-
-        <input
-          type="text"
-          value={manualInput}
-          onChange={(e) => handleManualChange(e.target.value)}
-          placeholder="#ffffff"
-          style={{
-            padding: '8px',
-            fontSize: '14px',
-            width: '120px',
-            borderColor: error ? 'red' : '#ccc',
-          }}
-        />
+        <input type="hidden" name={field_name} value={color} />
       </div>
-
-      {error && <p style={{ color: 'red', marginTop: '4px' }}>{error}</p>}
-
-      <input type="hidden" name={field_name} value={color} />
-    </div>
+    </Box>
   );
 };
 

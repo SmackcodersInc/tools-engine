@@ -1,3 +1,4 @@
+import { Box } from '@mui/material';
 import React, { useState, useRef } from 'react';
 
 interface FilesProps {
@@ -69,6 +70,16 @@ const Files: React.FC<FilesProps> = ({ params }) => {
     };
 
     return (
+        <Box
+            sx={{
+                mb: 3,
+                p: 2,
+                border: '1px solid #e0e0e0',
+                borderRadius: 1,
+                bgcolor: '#fafafa',
+                boxShadow: '0 1px 3px rgba(0,0,0,0.05)'
+            }}
+        >
         <div className="tools-engine mb-3" id="file-upload">
             <label htmlFor="file" style={{ fontWeight: 'bold' }}>
                 {field_label}
@@ -142,6 +153,7 @@ const Files: React.FC<FilesProps> = ({ params }) => {
                 </div>
             )}
         </div>
+        </Box>
     );
 };
 

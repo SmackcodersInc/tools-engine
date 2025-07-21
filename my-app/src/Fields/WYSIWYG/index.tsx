@@ -48,6 +48,7 @@ const WYSIWYG: React.FC<WYSIWYGProps> = ({ params }) => {
         <div style={{
             marginBottom: '24px',
             padding: '16px',
+            height: '312px',
             border: '1px solid #e0e0e0',
             borderRadius: '8px',
             backgroundColor: '#fff',

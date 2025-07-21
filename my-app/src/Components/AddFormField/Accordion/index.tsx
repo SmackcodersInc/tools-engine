@@ -13,6 +13,8 @@ import AccordionGroupFields from "../GroupField";
 import FlexibleContentFields from "../FlexibleContent";
 import axios from "axios";
 import { ajaxUrl, nonce } from "../../../Constant";
+import { Snackbar, Alert } from '@mui/material';
+
 
 type Field = {
     type: string;
@@ -42,6 +44,9 @@ export default function Accordion() {
     const title = useSelector((state: any) => state.config.FormTitle || '');
     const [fields, setFields] = useState<Field[]>(reduxFields);
     const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
+    const [snackbarOpen, setSnackbarOpen] = useState(false);
+    const [snackbarMessage, setSnackbarMessage] = useState('');
+    const [snackbarSeverity, setSnackbarSeverity] = useState<'success' | 'error'>('success');
 
     const syncToRedux = (updatedFields: Field[]) => {
         const structured = updatedFields.map((f, i) => ({ ...f, position: i + 1 }));
@@ -101,18 +106,53 @@ export default function Accordion() {
     };
 
     const addField = () => {
+        const DEFAULT_FIELD = "Post Type";
+        const updatedSettings = settingsData.map((group: any) => ({
+            ...group,
+            rules: group.rules.map((rule: any) => ({
+                ...rule,
+                field: rule.field?.trim() === "" ? DEFAULT_FIELD : rule.field,
+            })),
+        }));
+        dispatch(setSettingsData(updatedSettings));
         const type = "";
         const defaultValues = applyTemplateDefaults(type);
         const updated = [...fields, { type, label: "", name: "", ...defaultValues }];
         syncToRedux(updated);
     };
     const deleteField = (index: number) => {
+        const deletedField = fields[index]; // Get the field before removing
         const updated = fields.filter((_, i) => i !== index);
+        handleDelete(deletedField.ID)
         syncToRedux(updated);
 
         if (expandedIndex === index) setExpandedIndex(null);
     };
 
+    const handleDelete = async (fieldId: number) => {
+        if (fieldId === null || fieldId === undefined) return;
+
+        const formData = new FormData();
+        formData.set("action", "deleteFieldIdAction");
+        formData.set("field_id", String(fieldId)); // Convert number to string
+        formData.set("securekey", nonce);
+        try {
+            const response = await axios.post(ajaxUrl, formData, {
+                headers: { "Content-Type": "multipart/form-data" },
+            });
+            if (response.data.success) {
+                setSnackbarOpen(true)
+                setSnackbarMessage(response.data.data?.message || 'Field deleted successfully');
+                setSnackbarSeverity('success');
+            } else {
+                setSnackbarMessage('Failed to delete field');
+                setSnackbarSeverity('error');
+            }
+        } catch (error) {
+            console.error("Save failed:", error);
+        }
+
+    }
     const onDragEnd = (result: DropResult) => {
         if (!result.destination) return;
         const updated = [...fields];
@@ -199,8 +239,6 @@ export default function Accordion() {
             if (group.logicOperator) obj.logicOperator = group.logicOperator;
             return obj;
         });
-
-        console.log('transformedRuleGroups', 'color: #408059', transformedRuleGroups);
         formData.set("ultimate_field_group", JSON.stringify(transformedRuleGroups));
 
         formData.set("active", "Publish");
@@ -217,7 +255,15 @@ export default function Accordion() {
             const isSuccess = res.success === true || res.success === 'true' || res.success === 1;
             const postId = res.url?.match(/post=(\d+)/)?.[1];
             if (isSuccess && postId) {
-             window.location.href = res.url
+                setSnackbarMessage(res.message || 'Saved successfully!');
+                setSnackbarSeverity('success');
+                setSnackbarOpen(true);
+                window.location.href = res.url
+            }
+            else {
+                setSnackbarMessage(res.message || 'Failed to save.');
+                setSnackbarSeverity('error');
+                setSnackbarOpen(true);
             }
         } catch (error) {
             console.error("Save failed:", error);
@@ -266,6 +312,7 @@ export default function Accordion() {
                     .filter(Boolean);
 
                 dispatch(setSettingsData(convertedLocation));
+
             } else {
                 console.warn("Follow-up failed:", responseData);
             }
@@ -533,6 +580,22 @@ export default function Accordion() {
                     />
                 </Box>
             </Box>
+            <Snackbar
+                open={snackbarOpen}
+                autoHideDuration={3000}
+                onClose={() => setSnackbarOpen(false)}
+                anchorOrigin={{ vertical: 'top', horizontal: 'right' }} // 👈 Top-right position
+            >
+                <Alert
+                    onClose={() => setSnackbarOpen(false)}
+                    severity={snackbarSeverity}
+                    sx={{ width: '100%' }}
+                >
+                    {snackbarMessage}
+                </Alert>
+            </Snackbar>
+
+
         </>
     );
 }

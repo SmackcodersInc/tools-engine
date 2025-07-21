@@ -42,23 +42,34 @@ const TextField: React.FC<TextFieldProps> = ({ params, type = 'text' }) => {
     const formattedLabel = formatLabel(field_label || field_name || 'Field');
 
     return (
-        <Box sx={{ mb: 2, p: 2, border: '1px solid #e0e0e0', borderRadius: '4px', bgcolor: '#fafafa' }}>
-            <FormLabel
-                htmlFor={field_name}
-                sx={{
-                    fontWeight: 'bold',
-                    display: 'block',
-                    marginBottom: '8px',
-                    color: 'text.primary',
-                }}
-            >
+         <Box
+            sx={{
+                mb: 3,
+                p: 2,
+                border: '1px solid #e0e0e0',
+                borderRadius: 1,
+                bgcolor: '#fafafa',
+                boxShadow: '0 1px 3px rgba(0,0,0,0.05)'
+            }}
+        >
+            {/* Label */}
+            <Typography variant="subtitle2" sx={{ mt: 1, fontWeight: 'bold' }}>
                 {formattedLabel}
                 {field_required && (
-                    <Typography component="span" sx={{ color: 'error.main', ml: 0.5 }}>
-                        *
-                    </Typography>
+                    <span style={{ color: 'red', marginLeft: 4 }}>*</span>
                 )}
-            </FormLabel>
+            </Typography>
+
+            {/* Instructions */}
+            {field_instructions && (
+                <Typography
+                    variant="caption"
+                    color="text.secondary"
+                    sx={{ mt: 0.5, display: 'block' }}
+                >
+                    {field_instructions}
+                </Typography>
+            )}
 
             <MUITextField
                 id={field_name}

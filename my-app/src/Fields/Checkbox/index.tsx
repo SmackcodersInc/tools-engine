@@ -143,6 +143,7 @@ const CheckboxField: React.FC<CheckboxFieldProps> = ({ params }) => {
 
     const isHorizontalLayout = field_layout === "true";
 
+
     return (
         <Box sx={{ mb: 2, p: 2, border: '1px solid #e0e0e0', borderRadius: '4px', bgcolor: '#fafafa' }}>
             <FormLabel
@@ -197,7 +198,15 @@ const CheckboxField: React.FC<CheckboxFieldProps> = ({ params }) => {
                                 />
                             }
                             label={<Typography variant="body2">{option.label}</Typography>}
-                            sx={{ mb: isHorizontalLayout ? 0 : 1 }}
+                            sx={{
+                                mb: isHorizontalLayout ? 0 : 0.5,
+                                mr: isHorizontalLayout ? 2 : 0,
+                                alignItems: 'center', // ✅ Fixes vertical alignment
+                                display: 'flex',      // ✅ Ensures proper box/label layout
+                                '& .MuiTypography-root': {
+                                    fontSize: '14px',
+                                },
+                            }}
                         />
                     ))}
                 </FormGroup>
@@ -207,40 +216,42 @@ const CheckboxField: React.FC<CheckboxFieldProps> = ({ params }) => {
                 )}
 
                 {/* New: Text field and button to add options */}
-                <Box sx={{ display: 'flex', alignItems: 'center', mt: 2, gap: 1 }}>
-                    <TextField
-                        // label="Add New Option"
-                        variant="outlined"
-                        size="small"
-                        fullWidth
-                        value={newOptionText}
-                        onChange={(e) => setNewOptionText(e.target.value)}
-                        onKeyPress={(e) => {
-                            if (e.key === 'Enter') {
-                                handleAddOption();
-                                e.preventDefault(); // Prevent form submission
-                            }
-                        }}
-                    />
-                    <Button
-                        variant="contained"
-                        onClick={handleAddOption}
-                        disabled={!newOptionText.trim()} // Disable if text field is empty
-                        sx={{
-                            backgroundColor: '#1976d2', // Primary blue
-                            '&:hover': {
-                                backgroundColor: '#1565c0', // Darker blue on hover
-                            },
-                            borderRadius: '8px', // Rounded corners
-                            boxShadow: '0 3px 5px 2px rgba(25, 118, 210, .3)', // Subtle shadow
-                            textTransform: 'none', // Keep original casing
-                            minWidth: 'auto', // Allow button to shrink
-                            padding: '8px 16px', // Adjust padding
-                        }}
-                    >
-                        Add
-                    </Button>
-                </Box>
+                {params.create_options !== false && (
+                    <Box sx={{ display: 'flex', alignItems: 'center', mt: 2, gap: 1 }}>
+                        <TextField
+                            variant="outlined"
+                            size="small"
+                            fullWidth
+                            value={newOptionText}
+                            onChange={(e) => setNewOptionText(e.target.value)}
+                            onKeyPress={(e) => {
+                                if (e.key === 'Enter') {
+                                    handleAddOption();
+                                    e.preventDefault();
+                                }
+                            }}
+                        />
+                        <Button
+                            variant="contained"
+                            onClick={handleAddOption}
+                            disabled={!newOptionText.trim()}
+                            sx={{
+                                backgroundColor: '#1976d2',
+                                '&:hover': {
+                                    backgroundColor: '#1565c0',
+                                },
+                                borderRadius: '8px',
+                                boxShadow: '0 3px 5px 2px rgba(25, 118, 210, .3)',
+                                textTransform: 'none',
+                                minWidth: 'auto',
+                                padding: '8px 16px',
+                            }}
+                        >
+                            Add
+                        </Button>
+                    </Box>
+                )}
+
             </FormControl>
         </Box>
     );

@@ -122,7 +122,7 @@ class SmackFieldCheckbox implements FieldRendererInterface
 		}
 
 		// Layout style
-		$smack_field_layout = !empty($field['layout'][1]['horizontal']) ? 'true' : 'false';
+		$smack_field_layout = !empty($field['layout']) ? true : false;
 
 		// Parse choices by either <br /> or \n
 		$get_choices = strpos($field['choices'], '<br />') !== false

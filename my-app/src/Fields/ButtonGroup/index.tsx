@@ -113,9 +113,10 @@ const ButtonGroupField: React.FC<ButtonGroupFieldProps> = ({ params }) => {
 
                 <Stack
                     direction={isHorizontalLayout ? "row" : "column"}
-                    spacing={1} // Space between buttons
-                    sx={{ width: '100%' }} // Ensure stack takes full width
+                    spacing={1}
+                    alignItems="flex-start" // Align buttons to the left
                 >
+
                     {optionsToDisplay.map((option) => (
                         <Button
                             key={option.value}
@@ -125,7 +126,7 @@ const ButtonGroupField: React.FC<ButtonGroupFieldProps> = ({ params }) => {
                                 textTransform: 'none', // Keep original casing for button labels
                                 borderRadius: '8px', // Apply rounded corners to each button
                                 flexGrow: isHorizontalLayout ? 1 : 0, // Distribute space horizontally
-                                minWidth: 'auto', // Allow buttons to size based on content
+                                minWidth: '100px', // Allow buttons to size based on content
                                 // Custom styles for a more "button-like" feel
                                 backgroundColor: selectedValue === option.value ? '#1976d2' : 'transparent',
                                 color: selectedValue === option.value ? '#ffffff' : '#1976d2',

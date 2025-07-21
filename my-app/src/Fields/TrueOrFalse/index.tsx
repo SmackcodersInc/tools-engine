@@ -102,7 +102,7 @@ const TrueFalseField: React.FC<TrueFalseFieldProps> = ({ params }) => {
                             size="small"
                         />
                     }
-                    label={<Typography variant="body1">{formattedLabel}</Typography>}
+                    label={<Typography variant="body1">{}</Typography>}
                     sx={{ mb: 1 }} // Add some margin below the checkbox
                 />
 

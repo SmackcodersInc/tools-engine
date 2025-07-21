@@ -1,3 +1,4 @@
+import { Box } from '@mui/material';
 import React, { useEffect, useState, useRef } from 'react';
 
 interface GalleryFieldProps {
@@ -67,6 +68,16 @@ const GalleryField: React.FC<GalleryFieldProps> = ({ params }) => {
   };
 
   return (
+    <Box
+            sx={{
+                mb: 3,
+                p: 2,
+                border: '1px solid #e0e0e0',
+                borderRadius: 1,
+                bgcolor: '#fafafa',
+                boxShadow: '0 1px 3px rgba(0,0,0,0.05)'
+            }}
+        >
     <div className="tools-engine mb-3" id="gallery">
       <label htmlFor="gallery" style={{ fontWeight: 'bold' }}>
         {field_label}
@@ -151,6 +162,7 @@ const GalleryField: React.FC<GalleryFieldProps> = ({ params }) => {
         Add Images
       </button>
     </div>
+    </Box>
   );
 };
 

@@ -191,7 +191,7 @@ export const FIELD_TEMPLATES: Record<string, any> = {
         { label: "Image URL", value: "galleryUrl" },
         { label: "Image ID", value: "galleryId" }
       ],
-      default: "imageUrl" // Corrected default
+      default: "galleryArray" // Corrected default
     },
     previewsize: {
       type: "dropdown",
@@ -217,9 +217,9 @@ export const FIELD_TEMPLATES: Record<string, any> = {
       type: "dropdown",
       label: "Allowed File Types",
       options: [
-        { label: "Image Array", value: "galleryArray" },
-        { label: "Image URL", value: "galleryUrl" },
-        { label: "Image ID", value: "galleryId" }
+        { label: "jpeg", value: "image/jpeg" },
+        { label: "jpg", value: "image/jpg" },
+        { label: "png", value: "image/png" }
       ],
 
     },
@@ -236,7 +236,7 @@ export const FIELD_TEMPLATES: Record<string, any> = {
         { label: "File URL", value: "fileUrl" },
         { label: "File ID", value: "fileId" }
       ],
-      default: "file_url" // Corrected default
+      default: "fileArray" // Corrected default
     },
     library: {
       type: "radio",
@@ -604,7 +604,7 @@ export const FIELD_TEMPLATES: Record<string, any> = {
         { label: "Link Array", value: "linkarray" },
         { label: "Link URL", value: "linkurl" }
       ],
-      default: "link_array", // Corrected default
+      default: "linkarray",
     }
   },
 
@@ -775,7 +775,7 @@ export const FIELD_TEMPLATES: Record<string, any> = {
         { label: "Term Object", value: "termobject" },
         { label: "Term ID", value: "termid" }
       ],
-      default: "term_object", // Corrected default
+      default: "termobject", // Corrected default
     },
   },
 
@@ -810,7 +810,7 @@ export const FIELD_TEMPLATES: Record<string, any> = {
         { label: "User Object", value: "userobject" },
         { label: "User ID", value: "userId" }
       ],
-      default: "user_array", // Corrected default
+      default: "userarray", // Corrected default
     },
   },
 

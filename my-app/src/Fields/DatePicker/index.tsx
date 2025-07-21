@@ -1,5 +1,5 @@
 import React from 'react';
-import { TextField } from '@mui/material';
+import { Box, TextField } from '@mui/material';
 
 interface DatePickerProps {
     params: Record<string, any>;
@@ -30,6 +30,16 @@ const DatePicker: React.FC<DatePickerProps> = ({ params }) => {
     };
 
     return (
+        <Box
+            sx={{
+                mb: 3,
+                p: 2,
+                border: '1px solid #e0e0e0',
+                borderRadius: 1,
+                bgcolor: '#fafafa',
+                boxShadow: '0 1px 3px rgba(0,0,0,0.05)'
+            }}
+        >
         <div className="tools-engine mb-3" id={`date-picker-${field_name}`}>
             <label htmlFor={field_name} style={{ fontWeight: 'bold', display: 'block', marginBottom: '4px' }}>
                 {field_label}
@@ -73,6 +83,7 @@ const DatePicker: React.FC<DatePickerProps> = ({ params }) => {
                 }}
             />
         </div>
+        </Box>
     );
 };
 
