@@ -48,7 +48,7 @@ const DISPLAY_TO_TYPE_MAP: Record<string, string> = {
     User: "user",
     Message: "message",
     // Group: "group",
-    // Repeater: "repeater",
+     Repeater: "repeater",
     // Clone: "clone",
     // FlexibleContent: "flexiblecontent"
 };

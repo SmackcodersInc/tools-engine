@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 import {
   Box,
   Typography,
@@ -10,30 +10,17 @@ import {
   MenuItem,
   Chip,
   SelectChangeEvent,
+  IconButton,
 } from '@mui/material';
+import CancelIcon from '@mui/icons-material/Cancel';
 
 interface UserOption {
-  id: number | string;
+  id: string | number;
   name: string;
 }
 
-// Change 1: Accept `params` as Record<string, any>, then cast to internal type
 interface UserFieldProps {
   params: Record<string, any>;
-}
-
-// Internal validation-safe type
-interface ValidUserParams {
-  field_name: string;
-  field_label?: string;
-  field_value?: (string | number)[];
-  field_required?: boolean;
-  field_required_alert?: boolean;
-  field_instructions?: string;
-  field_multiple?: boolean;
-  field_null?: boolean;
-  field_params?: any[];
-  field_pagetype?: string;
 }
 
 const UserField: React.FC<UserFieldProps> = ({ params }) => {
@@ -46,33 +33,41 @@ const UserField: React.FC<UserFieldProps> = ({ params }) => {
     field_instructions,
     field_multiple = true,
     field_null = true,
-  } = params as ValidUserParams; // ✅ Cast it safely here
+    field_params = [],
+  } = params;
 
-  const [loading, setLoading] = useState(true);
-  const [userOptions, setUserOptions] = useState<UserOption[]>([]);
-  const [selectedUsers, setSelectedUsers] = useState<(string | number)[]>(field_value);
+  const [selected, setSelected] = useState<(string | number)[]>(
+    Array.isArray(field_value) ? field_value.map(String) : []
+  );
+  const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
-    // Replace this with WP REST API fetch if needed
-    setTimeout(() => {
-      setUserOptions([
-        { id: 1, name: 'Admin' },
-        { id: 2, name: 'Editor' },
-        { id: 3, name: 'Subscriber' },
-      ]);
-      setLoading(false);
-    }, 500);
-  }, []);
+  const userOptions: UserOption[] = useMemo(() => {
+    const options: UserOption[] = [];
+    field_params.forEach((group: any) => {
+      if (group.options && Array.isArray(group.options)) {
+        group.options.forEach((opt: any) => {
+          options.push({
+            id: String(opt.value),
+            name: opt.label,
+          });
+        });
+      }
+    });
+    return options;
+  }, [field_params]);
 
-  // ✅ Fix event typing to match MUI's SelectChangeEvent
-  const handleChange = (event: SelectChangeEvent<(string | number)[]>) => {
+  const handleChange = (event: SelectChangeEvent<any>) => {
     const value = event.target.value;
-    setSelectedUsers(typeof value === 'string' ? value.split(',') : value);
+    setSelected(typeof value === 'string' ? value.split(',') : value);
+  };
+
+  const handleRemove = (valueToRemove: string | number) => {
+    setSelected((prev) => prev.filter((v) => v !== valueToRemove));
   };
 
   const formattedLabel = field_label
     .replace(/_/g, ' ')
-    .replace(/\b\w/g, (char) => char.toUpperCase());
+    .replace(/\b\w/g, (char:any) => char.toUpperCase());
 
   return (
     <Box sx={{ mb: 3, p: 2, border: '1px solid #ccc', borderRadius: 2, bgcolor: '#fefefe' }}>
@@ -87,27 +82,38 @@ const UserField: React.FC<UserFieldProps> = ({ params }) => {
         </FormLabel>
 
         {loading ? (
-          <CircularProgress size={24} />
+          <CircularProgress size={22} />
         ) : (
           <Select
             multiple={field_multiple}
-            value={selectedUsers}
+            value={field_multiple ? selected : selected[0] || ''}
             onChange={handleChange}
-            input={<OutlinedInput label={formattedLabel} />}
-            renderValue={(selected) => (
-              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
-                {(selected as (string | number)[]).map((value) => {
-                  const user = userOptions.find((u) => u.id === value);
-                  return <Chip key={value} label={user?.name || value} />;
-                })}
-              </Box>
-            )}
+            input={<OutlinedInput />}
+            size="small"
+            displayEmpty
+            renderValue={(selectedValue) =>
+              field_multiple ? (
+                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
+                  {(selectedValue as (string | number)[]).map((val) => {
+                    const user = userOptions.find((u) => String(u.id) === String(val));
+                    return (
+                      <Chip
+                        key={val}
+                        label={user?.name || val}
+                        size="small"
+                        onDelete={() => handleRemove(val)}
+                        deleteIcon={<CancelIcon />}
+                      />
+                    );
+                  })}
+                </Box>
+              ) : (
+                userOptions.find((u) => u.id === selectedValue)?.name || 'Select User'
+              )
+            }
+            sx={{ height: 38 }}
           >
-            {field_null && (
-              <MenuItem value="">
-                <em>None</em>
-              </MenuItem>
-            )}
+            {field_null && <MenuItem value=""></MenuItem>}
             {userOptions.map((user) => (
               <MenuItem key={user.id} value={user.id}>
                 {user.name}
@@ -122,7 +128,7 @@ const UserField: React.FC<UserFieldProps> = ({ params }) => {
           </Typography>
         )}
 
-        {field_required_alert && selectedUsers.length === 0 && (
+        {field_required_alert && selected.length === 0 && (
           <Typography variant="caption" color="error">
             Please select at least one user.
           </Typography>

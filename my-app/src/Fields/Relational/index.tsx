@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import axios from 'axios';
 import {
     Box,
     Typography,
@@ -33,15 +34,82 @@ const Relational: React.FC<RelationshipFieldProps> = ({ params }) => {
         field_instructions,
         field_required,
         field_required_alert,
+        nonce,
+        ajax_url,
     } = params;
 
-    const postTypes: Option[] = JSON.parse(params['data-params'] || '[]');
-    const taxonomies: TaxonomyGroup[] = JSON.parse(params['data-taxos'] || '[]');
-    const filters: Option[] = JSON.parse(params['data-filters'] || '[]');
+    const parseJSON = (value: any, fallback: any = []) => {
+        try {
+            return JSON.parse(value || '[]');
+        } catch (e) {
+            console.error('JSON parse error for:', value);
+            return fallback;
+        }
+    };
 
-    const [selectedPostType, setSelectedPostType] = useState<string>('');
-    const [selectedTaxonomyTerms, setSelectedTaxonomyTerms] = useState<(string | number)[]>([]);
-    const [selectedFilter, setSelectedFilter] = useState<string>('');
+    const dataParams: Option[] = parseJSON(params['data-params']);
+    const dataTaxos: TaxonomyGroup[] = parseJSON(params['data-taxos']);
+    const dataFilters: Option[] = parseJSON(params['data-filters']);
+    const postValue: string[] = parseJSON(params['post-value']);
+    const taxoValue: (string | number)[] = parseJSON(params['taxo-value']);
+    const filterValues: string[] = parseJSON(params['filter-values']);
+
+    console.log('Post Types:', dataParams);
+    console.log('Taxonomies:', dataTaxos);
+    console.log('Filters:', dataFilters);
+
+    const [postTypes] = useState<Option[]>(dataParams);
+    const [taxonomies, setTaxonomies] = useState<TaxonomyGroup[]>(dataTaxos);
+    const [filters, setFilters] = useState<Option[]>(dataFilters);
+
+    const [selectedPostType, setSelectedPostType] = useState<string>(postValue[0] || '');
+    const [selectedTaxonomyTerms, setSelectedTaxonomyTerms] = useState<(string | number)[]>(taxoValue);
+    const [selectedFilter, setSelectedFilter] = useState<string>(filterValues[0] || '');
+
+    useEffect(() => {
+        if (selectedPostType) {
+            fetchFiltersByPostType(selectedPostType);
+        }
+    }, [selectedPostType]);
+
+    useEffect(() => {
+        if (selectedPostType && selectedTaxonomyTerms.length > 0) {
+            fetchFiltersByTaxonomy(selectedPostType, selectedTaxonomyTerms);
+        }
+    }, [selectedTaxonomyTerms]);
+
+    const fetchFiltersByPostType = async (postType: string) => {
+        const formData = new FormData();
+        formData.set('action', 'smack_posttype_based_filter');
+        formData.set('securekey', nonce);
+        formData.set('post_type', postType);
+
+        try {
+            const response = await axios.post(ajax_url, formData);
+            if (Array.isArray(response.data)) {
+                setFilters(response.data);
+            }
+        } catch (error) {
+            console.error('Error fetching filters by post type:', error);
+        }
+    };
+
+    const fetchFiltersByTaxonomy = async (postType: string, taxoTerms: (string | number)[]) => {
+        const formData = new FormData();
+        formData.set('action', 'smack_taxo_based_filter');
+        formData.set('securekey', nonce);
+        formData.set('post_type', postType);
+        formData.set('taxonomy_terms', JSON.stringify(taxoTerms));
+
+        try {
+            const response = await axios.post(ajax_url, formData);
+            if (Array.isArray(response.data)) {
+                setFilters(response.data);
+            }
+        } catch (error) {
+            console.error('Error fetching filters by taxonomy:', error);
+        }
+    };
 
     return (
         <Box sx={{ border: '1px solid #ccc', borderRadius: 2, p: 2, bgcolor: '#fdfdfd', mb: 2 }}>
@@ -94,14 +162,16 @@ const Relational: React.FC<RelationshipFieldProps> = ({ params }) => {
                                 .join(', ')
                         }
                     >
-                        {taxonomies.map((group) =>
-                            group.options.map((opt) => (
-                                <MenuItem key={opt.value} value={opt.value}>
-                                    <Checkbox checked={selectedTaxonomyTerms.includes(opt.value)} />
-                                    <ListItemText primary={opt.label} />
-                                </MenuItem>
-                            ))
-                        )}
+                        {taxonomies.map((group) => (
+                            group.options.length > 0 ? (
+                                group.options.map((opt) => (
+                                    <MenuItem key={opt.value} value={opt.value}>
+                                        <Checkbox checked={selectedTaxonomyTerms.includes(opt.value)} />
+                                        <ListItemText primary={opt.label} />
+                                    </MenuItem>
+                                ))
+                            ) : null
+                        ))}
                     </Select>
                 </FormControl>
 
@@ -115,7 +185,7 @@ const Relational: React.FC<RelationshipFieldProps> = ({ params }) => {
                         input={<OutlinedInput label="Filters" />}
                     >
                         {filters.map((f) => (
-                            <MenuItem key={f.label} value={f.label}>
+                            <MenuItem key={f.value} value={f.value}>
                                 {f.label}
                             </MenuItem>
                         ))}

@@ -763,6 +763,36 @@ export const FIELD_TEMPLATES: Record<string, any> = {
         { label: "pa_screen-resolution", value: "pa_screen_resolution" }
       ]
     },
+    // appearance: {
+    //   type: "singlesubheading",
+    //   label: "Appearance",
+    //   options: [
+    //     {
+    //       label: "multipleValues",
+    //       options: [
+    //         { label: "Checkbox", value: "Checkbox" },
+    //         { label: "Multi Select", value: "Multi Select" }
+    //       ]
+    //     },
+    //     {
+    //       label: "Single Value",
+    //       options: [
+    //         { label: "Radio Buttons", value: "Radio Buttons" },
+    //         { label: "Select ", value: "Select" }
+    //       ]
+    //     },
+    //   ]
+    // },
+    appearance: {
+      type: "dropdown",
+      label: "Appearance",
+      options: [
+        { label: "Checkbox", value: "Checkbox" },
+        { label: "Multi Select", value: "Multi Select" },
+        { label: "Radio Buttons", value: "Radio Buttons" },
+        { label: "Select ", value: "Select" }
+      ],
+    },
     createterms: {
       type: "toogle",
       label: "Create Terms",
@@ -821,11 +851,11 @@ export const FIELD_TEMPLATES: Record<string, any> = {
       type: "dropdown",
       label: "New Lines",
       options: [
-        { label: "Automatically Add Paragraphs", value: "automatically_add_paragraphs" },
-        { label: "Automatically Add <br>", value: "automatically_add_br" },
-        { label: "No Formatting", value: "no_formatting" }
+        { label: "Automatically add paragraphs", value: "Automatically add paragraphs" },
+        { label: "Automatically add <br>", value: "Automatically add <br>" },
+        { label: "No Formatting", value: "No Formatting" }
       ],
-      default: 'automatically_add_paragraphs' // Corrected default
+     
     },
     escapehtml: {
       type: "toogle",

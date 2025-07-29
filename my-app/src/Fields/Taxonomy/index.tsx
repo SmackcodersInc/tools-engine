@@ -9,23 +9,31 @@ import {
   TextField,
   Button,
   Autocomplete,
+  Checkbox,
+  FormControlLabel,
+  FormGroup,
+  RadioGroup,
+  Radio,
+  Select,
+  MenuItem,
 } from '@mui/material';
 
 interface Term {
-  id: string;
-  name: string;
+  label: string;
+  value: string | number;
 }
 
 interface TaxonomyFieldParams {
   field_name: string;
   field_label?: string;
-  field_value?: string[]; // term IDs
+  field_value?: (string | number)[];
   field_required?: boolean;
   field_required_alert?: boolean;
   field_instructions?: string;
   taxonomy_type?: string;
-  appearance?: 'checkbox' | 'radio' | 'dropdown';
+  appearance?: string;
   create_terms?: boolean;
+  field_params?: Term[];
 }
 
 interface TaxonomyFieldProps {
@@ -41,51 +49,121 @@ const Taxonomy: React.FC<TaxonomyFieldProps> = ({ params }) => {
     field_required_alert,
     field_instructions,
     taxonomy_type,
-    create_terms = true,
+    appearance = 'Select',
+    create_terms = false,
+    field_params = [],
   } = params as TaxonomyFieldParams;
 
   const [terms, setTerms] = useState<Term[]>([]);
-  const [selected, setSelected] = useState<Term[]>([]);
+  const [selected, setSelected] = useState<(string | number)[]>(field_value);
   const [newTerm, setNewTerm] = useState('');
-  const [loading, setLoading] = useState(true);
 
-  // Simulate fetching terms
   useEffect(() => {
-    setTimeout(() => {
-      const fakeTerms: Term[] = [
-        { id: 'header', name: 'Header' },
-        { id: 'footer', name: 'Footer' },
-        { id: 'sidebar', name: 'Sidebar' },
-      ];
-
-      // Match initial selected values
-      const selectedTerms = fakeTerms.filter((term) => field_value.includes(term.id));
-      setTerms(fakeTerms);
-      setSelected(selectedTerms);
-      setLoading(false);
-    }, 500);
-  }, [taxonomy_type]);
+    if (Array.isArray(field_params)) {
+      setTerms(field_params);
+    } else {
+      setTerms([]);
+    }
+  }, [taxonomy_type, field_params]);
 
   const handleAddNewTerm = () => {
     const trimmed = newTerm.trim();
     if (!trimmed) return;
 
-    const exists = terms.some((t) => t.name.toLowerCase() === trimmed.toLowerCase());
+    const exists = terms.some((t) => t.label.toLowerCase() === trimmed.toLowerCase());
     if (exists) {
       setNewTerm('');
       return;
     }
 
     const newId = trimmed.toLowerCase().replace(/\s+/g, '-');
-    const newTermObj = { id: newId, name: trimmed };
-
+    const newTermObj = { label: trimmed, value: newId };
     setTerms((prev) => [...prev, newTermObj]);
-    setSelected((prev) => [...prev, newTermObj]);
+    setSelected((prev) => [...prev, newId]);
     setNewTerm('');
   };
 
   const formattedLabel =
     field_label?.replace(/_/g, ' ').replace(/\b\w/g, (char) => char.toUpperCase()) || 'Taxonomy';
+
+  const renderField = () => {
+    if (terms.length === 0) {
+      return <Typography variant="body2" color="text.secondary">No data available.</Typography>;
+    }
+
+    switch (appearance) {
+      case 'checkbox':
+        return (
+          <FormGroup>
+            {terms.map((term) => (
+              <FormControlLabel
+                key={term.value}
+                control={
+                  <Checkbox
+                    checked={selected.includes(term.value)}
+                    onChange={(e) => {
+                      const newValue = e.target.checked
+                        ? [...selected, term.value]
+                        : selected.filter((id) => id !== term.value);
+                      setSelected(newValue);
+                    }}
+                  />
+                }
+                label={term.label}
+              />
+            ))}
+          </FormGroup>
+        );
+
+      case 'radio buttons':
+        return (
+          <RadioGroup
+            value={selected[0] || ''}
+            onChange={(e) => setSelected([e.target.value])}
+          >
+            {terms.map((term) => (
+              <FormControlLabel
+                key={term.value}
+                value={term.value}
+                control={<Radio />}
+                label={term.label}
+              />
+            ))}
+          </RadioGroup>
+        );
+
+      case 'multi select':
+        return (
+          <Autocomplete
+            multiple
+            options={terms}
+            getOptionLabel={(option) => option.label}
+            value={terms.filter((t) => selected.includes(t.value))}
+            onChange={(_, value) => setSelected(value.map((v) => v.value))}
+            renderInput={(params) => <TextField {...params} size="small" label="Select terms" />}
+          />
+        );
+
+      case 'select':
+      default:
+        return (
+          <TextField
+            select
+            fullWidth
+            size="small"
+            label="Select term"
+            value={selected[0] || ''}
+            onChange={(e) => setSelected([e.target.value])}
+          >
+            {terms.map((term) => (
+              <MenuItem key={term.value} value={term.value}>
+                {term.label}
+              </MenuItem>
+            ))}
+          </TextField>
+        );
+    }
+  };
 
   return (
     <Box sx={{ mb: 3, p: 2, border: '1px solid #ccc', borderRadius: 2, bgcolor: '#fefefe' }}>
@@ -99,48 +177,26 @@ const Taxonomy: React.FC<TaxonomyFieldProps> = ({ params }) => {
           )}
         </FormLabel>
 
-        {loading ? (
-          <CircularProgress size={24} />
-        ) : (
-          <>
-            <Autocomplete
-              multiple
-              id={`${field_name}-select`}
-              options={terms}
-              getOptionLabel={(option) => option.name}
-              value={selected}
-              onChange={(_, value) => setSelected(value)}
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  variant="outlined"
-                  label="Select terms"
-                  placeholder="Choose or add"
-                  size="small"
-                />
-              )}
-            />
+        {renderField()}
 
-            {create_terms && (
-              <Box sx={{ display: 'flex', gap: 1, mt: 2 }}>
-                <TextField
-                  label="Add new term"
-                  value={newTerm}
-                  onChange={(e) => setNewTerm(e.target.value)}
-                  fullWidth
-                  size="small"
-                />
-                <Button
-                  onClick={handleAddNewTerm}
-                  variant="contained"
-                  color="primary"
-                  disabled={!newTerm.trim()}
-                >
-                  Add
-                </Button>
-              </Box>
-            )}
-          </>
+        {create_terms && (
+          <Box sx={{ display: 'flex', gap: 1, mt: 2 }}>
+            <TextField
+              // label="Add new term"
+              value={newTerm}
+              onChange={(e) => setNewTerm(e.target.value)}
+              fullWidth
+              size="small"
+            />
+            <Button
+              onClick={handleAddNewTerm}
+              variant="contained"
+              color="primary"
+              disabled={!newTerm.trim()}
+            >
+              Add
+            </Button>
+          </Box>
         )}
 
         {field_instructions && (
