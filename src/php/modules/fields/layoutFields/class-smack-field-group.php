@@ -32,7 +32,7 @@ class SmackFieldGroup implements FieldRendererInterface
 		$current_screen = $options['current_screen']  ?? '';
 		$postID    = $options['postID'] ?? '';
 
-		$sub_fields = $field['sub_fields'] ?? [];
+		$sub_fields = $field['subfields'] ?? [];
 		$group_name = str_replace('wp-smack-', '', $smack_field_name);
 
 		ob_start();
@@ -99,26 +99,26 @@ class SmackFieldGroup implements FieldRendererInterface
 			];
 
 			// 🔁 Recursive handling for nested group fields
-			if ($sub_field['type'] === 'group' && !empty($sub_field['sub_fields'])) {
+			if ($sub_field['type'] === 'group' && !empty($sub_field['subfields'])) {
 				$nested_group_name = "{$group_name}--{$sub_name}";
 
 				// Recursively process nested sub fields
 				$nested_sub_field_array = [];
-				foreach ($sub_field['sub_fields'] as $nested_sub_field) {
+				foreach ($sub_field['subfields'] as $nested_sub_field) {
 					if (empty($nested_sub_field['name'])) continue;
 
 					$nested_sub_name = $nested_sub_field['name'];
 					$nested_field_name = "wp-smack-groupField--{$nested_group_name}--{$nested_sub_name}";
 					$nested_field_value = $this->get_meta_value('post', $postID, $nested_field_name, $nested_sub_field);
 					// ✅ Nested group within group (recursive call if needed)
-					if ($nested_sub_field['type'] === 'group' && !empty($nested_sub_field['sub_fields'])) {
+					if ($nested_sub_field['type'] === 'group' && !empty($nested_sub_field['subfields'])) {
 						$nested_data = $this->sub_group_fields_function(
 							$nested_sub_field,
 							$smack_field_name,
 							$nested_sub_field['label'],
 							'',
 							$nested_sub_field['instructions'] ?? '',
-							$nested_sub_field['sub_fields'],
+							$nested_sub_field['subfields'],
 							$nested_group_name . '--' . $nested_sub_name,
 							$screen,
 							$current_screen,
@@ -153,7 +153,7 @@ class SmackFieldGroup implements FieldRendererInterface
 					'field_label' => $sub_field['label'] ?? '',
 					'field_instructions' => $sub_field['instructions'] ?? '',
 					'field_page_type' => $page_type,
-					'sub_fields' => $nested_sub_field_array
+					'subfields' => $nested_sub_field_array
 				];
 			} else {
 				// 🔤 Regular field
@@ -187,7 +187,7 @@ class SmackFieldGroup implements FieldRendererInterface
 			data-instructions="<?php echo esc_attr($smack_field_instructions); ?>"
 			data-subfields='<?php echo json_encode($sub_field_array); ?>'>
 		</div>
-	<?php
+<?php
 	}
 
 	private function get_meta_value($type, $id, $base_key, $sub_field)

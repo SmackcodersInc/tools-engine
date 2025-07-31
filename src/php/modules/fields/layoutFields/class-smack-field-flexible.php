@@ -111,7 +111,7 @@ class SmackFieldFlexible implements FieldRendererInterface
             $sub_field_array = [];
 
             // Iterate through sub fields in layout
-            foreach ($layout['sub_fields'] as $sub_field) {
+            foreach ($layout['subfields'] as $sub_field) {
                 if (empty($sub_field['name'])) continue;
 
                 $sub_name = $sub_field['name'];

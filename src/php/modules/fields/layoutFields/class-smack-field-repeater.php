@@ -31,7 +31,7 @@ class SmackFieldRepeater implements FieldRendererInterface
 		$screen = $options['screen'] ?? '';
 		$current_screen = $options['current_screen'] ?? '';
 		$postID = $options['postID'] ?? '';
-		$sub_fields = $field['sub_fields'] ?? [];
+		$sub_fields = $field['subfields'] ?? [];
 
 		$repeater_key = explode('wp-smack-', $smack_field_name)[1] ?? '';
 		$entity_id = 0;
@@ -122,7 +122,7 @@ class SmackFieldRepeater implements FieldRendererInterface
 
 					// 🔁 Recursive call
 					$nested_fields = $this->sub_repeater_fields(
-						$sub_field['sub_fields'],
+						$sub_field['subfields'],
 						$nested_repeater_key,
 						$nested_rows,
 						$screen,
@@ -284,7 +284,7 @@ class SmackFieldRepeater implements FieldRendererInterface
 	// 				$row_array   = range(0, $nested_rows - 1);
 
 	// 				$nested_fields = $this->sub_repeater_fields(
-	// 					$sub_field['sub_fields'],
+	// 					$sub_field['subfields'],
 	// 					"{$repeater_key}_{$i}_{$sub_field_name}", // safe for meta keys
 	// 					$nested_rows,
 	// 					$screen,

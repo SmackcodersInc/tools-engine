@@ -123,8 +123,8 @@ class UltimateFields
             if ($field['type'] === 'flexible_content' && !empty($field['layouts']) && is_array($field['layouts'])) {
                 foreach ($field['layouts'] as $layoutKey => $layout) {
                     foreach ($layout as $layoutData) {
-                        if (isset($layoutData['sub_fields']) && is_array($layoutData['sub_fields'])) {
-                            foreach ($layoutData['sub_fields'] as $fieldGroup) {
+                        if (isset($layoutData['subfields']) && is_array($layoutData['subfields'])) {
+                            foreach ($layoutData['subfields'] as $fieldGroup) {
                                 foreach ($fieldGroup as $fieldKey => $subFieldParts) {
                                     $flatSubField = [];
 
@@ -145,8 +145,8 @@ class UltimateFields
                 }
 
                 // Group or Repeater: Process sub_fields
-            } elseif (!empty($field['sub_fields']) && is_array($field['sub_fields'])) {
-                foreach ($field['sub_fields'] as $fieldGroup) {
+            } elseif (!empty($field['subfields']) && is_array($field['subfields'])) {
+                foreach ($field['subfields'] as $fieldGroup) {
                     foreach ($fieldGroup as $fieldKey => $subFieldParts) {
                         $flatSubField = [];
 
@@ -190,14 +190,14 @@ class UltimateFields
         if ($field['type'] === 'flexible_content' && !empty($field['layouts'])) {
             foreach ($field['layouts'] as $layout) {
 
-                if (!empty($layout['sub_fields'])) {
-                    foreach ($layout['sub_fields'] as $sub_field_group) {
+                if (!empty($layout['subfields'])) {
+                    foreach ($layout['subfields'] as $sub_field_group) {
                         self::$instance->processSubFields($sub_field_group, $get_group_id, $action, $temp);
                     }
                 }
             }
-        } elseif (!empty($field['sub_fields'])) {
-            foreach ($field['sub_fields'] as $sub_field_group) {
+        } elseif (!empty($field['subfields'])) {
+            foreach ($field['subfields'] as $sub_field_group) {
                 self::$instance->processSubFields($sub_field_group, $get_group_id, $action, $temp);
             }
         }
@@ -273,8 +273,8 @@ class UltimateFields
             $temp++;
 
             // 🔁 Recursive call if this field itself has nested sub_fields (e.g. another group/repeater)
-            if (!empty($fields_array['sub_fields'])) {
-                self::processSubFields($fields_array['sub_fields'], $fields_array['ID'], $action, $temp);
+            if (!empty($fields_array['subfields'])) {
+                self::processSubFields($fields_array['subfields'], $fields_array['ID'], $action, $temp);
             }
         }
     }
@@ -504,7 +504,7 @@ class UltimateFields
             foreach ($get_id as $ids) {
                 $sub_fields[] = self::$instance->getField($ids['ID']);
             }
-            $field['sub_fields'] = $sub_fields;
+            $field['subfields'] = $sub_fields;
 
             // Handle Flexible Content Fields
         } elseif ($field['type'] === 'flexible_content') {
@@ -536,10 +536,10 @@ class UltimateFields
                 ];
 
                 // If the block has sub_fields, we map them using the child_fields_map
-                if (isset($layout_blocks['sub_fields']) && is_array($layout_blocks['sub_fields'])) {
+                if (isset($layout_blocks['subfields']) && is_array($layout_blocks['subfields'])) {
                     $clean_sub_fields = [];
 
-                    $iterator = new RecursiveIteratorIterator(new RecursiveArrayIterator($layout_blocks['sub_fields']));
+                    $iterator = new RecursiveIteratorIterator(new RecursiveArrayIterator($layout_blocks['subfields']));
                     foreach ($iterator as $sub_field_index => $value) {
                         if (is_string($sub_field_index) && isset($child_fields_map[$sub_field_index])) {
                             $clean_sub_fields[] = $child_fields_map[$sub_field_index];
@@ -548,7 +548,7 @@ class UltimateFields
                         }
                     }
 
-                    $layout['sub_fields'] = $clean_sub_fields;
+                    $layout['subfields'] = $clean_sub_fields;
                 }
 
                 // Use layout name as key (fallback to layout_key if name is missing)

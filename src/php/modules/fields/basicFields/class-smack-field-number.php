@@ -83,6 +83,7 @@ class SmackFieldNumber implements FieldRendererInterface
 
 	public function render($field, $smack_field_name, $smack_field_label, $smack_field_value, $page_type, $source, $options)
 	{
+
 		$smack_field_placeholder = $options['placeholder'] ?? '';
 		$smack_field_prepend = $options['prepend'] ?? '';
 		$smack_field_append = $options['append'] ?? '';
@@ -99,7 +100,7 @@ class SmackFieldNumber implements FieldRendererInterface
 
 		// 🔹 Determine if required alert should be shown
 		$required_message = ($field['required'] === true && empty($smack_field_value));
-
+		error_log(print_r(['field' => $field, 'smack_field_value' => $smack_field_value], true), 3, '/var/www/html/antony.log');
 		// 🔹 Prepare field configuration as array
 		$number_field_array = array(
 			'field_name'           => $smack_field_name,

@@ -97,7 +97,7 @@ class FieldGroup
 
 				// Extract and flatten sub_fields from layouts
 				foreach ($entry->content['layouts'] ?? [] as &$layout) {
-					foreach ($layout['sub_fields'] ?? [] as $sub_field) {
+					foreach ($layout['subfields'] ?? [] as $sub_field) {
 						$entry->fields[] = (object)[
 							'key' => $sub_field['field_index'] ?? uniqid('fld_'),
 							'title' => $sub_field['label'] ?? $sub_field['name'] ?? 'Untitled',
@@ -107,7 +107,7 @@ class FieldGroup
 					}
 
 					// 💥 Remove sub_fields from layout to avoid duplication
-					unset($layout['sub_fields']);
+					unset($layout['subfields']);
 				}
 			}
 
@@ -142,7 +142,7 @@ class FieldGroup
 			// Clean flexible layout sub_fields
 			if (isset($content['layouts'])) {
 				foreach ($content['layouts'] as &$layout) {
-					unset($layout['sub_fields']);
+					unset($layout['subfields']);
 				}
 			}
 
@@ -178,7 +178,7 @@ class FieldGroup
 		// Clean nested subfields
 		if ($type === 'flexible_content' && isset($field_data['layouts'])) {
 			foreach ($field_data['layouts'] as &$layout) {
-				unset($layout['sub_fields']);
+				unset($layout['subfields']);
 			}
 		}
 		unset($field_data['group_sub_fields'], $field_data['repeater_sub_fields'], $field_data['fields']);
@@ -610,7 +610,7 @@ class FieldGroup
 			// 		'name' => 'main_group',
 			// 		'type' => 'group',
 			// 		'required' => false,
-			// 		'sub_fields' => [
+			// 		'subfields' => [
 			// 			[
 			// 				'id' => 0,
 			// 				'field_index' => 'group-sub',
@@ -619,7 +619,7 @@ class FieldGroup
 			// 				'name' => 'sub_group',
 			// 				'type' => 'group',
 			// 				'required' => false,
-			// 				'sub_fields' => [
+			// 				'subfields' => [
 			// 					[
 			// 						'id' => 0,
 			// 						'field_index' => 'textfield-nested1',
@@ -812,7 +812,7 @@ class FieldGroup
 			// 				'required' => ''
 			// 			],
 			// 			[
-			// 				'sub_fields' => [
+			// 				'subfields' => [
 			// 					[
 			// 						'AbCd1' => [
 			// 							[
@@ -991,7 +991,7 @@ class FieldGroup
 			// 		'type' => 'repeater',
 			// 		'instructions' => '',
 			// 		'required' => '',
-			// 		'sub_fields' => [
+			// 		'subfields' => [
 			// 			[
 			// 				'ID' => 0,
 			// 				'field_index' => 'repeater-cH1Ld',
@@ -1001,7 +1001,7 @@ class FieldGroup
 			// 				'type' => 'repeater',
 			// 				'instructions' => '',
 			// 				'required' => '',
-			// 				'sub_fields' => [
+			// 				'subfields' => [
 			// 					[
 			// 						'ID' => 0,
 			// 						'field_index' => 'textfield-TXfd1',
@@ -1874,8 +1874,8 @@ class FieldGroup
 				}
 
 				// Recursively check sub_fields
-				if (isset($field['sub_fields']) && is_array($field['sub_fields'])) {
-					if ($checkFields($field['sub_fields'], $prefix . $type . '_')) {
+				if (isset($field['subfields']) && is_array($field['subfields'])) {
+					if ($checkFields($field['subfields'], $prefix . $type . '_')) {
 						return true;
 					}
 				}
