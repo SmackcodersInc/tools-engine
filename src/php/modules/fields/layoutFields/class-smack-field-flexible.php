@@ -99,6 +99,7 @@ class SmackFieldFlexible implements FieldRendererInterface
         $group_id = "tools-engine-flexible-" . $field['field_index'];
         $is_required = $field['required'] === true;
         $required_message = $is_required && empty($smack_field_value);
+
         $layout_array = [];
 
         // Iterate through each layout and render fields
@@ -118,54 +119,54 @@ class SmackFieldFlexible implements FieldRendererInterface
                 $field_name = "wp-smack-flexibleField--{$group_name}--{$layout_name}--{$sub_name}";
                 $field_value = $this->get_meta_value($screen, $postID, $field_name, $sub_field);
 
-                $sub_data = [
+                $sub_data = self::$smackHelperInst->render_sub_fields(
+                    $screen,
+                    $current_screen,
+                    $field_name,
+                    $sub_field['label'],
+                    $field_value,
+                    $postID,
+                    $sub_field,
+                    $page_type,
+                    'via_flexible'
+                );
+
+                $sub_field_array[] = [
                     'id' => "tools-engine-innerflexible-" . ($sub_field['field_index'] ?? $sub_name),
-                    'data_params' => self::$smackHelperInst->render_sub_fields(
-                        $screen,
-                        $current_screen,
-                        $field_name,
-                        $sub_field['label'],
-                        $field_value,
-                        $postID,
-                        $sub_field,
-                        $page_type,
-                        'via_flexible'
-                    )
+                    'data_params' => $sub_data,
                 ];
-
-                // Adding input fields dynamically
-                $sub_data['input_field'] = '<input type="text" name="' . esc_attr($field_name) . '" value="' . esc_attr($field_value) . '" class="regular-text" />';
-
-                $sub_field_array[] = $sub_data;
             }
 
-            // Collect layout details
             $layout_array[] = [
                 'layout_label' => $layout_label,
                 'layout_name' => $layout_name,
                 'display' => $layout_display,
                 'min' => $layout_min,
                 'max' => $layout_max,
-                'fields' => $sub_field_array
+                'fields' => $sub_field_array,
             ];
         }
-        // Output for the flexible content field with the input field
+
+        $flexible_data_array = [
+            'type' => 'flexible',
+            'field_label' => $smack_field_label,
+            'field_name' => $smack_field_name,
+            'field_required' => $is_required,
+            'field_required_alert' => $required_message,
+            'field_instructions' => $smack_field_instructions,
+            'field_pagetype' => $page_type,
+            'button_label' => $field['button_label'] ?? 'Add Row',
+            'layouts' => $layout_array,
+        ];
         ?>
         <div
             id="<?php echo esc_attr($group_id); ?>"
-            field_required="<?php echo esc_attr($is_required); ?>"
-            field_required_alert="<?php echo esc_attr($required_message); ?>"
-            data-type="flexible"
-            data-label="<?php echo esc_attr($smack_field_label); ?>"
-            data-name="<?php echo esc_attr($smack_field_name); ?>"
-            data-required="<?php echo esc_attr($field['required'] ? 1 : 0); ?>"
-            data-instructions="<?php echo esc_attr($smack_field_instructions); ?>"
-            data-page-type="<?php echo esc_attr($page_type); ?>"
-            data-button-label="<?php echo esc_attr($field['button_label'] ?? 'Add Row'); ?>"
-            data-layouts='<?php echo json_encode($layout_array); ?>'>
+            class="<?php echo esc_attr($smack_field_name); ?>"
+            data-params="<?php echo htmlspecialchars(json_encode($flexible_data_array), ENT_QUOTES, 'UTF-8'); ?>">
         </div>
 <?php
     }
+
 
 
     public function get_meta_value($context, $object_id, $smack_field_name, $sub_field)
