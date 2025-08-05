@@ -18,11 +18,15 @@ type Field = {
     type: string;
     label: string;
     name: string;
-    layout?: string;
-    min?: number;
-    max?: number;
-    subfields?: Field[];
     instructions?: string;
+     layoutMeta?: {
+        label?: string;
+        name?: string;
+        layout?: string;
+        min?: number;
+        max?: number;
+    };
+    subfields?: Field[];
     [key: string]: any;
 };
 
@@ -90,20 +94,47 @@ export default function FlexibleContentFields({
     useEffect(() => {
         setLocalFields(fields);
     }, [fields]);
+    const updateLayoutMeta = (
+        index: number,
+        key: keyof NonNullable<Field["layoutMeta"]>,
+        value: any
+    ) => {
+        const updated = localFields.map((field, i) => {
+            if (i !== index) return field;
+
+            return {
+                ...field,
+                layoutMeta: {
+                    ...(field.layoutMeta ?? {}),
+                    [key]: value,
+                },
+            };
+        });
+
+        setLocalFields(updated);
+        onChange(updated);
+    };
+
 
     const updateField = (index: number, key: keyof Field, value: any) => {
         const updated = [...localFields];
+
         if (key === "type") {
             const newDefaults = applyTemplateDefaults(value);
+
             updated[index] = {
+                ...updated[index],
                 type: value,
                 label: updated[index].label || "",
                 name: updated[index].name || "",
                 ...newDefaults,
             };
+
+            // ✅ Keep layoutMeta untouched
         } else {
             updated[index] = { ...updated[index], [key]: value };
         }
+
         setLocalFields(updated);
         onChange(updated);
     };
@@ -133,31 +164,44 @@ export default function FlexibleContentFields({
                         </Typography>
 
                         {depth === 0 && idx < 3 && (
-                            <Card variant="outlined" sx={{ mb: 3, backgroundColor: "#f0f0f0", borderColor: "#ccc" }}>
+                            <Card
+                                variant="outlined"
+                                sx={{ mb: 3, backgroundColor: "#f0f0f0", borderColor: "#ccc" }}
+                            >
                                 <CardContent>
                                     <Typography fontWeight="bold" color="primary" mb={2}>
-                                        Extra Settings for Field {idx + 1}
+                                        Layout Settings for Field {idx + 1}
                                     </Typography>
 
-                                    {["label", "name"].map((key) => (
+                                    {/* Layout LABEL and NAME */}
+                                    {(["label", "name"] as const).map((key) => (
                                         <Box key={key} display="flex" alignItems="center" mb={2}>
-                                            <Typography sx={{ width: 160, fontWeight: "bold" }}>{key.toUpperCase()}</Typography>
+                                            <Typography sx={{ width: 160, fontWeight: "bold" }}>
+                                                Layout {key.toUpperCase()}
+                                            </Typography>
                                             <TextField
                                                 fullWidth
                                                 size="small"
-                                                value={field[key] || ""}
-                                                onChange={(e) => updateField(idx, key as keyof Field, e.target.value)}
+                                                value={field.layoutMeta?.[key] || ""}
+                                                onChange={(e) =>
+                                                    updateLayoutMeta(idx, key, e.target.value)
+                                                }
                                             />
                                         </Box>
                                     ))}
 
+                                    {/* Layout TYPE */}
                                     <Box display="flex" alignItems="center" mb={2}>
-                                        <Typography sx={{ width: 160, fontWeight: "bold" }}>Layout</Typography>
+                                        <Typography sx={{ width: 160, fontWeight: "bold" }}>
+                                            Layout Type
+                                        </Typography>
                                         <Select
                                             fullWidth
                                             size="small"
-                                            value={field.layout || ""}
-                                            onChange={(e) => updateField(idx, "layout", e.target.value)}
+                                            value={field.layoutMeta?.layout || ""}
+                                            onChange={(e) =>
+                                                updateLayoutMeta(idx, "layout", e.target.value)
+                                            }
                                         >
                                             <MenuItem value="row">Row</MenuItem>
                                             <MenuItem value="column">Column</MenuItem>
@@ -165,21 +209,31 @@ export default function FlexibleContentFields({
                                         </Select>
                                     </Box>
 
-                                    {["min", "max"].map((key) => (
+                                    {/* Layout MIN and MAX */}
+                                    {(["min", "max"] as const).map((key) => (
                                         <Box key={key} display="flex" alignItems="center" mb={2}>
-                                            <Typography sx={{ width: 160, fontWeight: "bold" }}>{key.toUpperCase()}</Typography>
+                                            <Typography sx={{ width: 160, fontWeight: "bold" }}>
+                                                Layout {key.toUpperCase()}
+                                            </Typography>
                                             <TextField
                                                 fullWidth
                                                 size="small"
                                                 type="number"
-                                                value={field[key] || ""}
-                                                onChange={(e) => updateField(idx, key as keyof Field, parseInt(e.target.value) || 0)}
+                                                value={field.layoutMeta?.[key] ?? ""}
+                                                onChange={(e) =>
+                                                    updateLayoutMeta(
+                                                        idx,
+                                                        key,
+                                                        parseInt(e.target.value) || 0
+                                                    )
+                                                }
                                             />
                                         </Box>
                                     ))}
                                 </CardContent>
                             </Card>
                         )}
+
 
                         {/* Standard Fields */}
                         <Box display="flex" alignItems="center" mb={2}>

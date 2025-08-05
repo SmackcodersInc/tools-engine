@@ -58,15 +58,34 @@ export default function Accordion() {
     const updateField = (index: number, key: keyof Field, value: any) => {
         const updated = [...fields];
 
+        // if (key === "type") {
+        //     const newDefaults = applyTemplateDefaults(value);
+        //     const newFieldIndex = `${value}-${Math.random().toString(36).substring(2, 7)}`;
+        //     const cleanField: Field = {
+        //         ...updated[index], // ✅ Keep existing values like ID, parent, etc.
+        //         type: value,
+        //         field_index: newFieldIndex,
+        //         ...newDefaults     // Override with defaults for the new type
+        //     };
+        //     updated[index] = cleanField;
+        // }
         if (key === "type") {
             const newDefaults = applyTemplateDefaults(value);
             const newFieldIndex = `${value}-${Math.random().toString(36).substring(2, 7)}`;
+
+            const existing = updated[index];
+            console.log('existing', 'color: #f200e2', existing);
+
             const cleanField: Field = {
-                ...updated[index], // ✅ Keep existing values like ID, parent, etc.
+                ID: existing.ID ?? undefined,
+                parent: existing.parent ?? undefined,
+                label: "", // fallback to required string
+                name: "",  // fallback to required string
                 type: value,
                 field_index: newFieldIndex,
-                ...newDefaults     // Override with defaults for the new type
+                ...newDefaults,
             };
+
             updated[index] = cleanField;
         }
         else {
@@ -451,6 +470,31 @@ export default function Accordion() {
                                                                             sx={{ borderRadius: '8px' }}
                                                                         />
                                                                     </Box>
+                                                                    {field.type === "clone" && (
+                                                                        <Box display="flex" alignItems="center" mb={3}>
+                                                                            <Typography sx={{ width: 160, fontWeight: "bold", mt: 1 }}>
+                                                                                Fields
+                                                                            </Typography>
+
+                                                                            <Select
+                                                                                fullWidth
+                                                                                size="small"
+                                                                                value={field.clone_field || ""}
+                                                                                onChange={(e) => updateField(idx, "clone_field", e.target.value)}
+                                                                                sx={{ borderRadius: '8px' }}
+                                                                            >
+                                                                                <MenuItem value="">Select a field</MenuItem>
+                                                                                {reduxFields
+                                                                                    .filter((f: any) => f.type !== "clone") // 🔥 EXCLUDE 'clone'
+                                                                                    .map((f: any, i: number) => (
+                                                                                        <MenuItem key={i} value={f.field_index}>
+                                                                                            {f.label || f.name || f.field_index}
+                                                                                        </MenuItem>
+                                                                                    ))}
+                                                                            </Select>
+                                                                        </Box>
+                                                                    )}
+
                                                                     <FormField
                                                                         field={field}
                                                                         index={idx}

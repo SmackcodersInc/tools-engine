@@ -315,10 +315,10 @@ export const FIELD_TEMPLATES: Record<string, any> = {
       type: "radio",
       label: "Display Format",
       options: [
-        { label: "d/m/y g:i a", value: "d_m_y_g_i_a" },
-        { label: "m/d/y g:i a", value: "m_d_y_g_i_a" },
-        { label: "F j, Y g:i a", value: "F_j_Y_g_i_a" },
-        { label: "Y-m-d H:i s", value: "Y_m_d_H_i_s" }
+        { label: "d/m/y g:i a", value: "d/m/y g:i a" },
+        { label: "m/d/y g:i a", value: "m/d/y g:i a" },
+        { label: "F j, Y g:i a", value: "F j, Y g:i a" },
+        { label: "Y-m-d H:i s", value: "Y-m-d H:i s" }
       ],
       tooltips: {
         "d/m/y g:i a": "16/04/2025 3:56 PM",
@@ -326,20 +326,20 @@ export const FIELD_TEMPLATES: Record<string, any> = {
         "F j, Y g:i a": "April 16, 2025 3:56 PM",
         "Y-m-d H:i s": "2025-04-16 15:56:00"
       },
-      default: "d_m_y_g_i_a" // Corrected default
+      default: "d/m/y g:i a" // Corrected default
     },
     return_format: {
       type: "radio",
       label: "Return Format",
       options: [
-        { label: "F j, Y g:i a", value: "F_j_Y_g_i_a" },
-        { label: "Y-m-d H:i s", value: "Y_m_d_H_i_s" }
+        { label: "F j, Y g:i a", value: "F j, Y g:i a" },
+        { label: "Y-m-d H:i s", value: "Y-m-d H:i s" }
       ],
       tooltips: {
         "F j, Y g:i a": "April 16, 2025 3:56 PM",
         "Y-m-d H:i s": "2025-04-16 15:56:00"
       },
-      default: "F_j_Y_g_i_a" // Corrected default
+      default: "F j, Y g:i a" 
     }
   },
 

@@ -120,14 +120,19 @@ const PostObjectField: React.FC<PostObjectFieldProps> = ({ params }) => {
 
                 <Select
                     onChange={handleSelectChange}
-                    options={field_params.map((p: any) => ({ label: String(p.label), value: String(p.value) }))}
+                    options={field_params} // Pass the grouped array directly
                     isMulti={field_multiple}
-                    name={field_name} // react-select handles name internally for form submission
+                    name={field_name}
                     value={selectedOption}
-                    className="basic-multi-select" // Keep original class names for compatibility
+                    className="basic-multi-select"
                     classNamePrefix="select"
-                    isClearable={field_null} // Allow clearing selection if field_null is true
+                    isClearable={field_null}
                     placeholder="Select..."
+                    formatGroupLabel={(group) => (
+                        <div style={{ fontWeight: 'bold', fontSize: '90%', color: '#555' }}>
+                            {group.label}
+                        </div>
+                    )}
                 />
 
                 {field_required_alert && hasError && (

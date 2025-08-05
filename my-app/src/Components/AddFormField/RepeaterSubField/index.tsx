@@ -48,7 +48,7 @@ const DISPLAY_TO_TYPE_MAP: Record<string, string> = {
     User: "user",
     Message: "message",
     // Group: "group",
-     Repeater: "repeater",
+    Repeater: "repeater",
     // Clone: "clone",
     // FlexibleContent: "flexiblecontent"
 };
@@ -87,6 +87,7 @@ export default function AccordionSubFields({
 
     const updateField = (index: number, key: keyof Field, value: any) => {
         const updated = [...localFields];
+
         if (key === "type") {
             const newDefaults = applyTemplateDefaults(value);
             updated[index] = {
@@ -95,9 +96,29 @@ export default function AccordionSubFields({
                 name: updated[index].name || "",
                 ...newDefaults,
             };
+        } else if (key === "label") {
+            const slug = value
+                .toLowerCase()
+                .replace(/\s+/g, "_")
+                .replace(/[^\w_]/g, "");
+
+            // Only auto-generate if name is still blank or matches the previous label-derived slug
+            const currentName = updated[index].name || "";
+            const shouldUpdateName =
+                !currentName || currentName === updated[index].label?.toLowerCase().replace(/\s+/g, "_");
+
+            updated[index] = {
+                ...updated[index],
+                label: value,
+                ...(shouldUpdateName && { name: slug }),
+                ...(slug && updated[index].type && {
+                    field_index: `${updated[index].type}-${Math.random().toString(36).substr(2, 5)}`
+                }),
+            };
         } else {
             updated[index] = { ...updated[index], [key]: value };
         }
+
         setLocalFields(updated);
         onChange(updated);
     };
