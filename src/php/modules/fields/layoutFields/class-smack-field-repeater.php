@@ -37,6 +37,7 @@ class SmackFieldRepeater implements FieldRendererInterface
 		$entity_id = 0;
 		$repeater_rows = 0;
 
+		// Get saved row count from meta
 		if ($screen === 'user') {
 			global $user_id;
 			$entity_id = $user_id;
@@ -50,11 +51,12 @@ class SmackFieldRepeater implements FieldRendererInterface
 			$repeater_rows = get_post_meta($entity_id, $smack_field_name, true);
 		}
 
-		// Fallback to 1 if no data found (new post)
+		// Default to 1 row if no saved data
 		$repeater_rows = intval($repeater_rows);
 		$repeater_rows = $repeater_rows > 0 ? $repeater_rows : 1;
 		$repeater_row_array = array_fill(0, $repeater_rows, 0);
 
+		// 🔁 Generate subfield structure for repeater rows
 		$sub_field_array = $this->sub_repeater_fields(
 			$sub_fields,
 			$repeater_key,
@@ -68,18 +70,25 @@ class SmackFieldRepeater implements FieldRendererInterface
 		);
 
 		$repeater_id = "tools-engine-" . $field['field_index'];
-?>
 
+		// ✅ Collect all repeater metadata in a single data array
+		$group_data_array = [
+			'field_label'             => $smack_field_label,
+			'field_name'              => $smack_field_name,
+			'field_page_type'         => $page_type,
+			'field_instructions'      => $instructions,
+			'field_required'          => $field['required'],
+			'field_required_alert'    => $field['required'],
+			'field_subfields'         => $sub_field_array,
+			'field_row_array'         => $repeater_row_array,
+		];
+
+		// 🔲 Final output
+	?>
 		<div
 			id="<?php echo esc_attr($repeater_id); ?>"
-			field-required="<?php echo esc_attr($field['required']); ?>"
-			repeatFieldRequiredAlert="<?php echo esc_attr($field['required']); ?>"
-			data-label="<?php echo esc_attr($smack_field_label); ?>"
-			data-name="<?php echo esc_attr($smack_field_name); ?>"
-			data-page-type="<?php echo esc_attr($page_type); ?>"
-			data-instructions="<?php echo esc_attr($instructions); ?>"
-			data-subfields="<?php echo htmlspecialchars(json_encode($sub_field_array), ENT_QUOTES, 'UTF-8'); ?>"
-			data-rowArray="<?php echo htmlspecialchars(json_encode($repeater_row_array), ENT_QUOTES, 'UTF-8'); ?>">
+			class="<?php echo esc_attr($smack_field_name); ?>"
+			data-params="<?php echo htmlspecialchars(json_encode($group_data_array), ENT_QUOTES, 'UTF-8'); ?>">
 		</div>
 
 <?php
