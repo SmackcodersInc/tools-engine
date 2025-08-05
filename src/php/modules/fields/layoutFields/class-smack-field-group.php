@@ -27,50 +27,51 @@ class SmackFieldGroup implements FieldRendererInterface
 	}
 	public function render($field, $smack_field_name, $smack_field_label, $smack_field_value, $page_type, $source, $options)
 	{
-		$smack_field_instructions = $field['instructions'] ?? '';
 		$screen = $options['screen'] ?? '';
-		$current_screen = $options['current_screen']  ?? '';
-		$postID    = $options['postID'] ?? '';
+		$current_screen = $options['current_screen'] ?? '';
+		$postID = $options['postID'] ?? '';
 
-		$sub_fields = $field['subfields'] ?? [];
+		$group_id = 'tools-engine-' . $field['field_index'];
 		$group_name = str_replace('wp-smack-', '', $smack_field_name);
+		$sub_fields = $field['sub_fields'] ?? [];
 
-		ob_start();
+		$is_required = $field['required'] === true;
+		$required_message = $is_required && empty($smack_field_value);
+		$smack_field_instructions = $field['instructions'] ?? '';
 
-		switch ($page_type) {
-			case 'post':
-			case 'taxonomy':
-				echo '<div class="mb-3">';
-				self::$instance->sub_group_fields_function($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $sub_fields, $group_name, $screen, $current_screen, $postID, $page_type);
-				echo '</div>';
-				break;
+		// 👇 Generate subfield array
+		$sub_field_array = $this->generate_sub_fields_array($sub_fields, $group_name, $screen, $current_screen, $postID, $page_type, $smack_field_name);
 
-			case 'user':
-			case 'taxonomy-edit':
-?>
-				<table class="form-table">
-					<tr>
-						<th><label><?php echo esc_html($smack_field_label); ?></label></th>
-						<td>
-							<div class="mb-3">
-								<?php
-								self::$instance->sub_group_fields_function($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $sub_fields, $group_name, $screen, $current_screen, $postID, $page_type);
-								?>
-							</div>
-						</td>
-					</tr>
-				</table>
-		<?php
-				break;
+		// ✅ Group field params
+		$group_data_array = [
+			'field_label'           => $smack_field_label,
+			'field_name'            => $smack_field_name,
+			'field_instructions'    => $smack_field_instructions,
+			'field_required'        => $is_required,
+			'field_required_alert'  => $required_message,
+			'field_page_type'       => $page_type,
+			'sub_fields'            => $sub_field_array,
+		];
+
+		// 🔸 If used inside a group or flexible, return array (for nesting)
+		if ($source === 'via_group' || $source === 'via_flexible') {
+			return $group_data_array;
 		}
 
-		ob_end_flush();
+		// ✅ Match your working format
+?>
+		<div
+			id="<?php echo esc_attr($group_id); ?>"
+			class="<?php echo esc_attr($smack_field_name); ?>"
+			data-params="<?php echo htmlspecialchars(json_encode($group_data_array), ENT_QUOTES, 'UTF-8'); ?>">
+		</div>
+<?php
 	}
 
-	public function sub_group_fields_function($field, $smack_field_name, $smack_field_label, $smack_field_value, $smack_field_instructions, $sub_fields, $group_name, $screen, $current_screen, $postID, $page_type)
+
+	private function generate_sub_fields_array($sub_fields, $group_name, $screen, $current_screen, $postID, $page_type, $parent_field_name)
 	{
-		$sub_field_array = [];
-		$group_id = "tools-engine-" . $field['field_index'];
+		$result = [];
 
 		foreach ($sub_fields as $sub_field) {
 			if (empty($sub_field['name'])) continue;
@@ -78,116 +79,64 @@ class SmackFieldGroup implements FieldRendererInterface
 			$sub_name = $sub_field['name'];
 			$field_name = "wp-smack-groupField--{$group_name}--{$sub_name}";
 
-			// Determine field value
 			switch ($screen) {
 				case 'user':
 					global $user_id;
-					$field_value = $this->get_meta_value('user', $user_id, $smack_field_name, $sub_field);
+					$field_value = $this->get_meta_value('user', $user_id, $parent_field_name, $sub_field);
 					break;
 				case 'taxonomy':
 					$term_id = str_replace('term_', '', $postID);
-					$field_value = $this->get_meta_value('term', $term_id, $smack_field_name, $sub_field);
+					$field_value = $this->get_meta_value('term', $term_id, $parent_field_name, $sub_field);
 					break;
-				default: // post
-					$postID = get_the_ID();
-					$field_value = $this->get_meta_value('post', $postID, $smack_field_name, $sub_field);
+				default:
+					$field_value = $this->get_meta_value('post', $postID, $parent_field_name, $sub_field);
 					break;
 			}
 
-			$sub_data = [
-				'id' => "tools-engine-innergroup-" . $sub_field['field_index'],
-			];
+			$field_id = "tools-engine-innergroup-" . $sub_field['field_index'];
 
-			// 🔁 Recursive handling for nested group fields
-			if ($sub_field['type'] === 'group' && !empty($sub_field['subfields'])) {
+			if ($sub_field['type'] === 'group' && !empty($sub_field['sub_fields'])) {
 				$nested_group_name = "{$group_name}--{$sub_name}";
-
-				// Recursively process nested sub fields
-				$nested_sub_field_array = [];
-				foreach ($sub_field['subfields'] as $nested_sub_field) {
-					if (empty($nested_sub_field['name'])) continue;
-
-					$nested_sub_name = $nested_sub_field['name'];
-					$nested_field_name = "wp-smack-groupField--{$nested_group_name}--{$nested_sub_name}";
-					$nested_field_value = $this->get_meta_value('post', $postID, $nested_field_name, $nested_sub_field);
-					// ✅ Nested group within group (recursive call if needed)
-					if ($nested_sub_field['type'] === 'group' && !empty($nested_sub_field['subfields'])) {
-						$nested_data = $this->sub_group_fields_function(
-							$nested_sub_field,
-							$smack_field_name,
-							$nested_sub_field['label'],
-							'',
-							$nested_sub_field['instructions'] ?? '',
-							$nested_sub_field['subfields'],
-							$nested_group_name . '--' . $nested_sub_name,
-							$screen,
-							$current_screen,
-							$postID,
-							$page_type
-						);
-						$nested_sub_field_array[] = [
-							'id' => "tools-engine-innergroup-" . $nested_sub_field['field_index'],
-							'data_params' => json_decode(json_encode($nested_data), true),
-						];
-					} else {
-						$nested_sub_field_array[] = [
-							'id' => "tools-engine-innergroup-" . $nested_sub_field['field_index'],
-							'data_params' => self::$smackHelperInst->render_sub_fields(
-								$screen,
-								$current_screen,
-								$nested_field_name,
-								$nested_sub_field['label'],
-								$nested_field_value,
-								$postID,
-								$nested_sub_field,
-								$page_type,
-								'via_group'
-							)
-						];
-					}
-				}
-
-				$sub_data['data_params'] = [
-					'field_required' => $sub_field['required'] ?? false,
-					'field_required_alert' => false,
-					'field_label' => $sub_field['label'] ?? '',
-					'field_instructions' => $sub_field['instructions'] ?? '',
-					'field_page_type' => $page_type,
-					'subfields' => $nested_sub_field_array
-				];
-			} else {
-				// 🔤 Regular field
-				$sub_data['data_params'] = self::$smackHelperInst->render_sub_fields(
+				$nested_sub_fields = $this->generate_sub_fields_array(
+					$sub_field['sub_fields'],
+					$nested_group_name,
 					$screen,
 					$current_screen,
-					$field_name,
-					$sub_field['label'],
-					$field_value,
 					$postID,
-					$sub_field,
 					$page_type,
-					'via_group'
+					$parent_field_name
 				);
-			}
 
-			$sub_field_array[] = $sub_data;
+				$result[] = [
+					'id' => $field_id,
+					'data_params' => [
+						'field_required' => $sub_field['required'] ?? false,
+						'field_required_alert' => false,
+						'field_label' => $sub_field['label'] ?? '',
+						'field_instructions' => $sub_field['instructions'] ?? '',
+						'field_page_type' => $page_type,
+						'sub_fields' => $nested_sub_fields
+					]
+				];
+			} else {
+				$result[] = [
+					'id' => $field_id,
+					'data_params' => self::$smackHelperInst->render_sub_fields(
+						$screen,
+						$current_screen,
+						$field_name,
+						$sub_field['label'],
+						$field_value,
+						$postID,
+						$sub_field,
+						$page_type,
+						'via_group'
+					)
+				];
+			}
 		}
 
-		$is_required = $field['required'] === true;
-		$required_message = $is_required && empty($smack_field_value);
-
-		?>
-		<div
-			id="<?php echo esc_attr($group_id); ?>"
-			field_required="<?php echo esc_attr($is_required); ?>"
-			field_required_alert="<?php echo esc_attr($required_message); ?>"
-			data-label="<?php echo esc_attr($smack_field_label); ?>"
-			data-name="<?php echo esc_attr($smack_field_name); ?>"
-			data-page-type="<?php echo esc_attr($page_type); ?>"
-			data-instructions="<?php echo esc_attr($smack_field_instructions); ?>"
-			data-subfields='<?php echo json_encode($sub_field_array); ?>'>
-		</div>
-<?php
+		return $result;
 	}
 
 	private function get_meta_value($type, $id, $base_key, $sub_field)
