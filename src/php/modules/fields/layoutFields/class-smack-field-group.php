@@ -33,7 +33,7 @@ class SmackFieldGroup implements FieldRendererInterface
 
 		$group_id = 'tools-engine-' . $field['field_index'];
 		$group_name = str_replace('wp-smack-', '', $smack_field_name);
-		$sub_fields = $field['sub_fields'] ?? [];
+		$sub_fields = $field['subfields'] ?? [];
 
 		$is_required = $field['required'] === true;
 		$required_message = $is_required && empty($smack_field_value);
@@ -59,6 +59,7 @@ class SmackFieldGroup implements FieldRendererInterface
 		}
 
 		// ✅ Match your working format
+		error_log(print_r($group_data_array, true), 3, '/var/www/html/antony.log');
 ?>
 		<div
 			id="<?php echo esc_attr($group_id); ?>"
@@ -95,10 +96,10 @@ class SmackFieldGroup implements FieldRendererInterface
 
 			$field_id = "tools-engine-innergroup-" . $sub_field['field_index'];
 
-			if ($sub_field['type'] === 'group' && !empty($sub_field['sub_fields'])) {
+			if ($sub_field['type'] === 'group' && !empty($sub_field['subfields'])) {
 				$nested_group_name = "{$group_name}--{$sub_name}";
 				$nested_sub_fields = $this->generate_sub_fields_array(
-					$sub_field['sub_fields'],
+					$sub_field['subfields'],
 					$nested_group_name,
 					$screen,
 					$current_screen,
