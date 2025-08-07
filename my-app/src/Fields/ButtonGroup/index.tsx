@@ -7,6 +7,10 @@ import {
   FormLabel,
   Stack,
   Typography,
+  Table,
+  TableBody,
+  TableRow,
+  TableCell,
 } from '@mui/material';
 
 interface Option {
@@ -31,6 +35,7 @@ const ButtonGroupField: React.FC<ButtonGroupFieldProps> = ({ params }) => {
     field_layout = 'false',
     field_params = [],
     default_params = [],
+    field_pagetype, // Added field_pagetype to params
   } = params;
 
   const formatLabel = (label: string) =>
@@ -66,38 +71,44 @@ const ButtonGroupField: React.FC<ButtonGroupFieldProps> = ({ params }) => {
   const isHorizontal = field_layout === 'true';
   const hasError = field_required && field_required_alert && selectedValue === '';
 
-  return (
-    <Box
-      sx={{
-        mb: 2,
-        p: 2,
-        border: '1px solid #e0e0e0',
-        borderRadius: '4px',
-        bgcolor: '#fafafa',
-      }}
+  const label = (
+    <Typography
+      variant="subtitle2"
+      fontWeight="bold"
+      component="label"
+      htmlFor={field_name}
     >
-      <FormLabel
-        component="legend"
+      {formattedLabel}
+      {field_required && <span style={{ color: 'red' }}> *</span>}
+    </Typography>
+  );
+
+  const renderAlert = () =>
+    hasError && field_required_alert ? (
+      <Box
         sx={{
-          fontWeight: 'bold',
-          display: 'block',
-          mb: 1,
-          color: 'text.primary',
+          borderLeft: '4px solid red',
+          padding: '6px',
+          backgroundColor: '#fdecea',
+          color: 'red',
+          fontSize: '13px',
+          marginBottom: '8px',
         }}
       >
-        {formattedLabel}
-        {field_required && (
-          <Typography component="span" sx={{ color: 'error.main', ml: 0.5 }}>
-            *
-          </Typography>
-        )}
-      </FormLabel>
+        {formattedLabel} is required
+      </Box>
+    ) : null;
 
+  const renderInstructions = () =>
+    field_instructions ? (
+      <FormHelperText sx={{ mt: 0, mb: 1 }}>{field_instructions}</FormHelperText>
+    ) : null;
+
+  const buttonGroupContent = (
+    <div className="tools-engine mb-3" id={`button-group-${field_name}`}>
+      {renderAlert()}
+      {renderInstructions()}
       <FormControl component="fieldset" fullWidth error={hasError} required={!!field_required}>
-        {field_instructions && (
-          <FormHelperText sx={{ mt: 0, mb: 1 }}>{field_instructions}</FormHelperText>
-        )}
-
         <Stack direction={isHorizontal ? 'row' : 'column'} spacing={1} alignItems="flex-start">
           {optionsToDisplay.map(option => (
             <Button
@@ -123,13 +134,43 @@ const ButtonGroupField: React.FC<ButtonGroupFieldProps> = ({ params }) => {
             </Button>
           ))}
         </Stack>
-
-        {hasError && field_required_alert && (
-          <FormHelperText error>{`${formattedLabel} is required`}</FormHelperText>
-        )}
       </FormControl>
-    </Box>
+    </div>
   );
+
+  switch (field_pagetype) {
+    case 'user':
+      return (
+        <Table>
+          <TableBody>
+            <TableRow>
+              <TableCell sx={{ fontWeight: 'bold', width: '200px' }}>
+                {label}
+              </TableCell>
+              <TableCell>
+                {buttonGroupContent}
+              </TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+      );
+    default:
+      return (
+        <Box
+          sx={{
+            mb: 3,
+            p: 2,
+            border: '1px solid #e0e0e0',
+            borderRadius: 1,
+            bgcolor: '#fafafa',
+            boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
+          }}
+        >
+          {label}
+          {buttonGroupContent}
+        </Box>
+      );
+  }
 };
 
 export default ButtonGroupField;

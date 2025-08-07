@@ -16,6 +16,11 @@ import {
   Radio,
   Select,
   MenuItem,
+  Table,
+  TableBody,
+  TableRow,
+  TableCell,
+  FormHelperText,
 } from '@mui/material';
 
 interface Term {
@@ -34,6 +39,7 @@ interface TaxonomyFieldParams {
   appearance?: string;
   create_terms?: boolean;
   field_params?: Term[];
+  field_pagetype?: string; // Added field_pagetype to params
 }
 
 interface TaxonomyFieldProps {
@@ -52,6 +58,7 @@ const Taxonomy: React.FC<TaxonomyFieldProps> = ({ params }) => {
     appearance = 'Select',
     create_terms = false,
     field_params = [],
+    field_pagetype, // Access field_pagetype from params
   } = params as TaxonomyFieldParams;
 
   const [terms, setTerms] = useState<Term[]>([]);
@@ -70,7 +77,7 @@ const Taxonomy: React.FC<TaxonomyFieldProps> = ({ params }) => {
     const trimmed = newTerm.trim();
     if (!trimmed) return;
 
-    const exists = terms.some((t) => t.label.toLowerCase() === trimmed.toLowerCase());
+    const exists = terms.some(t => t.label.toLowerCase() === trimmed.toLowerCase());
     if (exists) {
       setNewTerm('');
       return;
@@ -78,33 +85,37 @@ const Taxonomy: React.FC<TaxonomyFieldProps> = ({ params }) => {
 
     const newId = trimmed.toLowerCase().replace(/\s+/g, '-');
     const newTermObj = { label: trimmed, value: newId };
-    setTerms((prev) => [...prev, newTermObj]);
-    setSelected((prev) => [...prev, newId]);
+    setTerms(prev => [...prev, newTermObj]);
+    setSelected(prev => [...prev, newId]);
     setNewTerm('');
   };
 
   const formattedLabel =
-    field_label?.replace(/_/g, ' ').replace(/\b\w/g, (char) => char.toUpperCase()) || 'Taxonomy';
+    field_label?.replace(/_/g, ' ').replace(/\b\w/g, char => char.toUpperCase()) || 'Taxonomy';
 
   const renderField = () => {
     if (terms.length === 0) {
-      return <Typography variant="body2" color="text.secondary">No data available.</Typography>;
+      return (
+        <Typography variant="body2" color="text.secondary">
+          No data available.
+        </Typography>
+      );
     }
 
     switch (appearance) {
       case 'checkbox':
         return (
           <FormGroup>
-            {terms.map((term) => (
+            {terms.map(term => (
               <FormControlLabel
                 key={term.value}
                 control={
                   <Checkbox
                     checked={selected.includes(term.value)}
-                    onChange={(e) => {
+                    onChange={e => {
                       const newValue = e.target.checked
                         ? [...selected, term.value]
-                        : selected.filter((id) => id !== term.value);
+                        : selected.filter(id => id !== term.value);
                       setSelected(newValue);
                     }}
                   />
@@ -117,11 +128,8 @@ const Taxonomy: React.FC<TaxonomyFieldProps> = ({ params }) => {
 
       case 'radio buttons':
         return (
-          <RadioGroup
-            value={selected[0] || ''}
-            onChange={(e) => setSelected([e.target.value])}
-          >
-            {terms.map((term) => (
+          <RadioGroup value={selected[0] || ''} onChange={e => setSelected([e.target.value])}>
+            {terms.map(term => (
               <FormControlLabel
                 key={term.value}
                 value={term.value}
@@ -137,10 +145,10 @@ const Taxonomy: React.FC<TaxonomyFieldProps> = ({ params }) => {
           <Autocomplete
             multiple
             options={terms}
-            getOptionLabel={(option) => option.label}
-            value={terms.filter((t) => selected.includes(t.value))}
-            onChange={(_, value) => setSelected(value.map((v) => v.value))}
-            renderInput={(params) => <TextField {...params} size="small" label="Select terms" />}
+            getOptionLabel={option => option.label}
+            value={terms.filter(t => selected.includes(t.value))}
+            onChange={(_, value) => setSelected(value.map(v => v.value))}
+            renderInput={params => <TextField {...params} size="small" label="Select terms" />}
           />
         );
 
@@ -153,9 +161,9 @@ const Taxonomy: React.FC<TaxonomyFieldProps> = ({ params }) => {
             size="small"
             label="Select term"
             value={selected[0] || ''}
-            onChange={(e) => setSelected([e.target.value])}
+            onChange={e => setSelected([e.target.value])}
           >
-            {terms.map((term) => (
+            {terms.map(term => (
               <MenuItem key={term.value} value={term.value}>
                 {term.label}
               </MenuItem>
@@ -165,54 +173,81 @@ const Taxonomy: React.FC<TaxonomyFieldProps> = ({ params }) => {
     }
   };
 
-  return (
-    <Box sx={{ mb: 3, p: 2, border: '1px solid #ccc', borderRadius: 2, bgcolor: '#fefefe' }}>
-      <FormControl fullWidth required={!!field_required}>
-        <FormLabel sx={{ fontWeight: 'bold', mb: 1 }}>
-          {formattedLabel}
-          {field_required && (
-            <Typography component="span" color="error" ml={1}>
-              *
-            </Typography>
-          )}
-        </FormLabel>
-
-        {renderField()}
-
-        {create_terms && (
-          <Box sx={{ display: 'flex', gap: 1, mt: 2 }}>
-            <TextField
-              // label="Add new term"
-              value={newTerm}
-              onChange={(e) => setNewTerm(e.target.value)}
-              fullWidth
-              size="small"
-            />
-            <Button
-              onClick={handleAddNewTerm}
-              variant="contained"
-              color="primary"
-              disabled={!newTerm.trim()}
-            >
-              Add
-            </Button>
-          </Box>
-        )}
-
-        {field_instructions && (
-          <Typography variant="caption" color="text.secondary" mt={1}>
-            {field_instructions}
-          </Typography>
-        )}
-
-        {field_required_alert && selected.length === 0 && (
-          <Typography variant="caption" color="error">
-            Please select at least one option.
-          </Typography>
-        )}
-      </FormControl>
-    </Box>
+  const label = (
+    <Typography
+      variant="subtitle2"
+      fontWeight="bold"
+      component="label"
+      htmlFor={field_name}
+    >
+      {formattedLabel}
+      {field_required && <span style={{ color: 'red' }}> *</span>}
+    </Typography>
   );
+
+  const renderAlert = () =>
+    field_required_alert && selected.length === 0 ? (
+      <FormHelperText error>Please select at least one option.</FormHelperText>
+    ) : null;
+
+  const renderInstructions = () =>
+    field_instructions ? (
+      <FormHelperText sx={{ mt: 1 }}>{field_instructions}</FormHelperText>
+    ) : null;
+
+  const taxonomyContent = (
+    <div className="tools-engine mb-3" id={`taxonomy-${field_name}`}>
+      {renderField()}
+      {create_terms && (
+        <Box sx={{ display: 'flex', gap: 1, mt: 2 }}>
+          <TextField
+            value={newTerm}
+            onChange={e => setNewTerm(e.target.value)}
+            fullWidth
+            size="small"
+          />
+          <Button onClick={handleAddNewTerm} variant="contained" color="primary" disabled={!newTerm.trim()}>
+            Add
+          </Button>
+        </Box>
+      )}
+      {renderInstructions()}
+      {renderAlert()}
+    </div>
+  );
+
+  switch (field_pagetype) {
+    case 'user':
+      return (
+        <Table>
+          <TableBody>
+            <TableRow>
+              <TableCell sx={{ fontWeight: 'bold', width: '200px' }}>
+                {label}
+              </TableCell>
+              <TableCell>
+                {taxonomyContent}
+              </TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+      );
+    default:
+      return (
+        <Box
+          sx={{
+            mb: 3,
+            p: 2,
+            border: '1px solid #ccc',
+            borderRadius: 2,
+            bgcolor: '#fefefe',
+          }}
+        >
+          {label}
+          {taxonomyContent}
+        </Box>
+      );
+  }
 };
 
 export default Taxonomy;

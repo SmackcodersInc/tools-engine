@@ -1,83 +1,182 @@
-// src/Fields/NumberField.tsx
-import React from 'react';
-import { TextField, Typography, Box, InputAdornment } from '@mui/material';
+import React, { useState, useEffect } from 'react';
+import {
+  TextField as MUITextField,
+  Typography,
+  Box,
+  InputAdornment,
+  Table,
+  TableBody,
+  TableRow,
+  TableCell,
+} from '@mui/material';
 
 interface NumberFieldProps {
   params: Record<string, any>;
 }
 
 const NumberField: React.FC<NumberFieldProps> = ({ params }) => {
+  const [fieldData, setFieldData] = useState(params);
+
+  useEffect(() => {
+    setFieldData(params);
+  }, [params]);
+
   const {
     field_name,
     field_label,
     field_value,
     field_placeholder,
     field_required,
+    field_required_alert,
     field_instructions,
     field_min,
     field_max,
     field_stepsize,
     field_prepend,
-    field_append
-  } = params;
+    field_append,
+    field_pagetype,
+  } = fieldData;
 
-  const formattedLabel = (field_label || field_name || 'Number Field')
-    .replace(/_/g, ' ')
-    .split(' ')
-    .map((word: string) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(' ');
+  const formatLabel = (label: string) =>
+    label
+      ?.replace(/_/g, ' ')
+      .split(' ')
+      .map((word: string) => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(' ');
 
-  return (
-    <Box
-      sx={{
-        mb: 3,
-        p: 2,
-        border: '1px solid #e0e0e0',
-        borderRadius: 1,
-        bgcolor: '#fafafa',
-        boxShadow: '0 1px 3px rgba(0,0,0,0.05)'
-      }}
+  const label = (
+    <Typography
+      variant="subtitle2"
+      fontWeight="bold"
+      component="label"
+      htmlFor={field_name}
     >
-
-      <Typography variant="subtitle2" sx={{ mt: 1, fontWeight: 'bold' }}>
-        {formattedLabel}
-        {field_required && <span style={{ color: 'red', marginLeft: 4 }}>*</span>}
-      </Typography>
-
-      {field_instructions && (
-        <Typography variant="caption" color="text.secondary" sx={{ mt: 0.5, display: 'block' }}>
-          {field_instructions}
-        </Typography>
+      {formatLabel(field_label || field_name || 'Number Field')}
+      {field_required && (
+        <Box component="span" sx={{ color: 'error.main', ml: 0.5 }}>
+          *
+        </Box>
       )}
-      <TextField
-        id={field_name}
-        name={field_name}
-        type="number"
-        defaultValue={field_value !== undefined ? Number(field_value) : ''}
-        placeholder={field_placeholder || ''}
-        required={field_required || false}
-        fullWidth
-        variant="outlined"
-        size="small"
-        inputProps={{
-          min: field_min !== '' ? field_min : undefined,
-          max: field_max !== '' ? field_max : undefined,
-          step: field_stepsize !== '' ? field_stepsize : undefined
-        }}
-        InputProps={{
-          startAdornment: field_prepend ? (
-            <InputAdornment position="start">{field_prepend}</InputAdornment>
-          ) : undefined,
-          endAdornment: field_append ? (
-            <InputAdornment position="end">{field_append}</InputAdornment>
-          ) : undefined
-        }}
-      />
-
-      {/* ✅ Label shown under the field */}
-
-    </Box>
+    </Typography>
   );
+
+  const renderInstructions = () =>
+    field_instructions ? (
+      <Typography variant="caption" color="text.secondary" sx={{ mb: 1, display: 'block' }}>
+        {field_instructions}
+      </Typography>
+    ) : null;
+
+  const renderAlert = () =>
+    field_required && field_required_alert && !field_value ? (
+      <Box
+        sx={{
+          borderLeft: '6px solid',
+          borderColor: 'error.main',
+          p: 1.25,
+          bgcolor: 'error.light',
+          color: 'error.main',
+          mb: 2,
+        }}
+      >
+        {formatLabel(field_label || field_name)} value is required
+      </Box>
+    ) : null;
+
+  const commonInput = (
+    <MUITextField
+      fullWidth
+      size="small"
+      id={field_name}
+      name={field_name}
+      type="number"
+      placeholder={field_placeholder || ''}
+      value={field_value !== undefined ? Number(field_value) : ''}
+      required={field_required || false}
+      onChange={(e) => {
+        setFieldData({ ...fieldData, field_value: e.target.value });
+      }}
+      inputProps={{
+        min: field_min !== '' ? Number(field_min) : undefined,
+        max: field_max !== '' ? Number(field_max) : undefined,
+        step: field_stepsize !== '' ? Number(field_stepsize) : undefined,
+      }}
+      InputProps={{
+        startAdornment: field_prepend ? (
+          <InputAdornment position="start">{field_prepend}</InputAdornment>
+        ) : undefined,
+        endAdornment: field_append ? (
+          <InputAdornment position="end">{field_append}</InputAdornment>
+        ) : undefined,
+      }}
+    />
+  );
+
+  switch (field_pagetype) {
+    case 'user':
+      return (
+        <Table>
+          <TableBody>
+            <TableRow>
+              <TableCell sx={{ fontWeight: 'bold', width: '200px', verticalAlign: 'top' }}>
+                {label}
+              </TableCell>
+              <TableCell>
+                {renderAlert()}
+                {renderInstructions()}
+                {commonInput}
+              </TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+      );
+    case 'taxonomy':
+    case 'edit':
+      return (
+        <Box
+          sx={{
+            mb: 3,
+            p: 2,
+            border: '1px solid',
+            borderColor: 'grey.300',
+            borderRadius: 1,
+            bgcolor: 'background.paper',
+            boxShadow: 1,
+            '&:hover': { boxShadow: 2 },
+            transition: 'box-shadow 0.2s ease-in-out',
+          }}
+          className="tools-engine-number-field"
+        >
+          {label}
+          {renderAlert()}
+          {renderInstructions()}
+          {commonInput}
+        </Box>
+      );
+    case 'post':
+    default:
+      return (
+        <Box
+          sx={{
+            mb: 3,
+            p: 2,
+            border: '1px solid',
+            borderColor: 'grey.300',
+            borderRadius: 1,
+            bgcolor: 'background.paper',
+            boxShadow: 1,
+            '&:hover': { boxShadow: 2 },
+            transition: 'box-shadow 0.2s ease-in-out',
+          }}
+          className="tools-engine-number-field"
+        >
+          {label}
+          {renderAlert()}
+          {renderInstructions()}
+          {commonInput}
+        </Box>
+      );
+  }
 };
 
 export default NumberField;

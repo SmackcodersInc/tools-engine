@@ -11,6 +11,11 @@ import {
   Chip,
   SelectChangeEvent,
   IconButton,
+  Table,
+  TableBody,
+  TableRow,
+  TableCell,
+  FormHelperText,
 } from '@mui/material';
 import CancelIcon from '@mui/icons-material/Cancel';
 
@@ -34,6 +39,7 @@ const UserField: React.FC<UserFieldProps> = ({ params }) => {
     field_multiple = true,
     field_null = true,
     field_params = [],
+    field_pagetype,
   } = params;
 
   const [selected, setSelected] = useState<(string | number)[]>(
@@ -62,80 +68,114 @@ const UserField: React.FC<UserFieldProps> = ({ params }) => {
   };
 
   const handleRemove = (valueToRemove: string | number) => {
-    setSelected((prev) => prev.filter((v) => v !== valueToRemove));
+    setSelected(prev => prev.filter(v => v !== valueToRemove));
   };
 
   const formattedLabel = field_label
     .replace(/_/g, ' ')
-    .replace(/\b\w/g, (char:any) => char.toUpperCase());
+    .replace(/\b\w/g, (char: any) => char.toUpperCase());
 
-  return (
-    <Box sx={{ mb: 3, p: 2, border: '1px solid #ccc', borderRadius: 2, bgcolor: '#fefefe' }}>
-      <FormControl fullWidth required={!!field_required}>
-        <FormLabel sx={{ fontWeight: 'bold', mb: 1 }}>
-          {formattedLabel}
-          {field_required && (
-            <Typography component="span" color="error" ml={1}>
-              *
-            </Typography>
-          )}
-        </FormLabel>
-
-        {loading ? (
-          <CircularProgress size={22} />
-        ) : (
-          <Select
-            multiple={field_multiple}
-            value={field_multiple ? selected : selected[0] || ''}
-            onChange={handleChange}
-            input={<OutlinedInput />}
-            size="small"
-            displayEmpty
-            renderValue={(selectedValue) =>
-              field_multiple ? (
-                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
-                  {(selectedValue as (string | number)[]).map((val) => {
-                    const user = userOptions.find((u) => String(u.id) === String(val));
-                    return (
-                      <Chip
-                        key={val}
-                        label={user?.name || val}
-                        size="small"
-                        onDelete={() => handleRemove(val)}
-                        deleteIcon={<CancelIcon />}
-                      />
-                    );
-                  })}
-                </Box>
-              ) : (
-                userOptions.find((u) => u.id === selectedValue)?.name || 'Select User'
-              )
-            }
-            sx={{ height: 38 }}
-          >
-            {field_null && <MenuItem value=""></MenuItem>}
-            {userOptions.map((user) => (
-              <MenuItem key={user.id} value={user.id}>
-                {user.name}
-              </MenuItem>
-            ))}
-          </Select>
-        )}
-
-        {field_instructions && (
-          <Typography variant="caption" color="text.secondary" mt={1}>
-            {field_instructions}
-          </Typography>
-        )}
-
-        {field_required_alert && selected.length === 0 && (
-          <Typography variant="caption" color="error">
-            Please select at least one user.
-          </Typography>
-        )}
-      </FormControl>
-    </Box>
+  const label = (
+    <Typography
+      variant="subtitle2"
+      fontWeight="bold"
+      component="label"
+      htmlFor={field_name}
+    >
+      {formattedLabel}
+      {field_required && <span style={{ color: 'red' }}> *</span>}
+    </Typography>
   );
+
+  const renderAlert = () =>
+    field_required_alert && selected.length === 0 ? (
+      <FormHelperText error>Please select at least one user.</FormHelperText>
+    ) : null;
+
+  const renderInstructions = () =>
+    field_instructions ? (
+      <FormHelperText sx={{ mt: 1 }}>{field_instructions}</FormHelperText>
+    ) : null;
+
+  const userFieldContent = (
+    <div className="tools-engine mb-3" id={`user-${field_name}`}>
+      {loading ? (
+        <CircularProgress size={22} />
+      ) : (
+        <Select
+          multiple={field_multiple}
+          value={field_multiple ? selected : selected[0] || ''}
+          onChange={handleChange}
+          input={<OutlinedInput />}
+          size="small"
+          displayEmpty
+          renderValue={selectedValue =>
+            field_multiple ? (
+              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
+                {(selectedValue as (string | number)[]).map(val => {
+                  const user = userOptions.find(u => String(u.id) === String(val));
+                  return (
+                    <Chip
+                      key={val}
+                      label={user?.name || val}
+                      size="small"
+                      onDelete={() => handleRemove(val)}
+                      deleteIcon={<CancelIcon />}
+                    />
+                  );
+                })}
+              </Box>
+            ) : (
+              userOptions.find(u => u.id === selectedValue)?.name || 'Select User'
+            )
+          }
+          sx={{ width: '100%' }} // Adjusted width to 100%
+        >
+          {field_null && <MenuItem value=""></MenuItem>}
+          {userOptions.map(user => (
+            <MenuItem key={user.id} value={user.id}>
+              {user.name}
+            </MenuItem>
+          ))}
+        </Select>
+      )}
+      {renderInstructions()}
+      {renderAlert()}
+    </div>
+  );
+
+  switch (field_pagetype) {
+    case 'user':
+      return (
+        <Table>
+          <TableBody>
+            <TableRow>
+              <TableCell sx={{ fontWeight: 'bold', width: '200px' }}>
+                {label}
+              </TableCell>
+              <TableCell>
+                {userFieldContent}
+              </TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+      );
+    default:
+      return (
+        <Box
+          sx={{
+            mb: 3,
+            p: 2,
+            border: '1px solid #ccc',
+            borderRadius: 2,
+            bgcolor: '#fefefe',
+          }}
+        >
+          {label}
+          {userFieldContent}
+        </Box>
+      );
+  }
 };
 
 export default UserField;

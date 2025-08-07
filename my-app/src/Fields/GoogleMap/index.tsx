@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
     Box,
     FormControl,
@@ -6,7 +6,11 @@ import {
     Typography,
     FormHelperText,
     TextField,
-    Button
+    Button,
+    Table,
+    TableBody,
+    TableRow,
+    TableCell,
 } from '@mui/material';
 import { GoogleMap, LoadScript, MarkerF } from '@react-google-maps/api';
 
@@ -30,6 +34,7 @@ const GoogleMapField: React.FC<GoogleMapFieldProps> = ({ params }) => {
         field_height = '400',
         field_required,
         field_required_alert,
+        field_pagetype, // Added field_pagetype to params
     } = params;
 
     const formatLabel = (label: string) => {
@@ -65,7 +70,7 @@ const GoogleMapField: React.FC<GoogleMapFieldProps> = ({ params }) => {
     };
 
     const hasError = field_required && field_required_alert && (isNaN(lat) || isNaN(lng));
-    const googleMapsApiKey = ""; // Leave blank to auto-inject if configured
+    const googleMapsApiKey = '';
 
     const handleReset = () => {
         setLat(initialLat || 0);
@@ -73,48 +78,37 @@ const GoogleMapField: React.FC<GoogleMapFieldProps> = ({ params }) => {
         setZoom(initialZoom || 10);
     };
 
-    return (
-        <Box sx={{ mb: 2, p: 2, border: '1px solid #e0e0e0', borderRadius: '4px', bgcolor: '#fafafa' }}>
-            <FormLabel
-                component="legend"
-                sx={{ fontWeight: 'bold', display: 'block', marginBottom: '8px', color: 'text.primary' }}
-            >
-                {formattedLabel}
-                {field_required && (
-                    <Typography component="span" sx={{ color: 'error.main', ml: 0.5 }}>
-                        *
-                    </Typography>
-                )}
-            </FormLabel>
+    const label = (
+        <Typography
+            variant="subtitle2"
+            fontWeight="bold"
+            component="label"
+            htmlFor={field_name}
+        >
+            {formattedLabel}
+            {field_required && <span style={{ color: 'red' }}> *</span>}
+        </Typography>
+    );
 
+    const renderAlert = () =>
+        field_required_alert && hasError ? (
+            <FormHelperText error>{`${formattedLabel} requires valid latitude and longitude.`}</FormHelperText>
+        ) : null;
+
+    const renderInstructions = () =>
+        field_instructions ? (
+            <FormHelperText sx={{ mt: 0, mb: 1 }}>{field_instructions}</FormHelperText>
+        ) : null;
+
+    const googleMapContent = (
+        <div className="tools-engine mb-3" id={`google-map-${field_name}`}>
+            {renderAlert()}
+            {renderInstructions()}
             <FormControl component="fieldset" fullWidth error={hasError} required={!!field_required}>
-                {field_instructions && (
-                    <FormHelperText sx={{ mt: 0, mb: 1 }}>{field_instructions}</FormHelperText>
-                )}
-
-                {/* Input fields */}
                 <Box sx={{ display: 'flex', gap: 2, mb: 2, flexWrap: 'wrap' }}>
-                    <TextField
-                        // label="Latitude"
-                        type="number"
-                        value={lat}
-                        onChange={(e) => setLat(parseFloat(e.target.value))}
-                        fullWidth
-                    />
-                    <TextField
-                        // label="Longitude"
-                        type="number"
-                        value={lng}
-                        onChange={(e) => setLng(parseFloat(e.target.value))}
-                        fullWidth
-                    />
-                    <TextField
-                        // label="Zoom"
-                        type="number"
-                        value={zoom}
-                        onChange={(e) => setZoom(parseInt(e.target.value))}
-                        fullWidth
-                    />
+                    <TextField type="number" value={lat} onChange={e => setLat(parseFloat(e.target.value))} fullWidth />
+                    <TextField type="number" value={lng} onChange={e => setLng(parseFloat(e.target.value))} fullWidth />
+                    <TextField type="number" value={zoom} onChange={e => setZoom(parseInt(e.target.value))} fullWidth />
                     <Button onClick={handleReset} variant="outlined" color="primary" sx={{ alignSelf: 'center', height: '25px' }}>
                         Reset Location
                     </Button>
@@ -123,16 +117,20 @@ const GoogleMapField: React.FC<GoogleMapFieldProps> = ({ params }) => {
                 <LoadScript
                     googleMapsApiKey={googleMapsApiKey}
                     loadingElement={
-                        <Box sx={{
-                            display: 'flex',
-                            justifyContent: 'center',
-                            alignItems: 'center',
-                            height: mapContainerStyle.height,
-                            border: '1px solid #ccc',
-                            borderRadius: '4px',
-                            bgcolor: '#e0e0e0'
-                        }}>
-                            <Typography variant="body2" color="text.secondary">Loading Map...</Typography>
+                        <Box
+                            sx={{
+                                display: 'flex',
+                                justifyContent: 'center',
+                                alignItems: 'center',
+                                height: mapContainerStyle.height,
+                                border: '1px solid #ccc',
+                                borderRadius: '4px',
+                                bgcolor: '#e0e0e0',
+                            }}
+                        >
+                            <Typography variant="body2" color="text.secondary">
+                                Loading Map...
+                            </Typography>
                         </Box>
                     }
                 >
@@ -147,28 +145,53 @@ const GoogleMapField: React.FC<GoogleMapFieldProps> = ({ params }) => {
                             mapTypeControl: true,
                             fullscreenControl: true,
                         }}
-                        onZoomChanged={() => {
-                            // Optional: capture zoom level if interacting directly with the map
-                        }}
-                        onClick={(e) => {
+                        onClick={e => {
                             if (e.latLng) {
                                 setLat(e.latLng.lat());
                                 setLng(e.latLng.lng());
                             }
                         }}
                     >
-                        {!isNaN(lat) && !isNaN(lng) && (
-                            <MarkerF position={center} />
-                        )}
+                        {!isNaN(lat) && !isNaN(lng) && <MarkerF position={center} />}
                     </GoogleMap>
                 </LoadScript>
-
-                {field_required_alert && hasError && (
-                    <FormHelperText error>{`${formattedLabel} requires valid latitude and longitude.`}</FormHelperText>
-                )}
             </FormControl>
-        </Box>
+        </div>
     );
+
+    switch (field_pagetype) {
+        case 'user':
+            return (
+                <Table>
+                    <TableBody>
+                        <TableRow>
+                            <TableCell sx={{ fontWeight: 'bold', width: '200px' }}>
+                                {label}
+                            </TableCell>
+                            <TableCell>
+                                {googleMapContent}
+                            </TableCell>
+                        </TableRow>
+                    </TableBody>
+                </Table>
+            );
+        default:
+            return (
+                <Box
+                    sx={{
+                        mb: 3,
+                        p: 2,
+                        border: '1px solid #e0e0e0',
+                        borderRadius: 1,
+                        bgcolor: '#fafafa',
+                        boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
+                    }}
+                >
+                    {label}
+                    {googleMapContent}
+                </Box>
+            );
+    }
 };
 
 export default GoogleMapField;

@@ -1,4 +1,3 @@
-// src/Fields/TextField.tsx
 import React, { useState, useEffect } from 'react';
 import {
   TextField as MUITextField,
@@ -43,6 +42,13 @@ const TextField: React.FC<TextFieldProps> = ({ params }) => {
       .map((word: string) => word.charAt(0).toUpperCase() + word.slice(1))
       .join(' ');
 
+  const label = (
+    <Typography variant="subtitle2" fontWeight="bold" component="label" htmlFor={field_name}>
+      {formatLabel(field_label || field_name)}
+      {field_required && <span style={{ color: 'red' }}> *</span>}
+    </Typography>
+  );
+
   const calculateWidth = (text: string, multiplier = 12) =>
     `${(text.length + 1) * multiplier}px`;
 
@@ -54,7 +60,7 @@ const TextField: React.FC<TextFieldProps> = ({ params }) => {
 
   const commonInput = (
     <MUITextField
-      fullWidth={field_pagetype === 'post'}
+      fullWidth
       size="small"
       id={field_name}
       name={field_name}
@@ -105,16 +111,38 @@ const TextField: React.FC<TextFieldProps> = ({ params }) => {
       </Box>
     ) : null;
 
-  const label = (
-    <Typography variant="subtitle2" fontWeight="bold" component="label" htmlFor={field_name}>
-      {formatLabel(field_label || field_name)}
-      {field_required && <span style={{ color: 'red' }}> *</span>}
-    </Typography>
-  );
-
-  // Main conditional rendering based on page type
   switch (field_pagetype) {
-    case 'post':
+    case 'user':
+      return (
+        <Table>
+          <TableBody>
+            <TableRow>
+              <TableCell sx={{ fontWeight: 'bold', width: '200px' }}>{label}</TableCell>
+              <TableCell>
+                {renderAlert()}
+                {renderInstructions()}
+                <Box sx={{ width: '100%' }}>{commonInput}</Box>
+              </TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+      );
+       case 'user':
+      return (
+        <Table>
+          <TableBody>
+            <TableRow>
+              <TableCell sx={{ fontWeight: 'bold', width: '200px' }}>{label}</TableCell>
+              <TableCell>
+                {renderAlert()}
+                {renderInstructions()}
+                <Box sx={{ width: '100%' }}>{commonInput}</Box>
+              </TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+      );
+      
     default:
       return (
         <Box sx={{ mb: 3, p: 2, border: '1px solid #eee', borderRadius: 1, bgcolor: '#fafafa' }}>
@@ -123,31 +151,6 @@ const TextField: React.FC<TextFieldProps> = ({ params }) => {
           {renderInstructions()}
           {commonInput}
         </Box>
-      );
-
-    case 'taxonomy':
-    case 'taxonomy-edit':
-      return (
-        <Box sx={{ mb: 3 }}>
-          {label}
-          {renderInstructions()}
-          {commonInput}
-        </Box>
-      );
-
-    case 'user':
-      return (
-        <Table>
-          <TableBody>
-            <TableRow>
-              <TableCell sx={{ fontWeight: 'bold' }}>{label}</TableCell>
-              <TableCell>
-                {renderInstructions()}
-                {commonInput}
-              </TableCell>
-            </TableRow>
-          </TableBody>
-        </Table>
       );
   }
 };

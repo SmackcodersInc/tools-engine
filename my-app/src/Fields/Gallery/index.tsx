@@ -1,5 +1,13 @@
-import { Box } from '@mui/material';
-import React, { useEffect, useState, useRef } from 'react';
+// src/Fields/GalleryField.tsx
+import {
+  Box,
+  Typography,
+  Table,
+  TableBody,
+  TableRow,
+  TableCell,
+} from '@mui/material';
+import React, { useState, useRef } from 'react';
 
 interface GalleryFieldProps {
   params: Record<string, any>;
@@ -23,6 +31,13 @@ const GalleryField: React.FC<GalleryFieldProps> = ({ params }) => {
   const [imageUrls, setImageUrls] = useState<string[]>(image_source || []);
   const [imageIds, setImageIds] = useState<number[]>(field_value || []);
   const frameRef = useRef<any>(null);
+
+  const formatLabel = (label: string) =>
+    label
+      ?.replace(/_/g, ' ')
+      .split(' ')
+      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(' ');
 
   const openMediaUploader = (e: React.MouseEvent) => {
     e.preventDefault();
@@ -67,41 +82,45 @@ const GalleryField: React.FC<GalleryFieldProps> = ({ params }) => {
     setImageIds(newIds);
   };
 
-  return (
-    <Box
-            sx={{
-                mb: 3,
-                p: 2,
-                border: '1px solid #e0e0e0',
-                borderRadius: 1,
-                bgcolor: '#fafafa',
-                boxShadow: '0 1px 3px rgba(0,0,0,0.05)'
-            }}
-        >
-    <div className="tools-engine mb-3" id="gallery">
-      <label htmlFor="gallery" style={{ fontWeight: 'bold' }}>
-        {field_label}
-        {field_required && <span style={{ color: 'red' }}> *</span>}
-      </label>
+  const label = (
+    <Typography
+      variant="subtitle2"
+      fontWeight="bold"
+      component="label"
+      htmlFor={field_name}
+    >
+      {formatLabel(field_label || field_name)}
+      {field_required && <span style={{ color: 'red' }}> *</span>}
+    </Typography>
+  );
 
-      {field_required_alert && (
-        <div
-          style={{
-            borderLeft: '6px solid red',
-            padding: '10px',
-            backgroundColor: '#FDEDEC',
-            color: 'red',
-            marginBottom: '15px',
-          }}
-        >
-          {field_label} value is required
-        </div>
-      )}
+  const renderInstructions = () =>
+    field_instructions ? (
+      <Typography variant="caption" color="text.secondary" sx={{ mb: 1 }}>
+        {field_instructions}
+      </Typography>
+    ) : null;
 
-      {field_instructions && <p style={{ color: 'gray' }}>{field_instructions}</p>}
+  const renderAlert = () =>
+    field_required_alert ? (
+      <Box
+        sx={{
+          borderLeft: '6px solid red',
+          padding: '10px',
+          backgroundColor: '#FDEDEC',
+          color: 'red',
+          mb: 2,
+        }}
+      >
+        {formatLabel(field_label)} value is required
+      </Box>
+    ) : null;
 
+  const galleryContent = (
+    <div className="tools-engine" id="gallery">
+      {renderAlert()}
+      {renderInstructions()}
       <input type="hidden" name={field_name} value={JSON.stringify(imageIds)} />
-
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginTop: '10px' }}>
         {imageUrls.map((url, index) => (
           <div
@@ -144,7 +163,6 @@ const GalleryField: React.FC<GalleryFieldProps> = ({ params }) => {
           </div>
         ))}
       </div>
-
       <button
         type="button"
         onClick={openMediaUploader}
@@ -162,8 +180,37 @@ const GalleryField: React.FC<GalleryFieldProps> = ({ params }) => {
         Add Images
       </button>
     </div>
-    </Box>
   );
+
+  switch (field_pagetype) {
+    case 'user':
+      return (
+        <Table>
+          <TableBody>
+            <TableRow>
+              <TableCell sx={{ fontWeight: 'bold', width: '200px' }}>{label}</TableCell>
+              <TableCell>{galleryContent}</TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+      );
+    default:
+      return (
+        <Box
+          sx={{
+            mb: 3,
+            p: 2,
+            border: '1px solid #e0e0e0',
+            borderRadius: 1,
+            bgcolor: '#fafafa',
+            boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
+          }}
+        >
+          {label}
+          {galleryContent}
+        </Box>
+      );
+  }
 };
 
 export default GalleryField;

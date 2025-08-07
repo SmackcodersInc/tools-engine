@@ -8,8 +8,12 @@ import {
     FormHelperText,
     Typography,
     Box,
-    TextField, // For adding new options
-    Button,    // For adding new options
+    TextField,
+    Button,
+    Table,
+    TableBody,
+    TableRow,
+    TableCell,
 } from '@mui/material';
 
 interface Option {
@@ -25,15 +29,15 @@ const RadioButtonField: React.FC<RadioButtonFieldProps> = ({ params }) => {
     const {
         field_name,
         field_label,
-        field_value = '', // Expected as a single string for radio
-        default_value = '', // Expected as a single string for radio
+        field_value = '',
+        default_value = '',
         field_required,
         field_required_alert,
         field_instructions,
-        field_params = [], // Expected as string[], e.g., ["Option1", "Option2"]
-        field_layout = "false", // "true" for horizontal, "false" for vertical (string boolean)
-        create_options = false, // Whether to allow adding new options
-        // 'checked' parameter seems to be a general default, but field_value/default_value are more specific
+        field_params = [],
+        field_layout = 'false',
+        create_options = false,
+        field_pagetype, // Added field_pagetype to params
     } = params;
 
     const formatLabel = (label: string) => {
@@ -46,50 +50,39 @@ const RadioButtonField: React.FC<RadioButtonFieldProps> = ({ params }) => {
 
     const formattedLabel = formatLabel(field_label || field_name || 'Radio Button Field');
 
-    // Parse field_params into a consistent Option[] format
     const parseFieldParams = (rawParams: string[]): Option[] => {
-        return rawParams.map(param => {
-            const trimmedParam = param.trim();
-            return { label: trimmedParam, value: trimmedParam.toLowerCase() };
-        }).filter(option => option.label !== ''); // Filter out empty strings
+        return rawParams
+            .map(param => {
+                const trimmedParam = param.trim();
+                return { label: trimmedParam, value: trimmedParam.toLowerCase() };
+            })
+            .filter(option => option.label !== '');
     };
 
-    // State to hold the dynamically modifiable list of options
     const [dynamicOptions, setDynamicOptions] = useState<Option[]>([]);
 
-    // Effect to initialize dynamicOptions from field_params
     useEffect(() => {
         setDynamicOptions(parseFieldParams(field_params));
     }, [field_params]);
 
-    // Function to get initial selected value
     const getInitialSelectedValue = (): string => {
-        // Prioritize field_value, then default_value, then 'checked' if it maps to an option
         const initialVal = field_value || default_value;
         if (initialVal) {
             return String(initialVal).toLowerCase();
         }
-        // If 'checked' param exists and is 'Yes', and there are options, pick the first one as default
-        // This is a common fallback if no specific value is provided
-        // However, it's generally better to rely on field_value/default_value for explicit selection
-        // if (params.checked === 'Yes' && dynamicOptions.length > 0) {
-        //     return dynamicOptions[0].value;
-        // }
-        return ''; // No initial selection
+        return '';
     };
 
     const [selectedValue, setSelectedValue] = useState<string>(getInitialSelectedValue());
 
-    // Update internal state if field_value or default_value changes from outside
     useEffect(() => {
         setSelectedValue(getInitialSelectedValue());
-    }, [field_value, default_value, dynamicOptions]); // Add dynamicOptions to dependency array
+    }, [field_value, default_value, dynamicOptions]);
 
     const handleRadioChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         setSelectedValue(event.target.value);
     };
 
-    // State for the new option text field
     const [newOptionText, setNewOptionText] = useState<string>('');
 
     const handleAddOption = () => {
@@ -99,50 +92,60 @@ const RadioButtonField: React.FC<RadioButtonFieldProps> = ({ params }) => {
                 value: newOptionText.trim().toLowerCase(),
             };
             setDynamicOptions(prev => [...prev, newOption]);
-            // Optionally, select the newly added option
-            // setSelectedValue(newOption.value);
-            setNewOptionText(''); // Clear the input field
+            setNewOptionText('');
         }
     };
 
-    // Determine if there's an error for styling purposes
     const hasError = field_required && field_required_alert && selectedValue === '';
+    const isHorizontalLayout = field_layout === 'true';
 
-    const isHorizontalLayout = field_layout === "true";
+    const label = (
+        <Typography
+            variant="subtitle2"
+            fontWeight="bold"
+            component="label"
+            htmlFor={field_name}
+        >
+            {formattedLabel}
+            {field_required && <span style={{ color: 'red' }}> *</span>}
+        </Typography>
+    );
 
-    return (
-        <Box sx={{ mb: 2, p: 2, border: '1px solid #e0e0e0', borderRadius: '4px', bgcolor: '#fafafa' }}>
-            <FormLabel
-                component="legend" // Use legend for accessibility with FormControl
+    const renderAlert = () =>
+        field_required_alert && hasError ? (
+            <Box
                 sx={{
-                    fontWeight: 'bold',
-                    display: 'block',
+                    borderLeft: '4px solid red',
+                    padding: '6px',
+                    backgroundColor: '#fdecea',
+                    color: 'red',
+                    fontSize: '13px',
                     marginBottom: '8px',
-                    color: 'text.primary',
                 }}
             >
-                {formattedLabel}
-                {field_required && (
-                    <Typography component="span" sx={{ color: 'error.main', ml: 0.5 }}>
-                        *
-                    </Typography>
-                )}
-            </FormLabel>
+                {formattedLabel} is required
+            </Box>
+        ) : null;
 
+    const renderInstructions = () =>
+        field_instructions ? (
+            <FormHelperText sx={{ mt: 0, mb: 1 }}>{field_instructions}</FormHelperText>
+        ) : null;
+
+    const radioButtonContent = (
+        <div className="tools-engine mb-3" id={`radio-${field_name}`}>
+            {renderAlert()}
+            {renderInstructions()}
             <FormControl component="fieldset" fullWidth error={hasError} required={!!field_required}>
-                {field_instructions && (
-                    <FormHelperText sx={{ mt: 0, mb: 1 }}>{field_instructions}</FormHelperText>
-                )}
-
                 <RadioGroup
                     row={isHorizontalLayout}
                     name={field_name}
                     value={selectedValue}
                     onChange={handleRadioChange}
                 >
-                    {dynamicOptions.map((option, index) => (
+                    {dynamicOptions.map(option => (
                         <FormControlLabel
-                            key={option.value} // Use option.value as key for stability
+                            key={option.value}
                             value={option.value}
                             control={<Radio size="small" />}
                             label={<Typography variant="body2">{option.label}</Typography>}
@@ -155,7 +158,7 @@ const RadioButtonField: React.FC<RadioButtonFieldProps> = ({ params }) => {
                     <FormHelperText error>{`${formattedLabel} is required`}</FormHelperText>
                 )}
 
-                {create_options && ( // Conditionally render add option section
+                {create_options && (
                     <Box sx={{ display: 'flex', alignItems: 'center', mt: 2, gap: 1 }}>
                         <TextField
                             label="Add New Option"
@@ -163,28 +166,28 @@ const RadioButtonField: React.FC<RadioButtonFieldProps> = ({ params }) => {
                             size="small"
                             fullWidth
                             value={newOptionText}
-                            onChange={(e) => setNewOptionText(e.target.value)}
-                            onKeyPress={(e) => {
+                            onChange={e => setNewOptionText(e.target.value)}
+                            onKeyPress={e => {
                                 if (e.key === 'Enter') {
                                     handleAddOption();
-                                    e.preventDefault(); // Prevent form submission
+                                    e.preventDefault();
                                 }
                             }}
                         />
                         <Button
                             variant="contained"
                             onClick={handleAddOption}
-                            disabled={!newOptionText.trim()} // Disable if text field is empty
+                            disabled={!newOptionText.trim()}
                             sx={{
-                                backgroundColor: '#1976d2', // Primary blue
+                                backgroundColor: '#1976d2',
                                 '&:hover': {
-                                    backgroundColor: '#1565c0', // Darker blue on hover
+                                    backgroundColor: '#1565c0',
                                 },
-                                borderRadius: '8px', // Rounded corners
-                                boxShadow: '0 3px 5px 2px rgba(25, 118, 210, .3)', // Subtle shadow
-                                textTransform: 'none', // Keep original casing
-                                minWidth: 'auto', // Allow button to shrink
-                                padding: '8px 16px', // Adjust padding
+                                borderRadius: '8px',
+                                boxShadow: '0 3px 5px 2px rgba(25, 118, 210, .3)',
+                                textTransform: 'none',
+                                minWidth: 'auto',
+                                padding: '8px 16px',
                             }}
                         >
                             Add
@@ -192,8 +195,42 @@ const RadioButtonField: React.FC<RadioButtonFieldProps> = ({ params }) => {
                     </Box>
                 )}
             </FormControl>
-        </Box>
+        </div>
     );
+
+    switch (field_pagetype) {
+        case 'user':
+            return (
+                <Table>
+                    <TableBody>
+                        <TableRow>
+                            <TableCell sx={{ fontWeight: 'bold', width: '200px' }}>
+                                {label}
+                            </TableCell>
+                            <TableCell>
+                                {radioButtonContent}
+                            </TableCell>
+                        </TableRow>
+                    </TableBody>
+                </Table>
+            );
+        default:
+            return (
+                <Box
+                    sx={{
+                        mb: 3,
+                        p: 2,
+                        border: '1px solid #e0e0e0',
+                        borderRadius: 1,
+                        bgcolor: '#fafafa',
+                        boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
+                    }}
+                >
+                    {label}
+                    {radioButtonContent}
+                </Box>
+            );
+    }
 };
 
 export default RadioButtonField;

@@ -7,7 +7,11 @@ import {
   FormHelperText,
   Typography,
   Box,
-  FormLabel // Added FormLabel for consistent styling
+  FormLabel,
+  Table,
+  TableBody,
+  TableRow,
+  TableCell,
 } from '@mui/material';
 
 interface Option {
@@ -17,7 +21,7 @@ interface Option {
 
 interface SelectFieldProps {
   params: Record<string, any>;
-  fieldType?: string; // Added fieldType to handle different select types if needed later
+  fieldType?: string;
 }
 
 const SelectField: React.FC<SelectFieldProps> = ({ params, fieldType }) => {
@@ -30,7 +34,8 @@ const SelectField: React.FC<SelectFieldProps> = ({ params, fieldType }) => {
     field_required_alert,
     field_instructions,
     field_multiple = false,
-    field_params = [], // This should contain the options for the select field
+    field_params = [],
+    field_pagetype, // Added field_pagetype to params
   } = params;
 
   const formatLabel = (label: string) => {
@@ -43,75 +48,66 @@ const SelectField: React.FC<SelectFieldProps> = ({ params, fieldType }) => {
 
   const formattedLabel = formatLabel(field_label || field_name || 'Select Field');
 
-  // Function to determine initial value based on field_multiple
   const getInitialSelectedValue = (): string | string[] => {
     if (field_multiple) {
-      // For multiple select, ensure an array of string values
       if (Array.isArray(field_value) && field_value.length > 0) {
         return field_value.map((v: any) => String(v.value));
       }
       if (Array.isArray(default_value) && default_value.length > 0) {
         return default_value.map((v: any) => String(v.value));
       }
-      return []; // Return empty array for multiple select
+      return [];
     } else {
-      // For single select, ensure a single string value or empty string
       const val = field_value[0]?.value || default_value[0]?.value;
-      // Ensure that if val is null/undefined, it returns an empty string, not null/undefined
-      return val != null ? String(val) : ''; // Use != null to catch both null and undefined
+      return val != null ? String(val) : '';
     }
   };
 
   const [selectedValues, setSelectedValues] = useState<string | string[]>(getInitialSelectedValue());
 
-  // Effect to update state if params change
   useEffect(() => {
     setSelectedValues(getInitialSelectedValue());
   }, [field_value, default_value, field_multiple]);
 
   const handleChange = (event: any) => {
-    // MUI Select's onChange event already provides the value in the correct type
-    // (string for single, string[] for multiple)
     setSelectedValues(event.target.value);
   };
 
-  // Determine if there's an error for styling purposes
   const hasError = field_required && field_required_alert && (
     (field_multiple && (selectedValues as string[]).length === 0) ||
     (!field_multiple && selectedValues === '')
   );
 
-  return (
-    <Box sx={{ mb: 2, p: 2, border: '1px solid #e0e0e0', borderRadius: '4px', bgcolor: '#fafafa' }}>
-      <FormLabel
-        htmlFor={field_name}
-        sx={{
-          fontWeight: 'bold',
-          display: 'block',
-          marginBottom: '8px',
-          color: 'text.primary',
-        }}
-      >
-        {formattedLabel}
-        {field_required && (
-          <Typography component="span" sx={{ color: 'error.main', ml: 0.5 }}>
-            *
-          </Typography>
-        )}
-      </FormLabel>
+  const label = (
+    <Typography
+      variant="subtitle2"
+      fontWeight="bold"
+      component="label"
+      htmlFor={field_name}
+    >
+      {formattedLabel}
+      {field_required && <span style={{ color: 'red' }}> *</span>}
+    </Typography>
+  );
 
+  const selectFieldContent = (
+    <div className="tools-engine mb-3" id={`select-${field_name}`}>
+      {field_required_alert && hasError && (
+        <FormHelperText error>{`${formattedLabel} value is required`}</FormHelperText>
+      )}
+      {field_instructions && (
+        <FormHelperText sx={{ mb: 1 }}>{field_instructions}</FormHelperText>
+      )}
       <FormControl fullWidth size="small" required={!!field_required} error={hasError}>
         <InputLabel id={`${field_name}-label`}>{formattedLabel}</InputLabel>
-        {/* Explicitly type the Select component to resolve the TypeScript error */}
         <Select<string | string[]>
           labelId={`${field_name}-label`}
           id={field_name}
           name={field_name}
           multiple={field_multiple}
-          value={selectedValues} // Now this should be correctly typed
+          value={selectedValues}
           onChange={handleChange}
           label={formattedLabel}
-          // Updated renderValue to handle string | string[] parameter type
           renderValue={field_multiple ? (selected: string | string[]) => (selected as string[]).join(', ') : undefined}
         >
           {!field_multiple && (
@@ -125,15 +121,43 @@ const SelectField: React.FC<SelectFieldProps> = ({ params, fieldType }) => {
             </MenuItem>
           ))}
         </Select>
-        {field_instructions && (
-          <FormHelperText>{field_instructions}</FormHelperText>
-        )}
-        {field_required_alert && hasError && (
-          <FormHelperText error>{`${formattedLabel} value is required`}</FormHelperText>
-        )}
       </FormControl>
-    </Box>
+    </div>
   );
+
+  switch (field_pagetype) {
+    case 'user':
+      return (
+        <Table>
+          <TableBody>
+            <TableRow>
+              <TableCell sx={{ fontWeight: 'bold', width: '200px' }}>
+                {label}
+              </TableCell>
+              <TableCell>
+                {selectFieldContent}
+              </TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+      );
+    default:
+      return (
+        <Box
+          sx={{
+            mb: 3,
+            p: 2,
+            border: '1px solid #e0e0e0',
+            borderRadius: 1,
+            bgcolor: '#fafafa',
+            boxShadow: '0 1px 3px rgba(0,0,0,0.05)',
+          }}
+        >
+          {label}
+          {selectFieldContent}
+        </Box>
+      );
+  }
 };
 
 export default SelectField;
