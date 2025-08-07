@@ -51,6 +51,8 @@ const DynamicFieldRenderer: React.FC<DynamicFieldRendererProps> = ({
     );
   }
 
+  console.log('parsedParams', 'color: #006dcc', parsedParams);
+  console.log('fieldType', 'color: #731d6d', fieldType);
   switch (fieldType) {
     case 'textfield':
       return <TextField params={parsedParams} />;
@@ -124,7 +126,7 @@ const DynamicFieldRenderer: React.FC<DynamicFieldRendererProps> = ({
       return <Message params={parsedParams} />;
 
     case 'group':
-    return <GroupComponent  params={parsedParams as any} />;
+     return <GroupComponent  params={parsedParams as any} />;
     case 'repeater':
       return <RepeaterComponent params={parsedParams as any} />;
 

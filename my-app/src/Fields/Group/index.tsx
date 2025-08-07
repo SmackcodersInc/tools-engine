@@ -1,5 +1,6 @@
 import React from 'react';
 
+// Import all your field components
 import TextField from '../TextField';
 import NumberField from '../NumberField';
 import TextareaField from '../TextAreaField';
@@ -34,23 +35,23 @@ interface GroupFieldParams {
 
 interface GroupComponentProps {
   params: {
-    groupFieldLabel: string;
-    groupFieldInstructions?: string;
-    groupFieldFields: GroupFieldParams[];
+    field_label: string;
+    field_instructions?: string;
     field_required?: boolean | string;
     field_required_alert?: boolean | string;
-    groupFieldPageType?: string;
+    field_page_type?: string;
+    sub_fields: GroupFieldParams[];
   };
 }
 
-const GroupComponent: React.FC<GroupComponentProps> = ({ params }) => {
+const GroupComponent: React.FC<{ params: any }> = ({ params }) => {
   const {
-    groupFieldLabel,
-    groupFieldInstructions,
-    groupFieldFields,
+    field_label,
+    field_instructions,
     field_required,
     field_required_alert,
-    groupFieldPageType = 'post',
+    field_page_type = 'post',
+    sub_fields = [],
   } = params;
 
   const renderField = (field: GroupFieldParams, index: number) => {
@@ -61,19 +62,15 @@ const GroupComponent: React.FC<GroupComponentProps> = ({ params }) => {
         <div key={index} className="nested-group border p-2 m-2">
           <GroupComponent
             params={{
-              groupFieldLabel: data_params.field_label || 'Group',
-              groupFieldInstructions: data_params.field_instructions,
-              groupFieldFields: data_params.sub_fields || [],
-              field_required: data_params.field_required,
-              field_required_alert: data_params.field_required_alert,
-              groupFieldPageType: data_params.field_page_type,
+              ...data_params,
+              sub_fields: data_params.sub_fields || [],
             }}
           />
         </div>
       );
     }
 
-    const components: { [key: string]: any } = {
+    const components: { [key: string]: React.FC<any> } = {
       'textfield': TextField,
       'number': NumberField,
       'textarea': TextareaField,
@@ -109,66 +106,66 @@ const GroupComponent: React.FC<GroupComponentProps> = ({ params }) => {
       }
     }
 
-    return <div key={index}>Unknown field: {id}</div>;
+    return <div key={index}>Unknown field type in group: {id}</div>;
   };
 
-  const label = (
-    <label style={{ fontWeight: 'bold' }}>
-      {groupFieldLabel}
-      {(field_required === true || field_required === '1') && <span style={{ color: 'red' }}> *</span>}
-    </label>
-  );
-
-  const instructions = groupFieldInstructions ? (
-    <p style={{ color: 'gray', marginBottom: '10px' }}>{groupFieldInstructions}</p>
-  ) : null;
-
-  const alert =
-    field_required_alert === true || field_required_alert === '1' ? (
-      <div
-        style={{
-          borderLeft: '6px solid red',
-          padding: '10px',
-          backgroundColor: '#FDEDEC',
-          color: 'red',
-          marginBottom: '15px',
-        }}
-      >
-        {groupFieldLabel} value is required
-      </div>
-    ) : null;
-
-  const content = <div className="group-field-wrapper">{groupFieldFields.map(renderField)}</div>;
-
-  if (groupFieldPageType === 'user' || groupFieldPageType === 'taxonomy-edit') {
-    return (
-      <table className="form-table user_sub_group">
-        <tbody>
-          <tr>
-            <th style={{ fontWeight: 'bold' }}>
-              {label}
-              {instructions}
-            </th>
-          </tr>
-          <tr>
-            <td>{content}</td>
-          </tr>
-          {alert && (
-            <tr>
-              <td>{alert}</td>
-            </tr>
-          )}
-        </tbody>
-      </table>
-    );
-  }
-
-  return (
+  return field_page_type === 'user' || field_page_type === 'taxonomy-edit' ? (
+    <table className="form-table user_sub_group">
+      <tbody>
+        <tr>
+          <th style={{ fontWeight: 'bold' }}>
+            {field_label}
+            {(field_required === true || field_required === '1') && (
+              <span style={{ color: 'red' }}> *</span>
+            )}
+            {field_instructions && <p style={{ color: 'gray' }}>{field_instructions}</p>}
+          </th>
+        </tr>
+        <tr>
+          <td>
+            {sub_fields.map(renderField)}
+            {(field_required_alert === true || field_required_alert === '1') && (
+              <div
+                style={{
+                  borderLeft: '6px solid red',
+                  padding: '10px',
+                  backgroundColor: '#FDEDEC',
+                  color: 'red',
+                  marginTop: '10px',
+                }}
+              >
+                {field_label} value is required
+              </div>
+            )}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  ) : (
     <div className="tools-engine mb-3">
-      {label}
-      {alert}
-      {instructions}
-      {content}
+      <label style={{ fontWeight: 'bold' }}>
+        {field_label}
+        {(field_required === true || field_required === '1') && (
+          <span style={{ color: 'red' }}> *</span>
+        )}
+      </label>
+      {field_instructions && (
+        <p style={{ color: 'gray', marginBottom: '10px' }}>{field_instructions}</p>
+      )}
+      {(field_required_alert === true || field_required_alert === '1') && (
+        <div
+          style={{
+            borderLeft: '6px solid red',
+            padding: '10px',
+            backgroundColor: '#FDEDEC',
+            color: 'red',
+            marginBottom: '15px',
+          }}
+        >
+          {field_label} value is required
+        </div>
+      )}
+      <div className="group-field-wrapper">{sub_fields.map(renderField)}</div>
     </div>
   );
 };

@@ -19,7 +19,7 @@ type Field = {
     label: string;
     name: string;
     instructions?: string;
-     layoutMeta?: {
+    layoutMeta?: {
         label?: string;
         name?: string;
         layout?: string;
@@ -236,48 +236,108 @@ export default function FlexibleContentFields({
 
 
                         {/* Standard Fields */}
-                        <Box display="flex" alignItems="center" mb={2}>
-                            <Typography sx={{ width: 160, fontWeight: "bold" }}>Field Type</Typography>
-                            <Select
-                                fullWidth
+                        {/* Subfields inside Layout */}
+                        <Box mt={2} ml={depth === 0 ? 4 : 2}>
+                            <Typography fontWeight="bold" mb={1} color={borderColor}>
+                                {`Sub Fields for Layout ${idx + 1}`}
+                            </Typography>
+
+                            {(field.subfields || []).map((subField, subIdx) => (
+                                <Card key={subIdx} sx={{ mb: 2, borderLeft: `3px solid ${borderColor}` }}>
+                                    <CardContent>
+                                        <Box display="flex" alignItems="center" mb={2}>
+                                            <Typography sx={{ width: 140, fontWeight: "bold" }}>Field Type</Typography>
+                                            <Select
+                                                fullWidth
+                                                size="small"
+                                                value={TYPE_TO_DISPLAY_MAP[subField.type] || subField.type}
+                                                onChange={(e) => {
+                                                    const selectedLabel = e.target.value;
+                                                    const internalType = DISPLAY_TO_TYPE_MAP[selectedLabel] || selectedLabel;
+                                                    const updatedSubfields = [...(field.subfields || [])];
+                                                    updatedSubfields[subIdx] = {
+                                                        ...updatedSubfields[subIdx],
+                                                        type: internalType,
+                                                        ...applyTemplateDefaults(internalType),
+                                                    };
+                                                    updateField(idx, "subfields", updatedSubfields);
+                                                }}
+                                            >
+                                                {Object.keys(DISPLAY_TO_TYPE_MAP).map((label) => (
+                                                    <MenuItem key={label} value={label}>
+                                                        {label}
+                                                    </MenuItem>
+                                                ))}
+                                            </Select>
+                                        </Box>
+
+                                        {["label", "name"].map((key) => (
+                                            <Box key={key} display="flex" alignItems="center" mb={2}>
+                                                <Typography sx={{ width: 140, fontWeight: "bold" }}>{key.toUpperCase()}</Typography>
+                                                <TextField
+                                                    fullWidth
+                                                    size="small"
+                                                    value={subField[key] || ""}
+                                                    onChange={(e) => {
+                                                        const updatedSubfields = [...(field.subfields || [])];
+                                                        updatedSubfields[subIdx] = {
+                                                            ...updatedSubfields[subIdx],
+                                                            [key]: e.target.value,
+                                                        };
+                                                        updateField(idx, "subfields", updatedSubfields);
+                                                    }}
+                                                />
+                                            </Box>
+
+                                        ))}
+                                        <Box display="flex" alignItems="flex-start" mb={2}>
+                                            <Typography sx={{ width: 140, fontWeight: "bold", mt: 1 }}>Instructions</Typography>
+                                            <TextField
+                                                fullWidth
+                                                size="small"
+                                                multiline
+                                                rows={3}
+                                                value={subField.instructions || ""}
+                                                onChange={(e) => {
+                                                    const updatedSubfields = [...(field.subfields || [])];
+                                                    updatedSubfields[subIdx] = {
+                                                        ...updatedSubfields[subIdx],
+                                                        instructions: e.target.value,
+                                                    };
+                                                    updateField(idx, "subfields", updatedSubfields);
+                                                }}
+                                            />
+                                        </Box>
+
+
+                                        <Box display="flex" justifyContent="flex-end">
+                                            <Button
+                                                size="small"
+                                                color="error"
+                                                startIcon={<DeleteIcon />}
+                                                onClick={() => {
+                                                    const updatedSubfields = (field.subfields || []).filter((_, i) => i !== subIdx);
+                                                    updateField(idx, "subfields", updatedSubfields);
+                                                }}
+                                            >
+                                                Delete Subfield
+                                            </Button>
+                                        </Box>
+                                    </CardContent>
+                                </Card>
+                            ))}
+
+                            <Button
                                 size="small"
-                                value={TYPE_TO_DISPLAY_MAP[field.type] || field.type}
-                                onChange={(e) => {
-                                    const selectedLabel = e.target.value;
-                                    const internalType = DISPLAY_TO_TYPE_MAP[selectedLabel] || selectedLabel;
-                                    updateField(idx, "type", internalType);
+                                variant="outlined"
+                                onClick={() => {
+                                    const newSubfield: Field = { type: "", label: "", name: "" };
+                                    const updatedSubfields = [...(field.subfields || []), newSubfield];
+                                    updateField(idx, "subfields", updatedSubfields);
                                 }}
                             >
-                                {Object.keys(DISPLAY_TO_TYPE_MAP).map((label) => (
-                                    <MenuItem key={label} value={label}>
-                                        {label}
-                                    </MenuItem>
-                                ))}
-                            </Select>
-                        </Box>
-
-                        {["label", "name"].map((key) => (
-                            <Box key={key} display="flex" alignItems="center" mb={2}>
-                                <Typography sx={{ width: 160, fontWeight: "bold" }}>{key.toUpperCase()}</Typography>
-                                <TextField
-                                    fullWidth
-                                    size="small"
-                                    value={field[key] || ""}
-                                    onChange={(e) => updateField(idx, key as keyof Field, e.target.value)}
-                                />
-                            </Box>
-                        ))}
-
-                        <Box display="flex" alignItems="flex-start" mb={2}>
-                            <Typography sx={{ width: 160, fontWeight: "bold", mt: 1 }}>Instructions</Typography>
-                            <TextField
-                                fullWidth
-                                size="small"
-                                multiline
-                                rows={3}
-                                value={field.instructions || ""}
-                                onChange={(e) => updateField(idx, "instructions", e.target.value)}
-                            />
+                                Add Subfield
+                            </Button>
                         </Box>
 
                         {FIELD_TEMPLATES[field.type] && (

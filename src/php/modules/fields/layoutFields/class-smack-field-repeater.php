@@ -147,7 +147,7 @@ class SmackFieldRepeater implements FieldRendererInterface
 						'type'        => 'repeater',
 						'name'        => $this->format_repeater_field_name($repeater_key, $current_indexes, $sub_field_key),
 						'rowArray'    => $row_array,
-						'data_params' => $nested_fields,
+						'field_subfields' => $nested_fields,
 					];
 				} else {
 					$meta_key = "wp-smack-{$meta_key_path}_{$sub_field_name}";
