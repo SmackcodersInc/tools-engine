@@ -107,6 +107,21 @@ const TextareaField: React.FC<TextareaFieldProps> = ({ params }) => {
           </TableBody>
         </Table>
       );
+      case 'taxonomy-edit':
+      return (
+        <Table>
+          <TableBody>
+            <TableRow>
+              <TableCell sx={{ fontWeight: 'bold', width: '200px' }}>{label}</TableCell>
+              <TableCell>
+                {renderAlert()}
+                {renderInstructions()}
+                <Box sx={{ width: '100%' }}>{textareaInput}</Box>
+              </TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+      );
     default:
       return (
         <Box sx={{ mb: 3, p: 2, border: '1px solid #eee', borderRadius: 1, bgcolor: '#fafafa' }}>

@@ -93,6 +93,22 @@ const EmailField: React.FC<EmailFieldProps> = ({ params }) => {
           </TableBody>
         </Table>
       );
+      case 'taxonomy-edit':
+      return (
+        <Table>
+          <TableBody>
+            <TableRow>
+              <TableCell sx={{ fontWeight: 'bold', width: '200px' }}>{label}</TableCell>
+              <TableCell>
+                {renderInstructions()}
+                <Box sx={{ width: '100%', mt: field_instructions ? 0 : 2 }}>
+                  {emailInput}
+                </Box>
+              </TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+      );
     default:
       return (
         <Box

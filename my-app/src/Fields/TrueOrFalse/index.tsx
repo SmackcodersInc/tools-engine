@@ -127,6 +127,21 @@ const TrueFalseField: React.FC<TrueFalseFieldProps> = ({ params }) => {
                     </TableBody>
                 </Table>
             );
+            case 'taxonomy-edit':
+            return (
+                <Table>
+                    <TableBody>
+                        <TableRow>
+                            <TableCell sx={{ fontWeight: 'bold', width: '200px' }}>
+                                {label}
+                            </TableCell>
+                            <TableCell>
+                                {trueFalseContent}
+                            </TableCell>
+                        </TableRow>
+                    </TableBody>
+                </Table>
+            );
         default:
             return (
                 <Box

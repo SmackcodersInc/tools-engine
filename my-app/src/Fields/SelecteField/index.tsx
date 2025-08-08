@@ -141,6 +141,21 @@ const SelectField: React.FC<SelectFieldProps> = ({ params, fieldType }) => {
           </TableBody>
         </Table>
       );
+      case 'taxonomy-edit':
+      return (
+        <Table>
+          <TableBody>
+            <TableRow>
+              <TableCell sx={{ fontWeight: 'bold', width: '200px' }}>
+                {label}
+              </TableCell>
+              <TableCell>
+                {selectFieldContent}
+              </TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+      );
     default:
       return (
         <Box

@@ -153,6 +153,21 @@ const OEmbed: React.FC<OEmbedProps> = ({ params }) => {
                     </TableBody>
                 </Table>
             );
+        case 'taxonomy-edit':
+            return (
+                <Table>
+                    <TableBody>
+                        <TableRow>
+                            <TableCell sx={{ fontWeight: 'bold', width: '200px' }}>
+                                {label}
+                            </TableCell>
+                            <TableCell>
+                                {oEmbedContent}
+                            </TableCell>
+                        </TableRow>
+                    </TableBody>
+                </Table>
+            );
         default:
             return (
                 <Box

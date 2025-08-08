@@ -72,6 +72,23 @@ const Message: React.FC<MessageFieldProps> = ({ params }) => {
                     </TableBody>
                 </Table>
             );
+        case 'taxonomy-edit':
+            return (
+                <Table>
+                    <TableBody>
+                        <TableRow>
+                            <TableCell sx={{ fontWeight: 'bold', width: '200px' }}>
+                                {labelComponent}
+                            </TableCell>
+                            <TableCell>
+                                <Box sx={{ width: '100%' }}>
+                                    {messageContent}
+                                </Box>
+                            </TableCell>
+                        </TableRow>
+                    </TableBody>
+                </Table>
+            );
         default:
             // Default layout
             return (

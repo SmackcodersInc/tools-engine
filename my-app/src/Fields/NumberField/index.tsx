@@ -130,6 +130,23 @@ const NumberField: React.FC<NumberFieldProps> = ({ params }) => {
           </TableBody>
         </Table>
       );
+    case 'taxonomy-edit':
+      return (
+        <Table>
+          <TableBody>
+            <TableRow>
+              <TableCell sx={{ fontWeight: 'bold', width: '200px', verticalAlign: 'top' }}>
+                {label}
+              </TableCell>
+              <TableCell>
+                {renderAlert()}
+                {renderInstructions()}
+                {commonInput}
+              </TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+      );
     case 'taxonomy':
     case 'edit':
       return (

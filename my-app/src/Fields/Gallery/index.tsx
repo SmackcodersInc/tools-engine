@@ -194,6 +194,17 @@ const GalleryField: React.FC<GalleryFieldProps> = ({ params }) => {
           </TableBody>
         </Table>
       );
+      case 'taxonomy-edit':
+      return (
+        <Table>
+          <TableBody>
+            <TableRow>
+              <TableCell sx={{ fontWeight: 'bold', width: '200px' }}>{label}</TableCell>
+              <TableCell>{galleryContent}</TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+      );
     default:
       return (
         <Box

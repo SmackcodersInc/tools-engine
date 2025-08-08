@@ -127,7 +127,7 @@ const TextField: React.FC<TextFieldProps> = ({ params }) => {
           </TableBody>
         </Table>
       );
-       case 'user':
+       case 'taxonomy-edit':
       return (
         <Table>
           <TableBody>
