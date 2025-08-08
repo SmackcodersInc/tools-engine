@@ -85,7 +85,6 @@ export default function Accordion() {
                 field_index: newFieldIndex,
                 ...newDefaults,
             };
-
             updated[index] = cleanField;
         }
         else {

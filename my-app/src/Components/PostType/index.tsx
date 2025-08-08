@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from 'react';
+import { useState, useCallback } from 'react';
 import {
     Box,
     Typography,
@@ -10,97 +10,15 @@ import {
     AccordionSummary,
     AccordionDetails,
     Checkbox,
-    Button,
-    Select,
-    MenuItem,
-    FormControl,
-    InputLabel,
-    SelectChangeEvent, // Import SelectChangeEvent
+    Button
 } from '@mui/material';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import AddCircleOutlineIcon from '@mui/icons-material/AddCircleOutline';
+import LabelledSwitchField from '../Common/LabelledSwitchField';
+import LabelledTextInput from '../Common/LabelledTextInput';
+import LabelledSelectField from '../Common/LabelledSelectField';
+import React from 'react';
 
-// Define the interface for LabelledTextInput props (for TextField components)
-interface LabelledTextInputProps {
-    label: string;
-    value: string | number;
-    onChange: (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
-    type?: 'text' | 'number'; // Only text or number for this component
-    sx?: object; // Optional styling
-}
-
-// Component for a text or number input with a label on the left
-const LabelledTextInput: React.FC<LabelledTextInputProps> = ({ label, value, onChange, type = 'text', sx }) => (
-    <Box sx={{ display: 'flex', alignItems: 'center', mb: 2, ...sx }}>
-        <Typography variant="body1" sx={{ minWidth: '150px', mr: 2 }}>{label}</Typography>
-        <TextField
-            fullWidth
-            size="small"
-            value={value}
-            onChange={onChange}
-            type={type}
-            sx={{ flexGrow: 1 }}
-        />
-    </Box>
-);
-
-// Define the interface for LabelledSelectField props (for Select components)
-interface LabelledSelectFieldProps {
-    label: string;
-    value: string | number;
-    onChange: (event: SelectChangeEvent<string | number>) => void; // Corrected type for Select onChange
-    options: { value: string | number; label: string }[];
-}
-
-// Component for a select dropdown with a label on the left
-const LabelledSelectField: React.FC<LabelledSelectFieldProps> = ({ label, value, onChange, options }) => (
-    <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
-        <Typography variant="body1" sx={{ minWidth: '150px', mr: 2 }}>{label}</Typography>
-        <FormControl fullWidth size="small" sx={{ flexGrow: 1 }}>
-            <InputLabel>{label}</InputLabel>
-            <Select
-                value={value}
-                onChange={onChange}
-                label={label}
-            >
-                {options.map((option) => (
-                    <MenuItem key={option.value} value={option.value}>
-                        {option.label}
-                    </MenuItem>
-                ))}
-            </Select>
-        </FormControl>
-    </Box>
-);
-
-// Define the interface for LabelledSwitchField props
-interface LabelledSwitchFieldProps {
-    label: string;
-    checked: boolean;
-    onChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
-    sx?: object; // Optional styling
-}
-
-// Component for a label on the left, switch on the right, aligned with text fields
-const LabelledSwitchField: React.FC<LabelledSwitchFieldProps> = ({ label, checked, onChange, sx }) => (
-    <Box sx={{ display: 'flex', alignItems: 'center', mb: 2, ...sx }}>
-        <Typography variant="body1" sx={{ minWidth: '150px', mr: 2 }}>{label}</Typography>
-        {/* This inner Box will ensure the switch aligns with the start of text fields */}
-        <Box sx={{ flexGrow: 1, display: 'flex', justifyContent: 'flex-start', pl: 0.5 }}> {/* Added padding-left for fine-tuning */}
-            <FormControlLabel
-                control={
-                    <Switch
-                        checked={checked}
-                        onChange={onChange}
-                    />
-                }
-                label="" // Empty label as Typography handles it
-            />
-        </Box>
-    </Box>
-);
-
-// Define a map for predefined support keys to their display labels
 const PREDEFINED_SUPPORT_LABELS: { [key: string]: string } = {
     title: 'Title',
     author: 'Author',
@@ -114,15 +32,16 @@ const PREDEFINED_SUPPORT_LABELS: { [key: string]: string } = {
     postFormats: 'Post Formats',
 };
 
-export default function PostType() {
-    const [postData, setPostDataState] = useState<any>({
+const PostType = () => {
+    const [postData, setPostData] = useState<any>({
         pluralLabel: '',
         singularLabel: '',
         postTypeKey: '',
         taxonomies: '',
         public: true,
         hierarchical: false,
-        advancedConfiguration: false,
+        advanced_configuration: false,
+        // general
         supports: {
             title: false,
             author: false,
@@ -137,84 +56,125 @@ export default function PostType() {
         },
         description: '',
         active: true,
-        menuName: '',
-        allItems: '',
-        editItem: '',
+        // labels 
+        menu_name: '',
+        all_items: '',
+        edit_item: '',
         viewItem: '',
-        viewItems: '',
-        addNewItem: '',
-        addNew: '',
-        newItem: '',
-        newItemSuffix: '', // This state will no longer be explicitly rendered
+        view_items: '',
+        add_new_item: '',
+        add_new: '',
+        new_item: '',
+        newItemSuffix: '',
         parentItemPrefix: false,
-        searchItems: false,
+        search_items: false,
         noItemsFound: '',
         noItemsFoundInTrash: '',
         archivesNavMenu: '',
         attributesMetaBox: '',
-        featuredImageMetaBox: '',
-        setFeaturedImage: '',
-        removeFeaturedImage: '',
-        useFeaturedImage: '',
+        featured_image: '',
+        set_featured_image: '',
+        remove_featured_image: '',
+        use_featured_image: '',
         insertIntoMediaButton: '',
-        uploadToThisItem: '',
-        filterItemsList: '',
+        uploaded_to_this_item: '',
+        filter_items_list: '',
         filterItemsByDate: '',
-        itemsListNavigation: '',
-        itemsList: '',
-        itemPublished: '',
-        itemPublishedPrivately: '',
-        itemRevertedToDraft: '',
-        itemScheduled: '',
+        items_list_navigation: '',
+        items_list: '',
+        item_published: '',
+        item_published_privately: '',
+        item_reverted_to_draft: '',
+        item_scheduled: '',
         itemUpload: '',
-        itemLink: '',
-        itemLinkDescription: '',
-        titlePlaceholder: '',
+        item_link: '',
+        item_link_description: '',
+        title_placeholder: '',
         // New states for Visibility section
-        showInUi: false,
-        showInAdminMenu: false,
+        show_ui: true,
+        show_in_menu: true,
         adminMenuParent: '',
-        menuPosition: '',
-        menuIcon: '',
+        menu_position: '',
+        menu_icon: '',
         customMetaBoxCallback: '',
-        showInAdminBar: false,
-        appearanceMenusSupport: false,
-        excludeFromSearch: false,
+        show_in_admin_bar: true,
+        appearanceMenusSupport: true,
+        exclude_from_search: false,
+
         // New states for URLs section
         permalinkRewrite: '',
-        frontUrlPrefix: false,
+        urlSlug: '',
+        frontUrlPrefix: true,
         feedUrl: false,
-        pagination: false,
-        archive: false,
-        publiclyQueryable: false,
-        queryVariableSupport: '',
-        // New states for Permissions section
-        renameCapabilities: false,
-        canExport: false,
-        deleteWithUser: false,
-    });
+        pagination: true,
 
+        archive: false,
+        publicly_queryable: true,
+        queryVariableSupport: '',
+        query_var: '',
+        
+        // New states for Permissions section
+        rename_capabilities: false,
+        singularCapability: 'post',
+        pluralCapability: 'post',
+        can_export: true,
+        delete_with_user: false,
+
+        //REST API section
+        showInRestApi: true,
+        baseUrl: '',
+        namespaceRoute: 'wp/v2',
+        controllerClass: 'WP_REST_Posts_Controller'
+    });
+    const [errors, setErrors] = React.useState({
+        pluralLabel: false,
+        singularLabel: false,
+        postTypeKey: false
+    });
     const [showCustomInput, setShowCustomInput] = useState(false);
     const [newCustomSupportLabel, setNewCustomSupportLabel] = useState('');
 
-    const menuNameOptions = [
-        { value: '', label: 'Default' },
-        { value: 'posts', label: 'Posts' },
-        { value: 'products', label: 'Products' },
-        { value: 'services', label: 'Services' },
+    const permalinkRewriteOptions = [
+        { value: 'posttypekey', label: 'Post Type Key' },
+        { value: 'custompermalink', label: 'Custom Permalink' },
+        { value: 'nopermalink', label: 'No Permalink (prevent URL writing)' },
     ];
-
-    console.log('postData', 'color: #1d5673', postData);
-
+    const queryVariableSupportOptions = [
+        { value: 'posttypekey', label: 'Post Type Key' },
+        { value: 'customqueryvariable', label: 'Custom Query Variable' },
+        { value: 'noqueryvariablesupport', label: 'No Query Variable Support' },
+    ];
+    
     const handleChange = useCallback((key: string, value: any) => {
-        setPostDataState((prevData: any) => ({
-            ...prevData,
-            [key]: value
-        }));
+        setPostData((prevData: any) => {
+            const newData = { ...prevData };
+    
+            const keys = key.split('.');
+            if (keys.length === 1) {
+                newData[keys[0]] = value;
+            } else {
+                // Handle nested fields like "default_term.name"
+                const [parentKey, childKey] = keys;
+                newData[parentKey] = {
+                    ...prevData[parentKey],
+                    [childKey]: value
+                };
+            }
+    
+            return newData;
+        });
+    
+        setErrors((prevErrors: any) => {
+            const newErrors = { ...prevErrors };
+            if (key in newErrors) {
+                newErrors[key] = false;
+            }
+            return newErrors;
+        });
     }, []);
 
     const handleSupportChange = useCallback((key: string, checked: boolean) => {
-        setPostDataState((prevData: any) => ({
+        setPostData((prevData: any) => ({
             ...prevData,
             supports: {
                 ...prevData.supports,
@@ -238,7 +198,7 @@ export default function PostType() {
             return;
         }
 
-        setPostDataState((prevData: any) => ({
+        setPostData((prevData: any) => ({
             ...prevData,
             supports: {
                 ...prevData.supports,
@@ -250,35 +210,55 @@ export default function PostType() {
     }, [newCustomSupportLabel, postData.supports]);
 
     const handleSave = () => {
-        // In a real application, you would send postData to a backend API
-        // or handle its persistence here.
-        console.log("Saving Post Data:", postData);
-        alert("Post data saved! (Check console for details)"); // Using alert for demonstration
+        const newErrors = {
+            pluralLabel: !postData.pluralLabel,
+            singularLabel: !postData.singularLabel,
+            postTypeKey: !postData.postTypeKey
+        };
+
+        setErrors(newErrors);
+
+        const hasErrors = Object.values(newErrors).some(Boolean);
+        if (hasErrors) {
+            // alert("Please fill in all required fields.");
+            return;
+        }
+
+        console.log("Saving Taxonomy Data:", postData);
     };
 
     return (
-        <Box sx={{ p: 2, bgcolor: 'white', minHeight: '100vh', border: '1px solid #ddd', borderRadius: 1 }}>
+        <Box sx={{ minHeight: '65vh'}}>
             <Box sx={{ p: 3 }}>
                 <Box mb={4}>
                     <LabelledTextInput
                         label="Plural label"
-                        value={postData.pluralLabel || ''}
-                        onChange={(e) => handleChange('pluralLabel', e.target.value)}
+                        value={postData.pluralLabel}
+                        error={errors.pluralLabel}
+                        required
+                        helperText={errors.pluralLabel ? 'This field is required' : ''}
+                        onChange={(e:any) => handleChange('pluralLabel', e.target.value)}
                     />
                     <LabelledTextInput
                         label="Singular label"
-                        value={postData.singularLabel || ''}
-                        onChange={(e) => handleChange('singularLabel', e.target.value)}
+                        value={postData.singularLabel}
+                        error={errors.singularLabel}
+                        required
+                        helperText={errors.singularLabel ? 'This field is required' : ''}
+                        onChange={(e:any) => handleChange('singularLabel', e.target.value)}
                     />
                     <LabelledTextInput
                         label="Post Type Key"
                         value={postData.postTypeKey || ''}
-                        onChange={(e) => handleChange('postTypeKey', e.target.value)}
+                        error={errors.postTypeKey}
+                        required
+                        helperText={errors.postTypeKey ? 'This field is required' : ''}
+                        onChange={(e:any) => handleChange('postTypeKey', e.target.value)}
                     />
                     <LabelledTextInput
                         label="Taxonomies"
                         value={postData.taxonomies || ''}
-                        onChange={(e) => handleChange('taxonomies', e.target.value)}
+                        onChange={(e:any) => handleChange('taxonomies', e.target.value)}
                     />
                 </Box>
 
@@ -292,7 +272,7 @@ export default function PostType() {
                         control={
                             <Switch
                                 checked={postData.public || false}
-                                onChange={(e) => handleChange('public', e.target.checked)}
+                                onChange={(e:any) => handleChange('public', e.target.checked)}
                             />
                         }
                         label="Public"
@@ -306,7 +286,7 @@ export default function PostType() {
                         control={
                             <Switch
                                 checked={postData.hierarchical || false}
-                                onChange={(e) => handleChange('hierarchical', e.target.checked)}
+                                onChange={(e:any) => handleChange('hierarchical', e.target.checked)}
                             />
                         }
                         label="Hierarchical"
@@ -319,8 +299,17 @@ export default function PostType() {
                     <FormControlLabel
                         control={
                             <Switch
-                                checked={postData.advancedConfiguration || false}
-                                onChange={(e) => handleChange('advancedConfiguration', e.target.checked)}
+                                checked={postData.advanced_configuration || false}
+                                onChange={(e: any) => {
+                                    const isChecked = e.target.checked;
+                                    handleChange('advanced_configuration', isChecked);
+                                    if (isChecked) {
+                                    setTimeout(() => {
+                                        const el = document.getElementById('smack-advanced-section');
+                                        el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                                    }, 100); // delay to ensure DOM is updated
+                                    }
+                                }}
                             />
                         }
                         label="Advanced Configuration"
@@ -330,432 +319,526 @@ export default function PostType() {
                         Visible on the frontend and in the admin dashboard.
                     </Typography>
                 </Box>
+                {postData.advanced_configuration && (
+                    <Box id="smack-advanced-section">
 
-                <Box>
-                    {/* Labels Accordion */}
-                    <Accordion elevation={0} sx={{ border: '1px solid #ddd', mb: 1, '&:before': { display: 'none' }, borderRadius: 1 }}>
-                        <AccordionSummary
-                            expandIcon={<ExpandMoreIcon />}
-                            aria-controls="labels-content"
-                            id="labels-header"
-                        >
-                            <Typography variant="subtitle1" sx={{ fontWeight: 'medium' }}>Labels</Typography>
-                        </AccordionSummary>
-                        <AccordionDetails>
-                            <Box sx={{ border: '1px solid #e0e0e0', borderRadius: 1, p: 2 }}>
-                                <LabelledSelectField
-                                    label="Menu Name"
-                                    value={postData.menuName || ''}
-                                    onChange={(e) => handleChange('menuName', e.target.value)}
-                                    options={menuNameOptions}
-                                />
-                                <LabelledTextInput
-                                    label="All Items"
-                                    value={postData.allItems || ''}
-                                    onChange={(e) => handleChange('allItems', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="Edit Item"
-                                    value={postData.editItem || ''}
-                                    onChange={(e) => handleChange('editItem', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="View Item"
-                                    value={postData.viewItem || ''}
-                                    onChange={(e) => handleChange('viewItem', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="View Items"
-                                    value={postData.viewItems || ''}
-                                    onChange={(e) => handleChange('viewItems', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="Add New Item"
-                                    value={postData.addNewItem || ''}
-                                    onChange={(e) => handleChange('addNewItem', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="Add New"
-                                    value={postData.addNew || ''}
-                                    onChange={(e) => handleChange('addNew', e.target.value)}
-                                />
-                                {/* New Item field - now only one number field */}
-                                <LabelledTextInput
-                                    label="New Item"
-                                    value={postData.newItem || ''}
-                                    onChange={(e) => handleChange('newItem', e.target.value)}
-                                    type="number"
-                                />
-
-                                {/* Switch fields using the new component */}
-                                <LabelledSwitchField
-                                    label="Parent Item Prefix"
-                                    checked={postData.parentItemPrefix || false}
-                                    onChange={(e) => handleChange('parentItemPrefix', e.target.checked)}
-                                />
-                                <LabelledSwitchField
-                                    label="Search Items"
-                                    checked={postData.searchItems || false}
-                                    onChange={(e) => handleChange('searchItems', e.target.checked)}
-                                />
-
-                                <LabelledTextInput
-                                    label="No Items Found"
-                                    value={postData.noItemsFound || ''}
-                                    onChange={(e) => handleChange('noItemsFound', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="No Items Found in Trash"
-                                    value={postData.noItemsFoundInTrash || ''}
-                                    onChange={(e) => handleChange('noItemsFoundInTrash', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="Archives Nav Menu"
-                                    value={postData.archivesNavMenu || ''}
-                                    onChange={(e) => handleChange('archivesNavMenu', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="Attributes Meta Box"
-                                    value={postData.attributesMetaBox || ''}
-                                    onChange={(e) => handleChange('attributesMetaBox', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="Featured Image Meta Box"
-                                    value={postData.featuredImageMetaBox || ''}
-                                    onChange={(e) => handleChange('featuredImageMetaBox', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="Set Featured Image"
-                                    value={postData.setFeaturedImage || ''}
-                                    onChange={(e) => handleChange('setFeaturedImage', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="Remove Featured Image"
-                                    value={postData.removeFeaturedImage || ''}
-                                    onChange={(e) => handleChange('removeFeaturedImage', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="Use Featured Image"
-                                    value={postData.useFeaturedImage || ''}
-                                    onChange={(e) => handleChange('useFeaturedImage', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="Insert Into Media Button"
-                                    value={postData.insertIntoMediaButton || ''}
-                                    onChange={(e) => handleChange('insertIntoMediaButton', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="Upload To This Item"
-                                    value={postData.uploadToThisItem || ''}
-                                    onChange={(e) => handleChange('uploadToThisItem', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="Filter Items List"
-                                    value={postData.filterItemsList || ''}
-                                    onChange={(e) => handleChange('filterItemsList', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="Filter Items By Date"
-                                    value={postData.filterItemsByDate || ''}
-                                    onChange={(e) => handleChange('filterItemsByDate', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="Items List Navigation"
-                                    value={postData.itemsListNavigation || ''}
-                                    onChange={(e) => handleChange('itemsListNavigation', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="Items List"
-                                    value={postData.itemsList || ''}
-                                    onChange={(e) => handleChange('itemsList', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="Item Published"
-                                    value={postData.itemPublished || ''}
-                                    onChange={(e) => handleChange('itemPublished', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="Item Published Privately"
-                                    value={postData.itemPublishedPrivately || ''}
-                                    onChange={(e) => handleChange('itemPublishedPrivately', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="Item Reverted To Draft"
-                                    value={postData.itemRevertedToDraft || ''}
-                                    onChange={(e) => handleChange('itemRevertedToDraft', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="Item Scheduled"
-                                    value={postData.itemScheduled || ''}
-                                    onChange={(e) => handleChange('itemScheduled', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="Item Upload"
-                                    value={postData.itemUpload || ''}
-                                    onChange={(e) => handleChange('itemUpload', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="Item Link"
-                                    value={postData.itemLink || ''}
-                                    onChange={(e) => handleChange('itemLink', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="Item Link Description"
-                                    value={postData.itemLinkDescription || ''}
-                                    onChange={(e) => handleChange('itemLinkDescription', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="Title Placeholder"
-                                    value={postData.titlePlaceholder || ''}
-                                    onChange={(e) => handleChange('titlePlaceholder', e.target.value)}
-                                />
-                            </Box>
-                        </AccordionDetails>
-                    </Accordion>
-
-                    {/* General Accordion */}
-                    <Accordion elevation={0} sx={{ border: '1px solid #ddd', mb: 1, '&:before': { display: 'none' }, borderRadius: 1 }}>
-                        <AccordionSummary
-                            expandIcon={<ExpandMoreIcon />}
-                            aria-controls="general-content"
-                            id="general-header"
-                        >
-                            <Typography variant="subtitle1" sx={{ fontWeight: 'medium' }}>General</Typography>
-                        </AccordionSummary>
-                        <AccordionDetails>
-                            <Box sx={{ display: 'flex', border: '1px solid #e0e0e0', borderRadius: 1 }}>
-                                {/* Left Column - Labels */}
-                                <Box sx={{ width: '30%', bgcolor: '#f5f5f5', p: 2, borderRight: '1px solid #e0e0e0' }}>
-                                    <Typography variant="body1" sx={{ mb: 2, fontWeight: 'bold' }}>Supports</Typography>
-                                </Box>
-
-                                {/* Right Column - Checkboxes */}
-                                <Box sx={{ width: '70%', p: 2 }}>
-                                    <Box sx={{ border: '1px solid #ddd', borderRadius: 1, p: 2, mb: 3 }}>
-                                        {/* Render all supports from postData.supports */}
-                                        {Object.keys(postData.supports).map((key) => {
-                                            const displayLabel = PREDEFINED_SUPPORT_LABELS[key] || key; // Use predefined label or the key itself
-                                            return (
-                                                <FormControlLabel
-                                                    key={key}
-                                                    control={
-                                                        <Checkbox
-                                                            checked={postData.supports[key]}
-                                                            onChange={(e) => handleSupportChange(key, e.target.checked)}
-                                                        />
-                                                    }
-                                                    label={displayLabel}
-                                                    sx={{ display: 'block' }}
-                                                />
-                                            );
-                                        })}
-
-                                        {/* Add Custom Button/Input */}
-                                        {!showCustomInput ? (
-                                            <Typography
-                                                variant="body2"
-                                                color="primary"
-                                                sx={{ mt: 1, cursor: 'pointer', display: 'flex', alignItems: 'center' }}
-                                                onClick={() => setShowCustomInput(true)}
-                                            >
-                                                <AddCircleOutlineIcon sx={{ mr: 0.5 }} /> Add Custom
-                                            </Typography>
-                                        ) : (
-                                            <Box sx={{ display: 'flex', alignItems: 'center', mt: 1 }}>
-                                                <TextField
-                                                    fullWidth
-                                                    size="small"
-                                                    label="Custom Support Label"
-                                                    value={newCustomSupportLabel}
-                                                    onChange={(e) => setNewCustomSupportLabel(e.target.value)}
-                                                    onKeyPress={(e) => {
-                                                        if (e.key === 'Enter') {
-                                                            handleAddCustomSupport();
-                                                        }
-                                                    }}
-                                                    sx={{ mr: 1 }}
-                                                />
-                                                <Button
-                                                    variant="contained"
-                                                    size="small"
-                                                    onClick={handleAddCustomSupport}
-                                                    disabled={newCustomSupportLabel.trim() === ''}
-                                                >
-                                                    Add
-                                                </Button>
-                                            </Box>
-                                        )}
+                        {/* General Accordion */}
+                        <Accordion elevation={0} sx={{ border: '1px solid #ddd', mb: 1, '&:before': { display: 'none' }, borderRadius: 1 }}>
+                            <AccordionSummary
+                                expandIcon={<ExpandMoreIcon />}
+                                aria-controls="general-content"
+                                id="general-header"
+                            >
+                                <Typography variant="subtitle1" sx={{ fontWeight: 'medium' }}>General</Typography>
+                            </AccordionSummary>
+                            <AccordionDetails>
+                                <Box sx={{ display: 'flex', border: '1px solid #e0e0e0', borderRadius: 1 }}>
+                                    {/* Left Column - Labels */}
+                                    <Box sx={{ width: '30%', bgcolor: '#f5f5f5', p: 2, borderRight: '1px solid #e0e0e0' }}>
+                                        <Typography variant="body1" sx={{ mb: 2, fontWeight: 'bold' }}>Supports</Typography>
                                     </Box>
 
-                                    {/* Description TextField */}
-                                    <Typography variant="body1" sx={{ mt: 3, mb: 1, fontWeight: 'bold' }}>Description</Typography>
-                                    <TextField
-                                        fullWidth
-                                        multiline
-                                        rows={4}
-                                        variant="outlined"
-                                        value={postData.description}
-                                        onChange={(e) => handleChange('description', e.target.value)}
-                                        sx={{ mb: 3 }}
+                                    {/* Right Column - Checkboxes */}
+                                    <Box sx={{ width: '70%', p: 2 }}>
+                                        <Box sx={{ border: '1px solid #ddd', borderRadius: 1, p: 2, mb: 3 }}>
+                                            {/* Render all supports from postData.supports */}
+                                            {Object.keys(postData.supports).map((key) => {
+                                                const displayLabel = PREDEFINED_SUPPORT_LABELS[key] || key; // Use predefined label or the key itself
+                                                return (
+                                                    <FormControlLabel
+                                                        key={key}
+                                                        control={
+                                                            <Checkbox
+                                                                checked={postData.supports[key]}
+                                                                onChange={(e:any) => handleSupportChange(key, e.target.checked)}
+                                                            />
+                                                        }
+                                                        label={displayLabel}
+                                                        sx={{ display: 'block' }}
+                                                    />
+                                                );
+                                            })}
+
+                                            {/* Add Custom Button/Input */}
+                                            {!showCustomInput ? (
+                                                <Typography
+                                                    variant="body2"
+                                                    color="primary"
+                                                    sx={{ mt: 1, cursor: 'pointer', display: 'flex', alignItems: 'center' }}
+                                                    onClick={() => setShowCustomInput(true)}
+                                                >
+                                                    <AddCircleOutlineIcon sx={{ mr: 0.5 }} /> Add Custom
+                                                </Typography>
+                                            ) : (
+                                                <Box sx={{ display: 'flex', alignItems: 'center', mt: 1 }}>
+                                                    <TextField
+                                                        fullWidth
+                                                        size="small"
+                                                        label="Custom Support Label"
+                                                        value={newCustomSupportLabel}
+                                                        onChange={(e:any) => setNewCustomSupportLabel(e.target.value)}
+                                                        onKeyPress={(e:any) => {
+                                                            if (e.key === 'Enter') {
+                                                                handleAddCustomSupport();
+                                                            }
+                                                        }}
+                                                        sx={{ mr: 1 }}
+                                                    />
+                                                    <Button
+                                                        variant="contained"
+                                                        size="small"
+                                                        onClick={handleAddCustomSupport}
+                                                        disabled={newCustomSupportLabel.trim() === ''}
+                                                    >
+                                                        Add
+                                                    </Button>
+                                                </Box>
+                                            )}
+                                        </Box>
+
+                                        {/* Description TextField */}
+                                        <Typography variant="body1" sx={{ mt: 3, mb: 1, fontWeight: 'bold' }}>Description</Typography>
+                                        <TextField
+                                            fullWidth
+                                            multiline
+                                            rows={4}
+                                            variant="outlined"
+                                            value={postData.description}
+                                            onChange={(e:any) => handleChange('description', e.target.value)}
+                                            sx={{ mb: 3 }}
+                                        />
+
+                                        {/* Active Switch */}
+                                        <Typography variant="body1" sx={{ mb: 1, fontWeight: 'bold' }}>Active</Typography>
+                                        <FormControlLabel
+                                            control={
+                                                <Switch
+                                                    checked={postData.active}
+                                                    onChange={(e:any) => handleChange('active', e.target.checked)}
+                                                />
+                                            }
+                                            label="" // Empty label as per the image
+                                        />
+                                    </Box>
+                                </Box>
+                            </AccordionDetails>
+                        </Accordion>
+
+                        {/* Labels Accordion */}
+                        <Accordion elevation={0} sx={{ border: '1px solid #ddd', mb: 1, '&:before': { display: 'none' }, borderRadius: 1 }}>
+                            <AccordionSummary
+                                expandIcon={<ExpandMoreIcon />}
+                                aria-controls="labels-content"
+                                id="labels-header"
+                            >
+                                <Typography variant="subtitle1" sx={{ fontWeight: 'medium' }}>Labels</Typography>
+                            </AccordionSummary>
+                            <AccordionDetails>
+                                <Box sx={{ border: '1px solid #e0e0e0', borderRadius: 1, p: 2 }}>
+                                    <LabelledTextInput
+                                        label="Menu Name"
+                                        value={postData.menu_name || ''}
+                                        onChange={(e:any) => handleChange('menu_name', e.target.value)}
+                                    />
+                                    <LabelledTextInput
+                                        label="All Items"
+                                        value={postData.all_items || ''}
+                                        onChange={(e:any) => handleChange('all_items', e.target.value)}
+                                    />
+                                    <LabelledTextInput
+                                        label="Edit Item"
+                                        value={postData.edit_item || ''}
+                                        onChange={(e:any) => handleChange('edit_item', e.target.value)}
+                                    />
+                                    <LabelledTextInput
+                                        label="View Item"
+                                        value={postData.viewItem || ''}
+                                        onChange={(e:any) => handleChange('viewItem', e.target.value)}
+                                    />
+                                    <LabelledTextInput
+                                        label="View Items"
+                                        value={postData.view_items || ''}
+                                        onChange={(e:any) => handleChange('view_items', e.target.value)}
+                                    />
+                                    <LabelledTextInput
+                                        label="Add New Item"
+                                        value={postData.add_new_item || ''}
+                                        onChange={(e:any) => handleChange('add_new_item', e.target.value)}
+                                    />
+                                    <LabelledTextInput
+                                        label="Add New"
+                                        value={postData.add_new || ''}
+                                        onChange={(e:any) => handleChange('add_new', e.target.value)}
+                                    />
+                                    {/* New Item field - now only one number field */}
+                                    <LabelledTextInput
+                                        label="New Item"
+                                        value={postData.new_item || ''}
+                                        onChange={(e:any) => handleChange('new_item', e.target.value)}
+                                        type="number"
                                     />
 
-                                    {/* Active Switch */}
-                                    <Typography variant="body1" sx={{ mb: 1, fontWeight: 'bold' }}>Active</Typography>
-                                    <FormControlLabel
-                                        control={
-                                            <Switch
-                                                checked={postData.active}
-                                                onChange={(e) => handleChange('active', e.target.checked)}
-                                            />
-                                        }
-                                        label="" // Empty label as per the image
+                                    {/* Switch fields using the new component */}
+                                    <LabelledSwitchField
+                                        label="Parent Item Prefix"
+                                        checked={postData.parentItemPrefix || false}
+                                        onChange={(e:any) => handleChange('parentItemPrefix', e.target.checked)}
+                                    />
+                                    <LabelledSwitchField
+                                        label="Search Items"
+                                        checked={postData.search_items || false}
+                                        onChange={(e:any) => handleChange('search_items', e.target.checked)}
+                                    />
+
+                                    <LabelledTextInput
+                                        label="No Items Found"
+                                        value={postData.noItemsFound || ''}
+                                        onChange={(e:any) => handleChange('noItemsFound', e.target.value)}
+                                    />
+                                    <LabelledTextInput
+                                        label="No Items Found in Trash"
+                                        value={postData.noItemsFoundInTrash || ''}
+                                        onChange={(e:any) => handleChange('noItemsFoundInTrash', e.target.value)}
+                                    />
+                                    <LabelledTextInput
+                                        label="Archives Nav Menu"
+                                        value={postData.archivesNavMenu || ''}
+                                        onChange={(e:any) => handleChange('archivesNavMenu', e.target.value)}
+                                    />
+                                    <LabelledTextInput
+                                        label="Attributes Meta Box"
+                                        value={postData.attributesMetaBox || ''}
+                                        onChange={(e:any) => handleChange('attributesMetaBox', e.target.value)}
+                                    />
+                                    <LabelledTextInput
+                                        label="Featured Image Meta Box"
+                                        value={postData.featured_image || ''}
+                                        onChange={(e:any) => handleChange('featured_image', e.target.value)}
+                                    />
+                                    <LabelledTextInput
+                                        label="Set Featured Image"
+                                        value={postData.set_featured_image || ''}
+                                        onChange={(e:any) => handleChange('set_featured_image', e.target.value)}
+                                    />
+                                    <LabelledTextInput
+                                        label="Remove Featured Image"
+                                        value={postData.remove_featured_image || ''}
+                                        onChange={(e:any) => handleChange('remove_featured_image', e.target.value)}
+                                    />
+                                    <LabelledTextInput
+                                        label="Use Featured Image"
+                                        value={postData.use_featured_image || ''}
+                                        onChange={(e:any) => handleChange('use_featured_image', e.target.value)}
+                                    />
+                                    <LabelledTextInput
+                                        label="Insert Into Media Button"
+                                        value={postData.insertIntoMediaButton || ''}
+                                        onChange={(e:any) => handleChange('insertIntoMediaButton', e.target.value)}
+                                    />
+                                    <LabelledTextInput
+                                        label="Upload To This Item"
+                                        value={postData.uploaded_to_this_item || ''}
+                                        onChange={(e:any) => handleChange('uploaded_to_this_item', e.target.value)}
+                                    />
+                                    <LabelledTextInput
+                                        label="Filter Items List"
+                                        value={postData.filter_items_list || ''}
+                                        onChange={(e:any) => handleChange('filter_items_list', e.target.value)}
+                                    />
+                                    <LabelledTextInput
+                                        label="Filter Items By Date"
+                                        value={postData.filterItemsByDate || ''}
+                                        onChange={(e:any) => handleChange('filterItemsByDate', e.target.value)}
+                                    />
+                                    <LabelledTextInput
+                                        label="Items List Navigation"
+                                        value={postData.items_list_navigation || ''}
+                                        onChange={(e:any) => handleChange('items_list_navigation', e.target.value)}
+                                    />
+                                    <LabelledTextInput
+                                        label="Items List"
+                                        value={postData.items_list || ''}
+                                        onChange={(e:any) => handleChange('items_list', e.target.value)}
+                                    />
+                                    <LabelledTextInput
+                                        label="Item Published"
+                                        value={postData.item_published || ''}
+                                        onChange={(e:any) => handleChange('item_published', e.target.value)}
+                                    />
+                                    <LabelledTextInput
+                                        label="Item Published Privately"
+                                        value={postData.item_published_privately || ''}
+                                        onChange={(e:any) => handleChange('item_published_privately', e.target.value)}
+                                    />
+                                    <LabelledTextInput
+                                        label="Item Reverted To Draft"
+                                        value={postData.item_reverted_to_draft || ''}
+                                        onChange={(e:any) => handleChange('item_reverted_to_draft', e.target.value)}
+                                    />
+                                    <LabelledTextInput
+                                        label="Item Scheduled"
+                                        value={postData.item_scheduled || ''}
+                                        onChange={(e:any) => handleChange('item_scheduled', e.target.value)}
+                                    />
+                                    <LabelledTextInput
+                                        label="Item Upload"
+                                        value={postData.itemUpload || ''}
+                                        onChange={(e:any) => handleChange('itemUpload', e.target.value)}
+                                    />
+                                    <LabelledTextInput
+                                        label="Item Link"
+                                        value={postData.item_link || ''}
+                                        onChange={(e:any) => handleChange('item_link', e.target.value)}
+                                    />
+                                    <LabelledTextInput
+                                        label="Item Link Description"
+                                        value={postData.item_link_description || ''}
+                                        onChange={(e:any) => handleChange('item_link_description', e.target.value)}
+                                    />
+                                    <LabelledTextInput
+                                        label="Title Placeholder"
+                                        value={postData.title_placeholder || ''}
+                                        onChange={(e:any) => handleChange('title_placeholder', e.target.value)}
                                     />
                                 </Box>
-                            </Box>
-                        </AccordionDetails>
-                    </Accordion>
+                            </AccordionDetails>
+                        </Accordion>
 
-                    {/* Visibility Accordion */}
-                    <Accordion elevation={0} sx={{ border: '1px solid #ddd', mb: 1, '&:before': { display: 'none' }, borderRadius: 1 }}>
-                        <AccordionSummary
-                            expandIcon={<ExpandMoreIcon />}
-                            aria-controls="visibility-content"
-                            id="visibility-header"
-                        >
-                            <Typography variant="subtitle1" sx={{ fontWeight: 'medium' }}>Visibility</Typography>
-                        </AccordionSummary>
-                        <AccordionDetails>
-                            <Box sx={{ border: '1px solid #e0e0e0', borderRadius: 1, p: 2 }}>
-                                {/* Use LabelledSwitchField for consistent alignment */}
-                                <LabelledSwitchField
-                                    label="Show In UI"
-                                    checked={postData.showInUi || false}
-                                    onChange={(e) => handleChange('showInUi', e.target.checked)}
-                                />
-                                <LabelledSwitchField
-                                    label="Show In Admin Menu"
-                                    checked={postData.showInAdminMenu || false}
-                                    onChange={(e) => handleChange('showInAdminMenu', e.target.checked)}
-                                />
-                                <LabelledTextInput
-                                    label="Admin Menu Parent"
-                                    value={postData.adminMenuParent || ''}
-                                    onChange={(e) => handleChange('adminMenuParent', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="Menu Position"
-                                    value={postData.menuPosition || ''}
-                                    onChange={(e) => handleChange('menuPosition', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="Menu Icon"
-                                    value={postData.menuIcon || ''}
-                                    onChange={(e) => handleChange('menuIcon', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="Custom Meta Box Callback"
-                                    value={postData.customMetaBoxCallback || ''}
-                                    onChange={(e) => handleChange('customMetaBoxCallback', e.target.value)}
-                                />
-                                <LabelledSwitchField
-                                    label="Show In Admin Bar"
-                                    checked={postData.showInAdminBar || false}
-                                    onChange={(e) => handleChange('showInAdminBar', e.target.checked)}
-                                />
-                                <LabelledSwitchField
-                                    label="Appearance Menus Support"
-                                    checked={postData.appearanceMenusSupport || false}
-                                    onChange={(e) => handleChange('appearanceMenusSupport', e.target.checked)}
-                                />
-                                <LabelledSwitchField
-                                    label="Exclude From Search"
-                                    checked={postData.excludeFromSearch || false}
-                                    onChange={(e) => handleChange('excludeFromSearch', e.target.checked)}
-                                />
-                            </Box>
-                        </AccordionDetails>
-                    </Accordion>
+                        {/* Visibility Accordion */}
+                        <Accordion elevation={0} sx={{ border: '1px solid #ddd', mb: 1, '&:before': { display: 'none' }, borderRadius: 1 }}>
+                            <AccordionSummary
+                                expandIcon={<ExpandMoreIcon />}
+                                aria-controls="visibility-content"
+                                id="visibility-header"
+                            >
+                                <Typography variant="subtitle1" sx={{ fontWeight: 'medium' }}>Visibility</Typography>
+                            </AccordionSummary>
+                            <AccordionDetails>
+                                <Box sx={{ border: '1px solid #e0e0e0', borderRadius: 1, p: 2 }}>
+                                    {/* Use LabelledSwitchField for consistent alignment */}
+                                    <LabelledSwitchField
+                                        label="Show In UI"
+                                        checked={postData.show_ui}
+                                        onChange={(e:any) => handleChange('show_ui', e.target.checked)}
+                                    />
+                                    {postData.show_ui && (
+                                    <>
+                                        <LabelledSwitchField
+                                            label="Show In Admin Menu"
+                                            checked={postData.show_in_menu}
+                                            onChange={(e: any) => handleChange('show_in_menu', e.target.checked)}
+                                        />
 
-                    {/* URLs Accordion */}
-                    <Accordion elevation={0} sx={{ border: '1px solid #ddd', mb: 1, '&:before': { display: 'none' }, borderRadius: 1 }}>
-                        <AccordionSummary
-                            expandIcon={<ExpandMoreIcon />}
-                            aria-controls="urls-content"
-                            id="urls-header"
-                        >
-                            <Typography variant="subtitle1" sx={{ fontWeight: 'medium' }}>URLs</Typography>
-                        </AccordionSummary>
-                        <AccordionDetails>
-                            <Box sx={{ border: '1px solid #e0e0e0', borderRadius: 1, p: 2 }}>
-                                <LabelledTextInput
-                                    label="Permalink Rewrite"
-                                    value={postData.permalinkRewrite || ''}
-                                    onChange={(e) => handleChange('permalinkRewrite', e.target.value)}
-                                />
-                                <LabelledSwitchField
-                                    label="Front URL Prefix"
-                                    checked={postData.frontUrlPrefix || false}
-                                    onChange={(e) => handleChange('frontUrlPrefix', e.target.checked)}
-                                />
-                                <LabelledSwitchField
-                                    label="Feed URL"
-                                    checked={postData.feedUrl || false}
-                                    onChange={(e) => handleChange('feedUrl', e.target.checked)}
-                                />
-                                <LabelledSwitchField
-                                    label="Pagination"
-                                    checked={postData.pagination || false}
-                                    onChange={(e) => handleChange('pagination', e.target.checked)}
-                                />
-                                <LabelledSwitchField
-                                    label="Archive"
-                                    checked={postData.archive || false}
-                                    onChange={(e) => handleChange('archive', e.target.checked)}
-                                />
-                                <LabelledSwitchField
-                                    label="Publicly Queryable"
-                                    checked={postData.publiclyQueryable || false}
-                                    onChange={(e) => handleChange('publiclyQueryable', e.target.checked)}
-                                />
-                                <LabelledTextInput
-                                    label="Query Variable Support"
-                                    value={postData.queryVariableSupport || ''}
-                                    onChange={(e) => handleChange('queryVariableSupport', e.target.value)}
-                                />
-                            </Box>
-                        </AccordionDetails>
-                    </Accordion>
+                                        {postData.show_in_menu && (
+                                        <>
+                                            <LabelledTextInput
+                                                label="Admin Menu Parent"
+                                                value={postData.adminMenuParent || ''}
+                                                onChange={(e:any) => handleChange('adminMenuParent', e.target.value)}
+                                            />
+                                            <LabelledTextInput
+                                                label="Menu Position"
+                                                value={postData.menu_position || ''}
+                                                onChange={(e:any) => handleChange('menu_position', e.target.value)}
+                                            />
+                                            <LabelledTextInput
+                                                label="Menu Icon"
+                                                value={postData.menu_icon || ''}
+                                                onChange={(e:any) => handleChange('menu_icon', e.target.value)}
+                                            />
+                                        </>
+                                        )}
+                                        <LabelledTextInput
+                                            label="Custom Meta Box Callback"
+                                            value={postData.customMetaBoxCallback || ''}
+                                            onChange={(e:any) => handleChange('customMetaBoxCallback', e.target.value)}
+                                        />
+                                        <LabelledSwitchField
+                                            label="Show In Admin Bar"
+                                            checked={postData.show_in_admin_bar}
+                                            onChange={(e:any) => handleChange('show_in_admin_bar', e.target.checked)}
+                                        />
+                                        </>
+                                    )}
+                                    <LabelledSwitchField
+                                        label="Appearance Menus Support"
+                                        checked={postData.appearanceMenusSupport}
+                                        onChange={(e:any) => handleChange('appearanceMenusSupport', e.target.checked)}
+                                    />
 
-                    {/* Permissions Accordion */}
-                    <Accordion elevation={0} sx={{ border: '1px solid #ddd', mb: 1, '&:before': { display: 'none' }, borderRadius: 1 }}>
-                        <AccordionSummary
-                            expandIcon={<ExpandMoreIcon />}
-                            aria-controls="permissions-content"
-                            id="permissions-header"
-                        >
-                            <Typography variant="subtitle1" sx={{ fontWeight: 'medium' }}>Permissions</Typography>
-                        </AccordionSummary>
-                        <AccordionDetails>
-                            <Box sx={{ border: '1px solid #e0e0e0', borderRadius: 1, p: 2 }}>
-                                <LabelledSwitchField
-                                    label="Rename Capabilities"
-                                    checked={postData.renameCapabilities || false}
-                                    onChange={(e) => handleChange('renameCapabilities', e.target.checked)}
-                                />
-                                <LabelledSwitchField
-                                    label="Can Export"
-                                    checked={postData.canExport || false}
-                                    onChange={(e) => handleChange('canExport', e.target.checked)}
-                                />
-                                <LabelledSwitchField
-                                    label="Delete With User"
-                                    checked={postData.deleteWithUser || false}
-                                    onChange={(e) => handleChange('deleteWithUser', e.target.checked)}
-                                />
-                            </Box>
-                        </AccordionDetails>
-                    </Accordion>
-                </Box>
+                                    <LabelledSwitchField
+                                        label="Exclude From Search"
+                                        checked={postData.exclude_from_search || false}
+                                        onChange={(e:any) => handleChange('exclude_from_search', e.target.checked)}
+                                    />
+
+                                </Box>
+                            </AccordionDetails>
+                        </Accordion>
+
+                        {/* URLs Accordion */}
+                        <Accordion elevation={0} sx={{ border: '1px solid #ddd', mb: 1, '&:before': { display: 'none' }, borderRadius: 1 }}>
+                            <AccordionSummary
+                                expandIcon={<ExpandMoreIcon />}
+                                aria-controls="urls-content"
+                                id="urls-header"
+                            >
+                                <Typography variant="subtitle1" sx={{ fontWeight: 'medium' }}>URLs</Typography>
+                            </AccordionSummary>
+                            <AccordionDetails>
+                                <Box sx={{ border: '1px solid #e0e0e0', borderRadius: 1, p: 2 }}>
+                                    <LabelledSelectField
+                                        label="Permalink Rewrite"
+                                        value={postData.permalinkRewrite || permalinkRewriteOptions[0]}
+                                        onChange={(selectedOption: any) =>
+                                            handleChange('permalinkRewrite', selectedOption)
+                                        }
+                                        options={permalinkRewriteOptions}
+                                    />
+                                    {postData.permalinkRewrite?.value === 'custompermalink' && (
+                                        <LabelledTextInput
+                                            label="URL Slug"
+                                            value={postData.urlSlug || ''}
+                                            onChange={(e:any) => handleChange('urlSlug', e.target.value)}
+                                        />
+                                    )}
+
+                                    {postData.permalinkRewrite?.value !== 'nopermalink' && (
+                                    <>
+                                    <LabelledSwitchField
+                                        label="Front URL Prefix"
+                                        checked={postData.frontUrlPrefix}
+                                        onChange={(e:any) => handleChange('frontUrlPrefix', e.target.checked)}
+                                    />
+                                    <LabelledSwitchField
+                                        label="Feed URL"
+                                        checked={postData.feedUrl}
+                                        onChange={(e:any) => handleChange('feedUrl', e.target.checked)}
+                                    />
+                                    <LabelledSwitchField
+                                        label="Pagination"
+                                        checked={postData.pagination}
+                                        onChange={(e:any) => handleChange('pagination', e.target.checked)}
+                                    />
+                                    </>
+                                    )}
+
+                                    <LabelledSwitchField
+                                        label="Archive"
+                                        checked={postData.archive}
+                                        onChange={(e:any) => handleChange('archive', e.target.checked)}
+                                    />
+                                    <LabelledSwitchField
+                                        label="Publicly Queryable"
+                                        checked={postData.publicly_queryable}
+                                        onChange={(e:any) => handleChange('publicly_queryable', e.target.checked)}
+                                    />
+                                    <LabelledSelectField
+                                        label="Query Variable Support"
+                                        value={postData.queryVariableSupport || queryVariableSupportOptions[0]}
+                                        onChange={(selectedOption: any) =>
+                                            handleChange('queryVariableSupport', selectedOption)
+                                        }
+                                        options={queryVariableSupportOptions}
+                                    />
+
+
+                                    {postData.queryVariableSupport?.value === 'customqueryvariable' && (
+                                        <LabelledTextInput
+                                            label="Query Variable"
+                                            value={postData.query_var || ''}
+                                            onChange={(e:any) => handleChange('query_var', e.target.value)}
+                                        />
+                                    )}
+                                </Box>
+                            </AccordionDetails>
+                        </Accordion>
+
+                        {/* Permissions Accordion */}
+                        <Accordion elevation={0} sx={{ border: '1px solid #ddd', mb: 1, '&:before': { display: 'none' }, borderRadius: 1 }}>
+                            <AccordionSummary
+                                expandIcon={<ExpandMoreIcon />}
+                                aria-controls="permissions-content"
+                                id="permissions-header"
+                            >
+                                <Typography variant="subtitle1" sx={{ fontWeight: 'medium' }}>Permissions</Typography>
+                            </AccordionSummary>
+                            <AccordionDetails>
+                                <Box sx={{ border: '1px solid #e0e0e0', borderRadius: 1, p: 2 }}>
+                                    <LabelledSwitchField
+                                        label="Rename Capabilities"
+                                        checked={postData.rename_capabilities}
+                                        onChange={(e:any) => handleChange('rename_capabilities', e.target.checked)}
+                                    />
+                                    {postData.rename_capabilities && (
+                                        <>
+                                        <LabelledTextInput
+                                            label="Singular Capability Name"
+                                            value={postData.singularCapability || 'post'}
+                                            onChange={(e:any) => handleChange('singularCapability', e.target.value)}
+                                        />
+                                        <LabelledTextInput
+                                            label="Plural Capability Name"
+                                            value={postData.pluralCapability || 'post'}
+                                            onChange={(e:any) => handleChange('pluralCapability', e.target.value)}
+                                        />
+                                        </>
+                                    )}
+
+                                    <LabelledSwitchField
+                                        label="Can Export"
+                                        checked={postData.can_export}
+                                        onChange={(e:any) => handleChange('can_export', e.target.checked)}
+                                    />
+                                    <LabelledSwitchField
+                                        label="Delete With User"
+                                        checked={postData.delete_with_user}
+                                        onChange={(e:any) => handleChange('delete_with_user', e.target.checked)}
+                                    />
+                                </Box>
+                            </AccordionDetails>
+                        </Accordion>
+
+                        {/* REST API Accordion */}
+                        <Accordion elevation={0} sx={{ border: '1px solid #ddd', mb: 1, '&:before': { display: 'none' }, borderRadius: 1 }}>
+                            <AccordionSummary
+                                expandIcon={<ExpandMoreIcon />}
+                                aria-controls="resapi-content"
+                                id="resapi-header"
+                            >
+                                <Typography variant="subtitle1" sx={{ fontWeight: 'medium' }}>REST API</Typography>
+                            </AccordionSummary>
+                            <AccordionDetails>
+                                <Box sx={{ border: '1px solid #e0e0e0', borderRadius: 1, p: 2 }}>
+                                    <LabelledSwitchField
+                                        label="Show in REST API"
+                                        checked={postData.showInRestApi}
+                                        onChange={(e:any) => handleChange('showInRestApi', e.target.checked)}
+                                    />
+                                    {postData.showInRestApi && (
+                                        <>
+                                        <LabelledTextInput
+                                            label="Base URL"
+                                            value={postData.baseUrl}
+                                            onChange={(e:any) => handleChange('baseUrl', e.target.value)}
+                                        />
+                                        <LabelledTextInput
+                                            label="Namespace Route"
+                                            value={postData.namespaceRoute}
+                                            onChange={(e:any) => handleChange('namespaceRoute', e.target.value)}
+                                        />
+                                        <LabelledTextInput
+                                            label="Controller Class"
+                                            value={postData.controllerClass}
+                                            onChange={(e:any) => handleChange('controllerClass', e.target.value)}
+                                        />
+                                        </>
+                                    )}
+                                </Box>
+                            </AccordionDetails>
+                        </Accordion>
+                    </Box>
+                )}
 
                 {/* Save Button at the bottom right */}
                 <Box sx={{ display: 'flex', justifyContent: 'flex-end', mt: 3, pr: 2 }}>
@@ -767,3 +850,5 @@ export default function PostType() {
         </Box>
     );
 }
+
+export default PostType;
