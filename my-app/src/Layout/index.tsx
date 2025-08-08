@@ -19,10 +19,12 @@ const Layout: React.FC = () => {
       return <AddFormFields />;
     }
 
+    // if (postType === 'tools-engine-cpt') {
+    //   return <PostType />;
+    // }
     if (postType === 'tools-engine-cpt') {
-      return <PostType />;
+      return <Taxonomies />;
     }
-
     if (postType === 'tools-engine-taxonomy') {
       return <Taxonomies />;
     }
@@ -30,9 +32,9 @@ const Layout: React.FC = () => {
     // if (postType === 'tools-engine' && page === 'tools') {
     //   return <ImportExport />;
     // }
-if (postType === 'tools-engine' && page === 'tools-engine-tools-page') {
-  return <ImportExport />;
-}
+    if (postType === 'tools-engine' && page === 'tools-engine-tools-page') {
+      return <ImportExport />;
+    }
 
     return <div><AddFormFields /></div>;
   };
