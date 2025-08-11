@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import {
     Box,
     Typography,
@@ -19,6 +19,10 @@ import LabelledTextInput from '../Common/LabelledTextInput';
 import LabelledSelectField from '../Common/LabelledSelectField';
 import React from 'react';
 
+import axios from "axios";
+import { ajaxUrl, nonce } from '../../Constant';
+import LabelledMultiSelectField from '../Common/LabelledMultiSelectField';
+
 const PREDEFINED_SUPPORT_LABELS: { [key: string]: string } = {
     title: 'Title',
     author: 'Author',
@@ -26,17 +30,17 @@ const PREDEFINED_SUPPORT_LABELS: { [key: string]: string } = {
     trackbacks: 'Trackbacks',
     editor: 'Editor',
     excerpt: 'Excerpt',
-    pageAttributes: 'Page Attributes',
-    featuredImage: 'Featured Image',
-    customFields: 'Custom Fields',
-    postFormats: 'Post Formats',
+    pageattributes: 'Page Attributes',
+    featuredimage: 'Featured Image',
+    customfields: 'Custom Fields',
+    postformats: 'Post Formats',
 };
 
 const PostType = () => {
     const [postData, setPostData] = useState<any>({
         pluralLabel: '',
         singularLabel: '',
-        postTypeKey: '',
+        post_type: '',
         taxonomies: '',
         public: true,
         hierarchical: false,
@@ -49,47 +53,49 @@ const PostType = () => {
             trackbacks: false,
             editor: false,
             excerpt: false,
-            pageAttributes: false,
-            featuredImage: false,
-            customFields: false,
-            postFormats: false,
+            pageattributes: false,
+            featuredimage: false,
+            customfields: false,
+            postformats: false,
         },
         description: '',
         active: true,
         // labels 
-        menu_name: '',
-        all_items: '',
-        edit_item: '',
-        viewItem: '',
-        view_items: '',
-        add_new_item: '',
-        add_new: '',
-        new_item: '',
-        newItemSuffix: '',
-        parentItemPrefix: false,
-        search_items: false,
-        noItemsFound: '',
-        noItemsFoundInTrash: '',
-        archivesNavMenu: '',
-        attributesMetaBox: '',
-        featured_image: '',
-        set_featured_image: '',
-        remove_featured_image: '',
-        use_featured_image: '',
-        insertIntoMediaButton: '',
-        uploaded_to_this_item: '',
-        filter_items_list: '',
-        filterItemsByDate: '',
-        items_list_navigation: '',
-        items_list: '',
-        item_published: '',
-        item_published_privately: '',
-        item_reverted_to_draft: '',
-        item_scheduled: '',
-        itemUpload: '',
-        item_link: '',
-        item_link_description: '',
-        title_placeholder: '',
+        labels: {
+            menu_name: '',
+            all_items: '',
+            edit_item: '',
+            view_item: '',
+            view_items: '',
+            add_new_item: '',
+            add_new: '',
+            new_item: '',
+            newItemSuffix: '',
+            parentItemPrefix: false,
+            search_items: false,
+            not_found: '',
+            not_found_in_trash: '',
+            archivesNavMenu: '',
+            attributesMetaBox: '',
+            featured_image: '',
+            set_featured_image: '',
+            remove_featured_image: '',
+            use_featured_image: '',
+            insertIntoMediaButton: '',
+            uploaded_to_this_item: '',
+            filter_items_list: '',
+            filterItemsByDate: '',
+            items_list_navigation: '',
+            items_list: '',
+            item_published: '',
+            item_published_privately: '',
+            item_reverted_to_draft: '',
+            item_scheduled: '',
+            itemUpload: '',
+            item_link: '',
+            item_link_description: '',
+            title_placeholder: '',
+        },
         // New states for Visibility section
         show_ui: true,
         show_in_menu: true,
@@ -103,12 +109,15 @@ const PostType = () => {
 
         // New states for URLs section
         permalinkRewrite: '',
-        urlSlug: '',
-        frontUrlPrefix: true,
-        feedUrl: false,
-        pagination: true,
+        rewrite: {
+            slug: '',
+            with_front: true,
+            hierarchical: false,
+            feeds: true,
+            pages: true
+        },
 
-        archive: false,
+        has_archive: false,
         publicly_queryable: true,
         queryVariableSupport: '',
         query_var: '',
@@ -129,11 +138,13 @@ const PostType = () => {
     const [errors, setErrors] = React.useState({
         pluralLabel: false,
         singularLabel: false,
-        postTypeKey: false
+        post_type: false
     });
     const [showCustomInput, setShowCustomInput] = useState(false);
     const [newCustomSupportLabel, setNewCustomSupportLabel] = useState('');
-
+    const taxonomiesOptions: any = [
+        'test1', 'Test2', 'test3'
+    ];
     const permalinkRewriteOptions = [
         { value: 'posttypekey', label: 'Post Type Key' },
         { value: 'custompermalink', label: 'Custom Permalink' },
@@ -145,25 +156,114 @@ const PostType = () => {
         { value: 'noqueryvariablesupport', label: 'No Query Variable Support' },
     ];
     
+    const getPostIdFromUrl = () => {
+        const params = new URLSearchParams(window.location.search);
+        return params.get('post');
+    };
+
+    useEffect(() => {
+        const postId = getPostIdFromUrl();
+        const action = new URLSearchParams(window.location.search).get('action');
+        if (postId && action === 'edit') {
+            fetchPostTypeData(postId);
+        }
+        fetchTaxonomies();
+    }, []);
+    const fetchPostTypeData = async (postId: string) => {
+        const formData = new FormData();
+        formData.set('action', 'get_post_type_data'); // You'll register this in PHP
+        formData.set('securekey', nonce);
+        formData.set('post_id', postId);
+
+        try {
+        const { data } = await axios.post(ajaxUrl, formData, {
+            headers: { 'Content-Type': 'multipart/form-data' }
+        });
+
+        if (data.success) {
+            setPostData(data.data); // assuming your PHP returns the same structure
+        } else {
+            console.error('Failed to fetch post type data:', data.data);
+        }
+        } catch (err) {
+        console.error('AJAX error:', err);
+        }
+    };
+    const fetchTaxonomies = async () => {
+        const formData = new FormData();
+        formData.set("action", "get_taxonomies");
+        formData.set("securekey", nonce);
+
+        try {
+            const { data } = await axios.post(ajaxUrl, formData, {
+                headers: { "Content-Type": "multipart/form-data" },
+            });
+
+            if (data.success) {
+                console.log(data); // assuming your PHP returns the same structure
+            } else {
+                console.error("Failed to fetch post type data:", data.data);
+            }
+        } catch (err) {
+            console.error("AJAX error:", err);
+        }
+    };
+
+    
+    const applySpecialRules = (key: string, value: any, newData: any) => {
+        if (key === "pluralLabel") {
+            if (!newData.menu_name) newData.labels.menu_name = value;
+            if (!newData.all_items) newData.labels.all_items = `All ${value}`;
+            if (!newData.view_items) newData.labels.view_items = `View ${value}`;
+            if (!newData.labels.search_items) newData.labels.search_items = `Search ${value}`;
+            if (!newData.labels.not_found) newData.labels.not_found = `No ${value} found`;
+            if (!newData.labels.not_found_in_trash) newData.labels.not_found_in_trash = `No ${value} found in Trash`;
+            if (!newData.labels.filter_items_list) newData.labels.filter_items_list = `Filter ${value} list`;
+            if (!newData.labels.filterItemsByDate) newData.labels.filterItemsByDate = `Filter ${value} by date`;
+            if (!newData.labels.items_list_navigation) newData.labels.items_list_navigation = `${value} list navigation`;
+            if (!newData.labels.items_list) newData.labels.items_list = `${value} list`;
+        }
+
+        if (key === "singularLabel") {
+            if (!newData.singularCapability) newData.singularCapability = value.toLowerCase();
+            if (!newData.post_type) newData.post_type = value;
+            if (!newData.labels.all_items) newData.labels.edit_item = `Edit ${value}`;
+            if (!newData.labels.view_items) newData.labels.view_item = `View ${value}`;
+            if (!newData.labels.add_new_item) newData.labels.add_new_item = `Add New ${value}`;
+            if (!newData.labels.new_item) newData.labels.new_item = `New ${value}`;
+            if (!newData.labels.parentItemPrefix) newData.labels.parentItemPrefix = `Parent ${value} :`;
+            if (!newData.labels.archivesNavMenu) newData.labels.archivesNavMenu = `${value} Archives`;
+            if (!newData.labels.attributesMetaBox) newData.labels.attributesMetaBox = `${value} Attributes`;
+            if (!newData.labels.insertIntoMediaButton) newData.labels.insertIntoMediaButton = `Insert into ${value}`;
+            if (!newData.labels.uploaded_to_this_item) newData.labels.uploaded_to_this_item = `Uploaded to this ${value}`;
+            if (!newData.labels.item_published) newData.labels.item_published = `${value} published`;
+            if (!newData.labels.item_published_privately) newData.labels.item_published_privately = `${value}  published privately.`;
+            if (!newData.labels.item_reverted_to_draft) newData.labels.item_reverted_to_draft = `${value} reverted to draft`;
+            if (!newData.labels.item_scheduled) newData.labels.item_scheduled = `${value} scheduled`;
+            if (!newData.labels.itemUpload) newData.labels.itemUpload = `${value} updated`;
+            if (!newData.labels.item_link) newData.labels.item_link = `${value} Link`;
+            if (!newData.labels.item_link_description) newData.labels.item_link_description = `A link to a ${value}`;
+        }
+    };
+
     const handleChange = useCallback((key: string, value: any) => {
         setPostData((prevData: any) => {
             const newData = { ...prevData };
-    
-            const keys = key.split('.');
+
+            const keys = key.split(".");
             if (keys.length === 1) {
                 newData[keys[0]] = value;
             } else {
-                // Handle nested fields like "default_term.name"
                 const [parentKey, childKey] = keys;
                 newData[parentKey] = {
                     ...prevData[parentKey],
                     [childKey]: value
                 };
             }
-    
+
             return newData;
         });
-    
+
         setErrors((prevErrors: any) => {
             const newErrors = { ...prevErrors };
             if (key in newErrors) {
@@ -173,14 +273,15 @@ const PostType = () => {
         });
     }, []);
 
-    const handleSupportChange = useCallback((key: string, checked: boolean) => {
-        setPostData((prevData: any) => ({
-            ...prevData,
-            supports: {
-                ...prevData.supports,
-                [key]: checked,
-            },
-        }));
+    const handleBlur = useCallback((key: string, value: any) => {
+        console.log(key, value);
+        if (value && (key === "pluralLabel" || key === "singularLabel")) {
+            setPostData((prevData: any) => {
+                const newData = { ...prevData };
+                applySpecialRules(key, value, newData);
+                return newData;
+            });
+        }
     }, []);
 
     const handleAddCustomSupport = useCallback(() => {
@@ -189,10 +290,13 @@ const PostType = () => {
             return;
         }
 
-        const existingKeysLower = Object.keys(postData.supports).map(key => key.toLowerCase());
-        const newLabelLower = trimmedLabel.toLowerCase();
+        const formattedKey = trimmedLabel.replace(/\s+/g, '-');
+        const formattedKeyLower = formattedKey.toLowerCase();
 
-        if (existingKeysLower.includes(newLabelLower)) {
+        // Existing keys in lowercase for case-insensitive comparison
+        const existingKeysLower = Object.keys(postData.supports).map(key => key.toLowerCase());
+
+        if (existingKeysLower.includes(formattedKeyLower)) {
             setNewCustomSupportLabel('');
             setShowCustomInput(false);
             return;
@@ -202,30 +306,53 @@ const PostType = () => {
             ...prevData,
             supports: {
                 ...prevData.supports,
-                [trimmedLabel]: false,
+                [formattedKeyLower]: false,
             },
         }));
+
         setNewCustomSupportLabel('');
         setShowCustomInput(false);
     }, [newCustomSupportLabel, postData.supports]);
 
-    const handleSave = () => {
+    const handleSave = async () => {
         const newErrors = {
             pluralLabel: !postData.pluralLabel,
             singularLabel: !postData.singularLabel,
-            postTypeKey: !postData.postTypeKey
+            post_type: !postData.post_type
         };
 
         setErrors(newErrors);
 
-        const hasErrors = Object.values(newErrors).some(Boolean);
-        if (hasErrors) {
-            // alert("Please fill in all required fields.");
-            return;
-        }
+        if (Object.values(newErrors).some(Boolean)) return;
 
-        console.log("Saving Taxonomy Data:", postData);
+        const formData = new FormData();
+        formData.set('action', 'saveCPT');
+        formData.set('securekey', nonce);
+        formData.set('post_id', getPostIdFromUrl() || '');
+        
+        Object.entries(postData).forEach(([key, value]) => {
+            if (Array.isArray(value) || (typeof value === "object" && value !== null)) {
+                formData.set(key, JSON.stringify(value));
+            } else {
+                formData.set(key, String(value ?? ""));
+            }
+        });
+
+        try {
+            const { data } = await axios.post(ajaxUrl, formData, {
+                headers: { 'Content-Type': 'multipart/form-data' }
+            });
+
+            if (data.success) {
+                alert('Post type saved successfully!');
+            } else {
+                console.error('Failed to save post type:', data.data);
+            }
+        } catch (err) {
+            console.error('AJAX error:', err);
+        }
     };
+
 
     return (
         <Box sx={{ minHeight: '65vh'}}>
@@ -238,6 +365,7 @@ const PostType = () => {
                         required
                         helperText={errors.pluralLabel ? 'This field is required' : ''}
                         onChange={(e:any) => handleChange('pluralLabel', e.target.value)}
+                        onBlur={(e:any) => handleBlur("pluralLabel", e.target.value)}
                     />
                     <LabelledTextInput
                         label="Singular label"
@@ -246,19 +374,21 @@ const PostType = () => {
                         required
                         helperText={errors.singularLabel ? 'This field is required' : ''}
                         onChange={(e:any) => handleChange('singularLabel', e.target.value)}
+                        onBlur={(e:any) => handleBlur("singularLabel", e.target.value)}
                     />
                     <LabelledTextInput
                         label="Post Type Key"
-                        value={postData.postTypeKey || ''}
-                        error={errors.postTypeKey}
+                        value={postData.post_type || ''}
+                        error={errors.post_type}
                         required
-                        helperText={errors.postTypeKey ? 'This field is required' : ''}
-                        onChange={(e:any) => handleChange('postTypeKey', e.target.value)}
+                        helperText={errors.post_type ? 'This field is required' : ''}
+                        onChange={(e:any) => handleChange('post_type', e.target.value)}
                     />
-                    <LabelledTextInput
+                    <LabelledMultiSelectField
                         label="Taxonomies"
-                        value={postData.taxonomies || ''}
-                        onChange={(e:any) => handleChange('taxonomies', e.target.value)}
+                        value={postData.taxonomies}
+                        onChange={(newValue: any) => handleChange('taxonomies', newValue)}
+                        options={taxonomiesOptions}
                     />
                 </Box>
 
@@ -350,7 +480,7 @@ const PostType = () => {
                                                         control={
                                                             <Checkbox
                                                                 checked={postData.supports[key]}
-                                                                onChange={(e:any) => handleSupportChange(key, e.target.checked)}
+                                                                onChange={(e:any) => handleChange(`supports.${key}`, e.target.checked)}
                                                             />
                                                         }
                                                         label={displayLabel}
@@ -437,167 +567,167 @@ const PostType = () => {
                                 <Box sx={{ border: '1px solid #e0e0e0', borderRadius: 1, p: 2 }}>
                                     <LabelledTextInput
                                         label="Menu Name"
-                                        value={postData.menu_name || ''}
-                                        onChange={(e:any) => handleChange('menu_name', e.target.value)}
+                                        value={postData.labels.menu_name || ''}
+                                        onChange={(e:any) => handleChange('labels.menu_name', e.target.value)}
                                     />
                                     <LabelledTextInput
                                         label="All Items"
-                                        value={postData.all_items || ''}
-                                        onChange={(e:any) => handleChange('all_items', e.target.value)}
+                                        value={postData.labels.all_items || ''}
+                                        onChange={(e:any) => handleChange('labels.all_items', e.target.value)}
                                     />
                                     <LabelledTextInput
                                         label="Edit Item"
-                                        value={postData.edit_item || ''}
-                                        onChange={(e:any) => handleChange('edit_item', e.target.value)}
+                                        value={postData.labels.edit_item || ''}
+                                        onChange={(e:any) => handleChange('labels.edit_item', e.target.value)}
                                     />
                                     <LabelledTextInput
                                         label="View Item"
-                                        value={postData.viewItem || ''}
-                                        onChange={(e:any) => handleChange('viewItem', e.target.value)}
+                                        value={postData.labels.view_item || ''}
+                                        onChange={(e:any) => handleChange('labels.view_item', e.target.value)}
                                     />
                                     <LabelledTextInput
                                         label="View Items"
-                                        value={postData.view_items || ''}
-                                        onChange={(e:any) => handleChange('view_items', e.target.value)}
+                                        value={postData.labels.view_items || ''}
+                                        onChange={(e:any) => handleChange('labels.view_items', e.target.value)}
                                     />
                                     <LabelledTextInput
                                         label="Add New Item"
-                                        value={postData.add_new_item || ''}
-                                        onChange={(e:any) => handleChange('add_new_item', e.target.value)}
+                                        value={postData.labels.add_new_item || ''}
+                                        onChange={(e:any) => handleChange('labels.add_new_item', e.target.value)}
                                     />
                                     <LabelledTextInput
                                         label="Add New"
-                                        value={postData.add_new || ''}
-                                        onChange={(e:any) => handleChange('add_new', e.target.value)}
+                                        value={postData.labels.add_new || ''}
+                                        onChange={(e:any) => handleChange('labels.add_new', e.target.value)}
                                     />
                                     {/* New Item field - now only one number field */}
                                     <LabelledTextInput
                                         label="New Item"
-                                        value={postData.new_item || ''}
-                                        onChange={(e:any) => handleChange('new_item', e.target.value)}
+                                        value={postData.labels.new_item || ''}
+                                        onChange={(e:any) => handleChange('labels.new_item', e.target.value)}
                                         type="number"
                                     />
 
                                     {/* Switch fields using the new component */}
-                                    <LabelledSwitchField
+                                    <LabelledTextInput
                                         label="Parent Item Prefix"
-                                        checked={postData.parentItemPrefix || false}
-                                        onChange={(e:any) => handleChange('parentItemPrefix', e.target.checked)}
+                                        checked={postData.labels.parentItemPrefix || false}
+                                        onChange={(e:any) => handleChange('parentItemPrefix', e.target.value)}
                                     />
-                                    <LabelledSwitchField
+                                    <LabelledTextInput
                                         label="Search Items"
-                                        checked={postData.search_items || false}
-                                        onChange={(e:any) => handleChange('search_items', e.target.checked)}
+                                        checked={postData.labels.search_items}
+                                        onChange={(e:any) => handleChange('search_items', e.target.value)}
                                     />
 
                                     <LabelledTextInput
                                         label="No Items Found"
-                                        value={postData.noItemsFound || ''}
-                                        onChange={(e:any) => handleChange('noItemsFound', e.target.value)}
+                                        value={postData.labels.not_found || ''}
+                                        onChange={(e:any) => handleChange('not_found', e.target.value)}
                                     />
                                     <LabelledTextInput
                                         label="No Items Found in Trash"
-                                        value={postData.noItemsFoundInTrash || ''}
-                                        onChange={(e:any) => handleChange('noItemsFoundInTrash', e.target.value)}
+                                        value={postData.labels.not_found_in_trash || ''}
+                                        onChange={(e:any) => handleChange('not_found_in_trash', e.target.value)}
                                     />
                                     <LabelledTextInput
                                         label="Archives Nav Menu"
-                                        value={postData.archivesNavMenu || ''}
+                                        value={postData.labels.archivesNavMenu || ''}
                                         onChange={(e:any) => handleChange('archivesNavMenu', e.target.value)}
                                     />
                                     <LabelledTextInput
                                         label="Attributes Meta Box"
-                                        value={postData.attributesMetaBox || ''}
+                                        value={postData.labels.attributesMetaBox || ''}
                                         onChange={(e:any) => handleChange('attributesMetaBox', e.target.value)}
                                     />
                                     <LabelledTextInput
                                         label="Featured Image Meta Box"
-                                        value={postData.featured_image || ''}
+                                        value={postData.labels.featured_image || ''}
                                         onChange={(e:any) => handleChange('featured_image', e.target.value)}
                                     />
                                     <LabelledTextInput
                                         label="Set Featured Image"
-                                        value={postData.set_featured_image || ''}
+                                        value={postData.labels.set_featured_image || ''}
                                         onChange={(e:any) => handleChange('set_featured_image', e.target.value)}
                                     />
                                     <LabelledTextInput
                                         label="Remove Featured Image"
-                                        value={postData.remove_featured_image || ''}
+                                        value={postData.labels.remove_featured_image || ''}
                                         onChange={(e:any) => handleChange('remove_featured_image', e.target.value)}
                                     />
                                     <LabelledTextInput
                                         label="Use Featured Image"
-                                        value={postData.use_featured_image || ''}
+                                        value={postData.labels.use_featured_image || ''}
                                         onChange={(e:any) => handleChange('use_featured_image', e.target.value)}
                                     />
                                     <LabelledTextInput
                                         label="Insert Into Media Button"
-                                        value={postData.insertIntoMediaButton || ''}
+                                        value={postData.labels.insertIntoMediaButton || ''}
                                         onChange={(e:any) => handleChange('insertIntoMediaButton', e.target.value)}
                                     />
                                     <LabelledTextInput
                                         label="Upload To This Item"
-                                        value={postData.uploaded_to_this_item || ''}
+                                        value={postData.labels.uploaded_to_this_item || ''}
                                         onChange={(e:any) => handleChange('uploaded_to_this_item', e.target.value)}
                                     />
                                     <LabelledTextInput
                                         label="Filter Items List"
-                                        value={postData.filter_items_list || ''}
+                                        value={postData.labels.filter_items_list || ''}
                                         onChange={(e:any) => handleChange('filter_items_list', e.target.value)}
                                     />
                                     <LabelledTextInput
                                         label="Filter Items By Date"
-                                        value={postData.filterItemsByDate || ''}
+                                        value={postData.labels.filterItemsByDate || ''}
                                         onChange={(e:any) => handleChange('filterItemsByDate', e.target.value)}
                                     />
                                     <LabelledTextInput
                                         label="Items List Navigation"
-                                        value={postData.items_list_navigation || ''}
+                                        value={postData.labels.items_list_navigation || ''}
                                         onChange={(e:any) => handleChange('items_list_navigation', e.target.value)}
                                     />
                                     <LabelledTextInput
                                         label="Items List"
-                                        value={postData.items_list || ''}
+                                        value={postData.labels.items_list || ''}
                                         onChange={(e:any) => handleChange('items_list', e.target.value)}
                                     />
                                     <LabelledTextInput
                                         label="Item Published"
-                                        value={postData.item_published || ''}
+                                        value={postData.labels.item_published || ''}
                                         onChange={(e:any) => handleChange('item_published', e.target.value)}
                                     />
                                     <LabelledTextInput
                                         label="Item Published Privately"
-                                        value={postData.item_published_privately || ''}
+                                        value={postData.labels.item_published_privately || ''}
                                         onChange={(e:any) => handleChange('item_published_privately', e.target.value)}
                                     />
                                     <LabelledTextInput
                                         label="Item Reverted To Draft"
-                                        value={postData.item_reverted_to_draft || ''}
+                                        value={postData.labels.item_reverted_to_draft || ''}
                                         onChange={(e:any) => handleChange('item_reverted_to_draft', e.target.value)}
                                     />
                                     <LabelledTextInput
                                         label="Item Scheduled"
-                                        value={postData.item_scheduled || ''}
+                                        value={postData.labels.item_scheduled || ''}
                                         onChange={(e:any) => handleChange('item_scheduled', e.target.value)}
                                     />
                                     <LabelledTextInput
                                         label="Item Upload"
-                                        value={postData.itemUpload || ''}
+                                        value={postData.labels.itemUpload || ''}
                                         onChange={(e:any) => handleChange('itemUpload', e.target.value)}
                                     />
                                     <LabelledTextInput
                                         label="Item Link"
-                                        value={postData.item_link || ''}
+                                        value={postData.labels.item_link || ''}
                                         onChange={(e:any) => handleChange('item_link', e.target.value)}
                                     />
                                     <LabelledTextInput
                                         label="Item Link Description"
-                                        value={postData.item_link_description || ''}
+                                        value={postData.labels.item_link_description || ''}
                                         onChange={(e:any) => handleChange('item_link_description', e.target.value)}
                                     />
                                     <LabelledTextInput
                                         label="Title Placeholder"
-                                        value={postData.title_placeholder || ''}
+                                        value={postData.labels.title_placeholder || ''}
                                         onChange={(e:any) => handleChange('title_placeholder', e.target.value)}
                                     />
                                 </Box>
@@ -698,8 +828,8 @@ const PostType = () => {
                                     {postData.permalinkRewrite?.value === 'custompermalink' && (
                                         <LabelledTextInput
                                             label="URL Slug"
-                                            value={postData.urlSlug || ''}
-                                            onChange={(e:any) => handleChange('urlSlug', e.target.value)}
+                                            value={postData.rewrite.slug || ''}
+                                            onChange={(e:any) => handleChange('rewrite.slug', e.target.value)}
                                         />
                                     )}
 
@@ -707,26 +837,26 @@ const PostType = () => {
                                     <>
                                     <LabelledSwitchField
                                         label="Front URL Prefix"
-                                        checked={postData.frontUrlPrefix}
-                                        onChange={(e:any) => handleChange('frontUrlPrefix', e.target.checked)}
+                                        checked={postData.rewrite.with_front}
+                                        onChange={(e:any) => handleChange('with_front', e.target.checked)}
                                     />
                                     <LabelledSwitchField
                                         label="Feed URL"
-                                        checked={postData.feedUrl}
-                                        onChange={(e:any) => handleChange('feedUrl', e.target.checked)}
+                                        checked={postData.rewrite.feeds}
+                                        onChange={(e:any) => handleChange('feeds', e.target.checked)}
                                     />
                                     <LabelledSwitchField
                                         label="Pagination"
-                                        checked={postData.pagination}
-                                        onChange={(e:any) => handleChange('pagination', e.target.checked)}
+                                        checked={postData.rewrite.pages}
+                                        onChange={(e:any) => handleChange('pages', e.target.checked)}
                                     />
                                     </>
                                     )}
 
                                     <LabelledSwitchField
                                         label="Archive"
-                                        checked={postData.archive}
-                                        onChange={(e:any) => handleChange('archive', e.target.checked)}
+                                        checked={postData.has_archive}
+                                        onChange={(e:any) => handleChange('has_archive', e.target.checked)}
                                     />
                                     <LabelledSwitchField
                                         label="Publicly Queryable"

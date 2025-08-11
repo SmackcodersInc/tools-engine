@@ -5,6 +5,7 @@ const LabelledTextInput = ({
   label,
   value,
   onChange,
+  onBlur,
   type = 'text',
   sx,
   error,
@@ -13,21 +14,26 @@ const LabelledTextInput = ({
 }: any) => {
   const [touched, setTouched] = useState(false);
 
-  const handleBlur = () => {
+  const handleBlurInternal = (e: React.FocusEvent<HTMLInputElement>) => {
     setTouched(true);
+    if (onBlur) {
+      onBlur(e);
+    }
   };
 
   const showError = (required && touched && (!value || value.trim() === '')) || error;
 
   return (
     <Box sx={{ display: 'flex', alignItems: 'center', mb: 2, ...sx }}>
-      <Typography variant="body1" sx={{ minWidth: '150px', mr: 2 }}>{label}</Typography>
+      <Typography variant="body1" sx={{ minWidth: '150px', mr: 2 }}>
+        {label}
+      </Typography>
       <TextField
         fullWidth
         size="small"
         value={value}
         onChange={onChange}
-        onBlur={handleBlur}
+        onBlur={handleBlurInternal}
         type={type}
         error={showError}
         helperText={showError ? helperText : ''}
@@ -38,24 +44,3 @@ const LabelledTextInput = ({
 };
 
 export default LabelledTextInput;
-
-// import React from 'react';
-// import { Box, Typography, TextField } from '@mui/material';
-
-// const LabelledTextInput =  ({ label, value, onChange, type = 'text', sx, error, helperText }: any) => (
-//   <Box sx={{ display: 'flex', alignItems: 'center', mb: 2, ...sx }}>
-//     <Typography variant="body1" sx={{ minWidth: '150px', mr: 2 }}>{label}</Typography>
-//     <TextField
-//       fullWidth
-//       size="small"
-//       value={value}
-//       onChange={onChange}
-//       type={type}
-//       error={error}
-//       helperText={helperText}
-//       sx={{ flexGrow: 1 }}
-//     />
-//   </Box>
-// );
-
-// export default LabelledTextInput;

@@ -6,11 +6,13 @@ import Taxonomies from '../Components/Taxonomies';
 import ImportExport from '../Components/ImportExport';
 
 const Layout: React.FC = () => {
-  const { postType, page } = useMemo(() => {
+  const { postType, page, post, action  } = useMemo(() => {
     const params = new URLSearchParams(window.location.search);
     return {
       postType: params.get('post_type'),
-      page: params.get('page')
+      page: params.get('page'),
+      post: params.get('post'),
+      action: params.get('action')
     };
   }, []);
 
@@ -18,13 +20,16 @@ const Layout: React.FC = () => {
     if (window.location.pathname.includes('post-new.php') && postType === 'tools-engine') {
       return <AddFormFields />;
     }
-
-    // if (postType === 'tools-engine-cpt') {
-    //   return <PostType />;
-    // }
-    if (postType === 'tools-engine-cpt') {
-      return <Taxonomies />;
+    if (
+      postType === 'tools-engine-cpt' ||
+      (window.location.pathname.includes('post.php') &&
+        action === 'edit' &&
+        post &&
+        true)
+    ) {
+      return <PostType />;
     }
+
     if (postType === 'tools-engine-taxonomy') {
       return <Taxonomies />;
     }
