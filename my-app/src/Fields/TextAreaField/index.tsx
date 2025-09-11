@@ -107,7 +107,7 @@ const TextareaField: React.FC<TextareaFieldProps> = ({ params }) => {
           </TableBody>
         </Table>
       );
-      case 'taxonomy-edit':
+    case 'taxonomy-edit':
       return (
         <Table>
           <TableBody>
@@ -117,6 +117,27 @@ const TextareaField: React.FC<TextareaFieldProps> = ({ params }) => {
                 {renderAlert()}
                 {renderInstructions()}
                 <Box sx={{ width: '100%' }}>{textareaInput}</Box>
+              </TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+      );
+    case "taxonomy":
+      return (
+        <Table>
+          <TableBody>
+            <TableRow>
+              <TableCell>
+                {/* The label comes first */}
+                <Typography variant="caption" sx={{ display: 'block', mb: 1, fontWeight: 'bold' }}>
+                  {label}
+                </Typography>
+
+                {renderAlert()}
+                {renderInstructions()}
+                <Box sx={{ width: '32%' }}>
+                  {textareaInput}
+                </Box>
               </TableCell>
             </TableRow>
           </TableBody>

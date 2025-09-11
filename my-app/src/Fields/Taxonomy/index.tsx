@@ -232,7 +232,7 @@ const Taxonomy: React.FC<TaxonomyFieldProps> = ({ params }) => {
           </TableBody>
         </Table>
       );
-      case 'taxonomy-edit':
+    case 'taxonomy-edit':
       return (
         <Table>
           <TableBody>
@@ -247,6 +247,30 @@ const Taxonomy: React.FC<TaxonomyFieldProps> = ({ params }) => {
           </TableBody>
         </Table>
       );
+    case "taxonomy":
+      return (
+        <Table>
+          <TableBody>
+            <TableRow>
+              <TableCell>
+                {/* Label on top */}
+                <Typography
+                  variant="caption"
+                  sx={{ display: "block", mb: 1, fontWeight: "bold" }}
+                >
+                  {label}
+                </Typography>
+
+                {/* Field content */}
+                <Box sx={{ width: "50%" }}>
+                  {taxonomyContent}
+                </Box>
+              </TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+      );
+
     default:
       return (
         <Box

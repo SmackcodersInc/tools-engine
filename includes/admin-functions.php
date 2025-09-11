@@ -250,7 +250,7 @@ class Admin
         $this->registerCustomPostTypePostType(); // ✅ add this
         $this->registerDynamicCPTs();
         $this->registerCustomTaxonomyPostType();
-        //$this->registerDynamicTaxonomy();
+        $this->registerDynamicTaxonomy();
     }
     private function registerCustomTaxonomyPostType()
     {

@@ -127,7 +127,7 @@ const TextField: React.FC<TextFieldProps> = ({ params }) => {
           </TableBody>
         </Table>
       );
-       case 'taxonomy-edit':
+    case 'taxonomy-edit':
       return (
         <Table>
           <TableBody>
@@ -142,7 +142,33 @@ const TextField: React.FC<TextFieldProps> = ({ params }) => {
           </TableBody>
         </Table>
       );
-      
+    case 'taxonomy':
+      return (
+        <Table>
+          <TableBody>
+            <TableRow>
+              <TableCell>
+                {/* Label on top */}
+                <Typography
+                  variant="caption"
+                  sx={{ display: "block", mb: 1, fontWeight: "bold" }}
+                >
+                  {label}
+                </Typography>
+
+                {renderAlert()}
+                {renderInstructions()}
+
+                {/* Input under label */}
+                <Box sx={{ width: "100%" }}>
+                  {commonInput}
+                </Box>
+              </TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+      );
+
     default:
       return (
         <Box sx={{ mb: 3, p: 2, border: '1px solid #eee', borderRadius: 1, bgcolor: '#fafafa' }}>
