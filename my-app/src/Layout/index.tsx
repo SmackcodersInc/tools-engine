@@ -6,7 +6,7 @@ import Taxonomies from '../Components/Taxonomies';
 import ImportExport from '../Components/ImportExport';
 
 const Layout: React.FC = () => {
-  const { postType, page, post, action  } = useMemo(() => {
+  const { postType, page, post, action } = useMemo(() => {
     const params = new URLSearchParams(window.location.search);
     return {
       postType: params.get('post_type'),
@@ -45,7 +45,7 @@ const Layout: React.FC = () => {
   };
 
   return (
-    <div style={{ backgroundColor: '#fff', display: 'flex', flexDirection: 'column' }}>
+    <div style={{ display: 'flex', flexDirection: 'column' }}>
       <Card
         sx={{
           flex: 1,

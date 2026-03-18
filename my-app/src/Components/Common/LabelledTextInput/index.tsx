@@ -24,8 +24,8 @@ const LabelledTextInput = ({
   const showError = (required && touched && (!value || value.trim() === '')) || error;
 
   return (
-    <Box sx={{ display: 'flex', alignItems: 'center', mb: 2, ...sx }}>
-      <Typography variant="body1" sx={{ minWidth: '150px', mr: 2 }}>
+    <Box sx={{ display: 'flex', flexDirection: 'column', mb: 2, ...sx }}>
+      <Typography variant="body1" sx={{ mb: 1, fontWeight: 'medium' }}>
         {label}
       </Typography>
       <TextField
@@ -37,7 +37,6 @@ const LabelledTextInput = ({
         type={type}
         error={showError}
         helperText={showError ? helperText : ''}
-        sx={{ flexGrow: 1 }}
       />
     </Box>
   );

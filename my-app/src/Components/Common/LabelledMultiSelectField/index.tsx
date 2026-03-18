@@ -1,11 +1,9 @@
 import React from 'react';
-import {
-  Box,
-  Typography,
-  TextField,
-  Autocomplete,
-  Chip
-} from '@mui/material';
+import { Box, Typography } from '@mui/material';
+import { MultiSelect } from 'primereact/multiselect';
+import 'primereact/resources/themes/lara-light-blue/theme.css';
+import 'primereact/resources/primereact.min.css';
+import 'primeicons/primeicons.css';
 
 const LabelledMultiSelectField = ({
   label,
@@ -14,63 +12,47 @@ const LabelledMultiSelectField = ({
   options = [],
   sx = {}
 }: any) => {
-  const isStringOptions = typeof options[0] === "string";
+  const isStringOptions = typeof options[0] === 'string';
 
-  // Normalize options to objects for Autocomplete
+  // Normalize options to objects for PrimeReact MultiSelect
   const normalizedOptions = isStringOptions
     ? options.map((opt: string) => ({ label: opt, value: opt }))
     : options;
 
-  // Normalize value to objects for Autocomplete
+  // Normalize value: PrimeReact MultiSelect works with array of values
   const normalizedValue = Array.isArray(value)
-    ? value.map((item: any) =>
-        isStringOptions
-          ? { label: item, value: item }
-          : typeof item === 'string'
-          ? { label: item, value: item }
-          : item
-      )
+    ? value.map((item: any) => (typeof item === 'object' ? item.value : item))
     : [];
 
-  const handleChange = (event: any, newValue: any[]) => {
+  const handleChange = (e: any) => {
+    const selected = e.value; // array of values
     if (isStringOptions) {
-      // Return as string array
-      onChange(newValue.map(v => v.value));
+      onChange(selected);
     } else {
-      // Return as object array
-      onChange(newValue);
+      // Map back to objects if options are objects
+      const selectedObjects = selected.map((val: any) =>
+        normalizedOptions.find((opt: any) => opt.value === val) || { label: val, value: val }
+      );
+      onChange(selectedObjects);
     }
   };
 
   return (
-    <Box sx={{ display: 'flex', alignItems: 'center', mb: 2, ...sx }}>
-      <Typography variant="body1" sx={{ minWidth: '150px', mr: 2 }}>
+    <Box sx={{ display: 'flex', flexDirection: 'column', mb: 2, ...sx }}>
+      <Typography variant="body1" sx={{ mb: 1, fontWeight: 'medium' }}>
         {label}
       </Typography>
-      <Autocomplete
-        multiple
-        fullWidth
-        size="small"
-        options={normalizedOptions}
-        getOptionLabel={(option: any) => option.label}
-        isOptionEqualToValue={(opt: any, val: any) => opt.value === val.value}
+      <MultiSelect
         value={normalizedValue}
         onChange={handleChange}
-        renderTags={(selected: any[], getTagProps: any) =>
-          selected.map((option, index) => {
-            const tagProps = getTagProps({ index });
-            const { key, ...rest } = tagProps;
-            return (
-              <Chip
-                key={key}
-                label={option.label}
-                {...rest}
-              />
-            );
-          })
-        }
-        renderInput={(params) => <TextField {...params} />}
-        sx={{ flexGrow: 1 }}
+        options={normalizedOptions}
+        optionLabel="label"
+        optionValue="value"
+        display="chip"
+        placeholder={`Select ${label}`}
+        maxSelectedLabels={10}
+        style={{ width: '100%', minHeight: '40px' }}
+        className="smack-multiselect"
       />
     </Box>
   );
