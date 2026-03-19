@@ -1,9 +1,5 @@
 import React from 'react';
-import { Box, Typography } from '@mui/material';
-import { MultiSelect } from 'primereact/multiselect';
-import 'primereact/resources/themes/lara-light-blue/theme.css';
-import 'primereact/resources/primereact.min.css';
-import 'primeicons/primeicons.css';
+import { Box, Typography, Autocomplete, Chip, TextField } from '@mui/material';
 
 const LabelledMultiSelectField = ({
   label,
@@ -14,24 +10,26 @@ const LabelledMultiSelectField = ({
 }: any) => {
   const isStringOptions = typeof options[0] === 'string';
 
-  // Normalize options to objects for PrimeReact MultiSelect
+  // Normalize options to objects for Autocomplete
   const normalizedOptions = isStringOptions
     ? options.map((opt: string) => ({ label: opt, value: opt }))
     : options;
 
-  // Normalize value: PrimeReact MultiSelect works with array of values
-  const normalizedValue = Array.isArray(value)
-    ? value.map((item: any) => (typeof item === 'object' ? item.value : item))
-    : [];
+  // Determine the selected option objects based on value
+  const selectedOptions = normalizedOptions.filter((opt: any) => {
+    return Array.isArray(value) && value.some((v: any) => {
+      const vVal = typeof v === 'object' ? v.value : v;
+      return vVal === opt.value;
+    });
+  });
 
-  const handleChange = (e: any) => {
-    const selected = e.value; // array of values
+  const handleChange = (_: any, newValue: any[]) => {
     if (isStringOptions) {
-      onChange(selected);
+      onChange(newValue.map(item => item.value));
     } else {
-      // Map back to objects if options are objects
-      const selectedObjects = selected.map((val: any) =>
-        normalizedOptions.find((opt: any) => opt.value === val) || { label: val, value: val }
+      // Map back to objects if options are objects to preserve backend format expectations
+      const selectedObjects = newValue.map((item: any) =>
+        normalizedOptions.find((opt: any) => opt.value === item.value) || item
       );
       onChange(selectedObjects);
     }
@@ -42,20 +40,31 @@ const LabelledMultiSelectField = ({
       <Typography variant="body1" sx={{ mb: 1, fontWeight: 'medium' }}>
         {label}
       </Typography>
-      <MultiSelect
-        value={normalizedValue}
-        onChange={handleChange}
+      <Autocomplete
+        multiple
         options={normalizedOptions}
-        optionLabel="label"
-        optionValue="value"
-        display="chip"
-        placeholder={`Select ${label}`}
-        maxSelectedLabels={10}
-        style={{ width: '100%', minHeight: '40px' }}
-        className="smack-multiselect"
+        getOptionLabel={(option: any) => option.label}
+        value={selectedOptions}
+        onChange={handleChange}
+        isOptionEqualToValue={(option, val) => option.value === val.value}
+        renderTags={(selected, getTagProps) =>
+          selected.map((option: any, index: number) => (
+            <Chip label={option.label} {...getTagProps({ index })} />
+          ))
+        }
+        renderInput={(params) => (
+          <TextField
+            {...params}
+            size="small"
+            placeholder={`Select ${label}`}
+            fullWidth
+          />
+        )}
+        fullWidth
       />
     </Box>
   );
 };
 
 export default LabelledMultiSelectField;
+

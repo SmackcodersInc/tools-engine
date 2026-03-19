@@ -200,9 +200,7 @@ const PostType = () => {
     });
     const [showCustomInput, setShowCustomInput] = useState(false);
     const [newCustomSupportLabel, setNewCustomSupportLabel] = useState('');
-    const taxonomiesOptions: any = [
-        'test1', 'Test2', 'test3'
-    ];
+    const [taxonomiesOptions, setTaxonomiesOptions] = useState<any>([]);
     const permalinkRewriteOptions = [
         { value: 'posttypekey', label: 'Post Type Key' },
         { value: 'custompermalink', label: 'Custom Permalink' },
@@ -258,9 +256,9 @@ const PostType = () => {
             });
 
             if (data.success) {
-                console.log(data); // assuming your PHP returns the same structure
+                setTaxonomiesOptions(data.data);
             } else {
-                console.error("Failed to fetch post type data:", data.data);
+                console.error("Failed to fetch taxonomy options:", data.data);
             }
         } catch (err) {
             console.error("AJAX error:", err);

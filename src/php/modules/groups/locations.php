@@ -8,7 +8,7 @@
 
 namespace Smackcoders\TOOLSENGINE;
 
-if (! defined('ABSPATH')) {
+if (!defined('ABSPATH')) {
 	die;
 }
 
@@ -23,7 +23,9 @@ class LocationRule
 	/**
 	 * LocationRule constructor.
 	 */
-	public function __construct() {}
+	public function __construct()
+	{
+	}
 
 	/**
 	 * LocationRule Instances
@@ -45,6 +47,7 @@ class LocationRule
 		add_action('wp_ajax_getLocationTypes', array(self::$instance, 'getLocationTypes'));
 		add_action('wp_ajax_getPostTemplateRule', array(self::$instance, 'getPostTemplateRule'));
 		add_action('wp_ajax_getPostTypeRule', array(self::$instance, 'getPostTypes'));
+		add_action('wp_ajax_nopriv_getPostTypeRule', array(self::$instance, 'getPostTypes'));
 		add_action('wp_ajax_getPostStatusRule', array(self::$instance, 'getPostStatusRule'));
 		add_action('wp_ajax_getallPosts', array(self::$instance, 'getallPosts'));
 		add_action('wp_ajax_getPostFormatRule', array(self::$instance, 'getPostFormatRule'));
@@ -76,32 +79,65 @@ class LocationRule
 
 		add_action('wp_ajax_get_taxonomies', array(self::$instance, 'get_taxonomies_lists'));
 		add_action('wp_ajax_nopriv_get_taxonomies', array(self::$instance, 'get_taxonomies_lists'));
+
+		add_action('wp_ajax_get_post_types', array(self::$instance, 'get_post_types_lists'));
+		add_action('wp_ajax_nopriv_get_post_types', array(self::$instance, 'get_post_types_lists'));
+
+		add_action('wp_ajax_get_post_type_options', array(self::$instance, 'get_post_types_lists'));
+		add_action('wp_ajax_nopriv_get_post_type_options', array(self::$instance, 'get_post_types_lists'));
 	}
 	public function get_taxonomies_lists($args = array())
 	{
-		// vars
-		$taxonomies = array();
-
-		// get taxonomy objects
 		$objects = get_taxonomies($args, 'objects');
+		$data = array();
 
-		// loop
-		foreach ($objects as $i => $object) {
-
-			// bail early if is builtin (WP) private post type
-			// - nav_menu_item, revision, customize_changeset, etc
-			if ($object->_builtin && ! $object->public) {
+		foreach ($objects as $slug => $object) {
+			if ($object->_builtin && !$object->public) {
 				continue;
 			}
 
-			// append
-			$taxonomies[] = $i;
+			$data[] = array(
+				'label' => $object->labels->singular_name,
+				'value' => $slug
+			);
 		}
+
 		$response = array(
 			'success' => true,
-			'data'    => $taxonomies
+			'data' => $data
 		);
 		echo wp_json_encode($response);
+		wp_die();
+	}
+
+	public function get_post_types_lists($args = array())
+	{
+		$post_types = get_post_types(array('public' => true), 'objects');
+		$exclude = array('smack-field', 'tools-engine');
+		$data = array();
+
+		foreach ($post_types as $slug => $post_type) {
+			if (in_array($slug, $exclude)) {
+				continue;
+			}
+
+			$label = $post_type->labels->singular_name;
+			if ($slug === 'attachment') {
+				$label = 'Media';
+			}
+
+			$data[] = array(
+				'label' => $label,
+				'value' => $slug
+			);
+		}
+
+		$response = array(
+			'success' => true,
+			'data' => $data
+		);
+		echo wp_json_encode($response);
+		wp_die();
 	}
 
 	public function getToolsParams()
@@ -118,33 +154,33 @@ class LocationRule
 	{
 
 		$field_type = array(array('Post' => array(
-			'Post Type' => 'post_type',
-			'Post Template' => 'post_template',
-			'Post Status' => 'post_status',
-			'Post Format' => 'post_format',
-			'Post Category' => 'post_category',
-			'Post Taxonomy' => 'post_taxonomy',
-			'Post' => 'post'
-		)), array('Page' => array(
-			'Page Template' => 'page_template',
-			'Page Type' => 'page_type',
-			'Page Parent' => 'page_parent',
-			'Page' => 'page'
-		)), array('User' => array(
-			'Current User' => 'current_user',
-			'Current User Role' => 'current_user_role',
-			'User Form' => 'user_form',
-			'User Role' => 'user_role'
-		)), array('Forms' => array(
-			'Taxonomy' => 'taxonomy',
-			'Attachment' => 'attachment',
-			'Comment' => 'comment',
-			'Widget' => 'widget',
-			'Menu' => 'nav_menu',
-			'Menu Item' => 'nav_menu_item',
-			'Block' => 'block',
-			'Options Page' => 'options_page'
-		)));
+					'Post Type' => 'post_type',
+					'Post Template' => 'post_template',
+					'Post Status' => 'post_status',
+					'Post Format' => 'post_format',
+					'Post Category' => 'post_category',
+					'Post Taxonomy' => 'post_taxonomy',
+					'Post' => 'post'
+				)), array('Page' => array(
+					'Page Template' => 'page_template',
+					'Page Type' => 'page_type',
+					'Page Parent' => 'page_parent',
+					'Page' => 'page'
+				)), array('User' => array(
+					'Current User' => 'current_user',
+					'Current User Role' => 'current_user_role',
+					'User Form' => 'user_form',
+					'User Role' => 'user_role'
+				)), array('Forms' => array(
+					'Taxonomy' => 'taxonomy',
+					'Attachment' => 'attachment',
+					'Comment' => 'comment',
+					'Widget' => 'widget',
+					'Menu' => 'nav_menu',
+					'Menu Item' => 'nav_menu_item',
+					'Block' => 'block',
+					'Options Page' => 'options_page'
+				)));
 		$locationTypes = self::$instance->getFormattedArray($field_type);
 
 		$response = $locationTypes;
@@ -176,7 +212,7 @@ class LocationRule
 
 		$result = array_diff_key(
 			$postTypes,
-			array_flip((array) ['attachment'])
+			array_flip((array)['attachment'])
 		);
 
 		$postTypeLabel = self::$instance->getPostLabel($postTypes);
@@ -196,7 +232,7 @@ class LocationRule
 	{
 		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		$choices = array(
-			'Default Template' => apply_filters('default_page_template_title',  __('Default Template', 'tools-engine'))
+			'Default Template' => apply_filters('default_page_template_title', __('Default Template', 'tools-engine'))
 		);
 
 		$posttemplates = get_page_templates();
@@ -276,7 +312,7 @@ class LocationRule
 	{
 		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		$choices = array(
-			'Default Template' => apply_filters('default_page_template_title',  __('Default Template', 'tools-engine'))
+			'Default Template' => apply_filters('default_page_template_title', __('Default Template', 'tools-engine'))
 		);
 		$posttemplates = get_page_templates();
 		$posttem = array_merge($choices, $posttemplates);
@@ -670,8 +706,10 @@ class LocationRule
 		$exclude[] = 'attachment';
 		$objects = get_post_types($args, 'objects');
 		foreach ($objects as $i => $object) {
-			if (in_array($i, $exclude)) continue;
-			if ($object->_builtin && !$object->public) continue;
+			if (in_array($i, $exclude))
+				continue;
+			if ($object->_builtin && !$object->public)
+				continue;
 			$comments[] = $i;
 		}
 
@@ -716,8 +754,10 @@ class LocationRule
 		$other_posttypes = array('attachment', 'revision', 'wpsc-product-file', 'mp_order', 'shop_webhook', 'custom_css', 'customize_changeset', 'oembed_cache', 'user_request', '_pods_template', 'wpmem_product', 'wp-types-group', 'wp-types-user-group', 'wp-types-term-group', 'gal_display_source', 'display_type', 'displayed_gallery', 'wpsc_log', 'lightbox_library', 'scheduled-action', 'cfs', '_pods_pod', '_pods_field', 'acf-field', 'acf-field-group', 'wp_block', 'ngg_album', 'ngg_gallery', 'nf_sub', 'wpcf7_contact_form', 'iv_payment', 'product_variation', 'shop_order_refund');
 
 		foreach ($objects as $i => $object) {
-			if (in_array($i, $exclude)) continue;
-			if ($object->_builtin && !$object->public) continue;
+			if (in_array($i, $exclude))
+				continue;
+			if ($object->_builtin && !$object->public)
+				continue;
 			$post_types[] = $i;
 			$postTypes[$i] = $object->labels->singular_name;
 		}

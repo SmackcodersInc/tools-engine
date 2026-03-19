@@ -8,12 +8,14 @@ import {
     Accordion,
     AccordionSummary,
     AccordionDetails,
+    Tabs,
+    Tab,
     Button,
     Divider
 } from '@mui/material';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import { styled } from '@mui/material/styles';
 import LabelledTextInput from '../Common/LabelledTextInput';
-import LabelledSwitchField from '../Common/LabelledSwitchField';
 import LabelledSelectField from '../Common/LabelledSelectField';
 import LabelledTextArea from '../Common/LabelledTextArea';
 import LabelledAutoCompleteField from '../Common/LabelledAutoCompleteField';
@@ -21,6 +23,55 @@ import LabelledMultiSelectField from '../Common/LabelledMultiSelectField';
 import axios from 'axios';
 import { ajaxUrl, nonce } from '../../Constant';
 
+
+const CustomIOSSwitch = styled(Switch)(({ theme }) => ({
+    width: 38,
+    height: 20,
+    padding: 0,
+    '& .MuiSwitch-switchBase': {
+        padding: 0,
+        margin: 2,
+        transitionDuration: '300ms',
+        '&.Mui-checked': {
+            transform: 'translateX(18px)',
+            color: '#fff',
+            '& + .MuiSwitch-track': {
+                backgroundColor: '#2563eb',
+                opacity: 1,
+                border: 0,
+            },
+            '&.Mui-disabled + .MuiSwitch-track': {
+                opacity: 0.5,
+            },
+        },
+        '&.Mui-focusVisible .MuiSwitch-thumb': {
+            color: '#33cf4d',
+            border: '6px solid #fff',
+        },
+        '&.Mui-disabled .MuiSwitch-thumb': {
+            color:
+                theme.palette.mode === 'light'
+                    ? theme.palette.grey[100]
+                    : theme.palette.grey[600],
+        },
+        '&.Mui-disabled + .MuiSwitch-track': {
+            opacity: theme.palette.mode === 'light' ? 0.7 : 0.3,
+        },
+    },
+    '& .MuiSwitch-thumb': {
+        boxSizing: 'border-box',
+        width: 16,
+        height: 16,
+    },
+    '& .MuiSwitch-track': {
+        borderRadius: 20 / 2,
+        backgroundColor: theme.palette.mode === 'light' ? '#E9E9EA' : '#39393D',
+        opacity: 1,
+        transition: theme.transitions.create(['background-color'], {
+            duration: 500,
+        }),
+    },
+}));
 
 const Taxonomies = () => {
     const [taxonomyData, setTaxonomyData] = useState<any>({
@@ -88,7 +139,7 @@ const Taxonomies = () => {
             feeds: true,
             pages: true
         },
-        
+
         publicly_queryable: true,
         queryVariableSupport: '',
         query_var: '',
@@ -102,12 +153,18 @@ const Taxonomies = () => {
         },
 
         //REST API section
-        // showInRestApi: true,
-        // baseUrl: '',
-        // namespaceRoute: 'wp/v2',
-        // controllerClass: 'WP_REST_Posts_Controller'
+        showInRestApi: true,
+        baseUrl: '',
+        namespaceRoute: 'wp/v2',
+        controllerClass: 'WP_REST_Posts_Controller'
     });
-    
+
+    const [activeTab, setActiveTab] = useState(0);
+
+    const handleTabChange = (event: React.SyntheticEvent, newValue: number) => {
+        setActiveTab(newValue);
+    };
+
     const [errors, setErrors] = React.useState({
         plural_label: false,
         singular_label: false,
@@ -118,7 +175,7 @@ const Taxonomies = () => {
         { value: 'custommetabox', label: 'Custom Meta Box' },
         { value: 'nometabox', label: 'No Meta Box' },
     ]);
-    
+
     const metaBoxOptions = [
         { value: 'tagsmetabox', label: 'Tags Meta Box' },
         { value: 'custommetabox', label: 'Custom Meta Box' },
@@ -161,7 +218,7 @@ const Taxonomies = () => {
         }
         fetchPostTypeOptions();
     }, []);
-    
+
 
     const fetchTaxonomyData = async (postId: string) => {
         const formData = new FormData();
@@ -180,7 +237,7 @@ const Taxonomies = () => {
                 console.error('Failed to fetch post type data:', data.data);
             }
         } catch (err) {
-        console.error('AJAX error:', err);
+            console.error('AJAX error:', err);
         }
     };
 
@@ -188,14 +245,14 @@ const Taxonomies = () => {
         const formData = new FormData();
         formData.set('action', 'get_post_type_options');
         formData.set('securekey', nonce);
-        
+
         try {
             const { data } = await axios.post(ajaxUrl, formData, {
                 headers: { 'Content-Type': 'multipart/form-data' }
             });
 
             if (data.success) {
-                setPostTypeOptions(data.data); 
+                setPostTypeOptions(data.data);
             } else {
                 console.error('Failed to fetch post type options:', data.data);
             }
@@ -229,10 +286,10 @@ const Taxonomies = () => {
 
         try {
             const [
-            manageData,
-            editData,
-            deleteData,
-            assignData
+                manageData,
+                editData,
+                deleteData,
+                assignData
             ] = await Promise.all([
                 sendRequest("get_manage_terms_capability_options"),
                 sendRequest("get_edit_terms_capability_options"),
@@ -295,7 +352,7 @@ const Taxonomies = () => {
         formData.set('action', 'saveTaxonomy');
         formData.set('securekey', nonce);
         formData.set('post_id', getPostIdFromUrl() || '');
-        
+
         Object.entries(taxonomyData).forEach(([key, value]) => {
             if (Array.isArray(value) || (typeof value === "object" && value !== null)) {
                 formData.set(key, JSON.stringify(value));
@@ -322,24 +379,30 @@ const Taxonomies = () => {
     return (
         <Box>
             <Box sx={{ p: 3 }}>For Taxonomies
-                
-                <Box mb={4}>
-                    <LabelledTextInput
-                        label="Plural Label"
-                        value={taxonomyData.plural_label || ''}
-                        onChange={(e: any) => handleChange('plural_label', e.target.value)}
-                        error={errors.plural_label}
-                        required
-                        helperText={errors.plural_label ? 'This field is required' : ''}
-                    />
-                    <LabelledTextInput
-                        label="Singular Label"
-                        value={taxonomyData.singular_label || ''}
-                        onChange={(e: any) => handleChange('singular_label', e.target.value)}
-                        error={errors.singular_label}
-                        required
-                        helperText={errors.singular_label ? 'This field is required' : ''}
-                    />
+
+                <Box mb={4} sx={{ border: '1px solid #e0e0e0', borderRadius: '12px', overflow: 'hidden', p: 2 }}>
+                    <Box sx={{ display: 'flex', gap: 2 }}>
+                        <Box sx={{ flex: 1 }}>
+                            <LabelledTextInput
+                                label="Plural Label"
+                                value={taxonomyData.plural_label || ''}
+                                onChange={(e: any) => handleChange('plural_label', e.target.value)}
+                                error={errors.plural_label}
+                                required
+                                helperText={errors.plural_label ? 'This field is required' : ''}
+                            />
+                        </Box>
+                        <Box sx={{ flex: 1 }}>
+                            <LabelledTextInput
+                                label="Singular Label"
+                                value={taxonomyData.singular_label || ''}
+                                onChange={(e: any) => handleChange('singular_label', e.target.value)}
+                                error={errors.singular_label}
+                                required
+                                helperText={errors.singular_label ? 'This field is required' : ''}
+                            />
+                        </Box>
+                    </Box>
                     <LabelledTextInput
                         label="Taxonomy Key"
                         value={taxonomyData.taxonomy_key || ''}
@@ -354,507 +417,563 @@ const Taxonomies = () => {
                         onChange={(newValue: any) => handleChange('post_types', newValue)}
                         options={postTypeOptions || []}
                     />
-
                 </Box>
 
-                <Box mb={4}>
-                    <Typography variant="h6" gutterBottom sx={{ fontWeight: 'bold' }}>
-                        Settings
-                    </Typography>
-                    <Divider sx={{ mb: 2 }} />
+                <Box mb={4} sx={{ border: '1px solid #e0e0e0', borderRadius: '12px', overflow: 'hidden', p: 0 }}>
+                    <Box sx={{ p: 3, pb: 2 }}>
+                        <Typography variant="h6" sx={{ fontWeight: 'bold', fontSize: '1.1rem', color: '#1a1a1a' }}>
+                            Settings
+                        </Typography>
+                    </Box>
+                    <Divider sx={{ mx: 3 }} />
 
-                    <FormControlLabel
-                        control={
-                            <Switch
-                                checked={taxonomyData.public || false}
-                                onChange={(e:any) => handleChange('public', e.target.checked)}
-                            />
-                        }
-                        label="Public"
-                        sx={{ display: 'block', mb: 1 }}
-                    />
-                    <Typography variant="body2" color="text.secondary" sx={{ ml: 4, mb: 2 }}>
-                        Visible on the frontend and in the admin dashboard.
-                    </Typography>
+                    {/* Public Setting */}
+                    <Box sx={{ p: 3, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                        <Box>
+                            <Typography sx={{ fontWeight: 'bold', mb: 0.5, color: '#1a1a1a' }}>Public</Typography>
+                            <Typography variant="body2" color="text.secondary">
+                                Visible on the frontend and in the admin dashboard.
+                            </Typography>
+                        </Box>
+                        <CustomIOSSwitch
+                            checked={taxonomyData.public || false}
+                            onChange={(e: any) => handleChange('public', e.target.checked)}
+                        />
+                    </Box>
+                    <Divider sx={{ mx: 3 }} />
 
-                    <FormControlLabel
-                        control={
-                            <Switch
-                                checked={taxonomyData.hierarchical || false}
-                                onChange={(e:any) => handleChange('hierarchical', e.target.checked)}
-                            />
-                        }
-                        label="Hierarchical"
-                        sx={{ display: 'block', mb: 1 }}
-                    />
-                    <Typography variant="body2" color="text.secondary" sx={{ ml: 4, mb: 2 }}>
-                        Hierarchical post types can have descendants (like pages).
-                    </Typography>
+                    {/* Hierarchical Setting */}
+                    <Box sx={{ p: 3, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                        <Box>
+                            <Typography sx={{ fontWeight: 'bold', mb: 0.5, color: '#1a1a1a' }}>Hierarchical</Typography>
+                            <Typography variant="body2" color="text.secondary">
+                                Hierarchical post types can have descendants (like pages).
+                            </Typography>
+                        </Box>
+                        <CustomIOSSwitch
+                            checked={taxonomyData.hierarchical || false}
+                            onChange={(e: any) => handleChange('hierarchical', e.target.checked)}
+                        />
+                    </Box>
+                    <Divider sx={{ mx: 3 }} />
 
-                    <FormControlLabel
-                        control={
-                            <Switch
-                                checked={taxonomyData.advanced_configuration || false}
-                                onChange={(e: any) => {
-                                    const isChecked = e.target.checked;
-                                    handleChange('advanced_configuration', isChecked);
-                                    if (isChecked) {
+                    {/* Advanced Configuration Setting */}
+                    <Box sx={{ p: 3, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                        <Box>
+                            <Typography sx={{ fontWeight: 'bold', mb: 0.5, color: '#1a1a1a' }}>Advanced Configuration</Typography>
+                            <Typography variant="body2" color="text.secondary">
+                                Visible on the frontend and in the admin dashboard.
+                            </Typography>
+                        </Box>
+                        <CustomIOSSwitch
+                            checked={taxonomyData.advanced_configuration || false}
+                            onChange={(e: any) => {
+                                const isChecked = e.target.checked;
+                                handleChange('advanced_configuration', isChecked);
+                                if (isChecked) {
                                     setTimeout(() => {
                                         const el = document.getElementById('smack-advanced-section');
                                         el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                                     }, 100);
-                                    }
-                                }}
-                            />
-                        }
-                        label="Advanced Configuration"
-                        sx={{ display: 'block', mb: 1 }}
-                    />
-                    <Typography variant="body2" color="text.secondary" sx={{ ml: 4, mb: 2 }}>
-                        Visible on the frontend and in the admin dashboard.
-                    </Typography>
+                                }
+                            }}
+                        />
+                    </Box>
                 </Box>
 
                 {taxonomyData.advanced_configuration && (
-                <Box id="smack-advanced-section">
-                    {/* General Accordion */}
-                    <Accordion elevation={0} sx={{ border: '1px solid #ddd', mb: 1, '&:before': { display: 'none' }, borderRadius: 1 }}>
-                        <AccordionSummary
-                            expandIcon={<ExpandMoreIcon />}
-                            aria-controls="general-content"
-                            id="general-header"
-                        >
-                            <Typography variant="subtitle1" sx={{ fontWeight: 'medium' }}>General</Typography>
-                        </AccordionSummary>
-                        <AccordionDetails>
-                            <Box sx={{ border: '1px solid #e0e0e0', borderRadius: 1, p: 2 }}>
-                                <LabelledSwitchField
-                                    label="Sort Terms"
-                                    checked={taxonomyData.sort}
-                                    onChange={(e: any) => handleChange('sort', e.target.checked)}
-                                />
-                                <LabelledSwitchField
-                                    label="Default Term"
-                                    value={!!taxonomyData.default_term}
-                                    onChange={(e: any) => {
-                                        const checked = e.target.checked;
-                                        handleChange(
-                                        "default_term",
-                                        checked ? { name: "", slug: "", description: "" } : false
-                                        );
-                                    }}
-                                />
+                    <Box mb={4} sx={{ border: '1px solid #e0e0e0', borderRadius: '12px', overflow: 'hidden', bgcolor: '#fff' }}>
+                        <Box id="smack-advanced-section" sx={{ borderBottom: 1, borderColor: '#e4e7ec', px: 2, bgcolor: '#F8FAFC' }}>
+                            <Tabs
+                                value={activeTab}
+                                onChange={handleTabChange}
+                                variant="scrollable"
+                                scrollButtons="auto"
+                                sx={{
+                                    '& .MuiTab-root': {
+                                        textTransform: 'none',
+                                        fontWeight: 600,
+                                        minHeight: 52,
+                                        fontSize: '0.925rem',
+                                        color: '#64748b',
+                                        '&.Mui-selected': { color: '#2563eb' }
+                                    },
+                                    '& .MuiTabs-indicator': { backgroundColor: '#2563eb', height: 3, borderRadius: '3px 3px 0 0' }
+                                }}
+                            >
+                                <Tab label="General" />
+                                <Tab label="Labels" />
+                                <Tab label="Visibility" />
+                                <Tab label="URLs" />
+                                <Tab label="Permissions" />
+                                {/* <Tab label="REST API" /> */}
+                            </Tabs>
+                        </Box>
 
-                                {taxonomyData.default_term && (
-                                <>
-                                    <LabelledTextInput
-                                        label="Term Name"
-                                        value={taxonomyData.default_term.name}
-                                        onChange={(e: any) =>
-                                            handleChange("default_term.name", e.target.value)
-                                        }
-                                    />
-                                    <LabelledTextInput
-                                        label="Term Slug"
-                                        value={taxonomyData.default_term.slug}
-                                        onChange={(e: any) =>
-                                            handleChange("default_term.slug", e.target.value)
-                                        }
-                                    />
-                                    <LabelledTextInput
-                                        label="Term Description"
-                                        value={taxonomyData.default_term.description}
-                                        onChange={(e: any) =>
-                                            handleChange("default_term.description", e.target.value)
-                                        }
-                                    />
-                                </>
-                                )}
-
-                                <Typography variant="body1" sx={{ mt: 3, mb: 1, fontWeight: 'bold' }}>Description</Typography>
-                                <TextField
-                                    fullWidth
-                                    multiline
-                                    rows={4}
-                                    variant="outlined"
-                                    value={taxonomyData.description}
-                                    onChange={(e: any) => handleChange('description', e.target.value)}
-                                    sx={{ mb: 3 }}
-                                />
-                                {/* <Typography variant="body1" sx={{ mb: 1, fontWeight: 'bold' }}>Active</Typography> */}
-                                <FormControlLabel
-                                    control={
-                                        <Switch
-                                            checked={taxonomyData.active}
-                                            onChange={(e: any) => handleChange('active', e.target.checked)}
-                                        />
-                                    }
-                                    label="Active"
-                                />
-                            </Box>
-                        </AccordionDetails>
-                    </Accordion>
-
-                    {/* Labels Accordion */}
-                    <Accordion elevation={0} sx={{ border: '1px solid #ddd', mb: 1, '&:before': { display: 'none' }, borderRadius: 1 }}>
-                        <AccordionSummary
-                            expandIcon={<ExpandMoreIcon />}
-                            aria-controls="labels-content"
-                            id="labels-header"
-                        >
-                            <Typography variant="subtitle1" sx={{ fontWeight: 'medium' }}>Labels</Typography>
-                        </AccordionSummary>
-                        <AccordionDetails>
-                            <Box sx={{ border: '1px solid #e0e0e0', borderRadius: 1, p: 2 }}>
-                                <LabelledTextInput
-                                    label="Menu Label"
-                                    value={taxonomyData.labels.menu_name || ''}
-                                    onChange={(e: any) => handleChange('labels.menu_name', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="All Items"
-                                    value={taxonomyData.labels.all_items || ''}
-                                    onChange={(e: any) => handleChange('labels.all_items', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="Edit Item"
-                                    value={taxonomyData.labels.edit_item || ''}
-                                    onChange={(e: any) => handleChange('labels.edit_item', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="View Item"
-                                    value={taxonomyData.labels.view_item || ''}
-                                    onChange={(e: any) => handleChange('labels.view_item', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="Update Item"
-                                    value={taxonomyData.labels.update_item || ''}
-                                    onChange={(e: any) => handleChange('labels.update_item', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="Add New Item"
-                                    value={taxonomyData.labels.add_new_item || ''}
-                                    onChange={(e: any) => handleChange('labels.add_new_item', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="New Item Name"
-                                    value={taxonomyData.labels.new_item_name || ''}
-                                    onChange={(e: any) => handleChange('labels.new_item_name', e.target.value)}
-                                    type="number"
-                                />
-                                <LabelledSwitchField
-                                    label="Search Items"
-                                    checked={taxonomyData.labels.search_items || false}
-                                    onChange={(e: any) => handleChange('labels.search_items', e.target.checked)}
-                                />
-                                <LabelledSwitchField
-                                    label="Popular Item"
-                                    checked={taxonomyData.labels.popular_items || false}
-                                    onChange={(e: any) => handleChange('labels.popular_items', e.target.checked)}
-                                />
-                                <LabelledSwitchField
-                                    label="Separate Items with Commas"
-                                    checked={taxonomyData.labels.separate_items_with_commas || false}
-                                    onChange={(e: any) => handleChange('labels.separate_items_with_commas', e.target.checked)}
-                                />
-                                <LabelledTextInput
-                                    label="Add Or Remove Items"
-                                    value={taxonomyData.labels.add_or_remove_items || ''}
-                                    onChange={(e: any) => handleChange('labels.add_or_remove_items', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="Choose From Most Used"
-                                    value={taxonomyData.labels.choose_from_most_used || ''}
-                                    onChange={(e: any) => handleChange('labels.choose_from_most_used', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="Choose From Most Used"
-                                    value={taxonomyData.labels.most_used || ''}
-                                    onChange={(e: any) => handleChange('labels.most_used', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="Not Found"
-                                    value={taxonomyData.labels.not_found || ''}
-                                    onChange={(e: any) => handleChange('labels.not_found', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="No Terms"
-                                    value={taxonomyData.labels.no_terms || ''}
-                                    onChange={(e: any) => handleChange('labels.no_terms', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="Name Field Description"
-                                    value={taxonomyData.labels.name_field_description || ''}
-                                    onChange={(e: any) => handleChange('labels.name_field_description', e.target.value)}
-                                />
-                                <LabelledTextArea
-                                    label="Slug Field Description"
-                                    multiline
-                                    rows={5}
-                                    value={taxonomyData.labels.slug_field_description || ''}
-                                    onChange={(e: any) => handleChange('labels.slug_field_description', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="Description Field Description"
-                                    value={taxonomyData.labels.description_field_description || ''}
-                                    onChange={(e: any) => handleChange('labels.description_field_description', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="Items List Navigation"
-                                    value={taxonomyData.labels.items_list_navigation || ''}
-                                    onChange={(e: any) => handleChange('labels.items_list_navigation', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="Items List"
-                                    value={taxonomyData.labels.items_list || ''}
-                                    onChange={(e: any) => handleChange('labels.items_list', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="Back To Items"
-                                    value={taxonomyData.labels.back_to_items || ''}
-                                    onChange={(e: any) => handleChange('labels.back_to_items', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="Item Link"
-                                    value={taxonomyData.labels.item_link || ''}
-                                    onChange={(e: any) => handleChange('labels.item_link', e.target.value)}
-                                />
-                                <LabelledTextInput
-                                    label="Item Link Description"
-                                    value={taxonomyData.labels.item_link_description || ''}
-                                    onChange={(e: any) => handleChange('labels.item_link_description', e.target.value)}
-                                />
-                            </Box>
-                        </AccordionDetails>
-                    </Accordion>
-
-                    {/* Visibility Accordion */}
-                    <Accordion elevation={0} sx={{ border: '1px solid #ddd', mb: 1, '&:before': { display: 'none' }, borderRadius: 1 }}>
-                        <AccordionSummary
-                            expandIcon={<ExpandMoreIcon />}
-                            aria-controls="visibility-content"
-                            id="visibility-header"
-                        >
-                            <Typography variant="subtitle1" sx={{ fontWeight: 'medium' }}>Visibility</Typography>
-                        </AccordionSummary>
-                        <AccordionDetails>
-                            <Box sx={{ border: '1px solid #e0e0e0', borderRadius: 1, p: 2 }}>
-                                <LabelledSwitchField
-                                    label="Show In UI"
-                                    checked={taxonomyData.show_ui || false}
-                                    onChange={(e: any) => handleChange('show_ui', e.target.checked)}
-                                />
-                                {taxonomyData.show_ui && (
-                                    <>
-                                        <LabelledSwitchField
-                                            label="Show In Admin Menu"
-                                            checked={taxonomyData.show_in_admin_menu || false}
-                                            onChange={(e: any) => handleChange('show_in_admin_menu', e.target.checked)}
-                                        />
-                                        <LabelledSelectField
-                                            label="Meta Box"
-                                            value={taxonomyData.meta_box_cb || metaBoxOptions[0]}
-                                            onChange={(selectedOption: any) =>
-                                                handleChange('meta_box_cb', selectedOption)
+                        <Box sx={{ p: 0 }}>
+                            {/* Panel 0: General */}
+                            {activeTab === 0 && (
+                                <Box sx={{ border: '0px solid #e4e7ec', borderRadius: 0, overflow: 'hidden', bgcolor: '#fff' }}>
+                                    <Box sx={{ p: 3 }}>
+                                        <FormControlLabel
+                                            control={
+                                                <CustomIOSSwitch
+                                                    checked={taxonomyData.sort}
+                                                    onChange={(e: any) => handleChange('sort', e.target.checked)}
+                                                />
                                             }
-                                            options={metaBoxOptions}
+                                            label="Sort Terms"
+                                            sx={{ mb: 2, width: '100%', '& .MuiFormControlLabel-label': { ml: 1.5 } }}
                                         />
-                                        {taxonomyData.meta_box_cb?.value === 'custommetabox' && (
+                                        <FormControlLabel
+                                            control={
+                                                <CustomIOSSwitch
+                                                    checked={!!taxonomyData.default_term}
+                                                    onChange={(e: any) => {
+                                                        const checked = e.target.checked;
+                                                        handleChange(
+                                                            "default_term",
+                                                            checked ? { name: "", slug: "", description: "" } : false
+                                                        );
+                                                    }}
+                                                />
+                                            }
+                                            label="Default Term"
+                                            sx={{ mb: 2, width: '100%', '& .MuiFormControlLabel-label': { ml: 1.5 } }}
+                                        />
+
+                                        {taxonomyData.default_term && (
                                             <>
                                                 <LabelledTextInput
-                                                    label="Register Meta Box Callback"
-                                                    value={taxonomyData.registerMetaBoxCallback || ''}
-                                                    onChange={(e:any) => handleChange('registerMetaBoxCallback', e.target.value)}
+                                                    label="Term Name"
+                                                    value={taxonomyData.default_term.name}
+                                                    onChange={(e: any) =>
+                                                        handleChange("default_term.name", e.target.value)
+                                                    }
                                                 />
                                                 <LabelledTextInput
-                                                    label="Meta Box Sanitization Callback"
-                                                    value={taxonomyData.metaBoxSanitizationCallback || ''}
-                                                    onChange={(e:any) => handleChange('metaBoxSanitizationCallback', e.target.value)}
+                                                    label="Term Slug"
+                                                    value={taxonomyData.default_term.slug}
+                                                    onChange={(e: any) =>
+                                                        handleChange("default_term.slug", e.target.value)
+                                                    }
+                                                />
+                                                <LabelledTextInput
+                                                    label="Term Description"
+                                                    value={taxonomyData.default_term.description}
+                                                    onChange={(e: any) =>
+                                                        handleChange("default_term.description", e.target.value)
+                                                    }
                                                 />
                                             </>
                                         )}
-                                    </>
-                                )}
-                                
-                                <LabelledSwitchField
-                                    label="Appearance Menus Support"
-                                    checked={taxonomyData.appearanceMenusSupport}
-                                    onChange={(e: any) => handleChange('appearanceMenusSupport', e.target.checked)}
-                                />
-                                <LabelledSwitchField
-                                    label="Tag Cloud"
-                                    checked={taxonomyData.show_tagcloud}
-                                    onChange={(e: any) => handleChange('show_tagcloud', e.target.checked)}
-                                />
-                                <LabelledSwitchField
-                                    label="Quick Edit"
-                                    checked={taxonomyData.show_in_quick_edit}
-                                    onChange={(e: any) => handleChange('show_in_quick_edit', e.target.checked)}
-                                />                                
-                                <LabelledSwitchField
-                                    label="Show Admin column"
-                                    checked={taxonomyData.show_admin_column}
-                                    onChange={(e: any) => handleChange('show_admin_column', e.target.checked)}
-                                />
-                            </Box>
-                        </AccordionDetails>
-                    </Accordion>
 
-                    {/* URLs Accordion */}
-                    <Accordion elevation={0} sx={{ border: '1px solid #ddd', mb: 1, '&:before': { display: 'none' }, borderRadius: 1 }}>
-                        <AccordionSummary
-                            expandIcon={<ExpandMoreIcon />}
-                            aria-controls="urls-content"
-                            id="urls-header"
-                        >
-                            <Typography variant="subtitle1" sx={{ fontWeight: 'medium' }}>URLs</Typography>
-                        </AccordionSummary>
-                        <AccordionDetails>
-                            <Box sx={{ border: '1px solid #e0e0e0', borderRadius: 1, p: 2 }}>
+                                        <Typography variant="body1" sx={{ mt: 3, mb: 1, fontWeight: 'bold' }}>Description</Typography>
+                                        <TextField
+                                            fullWidth
+                                            multiline
+                                            rows={4}
+                                            variant="outlined"
+                                            value={taxonomyData.description}
+                                            onChange={(e: any) => handleChange('description', e.target.value)}
+                                            sx={{ mb: 3 }}
+                                        />
+                                        <FormControlLabel
+                                            control={
+                                                <CustomIOSSwitch
+                                                    checked={taxonomyData.active}
+                                                    onChange={(e: any) => handleChange('active', e.target.checked)}
+                                                />
+                                            }
+                                            label="Active"
+                                            sx={{ mt: 2, '& .MuiFormControlLabel-label': { ml: 1.5 } }}
+                                        />
+                                    </Box>
+                                </Box>
+                            )}
 
-                                <LabelledSelectField
-                                    label="Permalink Rewrite"
-                                    value={
-                                        taxonomyData.permalinkRewrite || 
-                                        (taxonomyData.rewrite?.slug 
-                                        ? permalinkRewriteOptions[1]
-                                        : permalinkRewriteOptions[0])
-                                    }
-                                    onChange={(selectedOption: any) => handleChange('permalinkRewrite', selectedOption)}
-                                    options={permalinkRewriteOptions}
-                                />
-
-                                {taxonomyData.permalinkRewrite?.value === 'custompermalink' && (
+                            {/* Panel 1: Labels */}
+                            {activeTab === 1 && (
+                                <Box sx={{ border: '0px solid #e0e0e0', borderRadius: 0, p: 3, display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 3 }}>
                                     <LabelledTextInput
-                                        label="URL Slug"
-                                        value={taxonomyData.rewrite.slug || ''}
-                                        onChange={(e: any) => handleChange('rewrite.slug', e.target.value)}
+                                        label="Menu Label"
+                                        value={taxonomyData.labels.menu_name || ''}
+                                        onChange={(e: any) => handleChange('labels.menu_name', e.target.value)}
                                     />
-                                )}
-
-                                <LabelledSwitchField
-                                    label="Front URL Prefix"
-                                    checked={taxonomyData.rewrite?.with_front}
-                                    onChange={(e: any) => handleChange('rewrite.with_front', e.target.checked)}
-                                />
-
-                                <LabelledSwitchField
-                                    label="Hierarchical"
-                                    checked={taxonomyData.rewrite?.hierarchical}
-                                    onChange={(e: any) => handleChange('rewrite.hierarchical', e.target.checked)}
-                                />
-                                
-                                <LabelledSwitchField
-                                    label="Publicly Queryable"
-                                    checked={taxonomyData.publicly_queryable}
-                                    onChange={(e: any) => handleChange('publicly_queryable', e.target.checked)}
-                                />
-                                <LabelledSelectField
-                                    label="Query Variable Support"
-                                    value={taxonomyData.queryVariableSupport || queryVariableSupportOptions[0]}
-                                    onChange={(selectedOption: any) =>
-                                        handleChange('queryVariableSupport', selectedOption)
-                                    }
-                                    options={queryVariableSupportOptions}
-                                />
-
-                                {taxonomyData.queryVariableSupport?.value === 'customqueryvariable' && (
                                     <LabelledTextInput
-                                        label="Query Variable"
-                                        value={taxonomyData.query_var || ''}
-                                        onChange={(e:any) => handleChange('query_var', e.target.value)}
+                                        label="All Items"
+                                        value={taxonomyData.labels.all_items || ''}
+                                        onChange={(e: any) => handleChange('labels.all_items', e.target.value)}
                                     />
-                                )}
-                            </Box>
-                        </AccordionDetails>
-                    </Accordion>
-
-                    {/* Permissions Accordion */}
-                    <Accordion onChange={handlePermissionsAccordionChange} elevation={0} sx={{ border: '1px solid #ddd', mb: 1, '&:before': { display: 'none' }, borderRadius: 1 }}>
-                        <AccordionSummary
-                            expandIcon={<ExpandMoreIcon />}
-                            aria-controls="permissions-content"
-                            id="permissions-header"
-                        >
-                            <Typography variant="subtitle1" sx={{ fontWeight: 'medium' }}>Permissions</Typography>
-                        </AccordionSummary>
-                        <AccordionDetails>
-                            <Box sx={{ border: '1px solid #e0e0e0', borderRadius: 1, p: 2 }}>
-                                <LabelledAutoCompleteField
-                                    label="Manage Terms Capability"
-                                    value={taxonomyData.capabilities.manage_terms || manageTermsCapabilityOptions[0]}
-                                    onChange={(selectedOption: any) =>
-                                    handleChange('capabilities.manage_terms', selectedOption)
-                                    }
-                                    options={manageTermsCapabilityOptions}
-                                />
-                                <LabelledAutoCompleteField
-                                    label="Edit Terms Capability"
-                                    value={taxonomyData.capabilities.edit_terms || editTermsCapabilityOptions[0]}
-                                    onChange={(selectedOption: any) =>
-                                    handleChange('capabilities.edit_terms', selectedOption)
-                                    }
-                                    options={editTermsCapabilityOptions}
-                                />
-                                <LabelledAutoCompleteField
-                                    label="Delete Terms Capability"
-                                    value={taxonomyData.capabilities.delete_terms || deleteTermsCapabilityOptions[0]}
-                                    onChange={(selectedOption: any) =>
-                                    handleChange('capabilities.delete_terms', selectedOption)
-                                    }
-                                    options={deleteTermsCapabilityOptions}
-                                />
-                                <LabelledAutoCompleteField
-                                    label="Assign Terms Capability"
-                                    value={taxonomyData.capabilities.assign_terms || assignTermsCapabilityOptions[0]}
-                                    onChange={(selectedOption: any) =>
-                                    handleChange('capabilities.assign_terms', selectedOption)
-                                    }
-                                    options={assignTermsCapabilityOptions}
-                                />
-                            </Box>
-                        </AccordionDetails>
-                    </Accordion>
-
-                    {/* REST API Accordion */}
-                    {/* <Accordion elevation={0} sx={{ border: '1px solid #ddd', mb: 1, '&:before': { display: 'none' }, borderRadius: 1 }}>
-                        <AccordionSummary
-                            expandIcon={<ExpandMoreIcon />}
-                            aria-controls="resapi-content"
-                                id="resapi-header"
-                            >
-                                <Typography variant="subtitle1" sx={{ fontWeight: 'medium' }}>REST API</Typography>
-                            </AccordionSummary>
-                            <AccordionDetails>
-                                <Box sx={{ border: '1px solid #e0e0e0', borderRadius: 1, p: 2 }}>
-                                    <LabelledSwitchField
-                                        label="Show in REST API"
-                                        checked={taxonomyData.showInRestApi}
-                                        onChange={(e:any) => handleChange('showInRestApi', e.target.checked)}
+                                    <LabelledTextInput
+                                        label="Edit Item"
+                                        value={taxonomyData.labels.edit_item || ''}
+                                        onChange={(e: any) => handleChange('labels.edit_item', e.target.value)}
                                     />
-                                    {taxonomyData.showInRestApi && (
+                                    <LabelledTextInput
+                                        label="View Item"
+                                        value={taxonomyData.labels.view_item || ''}
+                                        onChange={(e: any) => handleChange('labels.view_item', e.target.value)}
+                                    />
+                                    <LabelledTextInput
+                                        label="Update Item"
+                                        value={taxonomyData.labels.update_item || ''}
+                                        onChange={(e: any) => handleChange('labels.update_item', e.target.value)}
+                                    />
+                                    <LabelledTextInput
+                                        label="Add New Item"
+                                        value={taxonomyData.labels.add_new_item || ''}
+                                        onChange={(e: any) => handleChange('labels.add_new_item', e.target.value)}
+                                    />
+                                    <LabelledTextInput
+                                        label="New Item Name"
+                                        value={taxonomyData.labels.new_item_name || ''}
+                                        onChange={(e: any) => handleChange('labels.new_item_name', e.target.value)}
+                                        type="number"
+                                    />
+                                    <FormControlLabel
+                                        control={
+                                            <CustomIOSSwitch
+                                                checked={taxonomyData.labels.search_items || false}
+                                                onChange={(e: any) => handleChange('labels.search_items', e.target.checked)}
+                                            />
+                                        }
+                                        label="Search Items"
+                                        sx={{ mb: 2, '& .MuiFormControlLabel-label': { ml: 1.5 } }}
+                                    />
+                                    <FormControlLabel
+                                        control={
+                                            <CustomIOSSwitch
+                                                checked={taxonomyData.labels.popular_items || false}
+                                                onChange={(e: any) => handleChange('labels.popular_items', e.target.checked)}
+                                            />
+                                        }
+                                        label="Popular Item"
+                                        sx={{ mb: 2, '& .MuiFormControlLabel-label': { ml: 1.5 } }}
+                                    />
+                                    <FormControlLabel
+                                        control={
+                                            <CustomIOSSwitch
+                                                checked={taxonomyData.labels.separate_items_with_commas || false}
+                                                onChange={(e: any) => handleChange('labels.separate_items_with_commas', e.target.checked)}
+                                            />
+                                        }
+                                        label="Separate Items with Commas"
+                                        sx={{ mb: 2, '& .MuiFormControlLabel-label': { ml: 1.5 } }}
+                                    />
+                                    <LabelledTextInput
+                                        label="Add Or Remove Items"
+                                        value={taxonomyData.labels.add_or_remove_items || ''}
+                                        onChange={(e: any) => handleChange('labels.add_or_remove_items', e.target.value)}
+                                    />
+                                    <LabelledTextInput
+                                        label="Choose From Most Used"
+                                        value={taxonomyData.labels.choose_from_most_used || ''}
+                                        onChange={(e: any) => handleChange('labels.choose_from_most_used', e.target.value)}
+                                    />
+                                    <LabelledTextInput
+                                        label="Most Used"
+                                        value={taxonomyData.labels.most_used || ''}
+                                        onChange={(e: any) => handleChange('labels.most_used', e.target.value)}
+                                    />
+                                    <LabelledTextInput
+                                        label="Not Found"
+                                        value={taxonomyData.labels.not_found || ''}
+                                        onChange={(e: any) => handleChange('labels.not_found', e.target.value)}
+                                    />
+                                    <LabelledTextInput
+                                        label="No Terms"
+                                        value={taxonomyData.labels.no_terms || ''}
+                                        onChange={(e: any) => handleChange('labels.no_terms', e.target.value)}
+                                    />
+                                    <LabelledTextInput
+                                        label="Name Field Description"
+                                        value={taxonomyData.labels.name_field_description || ''}
+                                        onChange={(e: any) => handleChange('labels.name_field_description', e.target.value)}
+                                    />
+                                    <LabelledTextArea
+                                        label="Slug Field Description"
+                                        multiline
+                                        rows={5}
+                                        value={taxonomyData.labels.slug_field_description || ''}
+                                        onChange={(e: any) => handleChange('labels.slug_field_description', e.target.value)}
+                                    />
+                                    <LabelledTextInput
+                                        label="Description Field Description"
+                                        value={taxonomyData.labels.description_field_description || ''}
+                                        onChange={(e: any) => handleChange('labels.description_field_description', e.target.value)}
+                                    />
+                                    <LabelledTextInput
+                                        label="Items List Navigation"
+                                        value={taxonomyData.labels.items_list_navigation || ''}
+                                        onChange={(e: any) => handleChange('labels.items_list_navigation', e.target.value)}
+                                    />
+                                    <LabelledTextInput
+                                        label="Items List"
+                                        value={taxonomyData.labels.items_list || ''}
+                                        onChange={(e: any) => handleChange('labels.items_list', e.target.value)}
+                                    />
+                                    <LabelledTextInput
+                                        label="Back To Items"
+                                        value={taxonomyData.labels.back_to_items || ''}
+                                        onChange={(e: any) => handleChange('labels.back_to_items', e.target.value)}
+                                    />
+                                    <LabelledTextInput
+                                        label="Item Link"
+                                        value={taxonomyData.labels.item_link || ''}
+                                        onChange={(e: any) => handleChange('labels.item_link', e.target.value)}
+                                    />
+                                    <LabelledTextInput
+                                        label="Item Link Description"
+                                        value={taxonomyData.labels.item_link_description || ''}
+                                        onChange={(e: any) => handleChange('labels.item_link_description', e.target.value)}
+                                    />
+                                </Box>
+                            )}
+
+                            {/* Panel 2: Visibility */}
+                            {activeTab === 2 && (
+                                <Box sx={{ border: '0px solid #e0e0e0', borderRadius: 0, p: 3 }}>
+                                    <FormControlLabel
+                                        control={
+                                            <CustomIOSSwitch
+                                                checked={taxonomyData.show_ui || false}
+                                                onChange={(e: any) => handleChange('show_ui', e.target.checked)}
+                                            />
+                                        }
+                                        label="Show In UI"
+                                        sx={{ mb: 2, width: '100%', '& .MuiFormControlLabel-label': { ml: 1.5 } }}
+                                    />
+                                    {taxonomyData.show_ui && (
                                         <>
-                                        <LabelledTextInput
-                                            label="Base URL"
-                                            value={taxonomyData.baseUrl}
-                                            onChange={(e:any) => handleChange('baseUrl', e.target.value)}
-                                        />
-                                        <LabelledTextInput
-                                            label="Namespace Route"
-                                            value={taxonomyData.namespaceRoute}
-                                            onChange={(e:any) => handleChange('namespaceRoute', e.target.value)}
-                                        />
-                                        <LabelledTextInput
-                                            label="Controller Class"
-                                            value={taxonomyData.controllerClass}
-                                            onChange={(e:any) => handleChange('controllerClass', e.target.value)}
-                                        />
+                                            <FormControlLabel
+                                                control={
+                                                    <CustomIOSSwitch
+                                                        checked={taxonomyData.show_in_admin_menu || false}
+                                                        onChange={(e: any) => handleChange('show_in_admin_menu', e.target.checked)}
+                                                    />
+                                                }
+                                                label="Show In Admin Menu"
+                                                sx={{ mb: 2, width: '100%', '& .MuiFormControlLabel-label': { ml: 1.5 } }}
+                                            />
+                                            <LabelledSelectField
+                                                label="Meta Box"
+                                                value={taxonomyData.meta_box_cb || metaBoxOptions[0]}
+                                                onChange={(selectedOption: any) =>
+                                                    handleChange('meta_box_cb', selectedOption)
+                                                }
+                                                options={metaBoxOptions}
+                                            />
+                                            {taxonomyData.meta_box_cb?.value === 'custommetabox' && (
+                                                <>
+                                                    <LabelledTextInput
+                                                        label="Register Meta Box Callback"
+                                                        value={taxonomyData.registerMetaBoxCallback || ''}
+                                                        onChange={(e: any) => handleChange('registerMetaBoxCallback', e.target.value)}
+                                                    />
+                                                    <LabelledTextInput
+                                                        label="Meta Box Sanitization Callback"
+                                                        value={taxonomyData.metaBoxSanitizationCallback || ''}
+                                                        onChange={(e: any) => handleChange('metaBoxSanitizationCallback', e.target.value)}
+                                                    />
+                                                </>
+                                            )}
                                         </>
                                     )}
+
+                                    <FormControlLabel
+                                        control={
+                                            <CustomIOSSwitch
+                                                checked={taxonomyData.appearanceMenusSupport}
+                                                onChange={(e: any) => handleChange('appearanceMenusSupport', e.target.checked)}
+                                            />
+                                        }
+                                        label="Appearance Menus Support"
+                                        sx={{ mb: 2, width: '100%', '& .MuiFormControlLabel-label': { ml: 1.5 } }}
+                                    />
+                                    <FormControlLabel
+                                        control={
+                                            <CustomIOSSwitch
+                                                checked={taxonomyData.show_tagcloud}
+                                                onChange={(e: any) => handleChange('show_tagcloud', e.target.checked)}
+                                            />
+                                        }
+                                        label="Tag Cloud"
+                                        sx={{ mb: 2, width: '100%', '& .MuiFormControlLabel-label': { ml: 1.5 } }}
+                                    />
+                                    <FormControlLabel
+                                        control={
+                                            <CustomIOSSwitch
+                                                checked={taxonomyData.show_in_quick_edit}
+                                                onChange={(e: any) => handleChange('show_in_quick_edit', e.target.checked)}
+                                            />
+                                        }
+                                        label="Quick Edit"
+                                        sx={{ mb: 2, width: '100%', '& .MuiFormControlLabel-label': { ml: 1.5 } }}
+                                    />
+                                    <FormControlLabel
+                                        control={
+                                            <CustomIOSSwitch
+                                                checked={taxonomyData.show_admin_column}
+                                                onChange={(e: any) => handleChange('show_admin_column', e.target.checked)}
+                                            />
+                                        }
+                                        label="Show Admin column"
+                                        sx={{ mb: 2, width: '100%', '& .MuiFormControlLabel-label': { ml: 1.5 } }}
+                                    />
                                 </Box>
-                            </AccordionDetails>
-                    </Accordion> */}
-                </Box>
+                            )}
+
+                            {/* Panel 3: URLs */}
+                            {activeTab === 3 && (
+                                <Box sx={{ border: '0px solid #e0e0e0', borderRadius: 0, p: 3 }}>
+                                    <LabelledSelectField
+                                        label="Permalink Rewrite"
+                                        vertical={true}
+                                        value={
+                                            taxonomyData.permalinkRewrite ||
+                                            (taxonomyData.rewrite?.slug
+                                                ? permalinkRewriteOptions[1]
+                                                : permalinkRewriteOptions[0])
+                                        }
+                                        onChange={(selectedOption: any) => handleChange('permalinkRewrite', selectedOption)}
+                                        options={permalinkRewriteOptions}
+                                    />
+
+                                    {taxonomyData.permalinkRewrite?.value === 'custompermalink' && (
+                                        <LabelledTextInput
+                                            label="URL Slug"
+                                            value={taxonomyData.rewrite.slug || ''}
+                                            onChange={(e: any) => handleChange('rewrite.slug', e.target.value)}
+                                        />
+                                    )}
+
+                                    <FormControlLabel
+                                        control={
+                                            <CustomIOSSwitch
+                                                checked={taxonomyData.rewrite?.with_front}
+                                                onChange={(e: any) => handleChange('rewrite.with_front', e.target.checked)}
+                                            />
+                                        }
+                                        label="Front URL Prefix"
+                                        sx={{ mb: 2, width: '100%', '& .MuiFormControlLabel-label': { ml: 1.5 } }}
+                                    />
+                                    <FormControlLabel
+                                        control={
+                                            <CustomIOSSwitch
+                                                checked={taxonomyData.rewrite?.hierarchical}
+                                                onChange={(e: any) => handleChange('rewrite.hierarchical', e.target.checked)}
+                                            />
+                                        }
+                                        label="Hierarchical"
+                                        sx={{ mb: 2, width: '100%', '& .MuiFormControlLabel-label': { ml: 1.5 } }}
+                                    />
+                                    <FormControlLabel
+                                        control={
+                                            <CustomIOSSwitch
+                                                checked={taxonomyData.publicly_queryable}
+                                                onChange={(e: any) => handleChange('publicly_queryable', e.target.checked)}
+                                            />
+                                        }
+                                        label="Publicly Queryable"
+                                        sx={{ mb: 2, width: '100%', '& .MuiFormControlLabel-label': { ml: 1.5 } }}
+                                    />
+                                    <LabelledSelectField
+                                        label="Query Variable Support"
+                                        vertical={true}
+                                        value={taxonomyData.queryVariableSupport || queryVariableSupportOptions[0]}
+                                        onChange={(selectedOption: any) =>
+                                            handleChange('queryVariableSupport', selectedOption)
+                                        }
+                                        options={queryVariableSupportOptions}
+                                    />
+
+                                    {taxonomyData.queryVariableSupport?.value === 'customqueryvariable' && (
+                                        <LabelledTextInput
+                                            label="Query Variable"
+                                            value={taxonomyData.query_var || ''}
+                                            onChange={(e: any) => handleChange('query_var', e.target.value)}
+                                        />
+                                    )}
+                                </Box>
+                            )}
+
+                            {/* Panel 4: Permissions */}
+                            {activeTab === 4 && (
+                                <Box sx={{ border: '0px solid #e0e0e0', borderRadius: 0, p: 3 }}>
+                                    <LabelledAutoCompleteField
+                                        label="Manage Terms Capability"
+                                        value={taxonomyData.capabilities.manage_terms || manageTermsCapabilityOptions[0]}
+                                        onChange={(selectedOption: any) =>
+                                            handleChange('capabilities.manage_terms', selectedOption)
+                                        }
+                                        options={manageTermsCapabilityOptions}
+                                    />
+                                    <LabelledAutoCompleteField
+                                        label="Edit Terms Capability"
+                                        value={taxonomyData.capabilities.edit_terms || editTermsCapabilityOptions[0]}
+                                        onChange={(selectedOption: any) =>
+                                            handleChange('capabilities.edit_terms', selectedOption)
+                                        }
+                                        options={editTermsCapabilityOptions}
+                                    />
+                                    <LabelledAutoCompleteField
+                                        label="Delete Terms Capability"
+                                        value={taxonomyData.capabilities.delete_terms || deleteTermsCapabilityOptions[0]}
+                                        onChange={(selectedOption: any) =>
+                                            handleChange('capabilities.delete_terms', selectedOption)
+                                        }
+                                        options={deleteTermsCapabilityOptions}
+                                    />
+                                    <LabelledAutoCompleteField
+                                        label="Assign Terms Capability"
+                                        value={taxonomyData.capabilities.assign_terms || assignTermsCapabilityOptions[0]}
+                                        onChange={(selectedOption: any) =>
+                                            handleChange('capabilities.assign_terms', selectedOption)
+                                        }
+                                        options={assignTermsCapabilityOptions}
+                                    />
+                                </Box>
+                            )}
+
+                            {/* Panel 5: REST API */}
+                            {activeTab === 5 && (
+                                <Box sx={{ border: '0px solid #e0e0e0', borderRadius: 0, p: 3 }}>
+                                    <Box sx={{ border: '1px solid #e0e0e0', borderRadius: 1, p: 2 }}>
+                                        <FormControlLabel
+                                            control={
+                                                <CustomIOSSwitch
+                                                    checked={taxonomyData.showInRestApi}
+                                                    onChange={(e: any) => handleChange('showInRestApi', e.target.checked)}
+                                                />
+                                            }
+                                            label="Show in REST API"
+                                            sx={{ mb: 2, width: '100%', '& .MuiFormControlLabel-label': { ml: 1.5 } }}
+                                        />
+                                        {taxonomyData.showInRestApi && (
+                                            <>
+                                                <LabelledTextInput
+                                                    label="Base URL"
+                                                    value={taxonomyData.baseUrl}
+                                                    onChange={(e: any) => handleChange('baseUrl', e.target.value)}
+                                                />
+                                                <LabelledTextInput
+                                                    label="Namespace Route"
+                                                    value={taxonomyData.namespaceRoute}
+                                                    onChange={(e: any) => handleChange('namespaceRoute', e.target.value)}
+                                                />
+                                                <LabelledTextInput
+                                                    label="Controller Class"
+                                                    value={taxonomyData.controllerClass}
+                                                    onChange={(e: any) => handleChange('controllerClass', e.target.value)}
+                                                />
+                                            </>
+                                        )}
+                                    </Box>
+                                </Box>
+                            )}
+                        </Box>
+                    </Box>
                 )}
                 {/* Save Button */}
                 <Box sx={{ display: 'flex', justifyContent: 'flex-end', mt: 3, pr: 2 }}>

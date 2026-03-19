@@ -3,9 +3,9 @@ import {
   Box, Typography, TextField, Autocomplete
 } from '@mui/material';
 
-const LabelledAutoCompleteField = ({ label, value, onChange, options, sx }: any) => (
-  <Box sx={{ display: 'flex', alignItems: 'center', mb: 2, ...sx }}>
-    <Typography variant="body1" sx={{ minWidth: '150px', mr: 2 }}>
+const LabelledAutoCompleteField = ({ label, value, onChange, options, sx, vertical = false }: any) => (
+  <Box sx={{ display: 'flex', flexDirection: vertical ? 'column' : 'row', alignItems: vertical ? 'flex-start' : 'center', mb: 2, ...sx }}>
+    <Typography variant="body1" sx={{ minWidth: vertical ? 'auto' : '150px', mr: vertical ? 0 : 2, mb: vertical ? 1 : 0, fontWeight: vertical ? '500' : 'normal' }}>
       {label}
     </Typography>
     <Autocomplete
