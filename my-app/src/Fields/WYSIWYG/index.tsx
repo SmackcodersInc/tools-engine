@@ -9,6 +9,7 @@ import {
   TableRow,
   TableCell,
 } from '@mui/material';
+import { toast } from 'react-toastify';
 
 interface WYSIWYGProps {
   params: Record<string, any>;
@@ -130,7 +131,8 @@ const WYSIWYG: React.FC<WYSIWYGProps> = ({ params }) => {
       {media_buttons && (
         <button
           type="button"
-          onClick={() => alert('Implement media uploader logic here')}
+          onClick={() => toast.info('Implement media uploader logic here')}
+          title="Add Media"
           style={{
             marginLeft: 'auto',
             padding: '4px 8px',

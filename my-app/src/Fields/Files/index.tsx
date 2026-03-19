@@ -7,6 +7,7 @@ import {
   TableRow,
   TableCell,
 } from '@mui/material';
+import { toast } from 'react-toastify';
 
 interface FilesProps {
   params: Record<string, any>;
@@ -65,7 +66,7 @@ const Files: React.FC<FilesProps> = ({ params }) => {
       const file = frame.state().get('selection').first().toJSON();
 
       if (allowedTypes.length && !allowedTypes.includes(file.subtype)) {
-        alert(`Only these file types are allowed: ${allowedTypes.join(', ')}`);
+        toast.error(`Only these file types are allowed: ${allowedTypes.join(', ')}`);
         return;
       }
 

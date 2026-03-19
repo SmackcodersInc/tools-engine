@@ -161,11 +161,25 @@ class Admin
                 // Remove fields not supported by register_post_type
                 $args = $raw_args;
                 unset(
-                $args['post_type'],
-                $args['key'],
-                $args['active'],
-                $args['advanced_configuration']
+                    $args['post_type'],
+                    $args['key'],
+                    $args['active'],
+                    $args['advanced_configuration']
                 );
+
+                // Normalize taxonomies: flatten array of objects [{label,value}] → ['value']
+                if (!empty($args['taxonomies']) && is_array($args['taxonomies'])) {
+                    $args['taxonomies'] = array_values(array_filter(array_map(function ($tax) {
+                        if (is_array($tax) && isset($tax['value'])) {
+                            return sanitize_key($tax['value']);
+                        }
+                        if (is_string($tax)) {
+                            return sanitize_key($tax);
+                        }
+                        return null;
+                    }, $args['taxonomies'])));
+                }
+
                 register_post_type($post_type, $args);
             }
         }
@@ -192,6 +206,19 @@ class Admin
             if (!taxonomy_exists($taxonomy_key) && !empty($raw_args['active'])) {
                 // Extract post types separately
                 $post_types = isset($raw_args['post_types']) ? $raw_args['post_types'] : ['post'];
+
+                // Normalize post types: flatten array of objects [{label,value}] → ['value']
+                if (is_array($post_types)) {
+                    $post_types = array_values(array_filter(array_map(function ($pt) {
+                        if (is_array($pt) && isset($pt['value'])) {
+                            return sanitize_key($pt['value']);
+                        }
+                        if (is_string($pt)) {
+                            return sanitize_key($pt);
+                        }
+                        return null;
+                    }, $post_types)));
+                }
 
                 // Prepare taxonomy args
                 $args = $raw_args;

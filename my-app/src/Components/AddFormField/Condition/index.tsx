@@ -11,6 +11,7 @@ import {
 } from "@mui/material";
 import DeleteIcon from "@mui/icons-material/Delete";
 import React from "react";
+import { toast } from 'react-toastify';
 import { useSelector } from "react-redux";
 import { CustomIOSSwitch } from "../CustomSwitch";
 
@@ -75,7 +76,7 @@ const ConditionField: React.FC<ConditionFieldProps> = ({
 
     const handleDeleteRuleGroup = (indexToDelete: number) => {
         if (conditionGroups.length === 1) {
-            alert("Cannot delete the last rule group.");
+            toast.error("Cannot delete the last rule group.");
             return;
         }
         const updated = conditionGroups.map((group) => ({ ...group }));

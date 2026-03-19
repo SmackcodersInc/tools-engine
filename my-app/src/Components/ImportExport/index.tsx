@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { toast } from 'react-toastify';
 import {
     Box,
     Typography,
@@ -20,20 +21,20 @@ export default function ImportExport() {
     const handleImportFile = () => {
         if (selectedFile) {
             console.log('Importing file:', selectedFile.name);
-            alert(`Importing file: ${selectedFile.name}`);
+            toast.info(`Importing file: ${selectedFile.name}`);
             // Add actual file import logic here
         } else {
-            alert('Please choose a file to import.');
+            toast.error('Please choose a file to import.');
         }
     };
 
     const handleMainImport = () => {
-        alert('Main Import button clicked!');
+        toast.info('Main Import button clicked!');
         // Add import logic for the main import button
     };
 
     const handleMainExport = () => {
-        alert('Main Export button clicked!');
+        toast.info('Main Export button clicked!');
         // Add export logic
     };
 

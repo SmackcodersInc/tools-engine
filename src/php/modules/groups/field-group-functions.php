@@ -327,6 +327,11 @@ class FieldGroup
 		$active               = isset($_POST['active']) ? filter_var(wp_unslash($_POST['active']), FILTER_VALIDATE_BOOLEAN) : false;
 		$advanced_configuration = isset($_POST['advanced_configuration']) ? filter_var(wp_unslash($_POST['advanced_configuration']), FILTER_VALIDATE_BOOLEAN) : false;
 
+		$post_types_json = json_decode(wp_unslash($_POST['post_types']), true);
+		$post_types = array();
+		foreach ($post_types_json as $post_type) {
+			$post_types[] = $post_type['value'];
+		}
 		$payload = [
 			'taxonomy_key'         => $taxonomy_key,
 			'singular_label'       => $singular_label,
@@ -387,7 +392,17 @@ class FieldGroup
 		$labels     = isset($_POST['labels']) ? json_decode(wp_unslash($_POST['labels']), true) : [];
 		$rewrite    = isset($_POST['rewrite']) ? json_decode(wp_unslash($_POST['rewrite']), true) : [];
 		$supports   = isset($_POST['supports']) ? json_decode(wp_unslash($_POST['supports']), true) : [];
-		$taxonomies = isset($_POST['taxonomies']) ? json_decode(wp_unslash($_POST['taxonomies']), true) : [];
+		$taxonomies_raw = isset($_POST['taxonomies']) ? json_decode(wp_unslash($_POST['taxonomies']), true) : [];
+		$taxonomies = [];
+		if (is_array($taxonomies_raw)) {
+			foreach ($taxonomies_raw as $tax) {
+				if (is_array($tax) && isset($tax['value'])) {
+					$taxonomies[] = $tax['value'];
+				} elseif (is_string($tax)) {
+					$taxonomies[] = $tax;
+				}
+			}
+		}
 		$capability_type = isset($_POST['capability_type']) ? json_decode(wp_unslash($_POST['capability_type']), true) : ['post', 'posts'];
 		if (!is_array($capability_type) || count($capability_type) !== 2) {
 			$capability_type = ['post', 'posts'];
@@ -426,8 +441,12 @@ class FieldGroup
 		$import_source          = !empty($_POST['import_source']) ? sanitize_text_field(wp_unslash($_POST['import_source'])) : '';
 		$import_date            = !empty($_POST['import_date']) ? sanitize_text_field(wp_unslash($_POST['import_date'])) : '';
 		$key                    = !empty($_POST['key']) ? sanitize_text_field(wp_unslash($_POST['key'])) : '';
+		$plural_label           = isset($_POST['pluralLabel']) ? sanitize_text_field(wp_unslash($_POST['pluralLabel'])) : '';
+		$singular_label         = isset($_POST['singularLabel']) ? sanitize_text_field(wp_unslash($_POST['singularLabel'])) : '';
 
 		$payload = [
+			'pluralLabel'             => $plural_label,
+			'singularLabel'           => $singular_label,
 			'post_type'               => $post_type,
 			'key'                     => $key,
 			'description'             => $description,

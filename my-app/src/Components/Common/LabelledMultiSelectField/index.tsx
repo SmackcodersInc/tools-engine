@@ -43,7 +43,10 @@ const LabelledMultiSelectField = ({
       <Autocomplete
         multiple
         options={normalizedOptions}
-        getOptionLabel={(option: any) => option.label}
+        getOptionLabel={(option: any) => {
+          if (option.label === option.value) return option.label;
+          return `${option.label} (${option.value})`;
+        }}
         value={selectedOptions}
         onChange={handleChange}
         isOptionEqualToValue={(option, val) => option.value === val.value}

@@ -1,4 +1,5 @@
 import { useState, useCallback, useEffect } from 'react';
+import { toast } from 'react-toastify';
 import {
     Box,
     Typography,
@@ -227,9 +228,10 @@ const PostType = () => {
     }, []);
     const fetchPostTypeData = async (postId: string) => {
         const formData = new FormData();
-        formData.set('action', 'get_post_type_data'); // You'll register this in PHP
+        formData.set('action', 'sendCPTIdAction');
         formData.set('securekey', nonce);
         formData.set('post_id', postId);
+        formData.set('action_type', 'edit');
 
         try {
             const { data } = await axios.post(ajaxUrl, formData, {
@@ -400,7 +402,7 @@ const PostType = () => {
             });
 
             if (data.success) {
-                alert('Post type saved successfully!');
+                toast.success('Post type saved successfully!');
             } else {
                 console.error('Failed to save post type:', data.data);
             }

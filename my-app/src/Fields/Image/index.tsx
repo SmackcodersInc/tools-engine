@@ -8,6 +8,7 @@ import {
   TableRow,
   TableCell,
 } from '@mui/material';
+import { toast } from 'react-toastify';
 
 interface ImageFieldProps {
   params: Record<string, any>;
@@ -60,7 +61,7 @@ const ImageField: React.FC<ImageFieldProps> = ({ params }) => {
     frame.on('select', () => {
       const attachment = frame.state().get('selection').first().toJSON();
       if (allowedTypes.length && !allowedTypes.includes(attachment.mime)) {
-        alert(`Only these file types are allowed: ${allowedTypes.join(', ')}`);
+        toast.error(`Only these file types are allowed: ${allowedTypes.join(', ')}`);
         return;
       }
       setImageUrl(attachment.url);

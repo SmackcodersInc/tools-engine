@@ -1,4 +1,5 @@
 import React, { useState, useCallback, useEffect } from 'react';
+import { toast } from 'react-toastify';
 import {
     Box,
     Typography,
@@ -222,9 +223,10 @@ const Taxonomies = () => {
 
     const fetchTaxonomyData = async (postId: string) => {
         const formData = new FormData();
-        formData.set('action', 'get_post_type_data');
+        formData.set('action', 'sendTAXIdAction');
         formData.set('securekey', nonce);
         formData.set('post_id', postId);
+        formData.set('action_type', 'edit');
 
         try {
             const { data } = await axios.post(ajaxUrl, formData, {
@@ -367,7 +369,7 @@ const Taxonomies = () => {
             });
 
             if (data.success) {
-                alert('Post type saved successfully!');
+                toast.success('Taxonomy saved successfully!');
             } else {
                 console.error('Failed to save taxonomy:', data.data);
             }

@@ -88,6 +88,7 @@ class LocationRule
 	}
 	public function get_taxonomies_lists($args = array())
 	{
+		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		$objects = get_taxonomies($args, 'objects');
 		$data = array();
 
@@ -112,6 +113,7 @@ class LocationRule
 
 	public function get_post_types_lists($args = array())
 	{
+		check_ajax_referer('smack-tools-engine-key', 'securekey');
 		$post_types = get_post_types(array('public' => true), 'objects');
 		$exclude = array('smack-field', 'tools-engine');
 		$data = array();
