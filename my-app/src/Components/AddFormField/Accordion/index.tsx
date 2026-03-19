@@ -6,6 +6,7 @@ import { FIELD_TEMPLATES } from "../../../FieldJson";
 import FormField from "../FormField";
 import { setFieldData, setFormTitle, setSettingsData } from "../../../Store/Slice/addFormFieldSlice";
 import DeleteIcon from '@mui/icons-material/Delete';
+import { CustomIOSSwitch } from "../CustomSwitch";
 import ConditionField from "../Condition";
 import Settings from "../Settings";
 import AccordionSubFields from "../RepeaterSubField";
@@ -402,8 +403,8 @@ export default function Accordion() {
                                                         <TableCell colSpan={4} style={{ padding: 0, border: 0 }}>
                                                             <Collapse in={expandedIndex === idx} timeout="auto" unmountOnExit>
                                                                 <Box p={3} bgcolor="#f9f9f9" borderTop="1px solid #ccc" borderRadius="0 0 8px 8px">
-                                                                    <Box display="flex" alignItems="center" mb={3}>
-                                                                        <Typography sx={{ width: 160, fontWeight: "bold" }}>
+                                                                    <Box mb={3}>
+                                                                        <Typography sx={{ fontWeight: "bold", mb: 1 }}>
                                                                             Field Type
                                                                         </Typography>
                                                                         <Select
@@ -439,24 +440,40 @@ export default function Accordion() {
                                                                             ))}
                                                                         </Select>
                                                                     </Box>
-                                                                    {["label", "name"].map((key) => (
-                                                                        <Box key={key} display="flex" alignItems="center" mb={3}>
-                                                                            <Typography sx={{ width: 160, fontWeight: "bold" }}>
-                                                                                {key.charAt(0).toUpperCase() + key.slice(1)}
+
+                                                                    <Box display="flex" gap={2} mb={3}>
+                                                                        <Box flex={1}>
+                                                                            <Typography sx={{ fontWeight: "bold", mb: 1 }}>
+                                                                                Label
                                                                             </Typography>
                                                                             <TextField
                                                                                 fullWidth
                                                                                 size="small"
-                                                                                value={field[key] || ""}
-                                                                                onChange={(e) => updateField(idx, key as keyof Field, e.target.value)}
+                                                                                value={field.label || ""}
+                                                                                onChange={(e) => updateField(idx, "label", e.target.value)}
                                                                                 sx={{ borderRadius: '8px' }}
-                                                                                {...(key === "name" && { InputProps: { readOnly: true } })}
                                                                             />
                                                                         </Box>
-                                                                    ))}
+                                                                        <Box flex={1}>
+                                                                            <Typography sx={{ fontWeight: "bold", mb: 1 }}>
+                                                                                Name
+                                                                            </Typography>
+                                                                            <TextField
+                                                                                fullWidth
+                                                                                size="small"
+                                                                                value={field.name || ""}
+                                                                                onChange={(e) => updateField(idx, "name", e.target.value)}
+                                                                                sx={{ borderRadius: '8px' }}
+                                                                                InputProps={{ readOnly: true }}
+                                                                            />
+                                                                            <Typography variant="caption" color="textSecondary" sx={{ mt: 0.5, display: 'block' }}>
+                                                                                Unique identifier used for API and logic.
+                                                                            </Typography>
+                                                                        </Box>
+                                                                    </Box>
 
-                                                                    <Box display="flex" alignItems="flex-start" mb={3}>
-                                                                        <Typography sx={{ width: 160, fontWeight: "bold", mt: 1 }}>
+                                                                    <Box mb={3}>
+                                                                        <Typography sx={{ fontWeight: "bold", mb: 1 }}>
                                                                             Instructions
                                                                         </Typography>
                                                                         <TextField
@@ -464,6 +481,7 @@ export default function Accordion() {
                                                                             size="small"
                                                                             multiline
                                                                             rows={3}
+                                                                            placeholder="Enter instructions for the user..."
                                                                             value={field.instructions || ""}
                                                                             onChange={(e) => updateField(idx, "instructions", e.target.value)}
                                                                             sx={{ borderRadius: '8px' }}
@@ -500,25 +518,26 @@ export default function Accordion() {
                                                                         template={FIELD_TEMPLATES[field.type]}
                                                                         updateField={updateField}
                                                                     />
-                                                                    <Box display="flex" alignItems="center" mb={3}>
-                                                                        <Typography sx={{ width: 160, fontWeight: "bold" }}>
+                                                                    <Box mb={3}>
+                                                                        <Typography sx={{ fontWeight: "bold", mb: 1 }}>
                                                                             Mandatory
                                                                         </Typography>
 
                                                                         <FormControlLabel
                                                                             control={
-                                                                                <Switch
+                                                                                <CustomIOSSwitch
                                                                                     checked={Boolean(field.required)}
                                                                                     onChange={(e) => updateField(idx, "required", e.target.checked)}
                                                                                     size="small"
                                                                                 />
                                                                             }
                                                                             label={field.required ? "True" : "False"}
+                                                                            sx={{ ml: 0, '& .MuiFormControlLabel-label': { ml: 1.5 } }}
                                                                         />
                                                                     </Box>
 
-                                                                    <Box display="flex" alignItems="flex-start" mb={3}>
-                                                                        <Typography sx={{ width: 160, fontWeight: "bold", mt: 1 }}>
+                                                                    <Box mb={4}>
+                                                                        <Typography sx={{ fontWeight: "bold", mb: 1 }}>
                                                                             Condition
                                                                         </Typography>
                                                                         <Box>
@@ -597,32 +616,17 @@ export default function Accordion() {
                     Save
                 </Button>
             </Box>
-            <Box p={3} bgcolor="#f9f9f9" mt={3} borderRadius="8px">
-                <Box
-                    sx={{
-                        mb: 1,
-                        mt: 1,
-                        pb: 1
-                    }}
-                >
-                    <Typography variant="h6" sx={{ fontWeight: "bold" }}>
+            <Box sx={{ bgcolor: "#fff", borderRadius: 2, border: "1px solid #f0f0f0", mt: 4, overflow: "hidden" }}>
+                <Box sx={{ px: 3, py: 2.5, borderBottom: "1px solid #f0f0f0" }}>
+                    <Typography variant="h6" fontWeight={700} sx={{ color: "#1e293b", mb: 0.5 }}>
                         Settings
                     </Typography>
                 </Box>
-                <Box
-                    sx={{
-                        p: 2,
-                        bgcolor: '#fff',
-                        border: '1px solid #ccc',
-                        borderRadius: 2,
-                        boxShadow: 1,
-                        ml: 5
-                    }}
-                >
-                    <Settings
-                    />
+                <Box sx={{ p: 4 }}>
+                    <Settings />
                 </Box>
             </Box>
+
             <Snackbar
                 open={snackbarOpen}
                 autoHideDuration={3000}

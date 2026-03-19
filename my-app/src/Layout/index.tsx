@@ -30,7 +30,7 @@ const Layout: React.FC = () => {
       return <PostType />;
     }
 
-    if (postType === 'tools-engine-taxonomy') {
+    if (postType === 'tools-engine-tax') {
       return <Taxonomies />;
     }
 

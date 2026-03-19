@@ -12,6 +12,7 @@ import {
 import DeleteIcon from "@mui/icons-material/Delete";
 import React from "react";
 import { useSelector } from "react-redux";
+import { CustomIOSSwitch } from "../CustomSwitch";
 
 type DropdownGroup = {
     d1: string;
@@ -165,11 +166,12 @@ const ConditionField: React.FC<ConditionFieldProps> = ({
     return (
         <Box>
             <FormControlLabel
-                control={<Switch checked={showCondition} onChange={(e) => onToggleShowCondition(e.target.checked)} />}
+                control={<CustomIOSSwitch checked={showCondition} onChange={(e) => onToggleShowCondition(e.target.checked)} />}
                 label="Enable Condition"
+                sx={{ ml: 0, '& .MuiFormControlLabel-label': { ml: 1.5 } }}
             />
             {showCondition && (
-                <Box>
+                <Box mt={4}>
                     {conditionGroups.map((group, index) => (
                         <React.Fragment key={index}>
                             {index > 0 && (

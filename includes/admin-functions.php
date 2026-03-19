@@ -68,7 +68,9 @@ class Admin
     protected static $instance = null, $plugin;
     public $pluginScreenHookSuffix = null;
 
-    public function __construct() {}
+    public function __construct()
+    {
+    }
 
     /**
      * Load the Admin singleton instance.
@@ -101,7 +103,7 @@ class Admin
         add_action('admin_menu', [$this, 'addpluginAdminmenu']);
         add_action('current_screen', [$this, 'current_screen']);
         add_action('admin_enqueue_scripts', [$this, 'enqueueAdminScripts']);
-      //  add_action('admin_enqueue_scripts', [$this, 'enqueue_conditional_fields_js']);
+        //  add_action('admin_enqueue_scripts', [$this, 'enqueue_conditional_fields_js']);
 
         // Editor & Scripts
         // add_action('wp_default_scripts', [__CLASS__, 'replace_scripts'], -1);
@@ -128,7 +130,7 @@ class Admin
         if (!isset($post) || !is_object($post)) {
             return;
         }
-        if ($post->post_type === 'tools-engine' || $post->post_type === 'tools-engine-cpt') {
+        if ($post->post_type === 'tools-engine' || $post->post_type === 'tools-engine-cpt' || $post->post_type === 'tools-engine-tax') {
             echo '<div id="root"></div>';
         }
     }
@@ -136,14 +138,14 @@ class Admin
     private function registerDynamicCPTs()
     {
         $cpt_posts = get_posts([
-            'post_type'      => 'tools-engine-cpt',
-            'post_status'    => 'publish',
+            'post_type' => 'tools-engine-cpt',
+            'post_status' => 'publish',
             'posts_per_page' => -1,
         ]);
 
         foreach ($cpt_posts as $post) {
             $post_type = sanitize_key($post->post_title);
-            $raw_args  = maybe_unserialize($post->post_content);
+            $raw_args = maybe_unserialize($post->post_content);
 
             // Validate deserialized content
             if (!is_array($raw_args)) {
@@ -159,10 +161,10 @@ class Admin
                 // Remove fields not supported by register_post_type
                 $args = $raw_args;
                 unset(
-                    $args['post_type'],
-                    $args['key'],
-                    $args['active'],
-                    $args['advanced_configuration']
+                $args['post_type'],
+                $args['key'],
+                $args['active'],
+                $args['advanced_configuration']
                 );
                 register_post_type($post_type, $args);
             }
@@ -172,14 +174,14 @@ class Admin
     private function registerDynamicTaxonomy()
     {
         $cpt_posts = get_posts([
-            'post_type'      => 'tools-engine-tax',
-            'post_status'    => 'publish',
+            'post_type' => 'tools-engine-tax',
+            'post_status' => 'publish',
             'posts_per_page' => -1,
         ]);
 
         foreach ($cpt_posts as $post) {
             $taxonomy_key = sanitize_key($post->post_title);
-            $raw_args     = maybe_unserialize($post->post_content);
+            $raw_args = maybe_unserialize($post->post_content);
 
             // Validate structure
             if (!is_array($raw_args) || empty($raw_args['labels']) || !isset($raw_args['public'])) {
@@ -196,19 +198,21 @@ class Admin
 
                 // Cleanup
                 unset(
-                    $args['taxonomy_key'],
-                    $args['active'],
-                    $args['advanced_configuration'],
-                    $args['post_types']
+                $args['taxonomy_key'],
+                $args['active'],
+                $args['advanced_configuration'],
+                $args['post_types']
                 );
 
                 // Handle custom query_var properly
                 if (isset($args['query_var'])) {
                     if ($args['query_var'] === true || $args['query_var'] === 1) {
                         $args['query_var'] = $taxonomy_key;
-                    } elseif (is_string($args['query_var'])) {
+                    }
+                    elseif (is_string($args['query_var'])) {
                         $args['query_var'] = sanitize_title($args['query_var']);
-                    } else {
+                    }
+                    else {
                         unset($args['query_var']); // Remove if invalid
                     }
                 }
@@ -231,7 +235,7 @@ class Admin
                     $term = $raw_args['default_term'];
                     if (!term_exists($term['slug'], $taxonomy_key)) {
                         wp_insert_term($term['name'], $taxonomy_key, [
-                            'slug'        => $term['slug'],
+                            'slug' => $term['slug'],
                             'description' => $term['description'] ?? '',
                         ]);
                     }
@@ -420,7 +424,7 @@ class Admin
         add_submenu_page('edit.php?post_type=tools-engine', 'Add New CPT', 'Add New CPT', 'manage_options', 'post-new.php?post_type=tools-engine-cpt');
 
         // ✅ Submenu for Taxonomies
-        add_submenu_page('edit.php?post_type=tools-engine', 'Taxonomies', 'Taxonomies', 'manage_options', 'edit.php?post_type=tools-engine-tax');
+        add_submenu_page('edit.php?post_type=tools-engine', 'Add New Taxonomies', 'Add New Taxonomies', 'manage_options', 'post-new.php?post_type=tools-engine-tax');
         // ✅ Submenu for Import/Export
         add_submenu_page('edit.php?post_type=tools-engine', 'Tools', 'Tools', 'administrator', 'tools', [$this, 'importExport']);
     }
@@ -441,7 +445,7 @@ class Admin
         wp_enqueue_script(self::$plugin->getPluginSlug() . 'smack_react_script');
         wp_enqueue_style(self::$plugin->getPluginSlug() . 'ultimate-tools-css', plugins_url('assets/css/ultimate_tools.css', __DIR__));
 ?>
-        <div id="tools" class="tools"></div>
+<div id="tools" class="tools"></div>
 <?php
     }
 
@@ -473,7 +477,8 @@ class Admin
             if ($in_footer) {
                 $script->add_data('group', 1);
             }
-        } else {
+        }
+        else {
             $scripts->add($handle, $src, $deps, $ver, $in_footer ? 1 : false);
         }
     }
@@ -490,10 +495,10 @@ class Admin
     {
         // Add custom column headers here
         return array(
-            'cb'                     => '<input type="checkbox" />',
-            'title'                 => __('Title', 'smack'),
-            'smack-fg-count'         => __('Fields', 'smack'),
-            'date'                    => __('Date', 'smack'),
+            'cb' => '<input type="checkbox" />',
+            'title' => __('Title', 'smack'),
+            'smack-fg-count' => __('Fields', 'smack'),
+            'date' => __('Date', 'smack'),
         );
     }
 
@@ -540,7 +545,7 @@ class Admin
     {
         $post_types = get_post_types('', 'names');
 
-        if (! empty($post_types)) {
+        if (!empty($post_types)) {
             foreach ($post_types as $type) {
                 remove_meta_box('submitdiv', $type, 'side');
             }
@@ -565,7 +570,7 @@ class Admin
      */
     public function saveCustomFields($postID)
     {
-        // Save logic if needed
+    // Save logic if needed
     }
 
     /**
@@ -574,7 +579,8 @@ class Admin
     public function enqueueAdminScripts()
     {
         wp_enqueue_editor();
-        if (!isset($this->pluginScreenHookSuffix)) return;
+        if (!isset($this->pluginScreenHookSuffix))
+            return;
 
         $screen = get_current_screen();
 
@@ -587,6 +593,7 @@ class Admin
         $acceptable_screens = [
             'tools-engine',
             'tools-engine-cpt',
+            'tools-engine-tax',
             'edit-tools-engine',
             'post',
             'page',
@@ -614,21 +621,25 @@ class Admin
                                     if ($key === 'postTypes') {
                                         if ($value['label'] === 'All') {
                                             $posttype = array_merge($posttype, LocationRule::getInstance()->getAllPostTypes([]));
-                                        } else {
+                                        }
+                                        else {
                                             $posttype[] = $value['label'];
                                         }
-                                    } else {
+                                    }
+                                    else {
                                         $posttype[] = 'edit-' . $value['label'];
                                     }
                                 }
                             }
                         }
                     }
-                } elseif ($fieldGroup['type_rule'] === 'advanced') {
+                }
+                elseif ($fieldGroup['type_rule'] === 'advanced') {
                     foreach ($fieldGroup['location']['group_0'][0] as $ruleGroup) {
                         if ($ruleGroup[0]['param'] === 'Post Type') {
                             $posttype[] = $ruleGroup[2]['value'];
-                        } else {
+                        }
+                        else {
                             $posttype[] = 'edit-' . $ruleGroup[2]['value'];
                         }
                     }
@@ -648,20 +659,21 @@ class Admin
                     wp_enqueue_script(
                         $slug . 'smack_react_script',
                         'http://localhost:3000/static/js/bundle.js', // React dev server URL
-                        [],
+                    [],
                         null,
                         true // Load script in the footer
                     );
-                } else {
+                }
+                else {
                     // Load the built JS from production path
                     $base_url = plugins_url('my-app/build/static/js/', __DIR__);
-                    $css_url  = plugins_url('my-app/build/static/css/', __DIR__);
+                    $css_url = plugins_url('my-app/build/static/css/', __DIR__);
 
                     // Enqueue the main React JS file
                     wp_enqueue_script(
                         $slug . 'smack_react_script',
                         $base_url . 'main.180f6c85.js', // Path to production React build main JS
-                        ['jquery'],
+                    ['jquery'],
                         null,
                         true
                     );
@@ -670,7 +682,7 @@ class Admin
                     wp_enqueue_script(
                         $slug . 'smack_react_script',
                         $base_url . '453.32ec0147.chunk.js', // Path to chunk JS
-                        [$slug . 'smack_react_main'], // Ensure chunk.js loads after main.js
+                    [$slug . 'smack_react_main'], // Ensure chunk.js loads after main.js
                         null,
                         true
                     );
@@ -679,7 +691,7 @@ class Admin
                     wp_enqueue_style(
                         $slug . 'smack_react_script',
                         $css_url . 'main.9e8fda74.css', // Path to the CSS
-                        [],
+                    [],
                         null
                     );
                 }
@@ -692,7 +704,7 @@ class Admin
 
         // Localize script with AJAX nonce
         wp_localize_script(self::$plugin->getPluginSlug() . 'smack_react_script', 'smack_tools_engine_object', [
-            'url'   => admin_url('admin-ajax.php'),
+            'url' => admin_url('admin-ajax.php'),
             'nonce' => wp_create_nonce('smack-tools-engine-key'),
         ]);
     }
@@ -700,23 +712,23 @@ class Admin
     private function localize_language_contents($language)
     {
         $lang_class_map = [
-            'en_US' => LangEN::class,
-            'it_IT' => LangIT::class,
-            'fr_FR' => LangFR::class,
-            'fr_BE' => LangFR::class,
-            'de_DE' => LangGE::class,
-            'de_AT' => LangGE::class,
-            'es_ES' => LangES::class,
-            'ja'    => LangJA::class,
-            'nl_NL' => LangNL::class,
-            'en_CA' => LangAR::class,
-            'en_GB' => LangEN_GB::class,
-            'tr_TR' => LangTR::class,
-            'en_ZA' => LangEN_ZA::class,
-            'ru_RU' => LangRU::class,
-            'pt_BR' => LangPT::class,
-            'ar'    => LangAR::class,
-            'zh_CN' => LangZH::class,
+            'en_US' => LangEN::class ,
+            'it_IT' => LangIT::class ,
+            'fr_FR' => LangFR::class ,
+            'fr_BE' => LangFR::class ,
+            'de_DE' => LangGE::class ,
+            'de_AT' => LangGE::class ,
+            'es_ES' => LangES::class ,
+            'ja' => LangJA::class ,
+            'nl_NL' => LangNL::class ,
+            'en_CA' => LangAR::class ,
+            'en_GB' => LangEN_GB::class ,
+            'tr_TR' => LangTR::class ,
+            'en_ZA' => LangEN_ZA::class ,
+            'ru_RU' => LangRU::class ,
+            'pt_BR' => LangPT::class ,
+            'ar' => LangAR::class ,
+            'zh_CN' => LangZH::class ,
         ];
 
         // Default to English if not found
@@ -729,11 +741,11 @@ class Admin
         wp_localize_script(
             self::$plugin->getPluginSlug() . 'smack_react_script',
             'smack_tools_engine_object',
-            [
-                'contents' => $response,
-                'conditional_rules' => $conditional_rules,
-                'imagePath' => plugins_url('/assets/images/', __DIR__),
-            ]
+        [
+            'contents' => $response,
+            'conditional_rules' => $conditional_rules,
+            'imagePath' => plugins_url('/assets/images/', __DIR__),
+        ]
         );
     }
 
@@ -754,9 +766,9 @@ class Admin
         foreach ($postContent as $post) {
             $post_data = @unserialize($post['post_content']);
             if (
-                is_array($post_data) &&
-                !empty($post_data['conditionGroups']) &&
-                is_array($post_data['conditionGroups'])
+            is_array($post_data) &&
+            !empty($post_data['conditionGroups']) &&
+            is_array($post_data['conditionGroups'])
             ) {
                 $target_field = $post['post_name'];
                 $rules = [];
@@ -765,10 +777,10 @@ class Admin
                     $logic = strtolower($rule['conditionOperator'] ?? '');
 
                     $single_rule = [
-                        'field'    => $rule['d1'] ?? '',
+                        'field' => $rule['d1'] ?? '',
                         'operator' => $rule['d2'] ?? '',
-                        'value'    => $rule['d3'] ?? '',
-                        'type'     => $rule['type'] ?? 'text',
+                        'value' => $rule['d3'] ?? '',
+                        'type' => $rule['type'] ?? 'text',
                     ];
 
                     if (in_array($logic, ['and', 'or'])) {

@@ -21,7 +21,7 @@ export default function AddFormFields() {
             <Box mb={3}>
                 <Typography fontWeight="bold" mb={1}>Title</Typography>
                 <TextField
-                    fullWidth
+                    sx={{ width: "50%" }}
                     placeholder="Enter Title here"
                     value={title}
                     onChange={handleTitleChange}

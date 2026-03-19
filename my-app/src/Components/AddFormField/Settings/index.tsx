@@ -10,6 +10,8 @@ import {
   Button,
 } from "@mui/material";
 import DeleteIcon from "@mui/icons-material/Delete";
+import AddIcon from "@mui/icons-material/Add";
+import HelpOutlineIcon from "@mui/icons-material/HelpOutline";
 import { useDispatch, useSelector } from "react-redux";
 import axios from "axios";
 import { setSettingsData } from "../../../Store/Slice/addFormFieldSlice";
@@ -188,71 +190,210 @@ export default function Settings() {
   const optList = (arr: Option[]) => arr.map(o => <MenuItem key={o.value} value={o.value}>{o.label}</MenuItem>);
 
   return (
-    <>
+    <Box sx={{ p: 0 }}>
       {ruleGroups.map((g, gi) => (
         <React.Fragment key={gi}>
-          {gi > 0 && <Typography my={1}>or</Typography>}
-          <Box border="1px solid #eee" p={2} borderRadius={1} mb={2}>
-            {g.rules.map((r, ri) => {
-              const k_ = key(gi, ri);
-              const opts = valueOpts.get(k_) || [];
-              const load = loading.get(k_) || false;
-              return (
-                <Box key={k_} display="flex" gap={2} alignItems="center" mb={2}>
-                  <Select
-                    value={r.field || ""}
-                    onChange={e => changeRule(gi, ri, "field", e)}
-                    size="small"
-                    sx={{ minWidth: 200 }}
-                  >
-                    <MenuItem value="" disabled>-- Select field --</MenuItem>
-                    {optList(fieldOptions)}
-                  </Select>
+          {gi > 0 && (
+            <Box sx={{ position: "relative", my: 4, display: "flex", justifyContent: "center", alignItems: "center" }}>
+              <Box
+                sx={{
+                  position: "absolute",
+                  top: "50%",
+                  left: 0,
+                  right: 0,
+                  height: "1px",
+                  bgcolor: "#e2e8f0",
+                  zIndex: 0,
+                }}
+              />
+              <Box
+                sx={{
+                  position: "relative",
+                  zIndex: 1,
+                  bgcolor: "#fff",
+                  px: 1.5,
+                  py: 0.5,
+                  borderRadius: "50px",
+                  border: "1px solid #e2e8f0",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <Typography
+                  variant="caption"
+                  fontWeight={700}
+                  sx={{ color: "#94a3b8", textTransform: "uppercase", fontSize: "0.65rem", letterSpacing: "0.05em" }}
+                >
+                  or
+                </Typography>
+              </Box>
+            </Box>
+          )}
+          <Box
+            sx={{
+              p: 3,
+              borderRadius: "10px",
+              mb: 2,
+              bgcolor: "#f8fafc",
+              border: "1px solid #e2e8f0",
+            }}
+          >
 
-                  <Select
-                    value={r.operator || "is equal to"}
-                    onChange={e => changeRule(gi, ri, "operator", e)}
-                    size="small"
-                    sx={{ minWidth: 140 }}
-                  >
-                    {optList(operatorOptions)}
-                  </Select>
+              {g.rules.map((r, ri) => {
+                const k_ = key(gi, ri);
+                const opts = valueOpts.get(k_) || [];
+                const load = loading.get(k_) || false;
+                return (
+                  <Box key={k_}>
+                    <Box
+                      display="flex"
+                      gap={2}
+                      alignItems="center"
+                      mb={ri === g.rules.length - 1 ? 0 : 3}
+                      sx={{ flexWrap: "wrap" }}
+                    >
+                      <Select
+                        value={r.field || ""}
+                        onChange={(e) => changeRule(gi, ri, "field", e)}
+                        size="small"
+                        sx={{
+                          flex: { xs: "1 1 100%", sm: "1 1 180px", md: 1 },
+                          minWidth: 180,
+                          bgcolor: "#fff",
+                          "& .MuiOutlinedInput-notchedOutline": { borderColor: "#cbd5e1" },
+                          "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: "#94a3b8" },
+                          "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "#3b82f6", borderWidth: "1px" },
+                          borderRadius: "8px",
+                        }}
+                      >
+                        <MenuItem value="" disabled>
+                          Select field
+                        </MenuItem>
+                        {optList(fieldOptions)}
+                      </Select>
 
-                  <Select
-                    value={r.value || ""}
-                    onChange={e => changeRule(gi, ri, "value", e)}
-                    size="small"
-                    sx={{ minWidth: 200 }}
-                    disabled={!r.field || load || !opts.length}
-                    IconComponent={() => load ? <CircularProgress size={18} /> : null}
-                  >
-                    {load
-                      ? <MenuItem disabled>Loading...</MenuItem>
-                      : opts.length
-                        ? optList(opts)
-                        : <MenuItem value="" disabled>No options</MenuItem>}
-                  </Select>
+                      <Select
+                        value={r.operator || "is equal to"}
+                        onChange={(e) => changeRule(gi, ri, "operator", e)}
+                        size="small"
+                        sx={{
+                          flex: { xs: "1 1 100%", sm: "0 0 160px" },
+                          bgcolor: "#fff",
+                          "& .MuiOutlinedInput-notchedOutline": { borderColor: "#cbd5e1" },
+                          "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: "#94a3b8" },
+                          "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "#3b82f6", borderWidth: "1px" },
+                          borderRadius: "8px",
+                        }}
+                      >
+                        {optList(operatorOptions)}
+                      </Select>
 
-                  <IconButton
-                    onClick={() => delRule(gi, ri)}
-                    disabled={ruleGroups.length === 1 && g.rules.length === 1}
-                  >
-                    <DeleteIcon />
-                  </IconButton>
+                      <Select
+                        value={r.value || ""}
+                        onChange={(e) => changeRule(gi, ri, "value", e)}
+                        size="small"
+                        sx={{
+                          flex: { xs: "1 1 100%", sm: "1.5 1 200px", md: 1.5 },
+                          minWidth: 200,
+                          bgcolor: "#fff",
+                          "& .MuiOutlinedInput-notchedOutline": { borderColor: "#cbd5e1" },
+                          "&:hover .MuiOutlinedInput-notchedOutline": { borderColor: "#94a3b8" },
+                          "&.Mui-focused .MuiOutlinedInput-notchedOutline": { borderColor: "#3b82f6", borderWidth: "1px" },
+                          borderRadius: "8px",
+                        }}
+                        disabled={!r.field || load || !opts.length}
+                        IconComponent={() => (load ? <CircularProgress size={18} sx={{ mr: 1 }} /> : null)}
+                      >
+                        {load ? (
+                          <MenuItem disabled>Loading...</MenuItem>
+                        ) : opts.length ? (
+                          optList(opts)
+                        ) : (
+                          <MenuItem value="" disabled>
+                            Enter value
+                          </MenuItem>
+                        )}
+                      </Select>
 
-                  <Button size="small" onClick={() => addRule(gi)}>
-                    and
-                  </Button>
-                </Box>
-              );
-            })}
-          </Box>
-        </React.Fragment>
-      ))}
+                      <Box sx={{ display: "flex", gap: 1.5, alignItems: "center", ml: { xs: 0, sm: "auto" } }}>
+                        <Button
+                          variant="outlined"
+                          size="small"
+                          onClick={() => addRule(gi)}
+                          sx={{
+                            minWidth: "unset",
+                            px: 2.5,
+                            py: 0.8,
+                            borderColor: "#3b82f6",
+                            color: "#3b82f6",
+                            textTransform: "none",
+                            fontWeight: 600,
+                            borderRadius: "8px",
+                            fontSize: "0.875rem",
+                            "&:hover": {
+                              borderColor: "#2563eb",
+                              bgcolor: "rgba(59, 130, 246, 0.04)",
+                            },
+                          }}
+                        >
+                          and
+                        </Button>
 
-      <Box mb={2}>
-        <Button onClick={addGroup} variant="outlined">Add rule group</Button>
+                        <IconButton
+                          onClick={() => delRule(gi, ri)}
+                          disabled={ruleGroups.length === 1 && g.rules.length === 1}
+                          size="small"
+                          sx={{
+                            color: "#94a3b8",
+                            border: "1px solid #e2e8f0",
+                            borderRadius: "8px",
+                            p: 0.8,
+                            "&:hover": {
+                              color: "#ef4444",
+                              borderColor: "#fecaca",
+                              bgcolor: "#fef2f2",
+                            },
+                          }}
+                        >
+                          <DeleteIcon fontSize="small" />
+                        </IconButton>
+                      </Box>
+                    </Box>
+                  </Box>
+                );
+              })}
+            </Box>
+          </React.Fragment>
+        ))}
+
+        <Box sx={{ mt: 3 }}>
+          <Button
+            onClick={addGroup}
+            variant="outlined"
+            size="large"
+            fullWidth
+            startIcon={<AddIcon />}
+            sx={{
+              borderColor: "#cbd5e1",
+              borderStyle: "dashed",
+              color: "#3b82f6",
+              textTransform: "none",
+              fontWeight: 600,
+              fontSize: "0.95rem",
+              py: 1.5,
+              borderRadius: "10px",
+              "& .MuiButton-startIcon": { mr: 1 },
+              "&:hover": {
+                borderColor: "#3b82f6",
+                bgcolor: "rgba(59, 130, 246, 0.02)",
+                borderStyle: "dashed",
+              },
+            }}
+          >
+            Add rule group
+          </Button>
+        </Box>
       </Box>
-    </>
-  );
+    );
 }

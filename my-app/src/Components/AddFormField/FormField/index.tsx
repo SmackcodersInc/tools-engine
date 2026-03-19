@@ -15,6 +15,7 @@ import {
     Chip,
     ListSubheader
 } from "@mui/material";
+import { CustomIOSSwitch } from "../CustomSwitch";
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import { Tooltip } from "@mui/material";
 import { ajaxUrl, nonce } from "../../../Constant";
@@ -95,8 +96,8 @@ const normalizeOptions = (options: any[]): { label: string; value: any }[] =>
     );
 
 const renderDropdown = (key: string, cfg: any, value: any, update: any) => (
-    <Box key={key} display="flex" alignItems="center" mb={3}>
-        <Typography sx={{ width: 160, fontWeight: "bold" }}>{cfg.label || key}</Typography>
+    <Box key={key} mb={3}>
+        <Typography sx={{ fontWeight: "bold", mb: 1 }}>{cfg.label || key}</Typography>
         <Select
             fullWidth
             size="small"
@@ -123,8 +124,8 @@ const renderMultiSelect = (
     const options = normalizeOptions(cfg.options || []);
 
     return (
-        <Box key={key} display="flex" alignItems="center" mb={3}>
-            <Typography sx={{ width: 160, fontWeight: "bold" }}>{cfg.label || key}</Typography>
+        <Box key={key} mb={3}>
+            <Typography sx={{ fontWeight: "bold", mb: 1 }}>{cfg.label || key}</Typography>
             <Autocomplete
                 multiple
                 options={options}
@@ -144,8 +145,8 @@ const renderMultiSelect = (
 };
 
 const renderRadio = (key: string, cfg: any, value: any, update: any) => (
-    <Box key={key} display="flex" alignItems="center" mb={3}>
-        <Typography sx={{ width: 160, fontWeight: "bold" }}>
+    <Box key={key} mb={3}>
+        <Typography sx={{ fontWeight: "bold", mb: 1 }}>
             {cfg.label || key}
         </Typography>
         <FormControl component="fieldset">
@@ -175,8 +176,8 @@ const renderRadio = (key: string, cfg: any, value: any, update: any) => (
 );
 
 const renderNumber = (key: string, cfg: any, value: any, update: any) => (
-    <Box key={key} display="flex" alignItems="center" mb={3}>
-        <Typography sx={{ width: 160, fontWeight: "bold" }}>{cfg.label || key}</Typography>
+    <Box key={key} mb={3}>
+        <Typography sx={{ fontWeight: "bold", mb: 1 }}>{cfg.label || key}</Typography>
         <Box display="flex" alignItems="center" width="100%">
             <TextField
                 type="number"
@@ -199,19 +200,20 @@ const renderNumber = (key: string, cfg: any, value: any, update: any) => (
 
 
 const renderToggle = (key: string, cfg: any, value: any, update: any) => (
-    <Box key={key} display="flex" alignItems="center" mb={3}>
-        <Typography sx={{ width: 160, fontWeight: "bold" }}>{cfg.label || key}</Typography>
+    <Box key={key} mb={3}>
+        <Typography sx={{ fontWeight: "bold", mb: 1 }}>{cfg.label || key}</Typography>
         <FormControlLabel
-            control={<Switch size="small" checked={!!value} onChange={(e) => update(e.target.checked)} />}
+            control={<CustomIOSSwitch size="small" checked={!!value} onChange={(e) => update(e.target.checked)} />}
             label={value ? "Yes" : "No"}
+            sx={{ ml: 0, '& .MuiFormControlLabel-label': { ml: 1.5 } }}
         />
     </Box>
 );
 
 
 const renderTextArea = (key: string, cfg: any, value: any, update: any) => (
-    <Box key={key} display="flex" alignItems="center" mb={3}>
-        <Typography sx={{ width: 160, fontWeight: "bold", pt: 1 }}>
+    <Box key={key} mb={3}>
+        <Typography sx={{ fontWeight: "bold", mb: 1 }}>
             {cfg.label || key}
         </Typography>
         <Box display="flex" alignItems="center" width="100%">
@@ -235,8 +237,8 @@ const renderSubheadingField = (
         (grp.options || []).map((o: any) => ({ ...o, group: grp.label }))
     );
     return (
-        <Box key={k} display="flex" alignItems="center" mb={3}>
-            <Typography sx={{ width: 160, fontWeight: "bold" }}>{cfg.label || k}</Typography>
+        <Box key={k} mb={3}>
+            <Typography sx={{ fontWeight: "bold", mb: 1 }}>{cfg.label || k}</Typography>
             <Autocomplete multiple fullWidth
                 options={opts}
                 groupBy={(o) => o.group}
@@ -253,8 +255,8 @@ const renderSubheadingField = (
 
 
 const renderCheckbox = (key: string, cfg: any, value: any, update: any) => (
-    <Box key={key} display="flex" alignItems="center" mb={3}>
-        <Typography sx={{ width: 160, fontWeight: "bold" }}>{cfg.label || key}</Typography>
+    <Box key={key} mb={3}>
+        <Typography sx={{ fontWeight: "bold", mb: 1 }}>{cfg.label || key}</Typography>
         <FormControlLabel
             control={
                 <Checkbox
@@ -349,8 +351,8 @@ const FormField: React.FC<Props> = ({ field, index, template, updateField }) => 
 
                         default:
                             return (
-                                <Box key={key} display="flex" alignItems="center" mb={3}>
-                                    <Typography sx={{ width: 160, fontWeight: "bold" }}>{cfg.label || key}</Typography>
+                                <Box key={key} mb={3}>
+                                    <Typography sx={{ fontWeight: "bold", mb: 1 }}>{cfg.label || key}</Typography>
                                     <TextField
                                         fullWidth
                                         size="small"

@@ -151,8 +151,8 @@ export default function AccordionGroupFields({
                             Group Field {idx + 1} - Level {depth + 1}
                         </Typography>
 
-                        <Box display="flex" alignItems="center" mb={2}>
-                            <Typography sx={{ width: 160, fontWeight: "bold" }}>Field Type</Typography>
+                        <Box mb={2}>
+                            <Typography sx={{ fontWeight: "bold", mb: 1 }}>Field Type</Typography>
                             <Select
                                 fullWidth
                                 size="small"
@@ -171,27 +171,41 @@ export default function AccordionGroupFields({
                             </Select>
                         </Box>
 
-                        {["label", "name"].map((key) => (
-                            <Box key={key} display="flex" alignItems="center" mb={3}>
-                                <Typography sx={{ width: 160, fontWeight: "bold" }}>{key.charAt(0).toUpperCase() + key.slice(1)}</Typography>
+                        <Box display="flex" gap={2} mb={3}>
+                            <Box flex={1}>
+                                <Typography sx={{ fontWeight: "bold", mb: 1 }}>Label</Typography>
                                 <TextField
                                     fullWidth
                                     size="small"
-                                    value={field[key] || ""}
-                                    onChange={(e) => updateField(idx, key as keyof Field, e.target.value)}
+                                    value={field.label || ""}
+                                    onChange={(e) => updateField(idx, "label", e.target.value)}
                                     sx={{ borderRadius: "8px" }}
-                                    {...(key === "name" && { InputProps: { readOnly: true } })}
                                 />
                             </Box>
-                        ))}
+                            <Box flex={1}>
+                                <Typography sx={{ fontWeight: "bold", mb: 1 }}>Name</Typography>
+                                <TextField
+                                    fullWidth
+                                    size="small"
+                                    value={field.name || ""}
+                                    onChange={(e) => updateField(idx, "name", e.target.value)}
+                                    sx={{ borderRadius: "8px" }}
+                                    InputProps={{ readOnly: true }}
+                                />
+                                <Typography variant="caption" color="textSecondary" sx={{ mt: 0.5, display: 'block' }}>
+                                    Unique identifier used for API and logic.
+                                </Typography>
+                            </Box>
+                        </Box>
 
-                        <Box display="flex" alignItems="flex-start" mb={2}>
-                            <Typography sx={{ width: 160, fontWeight: "bold", mt: 1 }}>Instructions</Typography>
+                        <Box mb={2}>
+                            <Typography sx={{ fontWeight: "bold", mb: 1 }}>Instructions</Typography>
                             <TextField
                                 fullWidth
                                 size="small"
                                 multiline
                                 rows={3}
+                                placeholder="Enter instructions for the user..."
                                 value={field.instructions || ""}
                                 onChange={(e) => updateField(idx, "instructions", e.target.value)}
                             />

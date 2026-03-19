@@ -166,8 +166,8 @@ export default function AccordionSubFields({
                     </Box>
 
                     {/* Field Type first */}
-                    <Box display="flex" alignItems="center" mb={2}>
-                        <Typography sx={{ width: 160, fontWeight: "bold" }}>
+                    <Box mb={2}>
+                        <Typography sx={{ fontWeight: "bold", mb: 1 }}>
                             Field Type
                         </Typography>
                         <Select
@@ -189,24 +189,43 @@ export default function AccordionSubFields({
                         </Select>
                     </Box>
 
-                    {/* Label, Name, Instruction */}
-                    {["label", "name", "instruction"].map((key) => (
-                        <Box key={key} display="flex" alignItems="center" mb={2}>
-                            <Typography sx={{ width: 160, fontWeight: "bold" }}>
-                                {key === "instruction"
-                                    ? "Instruction"
-                                    : key.charAt(0).toUpperCase() + key.slice(1)}
-                            </Typography>
+                    <Box display="flex" gap={2} mb={3}>
+                        <Box flex={1}>
+                            <Typography sx={{ fontWeight: "bold", mb: 1 }}>Label</Typography>
                             <TextField
                                 fullWidth
                                 size="small"
-                                value={field[key] || ""}
-                                onChange={(e) => updateField(index, key as keyof Field, e.target.value)}
-                                multiline={key === "instruction"}
-                                rows={key === "instruction" ? 2 : 1}
+                                value={field.label || ""}
+                                onChange={(e) => updateField(index, "label", e.target.value)}
                             />
                         </Box>
-                    ))}
+                        <Box flex={1}>
+                            <Typography sx={{ fontWeight: "bold", mb: 1 }}>Name</Typography>
+                            <TextField
+                                fullWidth
+                                size="small"
+                                value={field.name || ""}
+                                onChange={(e) => updateField(index, "name", e.target.value)}
+                                InputProps={{ readOnly: true }}
+                            />
+                            <Typography variant="caption" color="textSecondary" sx={{ mt: 0.5, display: 'block' }}>
+                                Unique identifier used for API and logic.
+                            </Typography>
+                        </Box>
+                    </Box>
+
+                    <Box mb={2}>
+                        <Typography sx={{ fontWeight: "bold", mb: 1 }}>Instructions</Typography>
+                        <TextField
+                            fullWidth
+                            size="small"
+                            multiline
+                            rows={3}
+                            placeholder="Enter instructions for the user..."
+                            value={field.instructions || field.instruction || ""}
+                            onChange={(e) => updateField(index, "instructions", e.target.value)}
+                        />
+                    </Box>
 
                     {/* FormField (dynamic UI from FIELD_TEMPLATES) */}
                     {FIELD_TEMPLATES[field.type] && (

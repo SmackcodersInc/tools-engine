@@ -174,25 +174,38 @@ export default function FlexibleContentFields({
                                     </Typography>
 
                                     {/* Layout LABEL and NAME */}
-                                    {(["label", "name"] as const).map((key) => (
-                                        <Box key={key} display="flex" alignItems="center" mb={2}>
-                                            <Typography sx={{ width: 160, fontWeight: "bold" }}>
-                                                Layout {key.toUpperCase()}
+                                    <Box display="flex" gap={2} mb={2}>
+                                        <Box flex={1}>
+                                            <Typography sx={{ fontWeight: "bold", mb: 1 }}>
+                                                Layout Labels
                                             </Typography>
                                             <TextField
                                                 fullWidth
                                                 size="small"
-                                                value={field.layoutMeta?.[key] || ""}
+                                                value={field.layoutMeta?.label || ""}
                                                 onChange={(e) =>
-                                                    updateLayoutMeta(idx, key, e.target.value)
+                                                    updateLayoutMeta(idx, "label", e.target.value)
                                                 }
                                             />
                                         </Box>
-                                    ))}
+                                        <Box flex={1}>
+                                            <Typography sx={{ fontWeight: "bold", mb: 1 }}>
+                                                Layout Name
+                                            </Typography>
+                                            <TextField
+                                                fullWidth
+                                                size="small"
+                                                value={field.layoutMeta?.name || ""}
+                                                onChange={(e) =>
+                                                    updateLayoutMeta(idx, "name", e.target.value)
+                                                }
+                                            />
+                                        </Box>
+                                    </Box>
 
                                     {/* Layout TYPE */}
-                                    <Box display="flex" alignItems="center" mb={2}>
-                                        <Typography sx={{ width: 160, fontWeight: "bold" }}>
+                                    <Box mb={2}>
+                                        <Typography sx={{ fontWeight: "bold", mb: 1 }}>
                                             Layout Type
                                         </Typography>
                                         <Select
@@ -210,26 +223,44 @@ export default function FlexibleContentFields({
                                     </Box>
 
                                     {/* Layout MIN and MAX */}
-                                    {(["min", "max"] as const).map((key) => (
-                                        <Box key={key} display="flex" alignItems="center" mb={2}>
-                                            <Typography sx={{ width: 160, fontWeight: "bold" }}>
-                                                Layout {key.toUpperCase()}
+                                    <Box display="flex" gap={2} mb={2}>
+                                        <Box flex={1}>
+                                            <Typography sx={{ fontWeight: "bold", mb: 1 }}>
+                                                Layout MIN
                                             </Typography>
                                             <TextField
                                                 fullWidth
                                                 size="small"
                                                 type="number"
-                                                value={field.layoutMeta?.[key] ?? ""}
+                                                value={field.layoutMeta?.min ?? ""}
                                                 onChange={(e) =>
                                                     updateLayoutMeta(
                                                         idx,
-                                                        key,
+                                                        "min",
                                                         parseInt(e.target.value) || 0
                                                     )
                                                 }
                                             />
                                         </Box>
-                                    ))}
+                                        <Box flex={1}>
+                                            <Typography sx={{ fontWeight: "bold", mb: 1 }}>
+                                                Layout MAX
+                                            </Typography>
+                                            <TextField
+                                                fullWidth
+                                                size="small"
+                                                type="number"
+                                                value={field.layoutMeta?.max ?? ""}
+                                                onChange={(e) =>
+                                                    updateLayoutMeta(
+                                                        idx,
+                                                        "max",
+                                                        parseInt(e.target.value) || 0
+                                                    )
+                                                }
+                                            />
+                                        </Box>
+                                    </Box>
                                 </CardContent>
                             </Card>
                         )}
@@ -245,8 +276,8 @@ export default function FlexibleContentFields({
                             {(field.subfields || []).map((subField, subIdx) => (
                                 <Card key={subIdx} sx={{ mb: 2, borderLeft: `3px solid ${borderColor}` }}>
                                     <CardContent>
-                                        <Box display="flex" alignItems="center" mb={2}>
-                                            <Typography sx={{ width: 140, fontWeight: "bold" }}>Field Type</Typography>
+                                        <Box mb={2}>
+                                            <Typography sx={{ fontWeight: "bold", mb: 1 }}>Field Type</Typography>
                                             <Select
                                                 fullWidth
                                                 size="small"
@@ -271,32 +302,52 @@ export default function FlexibleContentFields({
                                             </Select>
                                         </Box>
 
-                                        {["label", "name"].map((key) => (
-                                            <Box key={key} display="flex" alignItems="center" mb={2}>
-                                                <Typography sx={{ width: 140, fontWeight: "bold" }}>{key.toUpperCase()}</Typography>
+                                        <Box display="flex" gap={2} mb={2}>
+                                            <Box flex={1}>
+                                                <Typography sx={{ fontWeight: "bold", mb: 1 }}>Label</Typography>
                                                 <TextField
                                                     fullWidth
                                                     size="small"
-                                                    value={subField[key] || ""}
+                                                    value={subField.label || ""}
                                                     onChange={(e) => {
                                                         const updatedSubfields = [...(field.subfields || [])];
                                                         updatedSubfields[subIdx] = {
                                                             ...updatedSubfields[subIdx],
-                                                            [key]: e.target.value,
+                                                            label: e.target.value,
                                                         };
                                                         updateField(idx, "subfields", updatedSubfields);
                                                     }}
                                                 />
                                             </Box>
+                                            <Box flex={1}>
+                                                <Typography sx={{ fontWeight: "bold", mb: 1 }}>Name</Typography>
+                                                <TextField
+                                                    fullWidth
+                                                    size="small"
+                                                    value={subField.name || ""}
+                                                    onChange={(e) => {
+                                                        const updatedSubfields = [...(field.subfields || [])];
+                                                        updatedSubfields[subIdx] = {
+                                                            ...updatedSubfields[subIdx],
+                                                            name: e.target.value,
+                                                        };
+                                                        updateField(idx, "subfields", updatedSubfields);
+                                                    }}
+                                                />
+                                                <Typography variant="caption" color="textSecondary" sx={{ mt: 0.5, display: 'block' }}>
+                                                    Unique identifier used for API and logic.
+                                                </Typography>
+                                            </Box>
+                                        </Box>
 
-                                        ))}
-                                        <Box display="flex" alignItems="flex-start" mb={2}>
-                                            <Typography sx={{ width: 140, fontWeight: "bold", mt: 1 }}>Instructions</Typography>
+                                        <Box mb={2}>
+                                            <Typography sx={{ fontWeight: "bold", mb: 1 }}>Instructions</Typography>
                                             <TextField
                                                 fullWidth
                                                 size="small"
                                                 multiline
                                                 rows={3}
+                                                placeholder="Enter instructions for the user..."
                                                 value={subField.instructions || ""}
                                                 onChange={(e) => {
                                                     const updatedSubfields = [...(field.subfields || [])];
