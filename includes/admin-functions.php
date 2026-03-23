@@ -180,6 +180,19 @@ class Admin
                     }, $args['taxonomies'])));
                 }
 
+                // Map singular/plural labels to standard WordPress labels if missing
+                if (!empty($raw_args['singularLabel']) && empty($args['labels']['singular_name'])) {
+                    $args['labels']['singular_name'] = $raw_args['singularLabel'];
+                }
+                if (!empty($raw_args['pluralLabel']) && empty($args['labels']['name'])) {
+                    $args['labels']['name'] = $raw_args['pluralLabel'];
+                }
+
+                // Default show_in_rest to true for Gutenberg support
+                if (!isset($args['show_in_rest'])) {
+                    $args['show_in_rest'] = true;
+                }
+
                 register_post_type($post_type, $args);
             }
         }
@@ -192,7 +205,6 @@ class Admin
             'post_status' => 'publish',
             'posts_per_page' => -1,
         ]);
-
         foreach ($cpt_posts as $post) {
             $taxonomy_key = sanitize_key($post->post_title);
             $raw_args = maybe_unserialize($post->post_content);
@@ -202,8 +214,8 @@ class Admin
                 continue;
             }
 
-            // Only register if not already registered and marked active
-            if (!taxonomy_exists($taxonomy_key) && !empty($raw_args['active'])) {
+            // Only register if marked active
+            if (!empty($raw_args['active'])) {
                 // Extract post types separately
                 $post_types = isset($raw_args['post_types']) ? $raw_args['post_types'] : ['post'];
 
@@ -220,51 +232,71 @@ class Admin
                     }, $post_types)));
                 }
 
-                // Prepare taxonomy args
-                $args = $raw_args;
+                if (!taxonomy_exists($taxonomy_key)) {
+                    // Prepare taxonomy args
+                    $args = $raw_args;
 
-                // Cleanup
-                unset(
-                $args['taxonomy_key'],
-                $args['active'],
-                $args['advanced_configuration'],
-                $args['post_types']
-                );
+                    // Cleanup
+                    unset(
+                    $args['taxonomy_key'],
+                    $args['active'],
+                    $args['advanced_configuration'],
+                    $args['post_types']
+                    );
 
-                // Handle custom query_var properly
-                if (isset($args['query_var'])) {
-                    if ($args['query_var'] === true || $args['query_var'] === 1) {
-                        $args['query_var'] = $taxonomy_key;
+                    // Map singular/plural labels to standard WordPress labels if missing
+                    if (!empty($raw_args['singular_label']) && empty($args['labels']['singular_name'])) {
+                        $args['labels']['singular_name'] = $raw_args['singular_label'];
                     }
-                    elseif (is_string($args['query_var'])) {
-                        $args['query_var'] = sanitize_title($args['query_var']);
+                    if (!empty($raw_args['plural_label']) && empty($args['labels']['name'])) {
+                        $args['labels']['name'] = $raw_args['plural_label'];
                     }
-                    else {
-                        unset($args['query_var']); // Remove if invalid
+
+                    // Default show_in_rest to true for Gutenberg support
+                    if (!isset($args['show_in_rest'])) {
+                        $args['show_in_rest'] = true;
                     }
-                }
 
-                // Fix meta_box_cb if true or 1
-                if (isset($args['meta_box_cb']) && $args['meta_box_cb']) {
-                    $args['meta_box_cb'] = !empty($args['hierarchical']) ? 'post_categories_meta_box' : 'post_tags_meta_box';
-                }
+                    // Handle custom query_var properly
+                    if (isset($args['query_var'])) {
+                        if ($args['query_var'] === true || $args['query_var'] === 1) {
+                            $args['query_var'] = $taxonomy_key;
+                        }
+                        elseif (is_string($args['query_var'])) {
+                            $args['query_var'] = sanitize_title($args['query_var']);
+                        }
+                        else {
+                            unset($args['query_var']); // Remove if invalid
+                        }
+                    }
 
-                // Fix show_admin_column if empty string
-                if (isset($args['show_admin_column']) && $args['show_admin_column'] === '') {
-                    $args['show_admin_column'] = false;
-                }
+                    // Fix meta_box_cb if true or 1
+                    if (isset($args['meta_box_cb']) && $args['meta_box_cb']) {
+                        $args['meta_box_cb'] = !empty($args['hierarchical']) ? 'post_categories_meta_box' : 'post_tags_meta_box';
+                    }
 
-                // Register taxonomy
-                register_taxonomy($taxonomy_key, $post_types, $args);
+                    // Fix show_admin_column if empty string
+                    if (isset($args['show_admin_column']) && $args['show_admin_column'] === '') {
+                        $args['show_admin_column'] = false;
+                    }
+                    
+                    // Register taxonomy
+                    register_taxonomy($taxonomy_key, $post_types, $args);
 
-                // Add default term if provided
-                if (!empty($raw_args['default_term']) && is_array($raw_args['default_term'])) {
-                    $term = $raw_args['default_term'];
-                    if (!term_exists($term['slug'], $taxonomy_key)) {
-                        wp_insert_term($term['name'], $taxonomy_key, [
-                            'slug' => $term['slug'],
-                            'description' => $term['description'] ?? '',
-                        ]);
+                    // Add default term if provided
+                    if (!empty($raw_args['default_term']) && is_array($raw_args['default_term'])) {
+                        $term = $raw_args['default_term'];
+                        if (!term_exists($term['slug'], $taxonomy_key)) {
+                            wp_insert_term($term['name'], $taxonomy_key, [
+                                'slug' => $term['slug'],
+                                'description' => $term['description'] ?? '',
+                            ]);
+                        }
+                    }
+                } else {
+                    // Even if taxonomy exists, ensure it is associated with the post types
+                    foreach ($post_types as $post_type) {
+                        register_taxonomy_for_object_type($taxonomy_key, $post_type);
                     }
                 }
             }

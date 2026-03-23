@@ -10,38 +10,44 @@
 /* #submitdiv.postbox {
   display: none;
 } */
+/* Unify focus and error states to avoid double borders */
+.MuiInputBase-root,
+.MuiOutlinedInput-root,
+.MuiOutlinedInput-input {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Ensure notchedOutline is the only one drawing the border with a consistent solid color */
+.MuiOutlinedInput-notchedOutline {
+  border-color: #b0b0b0 !important; /* A more visible, solid grey */
+}
+
 .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
-  border-color: transparent;
-  /* optional: remove blue border */
-  box-shadow: none;
+  border-color: #2563eb !important;
+  border-width: 2px !important;
 }
 
-.css-msbelq-MuiInputBase-input-MuiOutlinedInput-input:focus {
-  outline: none;
-  box-shadow: none;
-  /* Optional: removes blue glow */
+.MuiOutlinedInput-root.Mui-error .MuiOutlinedInput-notchedOutline {
+  border-color: #e66666 !important;
+  border-width: 2px !important;
 }
 
-.css-o5oj2-MuiAutocomplete-root .MuiOutlinedInput-root.MuiInputBase-sizeSmall .MuiAutocomplete-input {
-  display: none;
+/* Ensure all small sized inputs have a consistent minimum height and centered content */
+.MuiOutlinedInput-root.MuiInputBase-sizeSmall {
+  min-height: 40px !important;
+  display: flex !important;
+  align-items: center !important;
 }
 
-.css-o5oj2-MuiAutocomplete-root .MuiOutlinedInput-root.MuiInputBase-sizeSmall {
-  height: 45px;
+/* Adjust Autocomplete padding to ensure it fits the 40px height when empty */
+.MuiAutocomplete-root .MuiOutlinedInput-root.MuiInputBase-sizeSmall {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
 }
 
-.css-1w98mmc-MuiAutocomplete-root .MuiOutlinedInput-root.MuiInputBase-sizeSmall .MuiAutocomplete-input {
-
-  border: none;
-}
-
-.css-1w98mmc-MuiAutocomplete-root .MuiOutlinedInput-root.MuiInputBase-sizeSmall {
-  padding-top: 6px;
-  padding-bottom: 6px;
-  padding-left: 6px;
-  height: 37px;
-}
-
-.MuiAutocomplete-hasPopupIcon.MuiAutocomplete-hasClearIcon.css-1w98mmc-MuiAutocomplete-root .MuiOutlinedInput-root {
-  padding-right: 2px;
+/* Ensure the Autocomplete input itself doesn't cause extra height */
+.MuiAutocomplete-input {
+  padding: 0 !important;
 }

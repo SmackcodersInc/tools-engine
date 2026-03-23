@@ -85,11 +85,14 @@ const Taxonomies = () => {
         hierarchical: false,
         advanced_configuration: false,
         // General section
-        sort: false,
+        sort: true,
         defaultTerm: false,
-        default_term: '',
-        // default_term: {name: '', slug: '', description: ''},
-        description: '',
+        default_term: {
+            name: 'Uncategorized',
+            slug: 'uncategorized',
+            description: 'Default genre'
+        },
+        description: 'Genre taxonomy for classifying books',
         active: true,
         // Labels section
         labels: {
@@ -126,7 +129,7 @@ const Taxonomies = () => {
         registerMetaBoxCallback: '',
         metaBoxSanitizationCallback: '',
 
-        appearanceMenusSupport: true,
+        show_in_nav_menus: true,
         show_tagcloud: true,
         show_in_quick_edit: true,
         show_admin_column: false,
@@ -136,21 +139,21 @@ const Taxonomies = () => {
         rewrite: {
             slug: '',
             with_front: true,
-            hierarchical: false,
+            hierarchical: true,
             feeds: true,
             pages: true
         },
 
         publicly_queryable: true,
         queryVariableSupport: '',
-        query_var: '',
+        query_var: true,
 
         // Permissions section
         capabilities: {
-            manage_terms: '',
-            edit_terms: '',
-            delete_terms: '',
-            assign_terms: ''
+            manage_terms: 'manage_categories',
+            edit_terms: 'edit_categories',
+            delete_terms: 'delete_categories',
+            assign_terms: 'assign_categories'
         },
 
         //REST API section
@@ -219,6 +222,60 @@ const Taxonomies = () => {
         }
         fetchPostTypeOptions();
     }, []);
+
+    const prevPluralRef = React.useRef(taxonomyData.plural_label);
+    const prevSingularRef = React.useRef(taxonomyData.singular_label);
+
+    useEffect(() => {
+        const prevPlural = prevPluralRef.current;
+        const prevSingular = prevSingularRef.current;
+        const plural = taxonomyData.plural_label;
+        const singular = taxonomyData.singular_label;
+
+        if (plural === prevPlural && singular === prevSingular) return;
+
+        setTaxonomyData((prevData: any) => {
+            const newData = { ...prevData };
+            const newLabels = { ...newData.labels };
+
+            const updateLabel = (key: string, oldGen: string, newGen: string) => {
+                if (!newLabels[key] || newLabels[key] === oldGen) {
+                    newLabels[key] = newGen;
+                }
+            };
+
+            updateLabel('menu_name', prevPlural, plural);
+            updateLabel('all_items', prevPlural ? `All ${prevPlural}` : '', plural ? `All ${plural}` : '');
+            updateLabel('edit_item', prevSingular ? `Edit ${prevSingular}` : '', singular ? `Edit ${singular}` : '');
+            updateLabel('view_item', prevSingular ? `View ${prevSingular}` : '', singular ? `View ${singular}` : '');
+            updateLabel('update_item', prevSingular ? `Update ${prevSingular}` : '', singular ? `Update ${singular}` : '');
+            updateLabel('add_new_item', prevSingular ? `Add New ${prevSingular}` : '', singular ? `Add New ${singular}` : '');
+            updateLabel('new_item_name', prevSingular ? `New ${prevSingular} Name` : '', singular ? `New ${singular} Name` : '');
+            updateLabel('add_or_remove_items', prevPlural ? `Add or remove ${prevPlural}` : '', plural ? `Add or remove ${plural}` : '');
+            updateLabel('choose_from_most_used', prevPlural ? `Choose from the most used ${prevPlural}` : '', plural ? `Choose from the most used ${plural}` : '');
+            updateLabel('not_found', prevPlural ? `No ${prevPlural.toLowerCase()} found` : '', plural ? `No ${plural.toLowerCase()} found` : '');
+            updateLabel('no_terms', prevPlural ? `No ${prevPlural.toLowerCase()}` : '', plural ? `No ${plural.toLowerCase()}` : '');
+            updateLabel('items_list_navigation', prevPlural ? `${prevPlural} list navigation` : '', plural ? `${plural} list navigation` : '');
+            updateLabel('items_list', prevPlural ? `${prevPlural} list` : '', plural ? `${plural} list` : '');
+            updateLabel('back_to_items', prevPlural ? `← Back to ${prevPlural}` : '', plural ? `← Back to ${plural}` : '');
+            updateLabel('item_link', prevSingular ? `${prevSingular} Link` : '', singular ? `${singular} Link` : '');
+            updateLabel('item_link_description', prevSingular ? `A link to a ${prevSingular.toLowerCase()}` : '', singular ? `A link to a ${singular.toLowerCase()}` : '');
+
+            newData.labels = newLabels;
+
+            const oldKeyGen = prevSingular ? prevSingular.toLowerCase().replace(/[^a-z0-9]/g, '_') : '';
+            const newKeyGen = singular ? singular.toLowerCase().replace(/[^a-z0-9]/g, '_') : '';
+            if (!newData.taxonomy_key || newData.taxonomy_key === oldKeyGen) {
+                newData.taxonomy_key = newKeyGen;
+            }
+
+            return newData;
+        });
+
+        prevPluralRef.current = plural;
+        prevSingularRef.current = singular;
+
+    }, [taxonomyData.plural_label, taxonomyData.singular_label]);
 
 
     const fetchTaxonomyData = async (postId: string) => {
@@ -353,9 +410,33 @@ const Taxonomies = () => {
         const formData = new FormData();
         formData.set('action', 'saveTaxonomy');
         formData.set('securekey', nonce);
-        formData.set('post_id', getPostIdFromUrl() || '');
+        formData.set('post_ID', getPostIdFromUrl() || '');
 
-        Object.entries(taxonomyData).forEach(([key, value]) => {
+        const dataToSave = { ...taxonomyData };
+        if (!dataToSave.rewrite.slug && dataToSave.taxonomy_key) {
+            dataToSave.rewrite = {
+                ...dataToSave.rewrite,
+                slug: dataToSave.taxonomy_key
+            };
+        }
+
+        // Flatten post_types from [{label, value}] to [value]
+        if (Array.isArray(dataToSave.post_types)) {
+            dataToSave.post_types = dataToSave.post_types.map((pt: any) =>
+                typeof pt === 'object' ? pt.value : pt
+            );
+        }
+
+        // Flatten capabilities from {manage_terms: {label, value}} to {manage_terms: value}
+        if (dataToSave.capabilities && typeof dataToSave.capabilities === 'object') {
+            const flattenedCaps: any = {};
+            Object.entries(dataToSave.capabilities).forEach(([key, val]: [string, any]) => {
+                flattenedCaps[key] = (val && typeof val === 'object') ? val.value : (val || "");
+            });
+            dataToSave.capabilities = flattenedCaps;
+        }
+
+        Object.entries(dataToSave).forEach(([key, value]) => {
             if (Array.isArray(value) || (typeof value === "object" && value !== null)) {
                 formData.set(key, JSON.stringify(value));
             } else {
@@ -383,42 +464,44 @@ const Taxonomies = () => {
             <Box sx={{ p: 3 }}>For Taxonomies
 
                 <Box mb={4} sx={{ border: '1px solid #e0e0e0', borderRadius: '12px', overflow: 'hidden', p: 2 }}>
-                    <Box sx={{ display: 'flex', gap: 2 }}>
-                        <Box sx={{ flex: 1 }}>
-                            <LabelledTextInput
-                                label="Plural Label"
-                                value={taxonomyData.plural_label || ''}
-                                onChange={(e: any) => handleChange('plural_label', e.target.value)}
-                                error={errors.plural_label}
-                                required
-                                helperText={errors.plural_label ? 'This field is required' : ''}
-                            />
-                        </Box>
-                        <Box sx={{ flex: 1 }}>
-                            <LabelledTextInput
-                                label="Singular Label"
-                                value={taxonomyData.singular_label || ''}
-                                onChange={(e: any) => handleChange('singular_label', e.target.value)}
-                                error={errors.singular_label}
-                                required
-                                helperText={errors.singular_label ? 'This field is required' : ''}
-                            />
-                        </Box>
+                    <Box sx={{ width: '50%' }}>
+                        <LabelledTextInput
+                            label="Plural Label"
+                            value={taxonomyData.plural_label || ''}
+                            onChange={(e: any) => handleChange('plural_label', e.target.value)}
+                            error={errors.plural_label}
+                            required
+                            helperText={errors.plural_label ? 'This field is required' : ''}
+                        />
                     </Box>
-                    <LabelledTextInput
-                        label="Taxonomy Key"
-                        value={taxonomyData.taxonomy_key || ''}
-                        onChange={(e: any) => handleChange('taxonomy_key', e.target.value)}
-                        error={errors.taxonomy_key}
-                        required
-                        helperText={errors.taxonomy_key ? 'This field is required' : ''}
-                    />
-                    <LabelledMultiSelectField
-                        label="Post Types"
-                        value={taxonomyData.post_types || []}
-                        onChange={(newValue: any) => handleChange('post_types', newValue)}
-                        options={postTypeOptions || []}
-                    />
+                    <Box sx={{ width: '50%' }}>
+                        <LabelledTextInput
+                            label="Singular Label"
+                            value={taxonomyData.singular_label || ''}
+                            onChange={(e: any) => handleChange('singular_label', e.target.value)}
+                            error={errors.singular_label}
+                            required
+                            helperText={errors.singular_label ? 'This field is required' : ''}
+                        />
+                    </Box>
+                    <Box sx={{ width: '50%' }}>
+                        <LabelledTextInput
+                            label="Taxonomy Key"
+                            value={taxonomyData.taxonomy_key || ''}
+                            onChange={(e: any) => handleChange('taxonomy_key', e.target.value)}
+                            error={errors.taxonomy_key}
+                            required
+                            helperText={errors.taxonomy_key ? 'This field is required' : ''}
+                            description="Lower case letters and underscores only, Max 20 characters."
+                        />
+                        <LabelledMultiSelectField
+                            label="Post Types"
+                            value={taxonomyData.post_types || []}
+                            onChange={(newValue: any) => handleChange('post_types', newValue)}
+                            options={postTypeOptions || []}
+                            description="Select the post types for this taxonomy."
+                        />
+                    </Box>
                 </Box>
 
                 <Box mb={4} sx={{ border: '1px solid #e0e0e0', borderRadius: '12px', overflow: 'hidden', p: 0 }}>
@@ -786,11 +869,11 @@ const Taxonomies = () => {
                                     <FormControlLabel
                                         control={
                                             <CustomIOSSwitch
-                                                checked={taxonomyData.appearanceMenusSupport}
-                                                onChange={(e: any) => handleChange('appearanceMenusSupport', e.target.checked)}
+                                                checked={taxonomyData.show_in_nav_menus}
+                                                onChange={(e: any) => handleChange('show_in_nav_menus', e.target.checked)}
                                             />
                                         }
-                                        label="Appearance Menus Support"
+                                        label="Show in Nav Menus"
                                         sx={{ mb: 2, width: '100%', '& .MuiFormControlLabel-label': { ml: 1.5 } }}
                                     />
                                     <FormControlLabel
@@ -984,7 +1067,7 @@ const Taxonomies = () => {
                     </Button>
                 </Box>
             </Box>
-        </Box>
+        </Box >
     );
 }
 export default Taxonomies;

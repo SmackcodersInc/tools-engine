@@ -416,44 +416,44 @@ const PostType = () => {
         <Box sx={{ minHeight: '65vh' }}>
             <Box sx={{ p: 3 }}>
                 <Box mb={4} sx={{ border: '1px solid #e0e0e0', borderRadius: '12px', overflow: 'hidden', p: 2 }}>
-                    <Box sx={{ display: 'flex', gap: 2 }}>
-                        <Box sx={{ flex: 1 }}>
-                            <LabelledTextInput
-                                label="Plural label"
-                                value={postData.pluralLabel}
-                                error={errors.pluralLabel}
-                                required
-                                helperText={errors.pluralLabel ? 'This field is required' : ''}
-                                onChange={(e: any) => handleChange('pluralLabel', e.target.value)}
-                                onBlur={(e: any) => handleBlur("pluralLabel", e.target.value)}
-                            />
-                        </Box>
-                        <Box sx={{ flex: 1 }}>
-                            <LabelledTextInput
-                                label="Singular label"
-                                value={postData.singularLabel}
-                                error={errors.singularLabel}
-                                required
-                                helperText={errors.singularLabel ? 'This field is required' : ''}
-                                onChange={(e: any) => handleChange('singularLabel', e.target.value)}
-                                onBlur={(e: any) => handleBlur("singularLabel", e.target.value)}
-                            />
-                        </Box>
+                    <Box sx={{ width: '50%' }}>
+                        <LabelledTextInput
+                            label="Plural label"
+                            value={postData.pluralLabel}
+                            error={errors.pluralLabel}
+                            required
+                            helperText={errors.pluralLabel ? 'This field is required' : ''}
+                            onChange={(e: any) => handleChange('pluralLabel', e.target.value)}
+                            onBlur={(e: any) => handleBlur("pluralLabel", e.target.value)}
+                        />
+                    </Box> <Box sx={{ width: '50%' }}>
+                        <LabelledTextInput
+                            label="Singular label"
+                            value={postData.singularLabel}
+                            error={errors.singularLabel}
+                            required
+                            helperText={errors.singularLabel ? 'This field is required' : ''}
+                            onChange={(e: any) => handleChange('singularLabel', e.target.value)}
+                            onBlur={(e: any) => handleBlur("singularLabel", e.target.value)}
+                        /></Box>
+                    <Box sx={{ width: '50%' }}>
+                        <LabelledTextInput
+                            label="Post Type Key"
+                            value={postData.post_type || ''}
+                            error={errors.post_type}
+                            required
+                            helperText={errors.post_type ? 'This field is required' : ''}
+                            description="Lower case letters, underscores and dashes only, Max 20 characters."
+                            onChange={(e: any) => handleChange('post_type', e.target.value)}
+                        />
+                        <LabelledMultiSelectField
+                            label="Taxonomies"
+                            value={postData.taxonomies}
+                            onChange={(newValue: any) => handleChange('taxonomies', newValue)}
+                            options={taxonomiesOptions}
+                            description="Select existing taxonomies to classify items of the post type."
+                        />
                     </Box>
-                    <LabelledTextInput
-                        label="Post Type Key"
-                        value={postData.post_type || ''}
-                        error={errors.post_type}
-                        required
-                        helperText={errors.post_type ? 'This field is required' : ''}
-                        onChange={(e: any) => handleChange('post_type', e.target.value)}
-                    />
-                    <LabelledMultiSelectField
-                        label="Taxonomies"
-                        value={postData.taxonomies}
-                        onChange={(newValue: any) => handleChange('taxonomies', newValue)}
-                        options={taxonomiesOptions}
-                    />
                 </Box>
 
                 <Box mb={4} sx={{ border: '1px solid #e0e0e0', borderRadius: '12px', overflow: 'hidden', p: 0 }}>

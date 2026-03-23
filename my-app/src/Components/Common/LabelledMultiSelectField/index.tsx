@@ -6,6 +6,7 @@ const LabelledMultiSelectField = ({
   value = [],
   onChange,
   options = [],
+  description,
   sx = {}
 }: any) => {
   const isStringOptions = typeof options[0] === 'string';
@@ -65,6 +66,11 @@ const LabelledMultiSelectField = ({
         )}
         fullWidth
       />
+      {description && (
+        <Typography variant="body2" sx={{ mt: 0.5, color: 'text.secondary', fontSize: '0.75rem' }}>
+          {description}
+        </Typography>
+      )}
     </Box>
   );
 };

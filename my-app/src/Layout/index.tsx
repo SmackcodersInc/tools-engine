@@ -6,15 +6,18 @@ import Taxonomies from '../Components/Taxonomies';
 import ImportExport from '../Components/ImportExport';
 
 const Layout: React.FC = () => {
-  const { postType, page, post, action } = useMemo(() => {
+  const { postTypeUrl, page, post, action } = useMemo(() => {
     const params = new URLSearchParams(window.location.search);
     return {
-      postType: params.get('post_type'),
+      postTypeUrl: params.get('post_type'),
       page: params.get('page'),
       post: params.get('post'),
       action: params.get('action')
     };
   }, []);
+
+  const postTypeDOM = document.getElementById('post_type') as HTMLInputElement | null;
+  const postType = postTypeUrl || (postTypeDOM ? postTypeDOM.value : null);
 
   const renderContent = () => {
     if (window.location.pathname.includes('post-new.php') && postType === 'tools-engine') {
@@ -25,12 +28,18 @@ const Layout: React.FC = () => {
       (window.location.pathname.includes('post.php') &&
         action === 'edit' &&
         post &&
-        true)
+        postType === 'tools-engine-cpt')
     ) {
       return <PostType />;
     }
 
-    if (postType === 'tools-engine-tax') {
+    if (
+      postType === 'tools-engine-tax' ||
+      (window.location.pathname.includes('post.php') &&
+        action === 'edit' &&
+        post &&
+        postType === 'tools-engine-tax')
+    ) {
       return <Taxonomies />;
     }
 

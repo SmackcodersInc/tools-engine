@@ -751,6 +751,8 @@ class LocationRule
 
 		$exclude[] = 'smack-field';
 		$exclude[] = 'tools-engine';
+		$exclude[] = 'tools-engine-cpt';
+		$exclude[] = 'tools-engine-tax';
 		$exclude[] = 'attachment';
 		$objects = get_post_types($args, 'objects');
 		$other_posttypes = array('attachment', 'revision', 'wpsc-product-file', 'mp_order', 'shop_webhook', 'custom_css', 'customize_changeset', 'oembed_cache', 'user_request', '_pods_template', 'wpmem_product', 'wp-types-group', 'wp-types-user-group', 'wp-types-term-group', 'gal_display_source', 'display_type', 'displayed_gallery', 'wpsc_log', 'lightbox_library', 'scheduled-action', 'cfs', '_pods_pod', '_pods_field', 'acf-field', 'acf-field-group', 'wp_block', 'ngg_album', 'ngg_gallery', 'nf_sub', 'wpcf7_contact_form', 'iv_payment', 'product_variation', 'shop_order_refund');

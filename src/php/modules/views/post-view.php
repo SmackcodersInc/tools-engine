@@ -8,7 +8,7 @@
 
 namespace Smackcoders\TOOLSENGINE;
 
-if (! defined('ABSPATH')) {
+if (!defined('ABSPATH')) {
 	die;
 }
 
@@ -60,8 +60,8 @@ class PostView
 
 	public static function doHooks()
 	{
-		add_action('load-post.php',		array(self::$instance, 'startView'));
-		add_action('load-post-new.php',	array(self::$instance, 'startView'));
+		add_action('load-post.php', array(self::$instance, 'startView'));
+		add_action('load-post-new.php', array(self::$instance, 'startView'));
 		add_action('save_post', array(self::$instance, 'save_field_data'), 10, 2);
 		add_action('untrash_post', array(self::$instance, 'smack_restore_subfield'));
 	}
@@ -74,7 +74,7 @@ class PostView
 	public static function startView()
 	{
 		global $typenow;
-		$exceptType = array('tools-engine', 'attachment');
+		$exceptType = array('tools-engine', 'attachment', 'tools-engine-cpt', 'tools-engine-tax', 'acf-field', 'acf-field-group', 'acf-post-type', 'acf-taxonomy');
 		if (in_array($typenow, $exceptType)) {
 			return;
 		}
@@ -114,8 +114,8 @@ class PostView
 		global $post;
 		$postboxes = array();
 		$fieldGroups = self::$groupInst->getFieldGroupsView(array(
-			'post_id'	=> $post->ID,
-			'post_type'	=> $post_type
+			'post_id' => $post->ID,
+			'post_type' => $post_type
 		));
 		if ($fieldGroups) {
 			foreach ($fieldGroups as $fieldGroup) {
@@ -145,11 +145,11 @@ class PostView
 						}
 
 						$postboxes[] = array(
-							'id'		=> $id,
-							'key'		=> $fieldGroup['key'],
-							'style'		=> $fieldGroup['style'],
-							'label'		=> $fieldGroup['label_placement'],
-							'edit'		=> self::$instance->getFieldGroupEditLink($fieldGroup['ID'])
+							'id' => $id,
+							'key' => $fieldGroup['key'],
+							'style' => $fieldGroup['style'],
+							'label' => $fieldGroup['label_placement'],
+							'edit' => self::$instance->getFieldGroupEditLink($fieldGroup['ID'])
 						);
 
 						if ($operator == 'is equal to') {
@@ -163,7 +163,8 @@ class PostView
 								}
 								if ($posttype == 'All') {
 									add_meta_box($id, $title, array(self::$instance, 'renderMetaBox'), $post_type, $context, $priority, array('field_group' => $fieldGroup));
-								} else {
+								}
+								else {
 									add_meta_box($id, $title, array(self::$instance, 'renderMetaBox'), $posttype, $context, $priority, array('field_group' => $fieldGroup));
 								}
 							}
@@ -396,22 +397,26 @@ class PostView
 									if ($frontpage_id == $post->ID) {
 										add_meta_box($id, $title, array(self::$instance, 'renderMetaBox'), $post_type, $context, $priority, array('field_group' => $fieldGroup));
 									}
-								} else if ($posttype == 'posts_page') {
-									$posts_page =  get_option('page_for_posts');
+								}
+								else if ($posttype == 'posts_page') {
+									$posts_page = get_option('page_for_posts');
 									if ($post->ID == $posts_page) {
 										add_meta_box($id, $title, array(self::$instance, 'renderMetaBox'), $post_type, $context, $priority, array('field_group' => $fieldGroup));
 									}
-								} else if ($posttype == 'top_page') {
+								}
+								else if ($posttype == 'top_page') {
 									$parent = $post->post_parent;
 									if ($parent == 0) {
 										add_meta_box($id, $title, array(self::$instance, 'renderMetaBox'), $post_type, $context, $priority, array('field_group' => $fieldGroup));
 									}
-								} else if ($posttype == 'parent_page') {
+								}
+								else if ($posttype == 'parent_page') {
 									$parent = $post->post_parent;
 									if ($parent == 0) {
 										add_meta_box($id, $title, array(self::$instance, 'renderMetaBox'), $post_type, $context, $priority, array('field_group' => $fieldGroup));
 									}
-								} else if ($posttype == 'child_page') {
+								}
+								else if ($posttype == 'child_page') {
 									$parent = $post->post_parent;
 									if ($parent != 0) {
 										add_meta_box($id, $title, array(self::$instance, 'renderMetaBox'), $post_type, $context, $priority, array('field_group' => $fieldGroup));
@@ -440,11 +445,13 @@ class PostView
 									if (is_user_logged_in()) {
 										add_meta_box($id, $title, array(self::$instance, 'renderMetaBox'), $post_type, $context, $priority, array('field_group' => $fieldGroup));
 									}
-								} else if ($posttype == 'viewing_front') {
+								}
+								else if ($posttype == 'viewing_front') {
 									if (!is_admin()) {
 										add_meta_box($id, $title, array(self::$instance, 'renderMetaBox'), $post_type, $context, $priority, array('field_group' => $fieldGroup));
 									}
-								} else if ($posttype == 'viewing_back') {
+								}
+								else if ($posttype == 'viewing_back') {
 									if (is_admin()) {
 										add_meta_box($id, $title, array(self::$instance, 'renderMetaBox'), $post_type, $context, $priority, array('field_group' => $fieldGroup));
 									}
@@ -455,29 +462,35 @@ class PostView
 									if (current_user_can('administrator')) {
 										add_meta_box($id, $title, array(self::$instance, 'renderMetaBox'), $post_type, $context, $priority, array('field_group' => $fieldGroup));
 									}
-								} else if ($posttype == 'Editor') {
+								}
+								else if ($posttype == 'Editor') {
 									if (current_user_can('editor')) {
 										add_meta_box($id, $title, array(self::$instance, 'renderMetaBox'), $post_type, $context, $priority, array('field_group' => $fieldGroup));
 									}
-								} else if ($posttype == 'Author') {
+								}
+								else if ($posttype == 'Author') {
 									if (current_user_can('author')) {
 										add_meta_box($id, $title, array(self::$instance, 'renderMetaBox'), $post_type, $context, $priority, array('field_group' => $fieldGroup));
 									}
-								} else if ($posttype == 'Contributor') {
+								}
+								else if ($posttype == 'Contributor') {
 									if (current_user_can('contributor')) {
 										add_meta_box($id, $title, array(self::$instance, 'renderMetaBox'), $post_type, $context, $priority, array('field_group' => $fieldGroup));
 									}
-								} else if ($posttype == 'Subcriber') {
+								}
+								else if ($posttype == 'Subcriber') {
 									if (current_user_can('subscriber')) {
 										add_meta_box($id, $title, array(self::$instance, 'renderMetaBox'), $post_type, $context, $priority, array('field_group' => $fieldGroup));
 									}
 								}
 							}
-						} else {
+						}
+						else {
 							if ($posttypes == 'Post Type') {
 								if ($posttype == 'Post') {
 									add_meta_box($id, $title, array(self::$instance, 'renderMetaBox'), 'page', $context, $priority, array('field_group' => $fieldGroup));
-								} else if ($posttype == 'Page') {
+								}
+								else if ($posttype == 'Page') {
 									add_meta_box($id, $title, array(self::$instance, 'renderMetaBox'), 'post', $context, $priority, array('field_group' => $fieldGroup));
 								}
 							}
@@ -709,22 +722,26 @@ class PostView
 									if ($post->ID != $frontpage_id) {
 										add_meta_box($id, $title, array(self::$instance, 'renderMetaBox'), $post_type, $context, $priority, array('field_group' => $fieldGroup));
 									}
-								} else if ($posttype == 'posts_page') {
-									$posts_page =  get_option('page_for_posts');
+								}
+								else if ($posttype == 'posts_page') {
+									$posts_page = get_option('page_for_posts');
 									if ($post->ID != $posts_page) {
 										add_meta_box($id, $title, array(self::$instance, 'renderMetaBox'), $post_type, $context, $priority, array('field_group' => $fieldGroup));
 									}
-								} else if ($posttype == 'top_page') {
+								}
+								else if ($posttype == 'top_page') {
 									$parent = $post->post_parent;
 									if ($parent != 0) {
 										add_meta_box($id, $title, array(self::$instance, 'renderMetaBox'), $post_type, $context, $priority, array('field_group' => $fieldGroup));
 									}
-								} else if ($posttype == 'parent') {
+								}
+								else if ($posttype == 'parent') {
 									$parent = $post->post_parent;
 									if ($post->ID != $parent) {
 										add_meta_box($id, $title, array(self::$instance, 'renderMetaBox'), $post_type, $context, $priority, array('field_group' => $fieldGroup));
 									}
-								} else if ($posttype == 'child') {
+								}
+								else if ($posttype == 'child') {
 									$parent = $post->post_parent;
 									if ($parent == 0) {
 										add_meta_box($id, $title, array(self::$instance, 'renderMetaBox'), $post_type, $context, $priority, array('field_group' => $fieldGroup));
@@ -752,11 +769,13 @@ class PostView
 									if (!is_user_logged_in()) {
 										add_meta_box($id, $title, array(self::$instance, 'renderMetaBox'), $post_type, $context, $priority, array('field_group' => $fieldGroup));
 									}
-								} else if ($posttype == 'viewing_front') {
+								}
+								else if ($posttype == 'viewing_front') {
 									if (is_admin()) {
 										add_meta_box($id, $title, array(self::$instance, 'renderMetaBox'), $post_type, $context, $priority, array('field_group' => $fieldGroup));
 									}
-								} else if ($posttype == 'viewing_back') {
+								}
+								else if ($posttype == 'viewing_back') {
 									if (!is_admin()) {
 
 										add_meta_box($id, $title, array(self::$instance, 'renderMetaBox'), $post_type, $context, $priority, array('field_group' => $fieldGroup));
@@ -769,20 +788,24 @@ class PostView
 									if (!current_user_can('administrator')) {
 										add_meta_box($id, $title, array(self::$instance, 'renderMetaBox'), $post_type, $context, $priority, array('field_group' => $fieldGroup));
 									}
-								} else if ($posttype == 'Editor') {
+								}
+								else if ($posttype == 'Editor') {
 									if (!current_user_can('editor')) {
 
 										add_meta_box($id, $title, array(self::$instance, 'renderMetaBox'), $post_type, $context, $priority, array('field_group' => $fieldGroup));
 									}
-								} else if ($posttype == 'Author') {
+								}
+								else if ($posttype == 'Author') {
 									if (!current_user_can('author')) {
 										add_meta_box($id, $title, array(self::$instance, 'renderMetaBox'), $post_type, $context, $priority, array('field_group' => $fieldGroup));
 									}
-								} else if ($posttype == 'Contributor') {
+								}
+								else if ($posttype == 'Contributor') {
 									if (!current_user_can('contributor')) {
 										add_meta_box($id, $title, array(self::$instance, 'renderMetaBox'), $post_type, $context, $priority, array('field_group' => $fieldGroup));
 									}
-								} else if ($posttype == 'Subcriber') {
+								}
+								else if ($posttype == 'Subcriber') {
 									if (!current_user_can('subscriber')) {
 										add_meta_box($id, $title, array(self::$instance, 'renderMetaBox'), $post_type, $context, $priority, array('field_group' => $fieldGroup));
 									}
@@ -817,7 +840,8 @@ class PostView
 							}
 							if ($field_groups_value['label'] == 'All') {
 								add_meta_box($id, $title, array(self::$instance, 'renderMetaBox'), $post_type, $context, $priority, array('field_group' => $fieldGroup));
-							} else {
+							}
+							else {
 								add_meta_box($id, $title, array(self::$instance, 'renderMetaBox'), $field_groups_value['label'], $context, $priority, array('field_group' => $fieldGroup));
 							}
 						}
@@ -856,9 +880,9 @@ class PostView
 			global $wpdb;
 
 			// Extract group information based on the first field's parent
-			$group_id       = $fields[0]['parent'];
-			$group_div      = "tools-engine-add-group-fields-" . $group_id;
-			$group_name     = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $group_id AND post_type = 'tools-engine'");
+			$group_id = $fields[0]['parent'];
+			$group_div = "tools-engine-add-group-fields-" . $group_id;
+			$group_name = $wpdb->get_var("SELECT post_title FROM {$wpdb->prefix}posts WHERE ID = $group_id AND post_type = 'tools-engine'");
 			$group_postname = $wpdb->get_var("SELECT post_name FROM {$wpdb->prefix}posts WHERE ID = $group_id AND post_type = 'tools-engine'");
 
 			// Output container for Add group and Add field  Button
@@ -885,7 +909,7 @@ class PostView
 	public static function renderFieldWrap($field, $postID, $screen, $element = 'div', $instruction = 'label')
 	{
 		// Placeholder div for test/debug purpose (can be removed if unused)
-		?>
+?>
 		<div id="wp-ultimate-test-div"></div>
 <?php
 
@@ -899,11 +923,11 @@ class PostView
 		// Define HTML element mappings for layout context
 		$elements = array(
 			'div' => 'div',
-			'tr'  => 'td',
-			'td'  => 'div',
-			'ul'  => 'li',
-			'ol'  => 'li',
-			'dl'  => 'dt',
+			'tr' => 'td',
+			'td' => 'div',
+			'ul' => 'li',
+			'ol' => 'li',
+			'dl' => 'dt',
 		);
 
 		// Fallback to default HTML wrappers if invalid
@@ -912,13 +936,13 @@ class PostView
 
 		// Build wrapper HTML attributes for the field container
 		$wrapper = array(
-			'id'         => '',
-			'class'      => 'smack-field',
-			'width'      => '',
-			'style'      => '',
-			'data-name'  => $field['_name'],
-			'data-type'  => $field['type'],
-			'data-key'   => $field['key'],
+			'id' => '',
+			'class' => 'smack-field',
+			'width' => '',
+			'style' => '',
+			'data-name' => $field['_name'],
+			'data-type' => $field['type'],
+			'data-key' => $field['key'],
 		);
 
 		// Add field-specific classes
@@ -966,25 +990,31 @@ class PostView
 			if ($current_screen) {
 				if ($current_screen->base === 'post') {
 					$page_type = 'post';
-				} elseif ($current_screen->base === 'edit-tags') {
+				}
+				elseif ($current_screen->base === 'edit-tags') {
 					$page_type = 'taxonomy';
-				} elseif ($current_screen->base === 'term') {
+				}
+				elseif ($current_screen->base === 'term') {
 					$page_type = 'taxonomy-edit';
-				} elseif (
-					$current_screen->id === 'user' ||
-					$current_screen->id === 'user-edit' ||
-					$current_screen->id === 'profile'
+				}
+				elseif (
+				$current_screen->id === 'user' ||
+				$current_screen->id === 'user-edit' ||
+				$current_screen->id === 'profile'
 				) {
 					$page_type = 'user';
 				}
 			}
-		} else {
+		}
+		else {
 			// Frontend or registration form
 			if ($screen === 'user') {
 				$page_type = 'user';
-			} elseif ($screen === 'taxonomy') {
+			}
+			elseif ($screen === 'taxonomy') {
 				$page_type = 'taxonomy';
-			} else {
+			}
+			else {
 				$page_type = 'post'; // Or 'user' if on register screen
 			}
 		}
@@ -992,18 +1022,18 @@ class PostView
 		if ($page_type === 'post') {
 			echo "<$element $attributes_html>\n";
 			if ($element !== 'td') {
-				// Could output something specific for non-table layouts if needed
+			// Could output something specific for non-table layouts if needed
 			}
 			echo "<$inner_element class=\"smack-input\">\n";
 		}
 		// Assign field label, name, and instruction content
-		$smack_field_label       = $field['label'];
+		$smack_field_label = $field['label'];
 		$smack_field_instructions = $field['instructions'];
-		$smack_field_name        = 'wp-smack-' . $field['_name'];
-		$is_required             = $field['required'] ? 'true' : 'false';
+		$smack_field_name = 'wp-smack-' . $field['_name'];
+		$is_required = $field['required'] ? 'true' : 'false';
 		// Check if this field was marked as missing a required value previously
 		$check_for_required = get_option('wp_smack_required_fields_missing');
-		$required_message   = 'false';
+		$required_message = 'false';
 		if (!empty($check_for_required) && in_array($smack_field_name, $check_for_required)) {
 			$required_message = 'true';
 		}
@@ -1016,10 +1046,12 @@ class PostView
 				$smack_field_value[0][] = get_user_meta($user_id, $smack_field_name . "_postType", false);
 				$smack_field_value[0][] = get_user_meta($user_id, $smack_field_name . "_taxonomy", false);
 				$smack_field_value[0][] = get_user_meta($user_id, $smack_field_name, false);
-			} else {
+			}
+			else {
 				$smack_field_value = get_user_meta($user_id, $smack_field_name, true);
 			}
-		} elseif ($screen === 'taxonomy') {
+		}
+		elseif ($screen === 'taxonomy') {
 			// For taxonomy screen, extract term ID from postID format: 'term_123'
 			$get_term_id = explode('term_', $postID);
 			$term_id = $get_term_id[1] ?? null;
@@ -1028,20 +1060,23 @@ class PostView
 				$smack_field_value[0][] = get_term_meta($term_id, $smack_field_name . "_postType", false);
 				$smack_field_value[0][] = get_term_meta($term_id, $smack_field_name . "_taxonomy", false);
 				$smack_field_value[0][] = get_term_meta($term_id, $smack_field_name, false);
-			} else {
+			}
+			else {
 				$smack_field_value = get_term_meta($term_id, $smack_field_name, true);
 			}
 
 			if ($smack_field_value === false) {
 				$smack_field_value = "";
 			}
-		} else {
+		}
+		else {
 			// For post or other screens
 			if ($field['type'] === 'relationship') {
 				$smack_field_value[0][] = get_post_meta(get_the_ID(), $smack_field_name . "_postType", false);
 				$smack_field_value[0][] = get_post_meta(get_the_ID(), $smack_field_name . "_taxonomy", false);
 				$smack_field_value[0][] = get_post_meta(get_the_ID(), $smack_field_name, false);
-			} else {
+			}
+			else {
 				$smack_field_value = get_post_meta(get_the_ID(), $smack_field_name, true);
 				// Close previously opened HTML tags for this layout
 				echo "</$inner_element>\n";
@@ -1067,7 +1102,8 @@ class PostView
 	{
 
 
-		if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) return;
+		if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE)
+			return;
 
 		// return if tools engine publish / update is clicked
 		if (isset($_POST['action']) && sanitize_text_field($_POST['action']) == 'saveFields') {
@@ -1083,7 +1119,7 @@ class PostView
 		}
 
 
-		if ($post->post_type === 'post'  && !empty($_POST)) {
+		if ($post->post_type === 'post' && !empty($_POST)) {
 			// $valid = false;
 
 			global $wpdb;
@@ -1114,7 +1150,8 @@ class PostView
 			if (!empty($empty_values_array)) {
 				$GLOBALS['valid'] = true;
 				add_filter('post_updated_messages', array(self::$instance, 'save_field_data'));
-			} else {
+			}
+			else {
 				$GLOBALS['valid'] = false;
 			}
 		}
@@ -1129,11 +1166,11 @@ class PostView
 			add_action('save_post', array(self::$instance, 'save_field_data'));
 		}
 		self::$instance->saveFieldsMeta($post_id, 'post');
-		// self::$instamce->checkRequiredFields();
+	// self::$instamce->checkRequiredFields();
 
-		// if (self::$instance->checkRequiredFields($post_id, 'post')) {
-		// 	return;
-		// }
+	// if (self::$instance->checkRequiredFields($post_id, 'post')) {
+	// 	return;
+	// }
 	}
 
 	public function checkRequiredFields()
@@ -1160,26 +1197,30 @@ class PostView
 				if (!is_array($_POST[$all_post_values])) {
 
 					if ((strpos($_POST[$all_post_values], '[\"') !== false) || (strpos($_POST[$all_post_values], '[{\"url\":\"') !== false)) {
-						$result_array =  str_replace("\\", '', $_POST[$all_post_values]);
+						$result_array = str_replace("\\", '', $_POST[$all_post_values]);
 						$result_array = json_decode($result_array, True);
 
 						// self::$instance->updateMetas($post_id, $all_post_values, $result_array, $type);
 						$meta_key = self::$instance->getGroupMetaKey($all_post_values);
 						self::$instance->updateMetas($post_id, $meta_key, $result_array, $type);
-					} elseif (strpos($_POST[$all_post_values], '[{\"label\":\"') !== false || strpos($_POST[$all_post_values], '{\"label\":\"') !== false) {
-						$result_array =  str_replace("\\", '', $_POST[$all_post_values]);
+					}
+					elseif (strpos($_POST[$all_post_values], '[{\"label\":\"') !== false || strpos($_POST[$all_post_values], '{\"label\":\"') !== false) {
+						$result_array = str_replace("\\", '', $_POST[$all_post_values]);
 						$result_array = json_decode($result_array, True);
 
 						if (strpos($all_post_values, "_postType") !== false || strpos($all_post_values, "_taxonomy") !== false) {
 							$get_ids = $result_array;
-						} else {
+						}
+						else {
 							if ($result_array[0]) {
 								if ($result_array[0]['value']) {
 									$get_ids = array_column($result_array, 'value');
-								} elseif ($result_array[0]['id']) {
+								}
+								elseif ($result_array[0]['id']) {
 									$get_ids = array_column($result_array, 'id');
 								}
-							} else {
+							}
+							else {
 								$get_ids = $result_array;
 							}
 						}
@@ -1187,22 +1228,25 @@ class PostView
 						// self::$instance->updateMetas($post_id, $all_post_values, $get_ids, $type);
 						$meta_key = self::$instance->getGroupMetaKey($all_post_values);
 						self::$instance->updateMetas($post_id, $meta_key, $get_ids, $type);
-					} else {
+					}
+					else {
 						if ($_POST[$all_post_values] != strip_tags($_POST[$all_post_values])) {
 							//self::$instance->updateMetas($post_id, $all_post_values, $_POST[$all_post_values], $type);
 							$meta_key = self::$instance->getGroupMetaKey($all_post_values);
 							self::$instance->updateMetas($post_id, $meta_key, $_POST[$all_post_values], $type);
-						} else {
+						}
+						else {
 							//self::$instance->updateMetas($post_id, $all_post_values, sanitize_text_field( $_POST[$all_post_values] ), $type );
 							// self::$instance->updateMetas($post_id, $all_post_values, $_POST[$all_post_values] , $type );
 							$meta_key = self::$instance->getGroupMetaKey($all_post_values);
 							self::$instance->updateMetas($post_id, $meta_key, $_POST[$all_post_values], $type);
 						}
 					}
-				} else {
+				}
+				else {
 					$meta_key = self::$instance->getGroupMetaKey($all_post_values);
 					self::$instance->updateMetas($post_id, $meta_key, $_POST[$all_post_values], $type);
-					//self::$instance->updateMetas($post_id, $all_post_values, $_POST[$all_post_values], $type);
+				//self::$instance->updateMetas($post_id, $all_post_values, $_POST[$all_post_values], $type);
 				}
 			}
 		}
@@ -1217,15 +1261,18 @@ class PostView
 			$field_name = array_pop($parts); // Extract the actual field name
 			$group_key = implode('_', $parts); // Join remaining as group hierarchy
 			$all_post_values = "wp-smack-{$group_key}_{$field_name}";
-		} elseif (strpos($all_post_values, 'wp-smack-repeaterField-') !== false) {
+		}
+		elseif (strpos($all_post_values, 'wp-smack-repeaterField-') !== false) {
 			// Normalize repeater key
 			$all_post_values = str_replace(['--', '__'], ['-', '_'], $all_post_values);
 			$all_post_values = str_replace('repeaterField-', '', $all_post_values);
-		} elseif (strpos($all_post_values, 'wp-smack-flexibleField-') !== false) {
+		}
+		elseif (strpos($all_post_values, 'wp-smack-flexibleField-') !== false) {
 			// Normalize flexible key
 			$all_post_values = str_replace(['--', '__'], ['-', '_'], $all_post_values);
 			$all_post_values = str_replace('flexibleField-', '', $all_post_values);
-		} elseif (strpos($all_post_values, 'wp-smack-cloneField--') !== false) {
+		}
+		elseif (strpos($all_post_values, 'wp-smack-cloneField--') !== false) {
 			// Handle clone field
 			$parts = explode('--', $all_post_values); // [wp-smack-cloneField, group, field]
 			if (isset($parts[1], $parts[2])) {
@@ -1241,9 +1288,11 @@ class PostView
 		if ($type == 'post') {
 
 			update_post_meta($post_id, $meta_key, $meta_value);
-		} elseif ($type == 'user') {
+		}
+		elseif ($type == 'user') {
 			update_user_meta($post_id, $meta_key, $meta_value);
-		} elseif ($type == 'taxo') {
+		}
+		elseif ($type == 'taxo') {
 			update_term_meta($post_id, $meta_key, $meta_value);
 		}
 	}
@@ -1259,12 +1308,14 @@ class PostView
 			if (is_string($v) && ($k !== 'value')) {
 				$v = trim($v);
 
-				// Boolean	
-			} elseif (is_bool($v)) {
+			// Boolean	
+			}
+			elseif (is_bool($v)) {
 				$v = $v ? 1 : 0;
 
-				// Object
-			} elseif (is_array($v) || is_object($v)) {
+			// Object
+			}
+			elseif (is_array($v) || is_object($v)) {
 				$v = json_encode($v);
 			}
 
@@ -1375,7 +1426,8 @@ class PostView
 
 		if ($get_post_type == 'attachment') {
 			$all_post_titles = $wpdb->get_results("SELECT post_title, ID FROM {$wpdb->prefix}posts WHERE post_type = '$get_post_type' AND post_status = 'inherit' ", ARRAY_A);
-		} else {
+		}
+		else {
 			$all_post_titles = $wpdb->get_results("SELECT post_title, ID FROM {$wpdb->prefix}posts WHERE post_type = '$get_post_type' AND post_status = 'publish' ", ARRAY_A);
 		}
 
@@ -1394,7 +1446,8 @@ class PostView
 				$temp++;
 			}
 			$response['post_fields'] = $all_post_title_label_value;
-		} else {
+		}
+		else {
 			$get_taxoid = $wpdb->get_var("SELECT term_taxonomy_id FROM {$wpdb->prefix}term_taxonomy WHERE term_id = $get_taxo_type ");
 			$get_taxo_posts = $wpdb->get_results("SELECT object_id FROM {$wpdb->prefix}term_relationships WHERE term_taxonomy_id = $get_taxoid ", ARRAY_A);
 			if (!empty($get_taxo_posts)) {
@@ -1411,7 +1464,8 @@ class PostView
 				}
 
 				$response['post_fields'] = $all_post_taxos_label_value;
-			} else {
+			}
+			else {
 				$response['post_fields'] = [];
 			}
 		}
@@ -1467,13 +1521,16 @@ class PostView
 				}
 
 				$response['taxo_fields'] = $final_array;
-			} else {
+			}
+			else {
 				$response['taxo_fields'] = [];
 			}
-		} else {
+		}
+		else {
 			if ($get_post_type == 'attachment') {
 				$all_post_titles = $wpdb->get_results("SELECT post_title, ID FROM {$wpdb->prefix}posts WHERE post_type = '$get_post_type' AND post_status = 'inherit' ", ARRAY_A);
-			} else {
+			}
+			else {
 				$all_post_titles = $wpdb->get_results("SELECT post_title, ID FROM {$wpdb->prefix}posts WHERE post_type = '$get_post_type' AND post_status = 'publish' ", ARRAY_A);
 			}
 			$allpost_titles = array_column($all_post_titles, 'post_title');
@@ -1497,7 +1554,8 @@ class PostView
 				}
 
 				$response['taxo_fields'] = $all_post_taxos_label_value;
-			} else {
+			}
+			else {
 				$response['taxo_fields'] = [];
 			}
 		}

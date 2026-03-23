@@ -10,23 +10,22 @@ const LabelledTextInput = ({
   sx,
   error,
   helperText,
+  description,
   required = false
 }: any) => {
-  const [touched, setTouched] = useState(false);
-
   const handleBlurInternal = (e: React.FocusEvent<HTMLInputElement>) => {
-    setTouched(true);
     if (onBlur) {
       onBlur(e);
     }
   };
 
-  const showError = (required && touched && (!value || value.trim() === '')) || error;
+  const showError = error;
 
   return (
     <Box sx={{ display: 'flex', flexDirection: 'column', mb: 2, ...sx }}>
       <Typography variant="body1" sx={{ mb: 1, fontWeight: 'medium' }}>
         {label}
+        {required && <span style={{ color: 'red', marginLeft: '4px' }}>*</span>}
       </Typography>
       <TextField
         fullWidth
@@ -36,7 +35,10 @@ const LabelledTextInput = ({
         onBlur={handleBlurInternal}
         type={type}
         error={showError}
-        helperText={showError ? helperText : ''}
+        helperText={showError ? (helperText || description) : description}
+        FormHelperTextProps={{
+          sx: { mx: 0, mt: 0.5, color: showError ? 'error.main' : 'text.secondary' }
+        }}
       />
     </Box>
   );

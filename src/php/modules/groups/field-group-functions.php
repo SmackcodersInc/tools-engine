@@ -327,11 +327,6 @@ class FieldGroup
 		$active               = isset($_POST['active']) ? filter_var(wp_unslash($_POST['active']), FILTER_VALIDATE_BOOLEAN) : false;
 		$advanced_configuration = isset($_POST['advanced_configuration']) ? filter_var(wp_unslash($_POST['advanced_configuration']), FILTER_VALIDATE_BOOLEAN) : false;
 
-		$post_types_json = json_decode(wp_unslash($_POST['post_types']), true);
-		$post_types = array();
-		foreach ($post_types_json as $post_type) {
-			$post_types[] = $post_type['value'];
-		}
 		$payload = [
 			'taxonomy_key'         => $taxonomy_key,
 			'singular_label'       => $singular_label,
@@ -364,6 +359,7 @@ class FieldGroup
 			'post_status'  => 'publish',
 			'post_content' => serialize($payload),
 		];
+		error_log(print_r(['post_data' => $payload], true), 3, WP_CONTENT_DIR . '/tools.log');
 		if ($post_id) {
 			$post_data['ID'] = $post_id;
 			$result = wp_update_post($post_data, true);
@@ -392,17 +388,7 @@ class FieldGroup
 		$labels     = isset($_POST['labels']) ? json_decode(wp_unslash($_POST['labels']), true) : [];
 		$rewrite    = isset($_POST['rewrite']) ? json_decode(wp_unslash($_POST['rewrite']), true) : [];
 		$supports   = isset($_POST['supports']) ? json_decode(wp_unslash($_POST['supports']), true) : [];
-		$taxonomies_raw = isset($_POST['taxonomies']) ? json_decode(wp_unslash($_POST['taxonomies']), true) : [];
-		$taxonomies = [];
-		if (is_array($taxonomies_raw)) {
-			foreach ($taxonomies_raw as $tax) {
-				if (is_array($tax) && isset($tax['value'])) {
-					$taxonomies[] = $tax['value'];
-				} elseif (is_string($tax)) {
-					$taxonomies[] = $tax;
-				}
-			}
-		}
+		$taxonomies = isset($_POST['taxonomies']) ? json_decode(wp_unslash($_POST['taxonomies']), true) : [];
 		$capability_type = isset($_POST['capability_type']) ? json_decode(wp_unslash($_POST['capability_type']), true) : ['post', 'posts'];
 		if (!is_array($capability_type) || count($capability_type) !== 2) {
 			$capability_type = ['post', 'posts'];
